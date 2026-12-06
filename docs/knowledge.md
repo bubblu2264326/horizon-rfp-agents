@@ -199,7 +199,7 @@ Results on the full 75-item pack (57 unique sources, 2,495 chunks), `multilingua
 | Hybrid, **no** contextual headers (ablation) | 0.818 | 0.864 | 0.955 | 0.955 | 0.861 | 0.591 | 0.909 |
 | BM25 only, no headers | 0.682 | 0.818 | 0.909 | 0.909 | 0.763 | 0.591 | – |
 | Dense only, no headers | 0.727 | 0.818 | 0.955 | 1.000 | 0.813 | 0.591 | – |
-| Offline hash embedder + headers (test floor) | 0.818 | 0.955 | 0.955 | 0.955 | 0.871 | 0.727 | 0.955 |
+| Offline hash embedder + headers (test floor) | 0.818 | 0.955 | 0.955 | 0.955 | 0.871 | 0.682 | 0.955 |
 
 Arabic questions over the English corpus (2 only — indicative): hybrid recall@5 1.0, MRR 0.625; BM25
 alone 0.0 (no shared tokens); without headers recall@5 falls to 0.5.
