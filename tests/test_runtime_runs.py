@@ -50,7 +50,7 @@ def test_inline_api_run_streams_and_serves_artefacts(tmp_path, use_runtime):
     r = client.post("/api/runs", json={"mode": "replay"})
     assert r.status_code == 202
     run = r.json()
-    assert run["status"] == "queued" and run["tenant_id"] == "default"
+    assert run["status"] in ("queued", "running") and run["tenant_id"] == "default"  # inline: may start at once
     with client.stream("GET", f"/api/runs/{run['id']}/events") as s:  # follows live until run_end
         body = "".join(s.iter_text())
     assert "event: run_start" in body and "event: node_end" in body and "event: llm_call" in body
