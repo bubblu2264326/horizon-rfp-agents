@@ -431,7 +431,8 @@ class Pipeline:
         return out
 
     # ------------------------------------------------------------------ graph
-    def build(self):
+    def build(self, checkpointer: Any = None):
+        """Compile the graph. A LangGraph checkpointer (optional) makes runs resumable per thread_id."""
         g = StateGraph(S)
         for name in NODES:
             g.add_node(name, self._node(name, getattr(self, NODE_FN.get(name, name))))
@@ -441,7 +442,7 @@ class Pipeline:
         for src, (router, targets) in BRANCHES.items():
             g.add_conditional_edges(src, getattr(self, router), {t: t for t in targets})
         g.add_edge("finalize", END)
-        return g.compile()
+        return g.compile(checkpointer=checkpointer)
 
     def run(self, rfp: RFP) -> S:
         app = self.build()

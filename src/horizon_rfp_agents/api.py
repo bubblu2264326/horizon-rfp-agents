@@ -9,33 +9,45 @@
     POST /api/revisions/preview         client wording -> proposed RequirementDiff (nothing applied)
     POST /api/revisions                 apply a confirmed diff and start a revised run -> 202 {run}
     GET  /api/runs/{id}                 status + summary
+    POST /api/runs/{id}/cancel          cancel a queued or running run          -> 202 {run}
     GET  /api/runs/{id}/events          Server-Sent Events; resumable with Last-Event-ID
     GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, trace.html, *.json)
     GET  /api/runs/{id}/compliance      AI register + compliance report (compliance.json)
     GET  /api/runs/{id}/audit/verify    verify the run's hash-chained audit log
     POST /api/runs/{id}/approve         human release gate: approve  {reviewer, note}
     POST /api/runs/{id}/reject          human release gate: reject   {reviewer, note}
+    GET  /healthz  /readyz  /metrics    liveness, readiness (DB/queue/object store/events), Prometheus
 
-Run with:  uv run horizon serve   (or: uvicorn horizon_rfp_agents.api:app)
+Runs belong to a tenant: with HORIZON_API_KEYS set, every /api/* call needs `X-API-Key` and only sees its
+tenant's runs. Backends (filesystem/Postgres, inline/worker queue, local/S3, Redis fan-out) come from the
+environment; see docs/runtime.md.
+
+Run with:  uv run horizon api   (or: horizon serve, uvicorn horizon_rfp_agents.api:app)
 """
 
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
-from collections.abc import AsyncIterator, Iterator
+import tempfile
+import threading
+from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 from .compliance.approval import GATED_ARTEFACTS, ApprovalError, decide, is_released
 from .compliance.audit import verify_run
-from .config import RUNS, SETTINGS
+from .config import RUNS, SETTINGS  # noqa: F401  (RUNS kept for callers/tests that patch it)
 from .rfp import load_rfp
+from .runtime import DEFAULT_TENANT, RuntimeSettings
+from .runtime.auth import ApiKeyMiddleware, parse_keys
+from .runtime.store import LimitExceeded
 from .service import RunService
 from .state import RequirementDiff
 
@@ -67,14 +79,33 @@ ARTEFACTS = {
     "audit.jsonl": "application/x-ndjson",
 }
 
-app = FastAPI(title="Horizon RFP agents", version="1.0.0")
+
+@contextlib.asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    from .runtime.logs import setup_logging
+    from .runtime.tracing import setup_tracing
+
+    rs = RuntimeSettings.from_env()
+    setup_logging(rs.log_format, rs.log_level)
+    setup_tracing("horizon-api", rs.otel_endpoint)
+    service.rt.recover_inline()
+    yield
+
+
+app = FastAPI(title="Horizon RFP agents", version="1.1.0", lifespan=lifespan)
+API_KEYS = parse_keys(RuntimeSettings.from_env().api_keys)  # {sha256: tenant}; empty = auth off
+app.add_middleware(ApiKeyMiddleware, keys=lambda: API_KEYS)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
-service = RunService(workers=2)
+service = RunService()
+
+
+def tenant(request: Request) -> str:
+    return getattr(request.state, "tenant_id", None) or DEFAULT_TENANT
 
 
 class StartRun(BaseModel):
@@ -99,18 +130,60 @@ class ApplyRevision(BaseModel):
     mode: Literal["live", "replay"] = "live"
 
 
-def _run_dir(rid: str) -> Path:
-    d = (RUNS / rid).resolve()
-    if d.parent != RUNS.resolve() or not d.is_dir():
+def _run(rid: str, tid: str) -> dict[str, Any]:
+    r = service.get(rid, tid)
+    if not r:
         raise HTTPException(404, f"run {rid} not found")
-    return d
+    return r
 
 
-def _latest_ok() -> str | None:
-    for r in service.list():
+def _latest_ok(tid: str) -> str | None:
+    for r in service.list(tid):
         if r["status"] == "succeeded" and r["kind"] == "base":
             return r["id"]
     return None
+
+
+def _baseline_rfp(base: str | None, tid: str):
+    """The RFP a revision applies to: the baseline run's rfp.json (from any object store), else the shipped RFP."""
+    from .revision import baseline_rfp
+
+    if not base:
+        return baseline_rfp(None)
+    _run(base, tid)
+    with tempfile.TemporaryDirectory() as scratch:
+        return baseline_rfp(service.rt.materialize_baseline(base, Path(scratch)))
+
+
+def _admit(fn, *a: Any, **kw: Any) -> dict[str, Any]:
+    try:
+        return fn(*a, **kw)
+    except LimitExceeded as e:
+        raise HTTPException(429, {"reason": e.reason, "detail": e.detail}) from e
+
+
+# ---------------------------------------------------------------------- operations
+@app.get("/healthz")
+def healthz() -> dict[str, Any]:
+    """Liveness: the process is up and serving. Never touches dependencies."""
+    return {"ok": True}
+
+
+@app.get("/readyz")
+def readyz() -> JSONResponse:
+    """Readiness: database (schema at head), queue, object store and event fan-out all reachable."""
+    r = service.rt.readiness()
+    return JSONResponse(r, status_code=200 if r["ok"] else 503)
+
+
+@app.get("/metrics")
+def prometheus_metrics() -> Response:
+    from prometheus_client import CONTENT_TYPE_LATEST
+
+    from .runtime import metrics
+
+    service.rt  # noqa: B018  (binds the scrape-time collectors)
+    return Response(metrics.render(), media_type=CONTENT_TYPE_LATEST)
 
 
 # ---------------------------------------------------------------------- metadata
@@ -121,7 +194,12 @@ def root() -> dict[str, Any]:
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
-    return {"ok": True, "llm_mode": SETTINGS.llm_mode, "profile": SETTINGS.profile.name}
+    return {
+        "ok": True,
+        "llm_mode": SETTINGS.llm_mode,
+        "profile": SETTINGS.profile.name,
+        "backends": service.rt.backends(),
+    }
 
 
 @app.get("/api/config")
@@ -159,86 +237,109 @@ def rfp() -> dict[str, Any]:
 
 # ---------------------------------------------------------------------- runs
 @app.get("/api/runs")
-def list_runs() -> list[dict[str, Any]]:
-    return service.list()
+def list_runs(request: Request) -> list[dict[str, Any]]:
+    return service.list(tenant(request))
 
 
 @app.post("/api/runs", status_code=202)
-def start_run(body: StartRun) -> dict[str, Any]:
-    return service.submit(
-        load_rfp(), "base", body.mode, tenant=body.tenant, require_approval=body.require_approval
-    ).to_json()
+def start_run(body: StartRun, request: Request) -> dict[str, Any]:
+    tid = tenant(request)
+    if not API_KEYS and body.tenant:  # without API keys the caller may name its tenant; with keys, the key decides
+        tid = body.tenant
+    return _admit(service.submit, load_rfp(), "base", body.mode, tenant_id=tid, require_approval=body.require_approval)
 
 
 @app.get("/api/runs/{rid}")
-def get_run(rid: str) -> dict[str, Any]:
-    r = service.get(rid)
+def get_run(rid: str, request: Request) -> dict[str, Any]:
+    return _run(rid, tenant(request))
+
+
+@app.post("/api/runs/{rid}/cancel", status_code=202)
+def cancel_run(rid: str, request: Request) -> dict[str, Any]:
+    r = service.cancel(rid, tenant(request))
     if not r:
         raise HTTPException(404, f"run {rid} not found")
     return r
 
 
 @app.post("/api/revisions/preview")
-def preview_revision(body: PreviewRevision) -> dict[str, Any]:
-    from .revision import baseline_rfp, propose_diff
+def preview_revision(body: PreviewRevision, request: Request) -> dict[str, Any]:
+    from .revision import propose_diff
 
-    base = body.baseline or _latest_ok()
-    diff = propose_diff(baseline_rfp(RUNS / base if base else None), body.text)
+    tid = tenant(request)
+    base = body.baseline or _latest_ok(tid)
+    diff = propose_diff(_baseline_rfp(base, tid), body.text)
     return {"baseline": base, "diff": diff.model_dump()}
 
 
 @app.post("/api/revisions", status_code=202)
-def apply_revision(body: ApplyRevision) -> dict[str, Any]:
-    from .revision import baseline_rfp
-
-    base = body.baseline or _latest_ok()
-    run = service.submit_revision(body.diff, baseline_rfp(RUNS / base if base else None), body.mode, base)
-    return run.to_json()
+def apply_revision(body: ApplyRevision, request: Request) -> dict[str, Any]:
+    tid = tenant(request)
+    base = body.baseline or _latest_ok(tid)
+    return _admit(service.submit_revision, body.diff, _baseline_rfp(base, tid), body.mode, base, tid)
 
 
-@app.get("/api/runs/{rid}/files/{name}")
-def run_file(rid: str, name: str) -> FileResponse:
+@app.get("/api/runs/{rid}/files/{name}", response_model=None)
+def run_file(rid: str, name: str, request: Request) -> Response:
     if name not in ARTEFACTS:
         raise HTTPException(404, f"unknown artefact {name}")
-    f = _run_dir(rid) / name
-    if name in GATED_ARTEFACTS and not is_released(f.parent):
-        raise HTTPException(409, f"{name} is withheld until a reviewer approves run {rid}")
-    if not f.exists():
+    _run(rid, tenant(request))
+    rt = service.rt
+    if name in GATED_ARTEFACTS:
+        with rt.run_files(rid, ["approval.json"], write_back=False) as d:
+            if not is_released(d):
+                raise HTTPException(409, f"{name} is withheld until a reviewer approves run {rid}")
+    download = name if name.endswith((".pptx", ".pdf")) else None
+    path = rt.artifact_path(rid, name)
+    if path is not None:
+        return FileResponse(path, media_type=ARTEFACTS[name], filename=download)
+    if not rt.artifact_exists(rid, name):
         raise HTTPException(404, f"{name} not produced by run {rid}")
-    return FileResponse(f, media_type=ARTEFACTS[name], filename=name if name.endswith((".pptx", ".pdf")) else None)
+    headers = {"Content-Disposition": f'attachment; filename="{download}"'} if download else {}
+    return StreamingResponse(rt.artifact_stream(rid, name), media_type=ARTEFACTS[name], headers=headers)
 
 
 # ---------------------------------------------------------------------- compliance
 @app.get("/api/runs/{rid}/compliance")
-def run_compliance(rid: str) -> dict[str, Any]:
-    f = _run_dir(rid) / "compliance.json"
-    if not f.exists():
-        raise HTTPException(404, f"no compliance report for run {rid}")
-    return json.loads(f.read_text())
+def run_compliance(rid: str, request: Request) -> dict[str, Any]:
+    _run(rid, tenant(request))
+    with service.rt.run_files(rid, ["compliance.json"], write_back=False) as d:
+        f = d / "compliance.json"
+        if not f.exists():
+            raise HTTPException(404, f"no compliance report for run {rid}")
+        return json.loads(f.read_text())
 
 
 @app.get("/api/runs/{rid}/audit/verify")
-def run_audit_verify(rid: str) -> dict[str, Any]:
-    return verify_run(_run_dir(rid)).to_json()
+def run_audit_verify(rid: str, request: Request) -> dict[str, Any]:
+    _run(rid, tenant(request))
+    with service.rt.run_files(rid, ["audit.jsonl", "compliance.json"], write_back=False) as d:
+        return verify_run(d).to_json()
 
 
-def _review(rid: str, decision: Literal["approve", "reject"], body: ReviewDecision) -> dict[str, Any]:
+_REVIEW_FILES = ["approval.json", "audit.jsonl", "compliance.json", "compliance.md", "status.json"]
+
+
+def _review(rid: str, decision: Literal["approve", "reject"], body: ReviewDecision, request: Request) -> dict[str, Any]:
+    tid = tenant(request)
+    _run(rid, tid)
     try:
-        st = decide(_run_dir(rid), decision, body.reviewer, body.note)
+        with service.rt.run_files(rid, _REVIEW_FILES) as d:
+            st = decide(d, decision, body.reviewer, body.note)
     except ApprovalError as e:
         raise HTTPException(e.code, str(e)) from e
     service.set_status(rid, "succeeded" if decision == "approve" else "rejected")
-    return {"run": service.get(rid), "approval": st}
+    return {"run": service.get(rid, tid), "approval": st}
 
 
 @app.post("/api/runs/{rid}/approve")
-def approve_run(rid: str, body: ReviewDecision) -> dict[str, Any]:
-    return _review(rid, "approve", body)
+def approve_run(rid: str, body: ReviewDecision, request: Request) -> dict[str, Any]:
+    return _review(rid, "approve", body, request)
 
 
 @app.post("/api/runs/{rid}/reject")
-def reject_run(rid: str, body: ReviewDecision) -> dict[str, Any]:
-    return _review(rid, "reject", body)
+def reject_run(rid: str, body: ReviewDecision, request: Request) -> dict[str, Any]:
+    return _review(rid, "reject", body, request)
 
 
 # ---------------------------------------------------------------------- live events
@@ -246,35 +347,26 @@ def _sse(ev: dict[str, Any]) -> str:
     return f"id: {ev['seq']}\nevent: {ev['type']}\ndata: {json.dumps(ev, default=str)}\n\n"
 
 
-def _from_disk(d: Path, after: int) -> Iterator[dict[str, Any]]:
-    f = d / "events.jsonl"
-    if f.exists():
-        for line in f.read_text().splitlines():
-            ev = json.loads(line)
-            if ev["seq"] > after:
-                yield ev
-
-
 @app.get("/api/runs/{rid}/events")
-async def run_events(rid: str, last_event_id: str | None = Header(None)) -> StreamingResponse:
-    d = _run_dir(rid)
+async def run_events(rid: str, request: Request, last_event_id: str | None = Header(None)) -> StreamingResponse:
+    """Replays stored events after Last-Event-ID, then streams live ones until the run ends. Works from any
+    API replica: events are read from the run store and wake-ups come through the fan-out (Redis Streams)."""
+    _run(rid, tenant(request))
     after = int(last_event_id) if last_event_id and last_event_id.isdigit() else -1
 
     async def stream() -> AsyncIterator[str]:
         yield "retry: 3000\n\n"
-        bus = service.bus(rid)
-        if bus is None:  # finished (or historical) run: replay the log, then tell the client we're done
-            for ev in _from_disk(d, after):
-                yield _sse(ev)
+        stop = threading.Event()
+        it = service.rt.follow(rid, after, heartbeat_s=10, stop=stop)
+        try:
+            while True:
+                ev = await asyncio.to_thread(next, it, StopIteration)
+                if ev is StopIteration:
+                    break
+                yield ": keep-alive\n\n" if ev is None else _sse(ev)
             yield "event: eof\ndata: {}\n\n"
-            return
-        it = bus.follow(after, heartbeat_s=10)
-        while True:
-            ev = await asyncio.to_thread(next, it, StopIteration)
-            if ev is StopIteration:
-                break
-            yield ": keep-alive\n\n" if ev is None else _sse(ev)
-        yield "event: eof\ndata: {}\n\n"
+        finally:
+            stop.set()
 
     return StreamingResponse(
         stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}

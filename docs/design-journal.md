@@ -199,6 +199,18 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 - **LangGraph, not our own harness.** A fixed graph keeps hand-offs typed and loops bounded (decision 1), and its Postgres checkpointer gives resumable runs.
 - **Kafka and Temporal stay on the roadmap.** At this load (tens to hundreds of runs an hour) they add operating cost without benefit. ARCHITECTURE.md says when they would be justified.
 
+## Production runtime (feat/runtime)
+
+**What we built.** Runs now go through `horizon_rfp_agents/runtime/`: a run store (files in dev, Postgres in production), a Postgres job queue with separate `horizon worker` processes, runs that resume after a crash, live events that work from any API replica, tenants with API keys, per-tenant limits, and Prometheus, OpenTelemetry and JSON logs. Dev mode still needs nothing installed. Full contract: `docs/runtime.md`.
+
+**Decisions and why.**
+- **Queue on Postgres (`SKIP LOCKED` plus leases), not Celery/arq.** Runs already live in Postgres, so a run and its job are written in one transaction. That is one fewer stateful service, and our load is a handful of multi-minute jobs. Sources: Postgres docs, pgqueuer, brandur.org, PlanetScale.
+- **Resume with LangGraph's checkpointer, not our own step table.** It is the framework's durable-execution mechanism. With `durability="sync"` every finished node is saved, and re-run model calls come free from the replay cache. Source: LangGraph durable-execution docs.
+- **Events: the store is the source of truth; Redis Streams only wakes readers.** A lost message can delay an event but never drop or reorder one. Plain pub/sub was rejected because it loses messages.
+- **Run inputs stored as `json`, not `jsonb`.** A test caught this: jsonb reorders keys, which changed the prompts and broke replay-cache hits.
+
+**Tested offline.** A worker process is hard-killed inside QA and a second one resumes at QA with a gap-free event log. Also tested: retry resumes rather than restarts, cancellation, graceful drain, S3 + Redis via moto/fakeredis, and real Postgres via `pgserver`.
+
 ---
 
 ## Open threads

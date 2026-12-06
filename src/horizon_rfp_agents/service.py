@@ -5,18 +5,16 @@ bounded worker pool, so the API answers immediately and concurrent requests queu
 overloading the model providers. Each run writes `status.json` and `events.jsonl` as it goes, which
 means the run list and every timeline survive a server restart and finished runs replay from disk.
 
-Scaling out is a deployment change, not a code change: the worker pool becomes a queue consumer
-(e.g. Redis/RQ or a cloud task queue) and `events.jsonl` becomes a pub/sub channel.
+`RunService` is the HTTP-facing facade over `horizon_rfp_agents.runtime`, which provides durable storage
+(filesystem or Postgres), a job queue with separate worker processes, resumable runs and cross-replica
+event streaming. See docs/runtime.md.
 """
 
 from __future__ import annotations
 
-import contextlib
 import json
-import threading
 import time
 import traceback
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -24,11 +22,11 @@ from typing import Any, Literal
 
 from .config import RUNS
 from .events import EventBus
-from .rfp import apply_diff, save_rfp
+from .rfp import apply_diff
 from .state import RFP, RequirementDiff
 
 # awaiting_approval / rejected: human release gate (compliance.approval)
-Status = Literal["queued", "running", "succeeded", "failed", "awaiting_approval", "rejected"]
+Status = Literal["queued", "running", "succeeded", "failed", "cancelled", "awaiting_approval", "rejected"]
 
 
 @dataclass
@@ -152,11 +150,23 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
 
 
 class RunService:
-    def __init__(self, workers: int = 2):
-        self._pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="run")
-        self._active: dict[str, Run] = {}
-        self._lock = threading.Lock()
-        RUNS.mkdir(exist_ok=True)
+    """The API's view of runs, backed by the production runtime (`horizon_rfp_agents.runtime`).
+
+    Which backends serve it (filesystem or Postgres, in-process or worker queue, local or S3 artefacts)
+    is decided by environment variables; see docs/runtime.md. `execute()` above remains the synchronous
+    path used by the CLI.
+    """
+
+    def __init__(self, workers: int | None = None, runtime: Any = None):
+        self._runtime = runtime
+
+    @property
+    def rt(self):
+        if self._runtime is not None:
+            return self._runtime
+        from .runtime import get_runtime
+
+        return get_runtime()
 
     # ------------------------------------------------------------------ start
     def submit(
@@ -165,87 +175,39 @@ class RunService:
         kind: Literal["base", "revised"] = "base",
         mode: str = "live",
         baseline: str | None = None,
-        *,
-        tenant: str | None = None,
+        tenant_id: str = "default",
+        files: dict[str, bytes] | None = None,
         require_approval: bool | None = None,
-    ) -> Run:
-        rid = new_run_id(kind)
-        d = RUNS / rid
-        d.mkdir(parents=True)
-        run = Run(
-            id=rid,
-            dir=d,
-            kind=kind,
-            mode=mode,
-            baseline=baseline,
-            bus=EventBus(sink=d / "events.jsonl", echo=False),
-            tenant=tenant,
-            require_approval=require_approval,
-        )
-        run.save()
-        with self._lock:
-            self._active[rid] = run
-        self._pool.submit(self._guarded, run, rfp)
-        return run
+    ) -> dict[str, Any]:
+        return self.rt.submit(rfp, kind, mode, baseline, tenant_id, files, require_approval=require_approval)
 
     def submit_revision(
-        self, diff: RequirementDiff, base_rfp: RFP, mode: str = "live", baseline: str | None = None
-    ) -> Run:
-        new = apply_diff(base_rfp, diff, version=f"{base_rfp.version}+rev")
-        run = self.submit(new, "revised", mode, baseline)
-        save_rfp(new, run.dir / "rfp_input.yaml")
-        (run.dir / "requirement_diff.json").write_text(diff.model_dump_json(indent=1))
-        return run
+        self,
+        diff: RequirementDiff,
+        base_rfp: RFP,
+        mode: str = "live",
+        baseline: str | None = None,
+        tenant_id: str = "default",
+    ) -> dict[str, Any]:
+        import yaml
 
-    @staticmethod
-    def _guarded(run: Run, rfp: RFP) -> None:
-        with contextlib.suppress(Exception):  # the failure is recorded on the run and in its event stream
-            execute(run, rfp)
+        new = apply_diff(base_rfp, diff, version=f"{base_rfp.version}+rev")
+        files = {
+            "rfp_input.yaml": yaml.safe_dump(new.model_dump(), sort_keys=False, allow_unicode=True).encode(),
+            "requirement_diff.json": diff.model_dump_json(indent=1).encode(),
+        }
+        return self.submit(new, "revised", mode, baseline, tenant_id, files)
 
     # ------------------------------------------------------------------ query
-    def get(self, rid: str) -> dict[str, Any] | None:
-        with self._lock:
-            if rid in self._active:
-                return self._active[rid].to_json()
-        f = RUNS / rid / "status.json"
-        if f.exists():
-            status = json.loads(f.read_text())
-            summary = status.setdefault("summary", {}) or {}
-            if status.get("status") == "succeeded" and not summary.get("headline"):
-                summary.update(_headline(RUNS / rid))  # runs saved before headlines were recorded
-                man = RUNS / rid / "manifest.json"
-                if man.exists():
-                    summary.setdefault("revision_note", json.loads(man.read_text()).get("revision_note"))
-                status["summary"] = summary
-            return status
-        m = RUNS / rid / "manifest.json"
-        if m.exists():  # runs made before status.json existed (CLI history)
-            man = json.loads(m.read_text())
-            return {
-                "id": rid,
-                "kind": "revised" if "revised" in rid else "base",
-                "mode": "live",
-                "status": "succeeded",
-                "baseline": None,
-                "created": (RUNS / rid).stat().st_mtime,
-                "finished": (RUNS / rid).stat().st_mtime,
-                "error": None,
-                "summary": summarize(man, RUNS / rid),
-            }
-        return None
+    def get(self, rid: str, tenant_id: str | None = None) -> dict[str, Any] | None:
+        return self.rt.get(rid, tenant_id)
+
+    def list(self, tenant_id: str | None = None) -> list[dict[str, Any]]:
+        return self.rt.list(tenant_id)
 
     def set_status(self, rid: str, status: Status) -> None:
-        """Update an in-memory run's status (human approval decisions; status.json is written by the caller)."""
-        with self._lock:
-            run = self._active.get(rid)
-            if run is not None:
-                run.status = status
+        """Record a human approval decision on the run record (the files are updated by compliance.approval)."""
+        self.rt.store.update_run(rid, status=status)
 
-    def bus(self, rid: str) -> EventBus | None:
-        with self._lock:
-            run = self._active.get(rid)
-        return run.bus if run else None
-
-    def list(self) -> list[dict[str, Any]]:
-        out = [r for d in sorted(RUNS.iterdir(), reverse=True) if d.is_dir() and (r := self.get(d.name))]
-        return out
+    def cancel(self, rid: str, tenant_id: str | None = None) -> dict[str, Any] | None:
+        return self.rt.cancel(rid, tenant_id)
