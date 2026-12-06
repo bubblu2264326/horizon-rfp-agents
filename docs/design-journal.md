@@ -1,0 +1,189 @@
+# Design journal: how we got to this system
+
+This is the story of the thinking, kept as we go. `decisions.md` records *what* we chose; this file
+records *how we reached it*: the questions we asked, what we learned, and why each step followed.
+It is the source for the "how we built it" section of the final write-up and demo.
+
+Method we follow throughout:
+
+1. **Understand the human first.** Who does this work today, how do they think, how do they reach a
+   conclusion, where are they strong, where do they fail?
+2. **Replicate the strong parts faithfully** as agents, contracts and checks.
+3. **Improve on the weak parts by 10x**, mostly with things a person can't do cheaply: check every
+   claim, recompute every number, run every critic every time, never forget context.
+4. **Look for what already exists** before building, and build only the step beyond it.
+
+---
+
+## Entry 1 · What problem are we actually solving? (6 Dec 2026)
+
+**The question.** The brief (two pages) asks for "a multi-agent RFP response system": three agents that
+turn a client RFP into a proposal a CEO would sign off. The test client is Horizon Retail Group, a
+fictional grocer with 150 stores, weak forecasts, stockouts and waste.
+
+**How the work happens today, with people.** A CEO with a hard problem goes to a consulting firm
+(McKinsey, BCG, PwC, KPMG…). There are two stages, and the difference matters:
+
+| Stage | What happens | What the consultants have |
+|---|---|---|
+| A. RFP / proposal (the pitch) | The client sends a short brief. Firms reply with a proposal to win the work. | Only the brief and public knowledge. No internal data. |
+| B. Engagement (the job) | The winning team spends months inside the company: SOPs, data, interviews. | Everything. |
+
+**What we realised.** The brief asks for stage A. The input is one page: 8 KPIs, a scope list, 6 hard
+rules. That is why the brief demands "assumptions and data gaps flagged": a good proposal is honest
+that it hasn't seen the data yet, and its first phase *is* the diagnostic.
+
+**Decision.** Build stage A properly. Treat stage B (reading the client's SOPs, data, policies, with
+retrieval and tabular querying) as the next product: "the same agents, given access to the client's
+data, become the engagement team."
+
+**General or specific?** The brief says "build the system, not a retail platform." So the engine is
+general (any RFP in, a proposal out) and it is proven on one RFP. Today the engine is general but the
+evidence base is grocery-specific; that is a stated limit, not a hidden one.
+
+## Entry 2 · Who is the user? (6 Dec 2026)
+
+We first pictured selling this to CEOs and CFOs instead of consultants. On reflection, the person who
+*operates* it is the proposal team (an engagement lead, a partner); the CEO is the person who *reads*
+the output. A "second opinion for CEOs" tool is a later extension. This shaped the UI rework: the
+console speaks to a proposal owner (plain steps, an Overview with the verdict, the money ask and
+which targets are realistic), not to an engineer.
+
+## Entry 3 · Where the wisdom comes from (6 Dec 2026)
+
+**The question.** How does an agent get a senior consultant's judgement, not a chatbot's?
+
+**Our idea.** A knowledge funnel: fundamentals (books, method), expert practice (how top firms work),
+cases (who faced this problem and what happened), research (papers for newer ideas), recent news.
+Sources must be ranked: a white paper or peer-reviewed study is not a Facebook post.
+
+**What already existed in the system.** An evidence pack of 50 sources, each typed (academic,
+government, industry body, analyst, company report, vendor, media), graded A–D, with the exact quote
+checked against the saved page. Claims whose quote can't be found are dropped. No social media.
+
+**Gaps we found.** No explicit fundamentals layer, no structured case library, no live news, and
+**zero GCC sources** (12 US, 5 UK, the rest global).
+
+## Entry 4 · Same question, same answer (6 Dec 2026)
+
+**The concern.** If the system says "do A, B, C" today and "do U, V, W" tomorrow for the same brief, a
+CEO can't trust it.
+
+**What we tested.** Two fresh, paid runs of the same brief:
+- identical numbers and verdicts ($7.73M of the $8M cap; 5 targets "Stretch", 3 "Unrealistic";
+  14/14 checks), because code computes them;
+- different headline wording.
+
+**What research says.** Even at temperature 0, LLM servers aren't deterministic: Qwen3-235B gave 80
+different outputs in 1,000 runs because results depend on batch size (Thinking Machines, 2025).
+Through an API you can't fix that, so you engineer stability around the model.
+
+**Decision.** Substance is fixed in code; wording may vary. An unchanged brief replays exactly from the
+cache. Still to do: lock the chosen levers and their order once they pass review, vote across runs on
+key decisions, and report a run-to-run stability score.
+
+## Entry 5 · What the assessor told us on the call (6 Dec 2026)
+
+Not in the PDF:
+- the solution must be **compliant**;
+- pick a region; they are **targeting the GCC**;
+- show **scalability** in the code;
+- it must be **production grade**, end to end.
+
+**Implications we identified.**
+- GCC evidence is missing.
+- Briefs go to DeepSeek's API, a data-residency problem for GCC clients.
+- No Arabic.
+- One machine with files on disk.
+
+## Entry 6 · Testing it as a real user (6 Dec 2026)
+
+Watching one real run through the new screens showed that an unchanged brief returned in 3 seconds
+for $0 while the dialog promised "2–5 minutes, $0.15–0.40". We made the dialog honest and added
+"Redo every step from scratch". Lesson: a product must tell the user the truth about cost and time.
+
+## Entry 7 · Don't rebuild what exists: the deep research (6 Dec 2026)
+
+**Why.** There's no point building from scratch if others have already figured it out. We need to
+know what exists, learn from it, and go a step beyond.
+
+**How.** Six parallel research tracks: market products and firms' internal tools; open source and
+agent skills; academic research; how consultants actually work (plus the books whose methods could
+power critics); the GCC domain and law; production architecture. Notes:
+`../research_notes/AI consulting proposal systems GCC/`; report:
+`../reports/AI consulting proposal systems GCC.md`.
+
+### How a consultant thinks: replicate, then improve
+
+| Step a consultant takes | What humans do well | Where humans fall short | How the system replicates it | How it can be 10x better |
+|---|---|---|---|---|
+| Read the brief and the client | Listen, read between the lines | Executives say consultants don't listen and send generic proposals (Source Global Research survey, 400+ executives) | Intake parses every requirement, constraint and KPI into typed objects | Traceability: nothing in the brief can be silently skipped (requirement → evidence → slide) |
+| Day-1 hypothesis | A partner's instinct gives a 70–80%-right answer on day one | Instinct goes untested; anchoring | The Strategy agent drafts the answer first (pyramid, SCQA) | Generate several competing storylines, score them, keep the best; state what would disprove each |
+| Issue tree (MECE) | A structured breakdown | Gaps and overlaps go unchecked | Research agent decomposes into root causes and levers | MECE and coverage checked automatically |
+| Find evidence and benchmarks | Firm knowledge, networks | Slow; citation errors (Deloitte Australia 2025 and Newfoundland 2025 reports cited sources that don't exist) | Graded evidence pack with exact quotes | Every quote string-matched to the source; claims without evidence are removed, not hidden |
+| Size the value | Analyst spreadsheets | Arithmetic slips, double counting, optimism | Business case computed in code | Same numbers every run; double counting blocked; low/base/high cases always shown |
+| Ghost deck (titles first) | Storyboard before analysis | Skipped under time pressure | Ghost deck is a required step, reviewed before any slide is written | Title-only tests run every time (does it read as a story from the titles alone?) |
+| Partner review | Experienced judgement | Partners are busy; reviews are uneven | Partner and client-CEO critics with checklists and quality gates | Every critic, every check, every run; judge from a different model family; panels of judges |
+| Be honest about targets | Good partners push back | Ambitious proposals win, then delivery falls short; only 38% of clients see value above the fee (2017 US study) | Realism verdicts computed against real-world benchmarks | The system cannot upgrade "Unrealistic" to please the client |
+| Client changes something | Rework over days | Rework is expensive, inconsistent | Revision flow: restate the change, confirm, rewrite only what's affected | Minutes, with a diff of exactly which slides moved |
+
+Research also gives a warning we design around. In the Harvard/BCG study of 758 consultants, AI
+users did about 40% better on tasks inside the AI's competence but were 19 points *less* likely to be
+right on a task outside it, because they trusted confident output. So our system must show its
+uncertainty, its evidence and its gaps, not just its answer.
+
+### What the research concluded
+
+**What exists.**
+- **Big firms automate drafting** (McKinsey Lilli, BCG Deckster, Bain Sage, Big Four agent platforms), but internally and without published checks.
+- **RFP tools such as Loopio and Responsive** reuse past answers from a library. A strategy proposal needs a new diagnosis each time, which a library can't give.
+- **Deck tools (Gamma, Presenton)** look polished but generic. Tome shut its slides product in 2025.
+- **Open source:** research engines are mature (GPT Researcher, STORM, DeerFlow). Consulting-specific agents are small 2026 skill repos.
+- **No one combines** claims tied to verified sources, numbers computed in code, consulting storyline logic, Partner and CEO critique, and an audit trail. Our system already does.
+
+**What has already been figured out (so we reuse it).**
+- **Critics:** they work when they check against something outside the model (sources, code, tests) or come from a different model family. Same-model debate rarely helps.
+- **Personas:** they don't make answers more accurate. They're useful as distinct checklists, so we name critics by *method* (Minto, Zelazny, Rumelt, Duarte) and cite the books rather than impersonating people.
+- **Judges are biased:**
+  - they favour their own outputs even with a rubric;
+  - 55% of A/B verdicts flip when the order is swapped.
+  - Fixes: yes/no checklist items, scoring in both orders, and panels of judges from different families.
+- **A quote existing isn't enough.** We must also check that the quote *supports* the claim.
+- **The top failure is overconfidence** (consulting benchmarks about 57–58%). We need a gate that matches how strongly a claim is worded to how strong its evidence is.
+- **Practitioner methods worth taking:**
+  - a first-day answer with a stated way to disprove it;
+  - an outline of slide titles tested on its own;
+  - a sceptic that recomputes every number;
+  - a claim dies if two verifiers flag it;
+  - a bull vs bear debate, with the Partner deciding.
+- **Production:** stay in Python, since the work is waiting on the network. Split the API from the workers. Use Postgres for run state and the queue, Redis for live progress, a model gateway (LiteLLM) with routing by region, and tracing. Kafka, Kubernetes and Temporal go on the roadmap, not into this build.
+
+**GCC specifics we must add.**
+- **Peers:** Spinneys and The Sultan Center are closest to our client's size.
+- **Margins:** thin; BinDawood's net margin is about 4.3%.
+- **Competitor:** Lulu runs RELEX forecasting across 250+ stores.
+- **Waste and imports:** Saudi food loss and waste baseline 33.1%; about 62% of GCC food is imported.
+- **Seasonality:** Ramadan moves about 11 days a year.
+- **Data law:** Saudi Arabia's PDPL limits sending personal data abroad, so DeepSeek's API (China) and global Gemini can't receive client personal data.
+- **In-region model options:** Core42, HUMAIN/Groq and Oracle Abu Dhabi running gpt-oss.
+
+**Our step beyond (the build list, ranked).**
+1. GCC evidence (about 10 sources through the quote check).
+2. A compliance layer: data classes, PII redaction, model routing by region, a compliance slide.
+3. A gate matching claim strength to evidence strength.
+4. Stable headlines plus a stability score.
+5. ARCHITECTURE.md with the plan for 10x and 100x scale.
+
+Then: Ramadan seasonality, the "does the source support it?" check, judging in both orders, charts and a visual review of the rendered slides, and a compose stack with Postgres and Redis.
+
+Full report: `../reports/AI consulting proposal systems GCC.md`.
+
+---
+
+## Open threads
+- Turn the research into a ranked build list (before the deadline vs. roadmap).
+- GCC evidence pack and seasonality (Ramadan, Hijri calendar).
+- Compliance architecture (in-region models, PII masking, audit log).
+- Scale-out shape (API and workers, Postgres, Redis, model gateway).
+- Animated, visual deck.
+- Determinism: lock levers, vote across runs, stability score.
