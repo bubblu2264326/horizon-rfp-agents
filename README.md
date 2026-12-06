@@ -11,7 +11,8 @@ supply-chain RFP. The system:
 - writes a 13–15-slide two-column deck;
 - has it critiqued by a Partner and the client CEO running on a **different model family**;
 - iterates through quality gates;
-- produces `deck.pptx`, `trace.html` (requirement → evidence → slide) and a cost ledger.
+- produces `deck.pptx` (native charts, click builds), an animated self-contained `deck.html` (see
+  [docs/deck.md](docs/deck.md)), `trace.html` (requirement → evidence → slide) and a cost ledger.
 
 > **Results** (run `20261206-172114-base`): 14-slide deck; **all 14 quality gates passed**, including
 > the Partner and client-CEO critiques, after 2 QA rounds; 0 open issues; **$0.14** paid live, 1 min 50 s.
@@ -42,7 +43,7 @@ uv run horizon graph
 make install && make dev          # then open http://localhost:3000
 ```
 
-Outputs go to `runs/<timestamp>-<label>/`: `deck.pptx`, `trace.html`, `manifest.json` (models, input
+Outputs go to `runs/<timestamp>-<label>/`: `deck.pptx`, `deck.html`, `deck_qa.json`, `trace.html`, `manifest.json` (models, input
 hashes, gates, cost), `gates.json`, `critiques.json`, `claims.json`, `business_case.json`, `facts.json`,
 `slides.json`, `cost.json` (every LLM call), plus `change_report.json` for revisions.
 
@@ -353,7 +354,7 @@ src/horizon_rfp_agents/
   service.py         run jobs: worker pool, status, artefacts (shared by CLI and API)
   api.py             FastAPI: runs, SSE events, revisions (preview -> confirm), artefacts
   revision.py        natural-language revision -> typed RequirementDiff
-  render/pptx_renderer.py  16:9 two-column deck, native charts/tables
+  render/                  one DeckSpec -> deck.pptx (native charts, builds) + deck.html (animated) + deck QA
   report.py          trace.html, manifest, change report
 data/rfp/            RFP + rehearsed revisions
 data/evidence/       evidence.yaml, sources/*.txt (cached text), verify_quotes.py
@@ -373,7 +374,8 @@ web/                 Next.js console
 - Cost lines are estimates (grade D); vendor RFQs are needed. This is flagged in the deck.
 - The G8 and G11 judges are not yet calibrated against human labels. The next step is about 30
   hand-labelled slides to measure TPR/TNR.
-- Visual QA (rendering the deck to PNG and running a vision check) runs only if LibreOffice is installed.
+- Deck QA (geometry, overflow, contrast, build XML) always runs; PNGs and browser layout checks need
+  Chromium (`--screenshots`); the vision-model review is an interface with an offline fake (docs/deck.md).
 
 ## 10. Results
 

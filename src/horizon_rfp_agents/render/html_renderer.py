@@ -126,10 +126,7 @@ def r_table(e: Element) -> str:
 
 # ----------------------------------------------------------------------------- charts (SVG)
 def _svg_open(w: float, h: float, label: str) -> str:
-    return (
-        f'<svg viewBox="0 0 {w:.1f} {h:.1f}" width="{w:.1f}" height="{h:.1f}" role="img" '
-        f'aria-label="{esc(label)}" xmlns="http://www.w3.org/2000/svg">'
-    )
+    return f'<svg viewBox="0 0 {w:.1f} {h:.1f}" width="{w:.1f}" height="{h:.1f}" role="img" aria-label="{esc(label)}">'
 
 
 def _wrap_words(text: str, max_px: float, size_pt: float) -> list[str]:
