@@ -28,7 +28,8 @@ KEYS = ["id", "claim", "metric", "value", "unit", "low", "high", "year", "geogra
 SOURCE_TYPES = {"academic", "industry_body", "government", "company_report", "analyst", "vendor", "media"}
 RELIABILITY = {"A", "B", "C", "D"}
 TOPICS = {"margin", "waste", "osa", "lost_sales", "root_cause", "inventory", "forecasting", "replenishment",
-          "supplier", "pricing_promo", "assortment", "markdown", "data_ai", "cost", "market", "shrink"}
+          "supplier", "pricing_promo", "assortment", "markdown", "data_ai", "cost", "market", "shrink",
+          "seasonality", "cold_chain", "labour"}
 MIN_WORDS, MAX_WORDS = 10, 40
 
 _TRANS = {ord(c): "'" for c in "‘’‚‛′"}
