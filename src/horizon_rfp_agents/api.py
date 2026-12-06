@@ -11,6 +11,7 @@
     GET  /api/runs/{id}                 status + summary
     GET  /api/runs/{id}/events          Server-Sent Events; resumable with Last-Event-ID
     GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, trace.html, *.json)
+    GET  /api/kb/search|graph|methods   knowledge layer (see knowledge/api.py)
 
 Run with:  uv run horizon serve   (or: uvicorn horizon_rfp_agents.api:app)
 """
@@ -29,6 +30,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from .config import RUNS, SETTINGS
+from .knowledge.api import router as kb_router
 from .rfp import load_rfp
 from .service import RunService
 from .state import RequirementDiff
@@ -65,6 +67,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 service = RunService(workers=2)
+app.include_router(kb_router)
 
 
 class StartRun(BaseModel):

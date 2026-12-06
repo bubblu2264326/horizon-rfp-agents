@@ -6,7 +6,8 @@
   horizon graph                       print the orchestration graph (Mermaid)
   horizon replay                      re-run from recorded LLM responses only (no API keys, $0)
   horizon serve                       HTTP API + live event stream for the web console (port 8000)
-Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh
+  horizon kb ingest|search|graph|methods|sql|eval   knowledge layer (docs/knowledge.md)
+Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh   HORIZON_RETRIEVAL=off|on
 """
 
 from __future__ import annotations
@@ -134,6 +135,9 @@ def main(argv=None):
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
     sv.set_defaults(fn=cmd_serve)
+    from .knowledge.cli import add_kb_parser
+
+    add_kb_parser(sub)
     a = p.parse_args(argv)
     a.fn(a)
 
