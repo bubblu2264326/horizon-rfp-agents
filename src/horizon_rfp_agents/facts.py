@@ -37,6 +37,12 @@ def unit_suffix(unit: str) -> tuple[str, str]:
     u = (unit or "").lower()
     if u.startswith("usd_million"):
         return "$", "M"
+    if u.startswith("usd_billion"):
+        return "$", "B"
+    if u.startswith("aed_billion"):
+        return "AED ", "B"
+    if u.startswith("multiple_of"):
+        return "", "x"
     if u.startswith("pct") or u in ("%", "percent"):
         return "", "%"
     if u in ("pp", "pts", "percentage points"):
@@ -416,6 +422,11 @@ def build_facts(rfp: RFP, ev: EvidencePack, bc: dict[str, Any], kpis: list[KPIAs
             "evidence",
             [e.id],
         )
+    if rfp.region:  # computed Hijri/Ramadan facts (seasonality.py); only for region-focused RFPs
+        from .seasonality import seasonality_facts
+
+        for sf in seasonality_facts():
+            add(sf["key"], sf["value"], sf["display"], sf["description"], "config", ["seasonality.py"])
     return F
 
 
