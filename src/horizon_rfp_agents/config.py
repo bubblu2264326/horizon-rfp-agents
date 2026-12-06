@@ -61,6 +61,9 @@ class Profile:
     judge_panel: tuple[ModelSpec, ...] = ()
     # Independent support verifiers (G8). A claim is removed only when two of them flag it. Empty -> (verifier,).
     support_verifiers: tuple[ModelSpec, ...] = ()
+    # Last resort for judge/verifier calls when every judge model is unavailable (quota, outage). It may share
+    # the writer's family; such calls are logged as fallbacks, so the self-preference risk is visible.
+    judge_fallback: ModelSpec | None = None
 
     @property
     def panel(self) -> tuple[ModelSpec, ...]:
@@ -93,6 +96,7 @@ PROFILES: dict[str, Profile] = {
         notes="DeepSeek V4.1 Flash writes; Gemini (different family) judges.",
         judge_panel=(GEMINI_HYDROGEN, GEMINI_FLASH_LITE),
         support_verifiers=(GEMINI_FLASH_LITE, GEMINI_HYDROGEN),
+        judge_fallback=DEEPSEEK_FLASH,
     ),
     # Single-provider mode: works with one API key only.
     "deepseek-only": Profile(

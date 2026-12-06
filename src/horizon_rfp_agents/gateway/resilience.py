@@ -44,6 +44,44 @@ class ProviderError(RuntimeError):
         self.transient = is_transient_status(status, msg) if transient is None else transient
 
 
+class QuotaExhausted(ProviderError):
+    """The provider's quota for this model is used up for longer than is worth waiting (e.g. a daily cap).
+
+    Not retried: the caller moves straight to its next candidate, and the router keeps skipping this model
+    until `until` (monotonic time)."""
+
+    def __init__(self, target: str, until: float, detail: str = ""):
+        super().__init__(
+            f"quota exhausted for {target} for another {max(until - time.monotonic(), 0):.0f}s {detail}".strip(),
+            status=429,
+            transient=False,
+        )
+        self.target, self.until = target, until
+
+
+_RATE_WORDS = ("rate limit", "resource_exhausted", "resource exhausted", "quota", "too many requests")
+_DAILY_WORDS = ("per day", "perday", "daily", "requests_per_day")
+
+
+def is_rate_limit(exc: BaseException) -> bool:
+    """429-style throttling: the endpoint is healthy but asks us to slow down."""
+    if isinstance(exc, QuotaExhausted | CircuitOpen):
+        return False
+    if getattr(exc, "status", None) == 429 or getattr(exc, "status_code", None) == 429:
+        return True
+    low = str(exc).lower()
+    return any(w in low for w in _RATE_WORDS)
+
+
+def is_daily_quota(exc: BaseException, wait_threshold_s: float) -> bool:
+    """A rate limit that will not clear soon: a daily cap, or a Retry-After longer than we are willing to wait."""
+    ra = getattr(exc, "retry_after", None)
+    if ra is not None and ra > wait_threshold_s:
+        return True
+    low = str(exc).lower().replace(" ", "")
+    return any(w.replace(" ", "") in low for w in _DAILY_WORDS)
+
+
 class CircuitOpen(ProviderError):
     def __init__(self, endpoint: str, until: float):
         super().__init__(
@@ -78,6 +116,11 @@ class RetryPolicy:
     max_attempts: int = 3
     base_s: float = 1.0
     cap_s: float = 20.0
+    # Rate limits (429) are back-pressure, not failure: waited out separately, honouring Retry-After up to
+    # `rate_limit_cap_s`, and never counted by the circuit breaker. Longer waits (daily caps) raise
+    # QuotaExhausted so the caller falls back instead of stalling the run.
+    rate_limit_attempts: int = 6
+    rate_limit_cap_s: float = 60.0
 
     def delay(self, attempt: int, rng: random.Random | None = None, retry_after: float | None = None) -> float:
         """Full-jitter delay before retry number `attempt` (0-based)."""
@@ -159,29 +202,50 @@ def call_with_retry[T](
     rng: random.Random | None = None,
     on_retry: Callable[[int, BaseException, float], None] | None = None,
 ) -> T:
-    """Run `fn` with retries on transient errors, gated by `breaker`. Raises the last error."""
-    last: BaseException | None = None
-    for attempt in range(policy.max_attempts):
+    """Run `fn` with retries on transient errors, gated by `breaker`. Raises the last error.
+
+    Rate limits get their own budget (`policy.rate_limit_attempts`) and do not count towards the breaker;
+    a rate limit that will not clear within `policy.rate_limit_cap_s` raises QuotaExhausted at once."""
+    failures = throttles = 0
+    while True:
         if breaker is not None and not breaker.allow():
             raise CircuitOpen(breaker.name, breaker.open_until)
         try:
             out = fn()
         except Exception as e:
-            last = e
+            if is_rate_limit(e):
+                if breaker is not None:
+                    breaker.record_success()  # the endpoint answered; it is throttling, not down
+                if is_daily_quota(e, policy.rate_limit_cap_s):
+                    ra = getattr(e, "retry_after", None)
+                    raise QuotaExhausted(
+                        breaker.name if breaker else "endpoint", time.monotonic() + (ra or 3600.0), str(e)[:200]
+                    ) from e
+                throttles += 1
+                if throttles >= policy.rate_limit_attempts:
+                    raise
+                ra = getattr(e, "retry_after", None)
+                d = min(
+                    policy.rate_limit_cap_s, max(ra or 0.0, (rng or random).uniform(2.0, 4.0) * 2 ** (throttles - 1))
+                )
+                if on_retry:
+                    on_retry(failures + throttles - 1, e, d)
+                sleep(d)
+                continue
             transient = is_transient(e)
             if breaker is not None:
                 if transient:
                     breaker.record_failure()
                 else:
                     breaker.record_success()  # the endpoint answered; the request was bad
-            if not transient or attempt == policy.max_attempts - 1:
+            failures += 1
+            if not transient or failures >= policy.max_attempts:
                 raise
-            d = policy.delay(attempt, rng, getattr(e, "retry_after", None))
+            d = policy.delay(failures - 1, rng, getattr(e, "retry_after", None))
             if on_retry:
-                on_retry(attempt, e, d)
+                on_retry(failures + throttles - 1, e, d)
             sleep(d)
             continue
         if breaker is not None:
             breaker.record_success()
         return out
-    raise last or RuntimeError("unreachable")  # pragma: no cover

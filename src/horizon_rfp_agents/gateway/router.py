@@ -17,7 +17,9 @@ declared (endpoint `gateway`, `LLM_GATEWAY_REGION`).
 
 from __future__ import annotations
 
+import os
 import random
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -27,7 +29,7 @@ from ..compliance.classification import DataClass
 from ..config import ModelSpec
 from .policy import Endpoint, Policy, PolicyViolation, RoutingContext
 from .providers import Completion, Provider, Target, default_providers
-from .resilience import BreakerRegistry, RetryPolicy, call_with_retry
+from .resilience import BreakerRegistry, QuotaExhausted, RetryPolicy, call_with_retry
 
 ROLES = ("research", "strategy", "judge", "verifier", "fallback", "arabic")
 
@@ -55,6 +57,24 @@ class Plan:
 
 
 _shared_breakers: BreakerRegistry | None = None
+_quota_gates: dict[str, float] = {}  # "<endpoint>:<model>" -> monotonic time until which its quota is spent
+_semaphores: dict[tuple[str, int], threading.BoundedSemaphore] = {}
+_sem_lock = threading.Lock()
+
+
+def provider_concurrency(policy: Policy) -> dict[str, threading.BoundedSemaphore]:
+    """Process-wide caps on in-flight calls per provider: policy `defaults.concurrency` ({provider: n}),
+    overridden by HORIZON_CONCURRENCY_<PROVIDER>. Shared across Router instances (and so across runs)."""
+    caps = {str(k): int(v) for k, v in (policy.defaults.get("concurrency", {}) or {}).items()}
+    for k, v in os.environ.items():
+        if k.startswith("HORIZON_CONCURRENCY_") and v.strip().isdigit():
+            caps[k.removeprefix("HORIZON_CONCURRENCY_").lower()] = int(v)
+    out = {}
+    with _sem_lock:
+        for prov, n in caps.items():
+            if n > 0:
+                out[prov] = _semaphores.setdefault((prov, n), threading.BoundedSemaphore(n))
+    return out
 
 
 def shared_breakers(policy: Policy) -> BreakerRegistry:
@@ -81,9 +101,14 @@ class Router:
         self.breakers = breakers or shared_breakers(policy)
         r = policy.defaults.get("retry", {}) or {}
         self.retry = retry or RetryPolicy(
-            int(r.get("max_attempts", 3)), float(r.get("base_s", 1.0)), float(r.get("cap_s", 20.0))
+            int(r.get("max_attempts", 3)),
+            float(r.get("base_s", 1.0)),
+            float(r.get("cap_s", 20.0)),
+            int(r.get("rate_limit_attempts", 6)),
+            float(r.get("rate_limit_cap_s", 60.0)),
         )
         self.sleep, self.rng, self.timeout_s = sleep, rng, timeout_s
+        self._limits = provider_concurrency(policy)
 
     # ------------------------------------------------------------------ planning
     def _candidate(
@@ -181,11 +206,20 @@ class Router:
         if provider is None:
             raise PolicyViolation(f"no provider implementation for {cand.endpoint.provider}")
         breaker = self.breakers.get(cand.endpoint.id)
-        return call_with_retry(
-            lambda: provider.complete(cand.target, system, messages, temperature=temperature, meta=meta),
-            self.retry,
-            breaker,
-            sleep=self.sleep,
-            rng=self.rng,
-            on_retry=on_retry,
-        )
+        qkey = f"{cand.endpoint.id}:{cand.target.model}"
+        until = _quota_gates.get(qkey, 0.0)
+        if until > time.monotonic():  # a daily cap was hit earlier: go straight to the next candidate
+            raise QuotaExhausted(qkey, until)
+        gate = self._limits.get(cand.endpoint.provider)
+
+        def once() -> Completion:
+            if gate is None:
+                return provider.complete(cand.target, system, messages, temperature=temperature, meta=meta)
+            with gate:  # client-side cap on in-flight calls per provider (free tiers throttle bursts)
+                return provider.complete(cand.target, system, messages, temperature=temperature, meta=meta)
+
+        try:
+            return call_with_retry(once, self.retry, breaker, sleep=self.sleep, rng=self.rng, on_retry=on_retry)
+        except QuotaExhausted as e:
+            _quota_gates[qkey] = e.until
+            raise
