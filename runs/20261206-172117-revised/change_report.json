@@ -1,0 +1,80 @@
+{
+ "baseline": "20261206-172114-base",
+ "changed": [
+  {
+   "id": "S01",
+   "old_title": "Horizon can close most of the gap within the cap, not the stated targets",
+   "new_title": "Horizon can bank real value under the cap, but three headline targets are not achievable"
+  },
+  {
+   "id": "S02",
+   "old_title": "The prize is real but smaller than the targets: we recommend a staged, evidence-led programme",
+   "new_title": "Our ask: fund a staged, availability-first programme and reset three targets to evidence"
+  },
+  {
+   "id": "S03",
+   "old_title": "Horizon's margin sits within the peer band, but inventory cover and shelf measurement lag",
+   "new_title": "Horizon trails verified benchmarks on every measured KPI, and its availability baseline is flattering"
+  },
+  {
+   "id": "S04",
+   "old_title": "Most stockouts and waste begin in store ordering and inventory records, not upstream supply",
+   "new_title": "Weak forecasts are a symptom; ordering rules, inventory records and shelf execution cause the loss"
+  },
+  {
+   "id": "S05",
+   "old_title": "Three of the eight stated targets are unrealistic and we will not commit to them",
+   "new_title": "Three headline targets are unrealistic; we commit to evidence-backed ranges instead"
+  },
+  {
+   "id": "S06",
+   "old_title": "We sequence shelf-truth and ordering fixes first, then forecasting, fresh and supplier collaboration",
+   "new_title": "Market growth cannot carry the revenue target; only recovered lost sales are ours to claim"
+  },
+  {
+   "id": "S07",
+   "old_title": "Data spine and shelf-true measurement come first, with no ERP or POS replacement",
+   "new_title": "We attack lost sales and waste first, then lock in margin and inventory gains"
+  },
+  {
+   "id": "S08",
+   "old_title": "Four low-maturity moves can show measurable benefit inside the first two quarters",
+   "new_title": "Models come later; measurement, record accuracy and governance must unlock the value first"
+  },
+  {
+   "id": "S09",
+   "old_title": "The base case delivers a recurring profit run-rate of $4.9M with inventory cash shown separately",
+   "new_title": "Pilots in a limited store cohort prove the gains before any scale-up funding releases"
+  },
+  {
+   "id": "S10",
+   "old_title": "The programme fits the cap; we ask $2.27M now and release the rest after pilot",
+   "new_title": "Base case earns modest recurring profit plus inventory cash, with no benefit counted twice"
+  },
+  {
+   "id": "S11",
+   "old_title": "Inventory release is gated behind proven availability, so cash timing is modelled rather than promised",
+   "new_title": "The programme fits the reduced cap, but returns depend on inventory cash being released"
+  },
+  {
+   "id": "S12",
+   "old_title": "Every risk carries an owner, a mitigation and a trigger that stops or releases spend",
+   "new_title": "Funding releases in stages; inventory comes only after availability is proven in pilot"
+  },
+  {
+   "id": "S13",
+   "old_title": "The case rests on untested assumptions and on decisions only the CEO can take",
+   "new_title": "Every material risk has an owner, a trigger and a stop rule that protects service"
+  },
+  {
+   "id": "S14",
+   "old_title": "Each requirement traces to a slide and to evidence, and the closing ask is unchanged",
+   "new_title": "What we cannot cost or prove becomes your decision now, with named owners"
+  }
+ ],
+ "unchanged": [],
+ "added": [
+  "S15"
+ ],
+ "removed": []
+}

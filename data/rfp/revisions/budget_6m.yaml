@@ -1,0 +1,3 @@
+summary: "Client cuts the 3-year investment cap from $8M to $6M"
+constraint_changes:
+  - {id: C-01, kind: budget_cap, text: "Total investment of at most $6M over three years", params: {cap_usd_m: 6.0, horizon_years: 3}}

@@ -1,0 +1,163 @@
+# Business-case inputs. The LLM never computes these numbers: the Research agent may only
+# REVIEW them (accept/challenge, with evidence). Code (business_case.py) owns every formula.
+# Units: $M unless stated. Method: research/09-business-case-fundamentals.md; values corrected per
+# research/12-evidence-verification.md.
+
+config:
+  discount_rate: 0.08          # Damodaran Jan-2026 US grocery WACC is 7.24%; 8% used, 7.24% and 12% tested
+  alt_rates: [0.0724, 0.12]
+  contingency_pct: 0.12
+  descope_headroom_pct: 0.03   # when descoping to fit a cap, land 3% below it, not on it
+  holding_cost_noncapital: 0.04  # storage, handling, insurance ONLY - capital cost is already in NPV discounting
+  market_growth_low: 0.01      # US grocery 2026 YTD ~+1%; 2025 +2.7%
+  market_growth_high: 0.025
+
+assumptions:
+  - id: A-WASTE
+    name: Waste reduction achievable from AI fresh ordering + markdown (share of $ waste)
+    unit: share
+    low: 0.15
+    base: 0.25
+    high: 0.35
+    kind: evidence
+    evidence_ids: [DB-45, DB-18, DB-14]
+    confidence: med
+  - id: A-LOST
+    name: Share of stockout lost sales recovered (store ordering + shelf replenishment + supplier)
+    unit: share
+    low: 0.20
+    base: 0.35
+    high: 0.45
+    kind: evidence
+    evidence_ids: [DB-20, DB-21, DB-52]
+    confidence: med
+  - id: A-CM
+    name: Contribution margin on recovered sales (gross margin less variable store/logistics cost)
+    unit: share
+    low: 0.23
+    base: 0.23
+    high: 0.23
+    kind: assumption
+    evidence_ids: []
+    confidence: med
+  - id: A-INV
+    name: Average inventory reduction (forecast-driven safety stock + excess clearance + order frequency)
+    unit: share
+    low: 0.10
+    base: 0.15
+    high: 0.22
+    kind: evidence
+    evidence_ids: [DB-08, DB-09, DB-52]
+    confidence: low
+  - id: A-LABOUR
+    name: Store ordering labour saving that is genuinely bankable
+    unit: "$M/yr at full run-rate"
+    low: 0.0
+    base: 0.0
+    high: 0.39
+    kind: data_gap
+    evidence_ids: []
+    confidence: low
+
+levers:
+  # node = the ONE value-tree node each dollar sits on (one-node rule)
+  - id: L1
+    name: Fresh waste reduction (AI ordering + markdown optimisation)
+    node: cogs_fresh_loss
+    pnl_line: cogs
+    recurring: true
+    formula: waste_reduction        # baseline_waste x A-WASTE x confidence
+    inputs: {rate: A-WASTE}
+    valuation_basis: cost
+    confidence_factor: 0.85
+    ramp: [0.20, 0.60, 0.90]
+    cash_releasing: true
+    first_measurable_month: 4
+    measurement: "Pilot 15 treated vs 15 matched control stores, difference-in-differences, 12-week pre-period"
+  - id: L2
+    name: Lost-sales recovery valued at contribution margin (store ordering, shelf gaps, supplier)
+    node: revenue
+    pnl_line: revenue
+    recurring: true
+    formula: lost_sales_margin      # baseline_lost_sales x A-LOST x A-CM x confidence
+    inputs: {rate: A-LOST, cm: A-CM}
+    valuation_basis: contribution_margin
+    confidence_factor: 0.75
+    ramp: [0.25, 0.65, 0.95]
+    cash_releasing: true
+    first_measurable_month: 5
+    measurement: "Same pilot stores; POS-based gap detection on top 2,000 SKUs"
+  - id: L3
+    name: Inventory reduction - one-off cash release
+    node: working_capital
+    pnl_line: working_capital
+    recurring: false
+    formula: inventory_release      # baseline_inventory x A-INV x confidence, released per cumulative ramp
+    inputs: {rate: A-INV}
+    valuation_basis: cash
+    confidence_factor: 0.80
+    ramp: [0.25, 0.70, 1.00]        # cumulative share of the release
+    cash_releasing: true
+    first_measurable_month: 6
+    measurement: "Weekly stock-on-hand at cost, pilot vs control"
+  - id: L3H
+    name: Inventory holding cost saving (non-capital - storage, handling, insurance)
+    node: opex_holding
+    pnl_line: opex
+    recurring: true
+    formula: holding_cost_noncapital
+    inputs: {rate: A-INV}
+    valuation_basis: cost
+    confidence_factor: 0.80
+    ramp: [0.25, 0.70, 1.00]
+    cash_releasing: true
+    first_measurable_month: 9
+    measurement: "Derived from L3 at the non-capital holding rate"
+  - id: L4
+    name: Store ordering labour time (only if redeployed hours are banked)
+    node: opex_labour
+    pnl_line: opex
+    recurring: true
+    formula: labour_bankable
+    inputs: {amount: A-LABOUR}
+    valuation_basis: cost
+    confidence_factor: 1.0
+    ramp: [0.20, 0.60, 0.90]
+    cash_releasing: false           # excluded from base financials unless banked
+    first_measurable_month: 9
+    measurement: "Time-and-motion study in pilot stores"
+  # Enablers carry $0 by rule - their value shows up only through L1-L3
+  - {id: E1, name: Forecast accuracy, node: enabler, pnl_line: none, recurring: true, formula: enabler, inputs: {},
+     valuation_basis: none, confidence_factor: 1.0, ramp: [0, 0, 0], cash_releasing: false, first_measurable_month: 3,
+     measurement: "WAPE at store x SKU x week, 1-week lag, stockout days excluded"}
+  - {id: E2, name: On-shelf availability, node: enabler, pnl_line: none, recurring: true, formula: enabler, inputs: {},
+     valuation_basis: none, confidence_factor: 1.0, ramp: [0, 0, 0], cash_releasing: false, first_measurable_month: 3,
+     measurement: "POS gap detection + monthly audit sample"}
+  - {id: E3, name: Supplier on-time-in-full, node: enabler, pnl_line: none, recurring: true, formula: enabler, inputs: {},
+     valuation_basis: none, confidence_factor: 1.0, ramp: [0, 0, 0], cash_releasing: false, first_measurable_month: 3,
+     measurement: "OTIF by supplier, ASN vs receipt"}
+
+costs:
+  # gate: G0 = committed at start, G1 = released after 6-month pilot readout, G2 = released after wave-1 results
+  # discretionary lines are the first descoped if a scenario breaches the cap
+  - {id: CO-SAAS, name: "SaaS forecasting + replenishment incl. fresh", category: saas, by_year: [0.50, 0.90, 0.90], gate: G0,
+     discretionary: false, evidence_ids: [DB-67b], note: "RFQ assumption; published range $0.6-1.2M/yr for 50-150-store regional grocers"}
+  - {id: CO-SI, name: "Systems integration: ERP/POS interfaces (no replacement), testing", category: si, by_year: [0.90, 0.40, 0.10], gate: G0,
+     discretionary: false, evidence_ids: [], note: "Assumption; vendor quotes needed"}
+  - {id: CO-DATA, name: "Data platform and data quality", category: data, by_year: [0.40, 0.25, 0.15], gate: G0,
+     discretionary: false, evidence_ids: [], note: "Assumption"}
+  - {id: CO-MD, name: "Markdown optimisation (fresh)", category: app, by_year: [0.20, 0.15, 0.05], gate: G0,
+     discretionary: false, evidence_ids: [], note: "Assumption"}
+  - {id: CO-SUP, name: "Supplier scorecards and portal", category: app, by_year: [0.10, 0.10, 0.05], gate: G1,
+     discretionary: true, evidence_ids: [], note: "Assumption"}
+  - {id: CO-CHG, name: "Change management, training, field support, PMO", category: change, by_year: [0.45, 0.45, 0.20], gate: G1,
+     discretionary: false, evidence_ids: [], note: "Assumption"}
+  - {id: CO-FTE, name: "Incremental internal FTEs (product owner, 2 analysts)", category: internal_fte, by_year: [0.15, 0.20, 0.15], gate: G1,
+     discretionary: true, evidence_ids: [], note: "Assumption"}
+  - {id: CO-RUN, name: "Cloud / ML / LLM run costs", category: cloud_llm, by_year: [0.03, 0.05, 0.07], gate: G0,
+     discretionary: false, evidence_ids: [], note: "Assumption"}
+
+scenarios:
+  low:  {picks: low,  cost_multiplier: 1.10}
+  base: {picks: base, cost_multiplier: 1.00}
+  high: {picks: high, cost_multiplier: 0.95}

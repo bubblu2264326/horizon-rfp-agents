@@ -1,0 +1,1490 @@
+[
+ {
+  "seq": 0,
+  "ts": 1796559677.195,
+  "type": "run_start",
+  "node": null,
+  "msg": "revised run 20261206-172117-revised (replay)",
+  "data": {
+   "kind": "revised",
+   "mode": "replay",
+   "baseline": "20261206-172114-base",
+   "rfp_version": "v1+rev"
+  }
+ },
+ {
+  "seq": 1,
+  "ts": 1796559677.329,
+  "type": "node_start",
+  "node": "intake",
+  "msg": null,
+  "data": {
+   "agent": "system",
+   "round": 0
+  }
+ },
+ {
+  "seq": 2,
+  "ts": 1796559677.602,
+  "type": "log",
+  "node": "intake",
+  "msg": "19 requirements, 6 constraints, 8 KPIs; 50 evidence items; base case cost $5.82M; 160 facts registered",
+  "data": {}
+ },
+ {
+  "seq": 3,
+  "ts": 1796559677.602,
+  "type": "node_end",
+  "node": "intake",
+  "msg": null,
+  "data": {
+   "agent": "system",
+   "duration_s": 0.27
+  }
+ },
+ {
+  "seq": 4,
+  "ts": 1796559677.603,
+  "type": "node_start",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "agent": "research",
+   "round": 0
+  }
+ },
+ {
+  "seq": 5,
+  "ts": 1796559677.616,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "issue_tree",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 7765,
+   "output_tokens": 10308,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.014285,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 6,
+  "ts": 1796559677.623,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "workstream:Sales growth",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 4736,
+   "output_tokens": 6564,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.008808,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 7,
+  "ts": 1796559677.624,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "workstream:Supply & demand",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 5476,
+   "output_tokens": 7478,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.010127,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 8,
+  "ts": 1796559677.625,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "workstream:Waste & margin",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 3938,
+   "output_tokens": 8722,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.011159,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 9,
+  "ts": 1796559677.625,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "workstream:Data & AI",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 4789,
+   "output_tokens": 9428,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.012261,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 10,
+  "ts": 1796559677.626,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "kpi_rationales",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 5261,
+   "output_tokens": 7639,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.010331,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 11,
+  "ts": 1796559677.627,
+  "type": "llm_call",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "purpose": "assumption_review",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 2725,
+   "output_tokens": 4576,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.00597,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 12,
+  "ts": 1796559678.091,
+  "type": "log",
+  "node": "research",
+  "msg": "7 root causes, 19 levers, 80/82 evidenced claims verified (unverified dropped)",
+  "data": {
+   "root_causes": [
+    {
+     "id": "RC-01",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST",
+      "K-FA",
+      "K-INV"
+     ],
+     "title": "Store-level ordering and shelf-space rules, not upstream supply, are the dominant controllable source of stockouts",
+     "mechanism": "Where ordering is manual and shelf space is set from case-pack size rather than demand, stores order late or in the wrong quantities and push excess days of supply onto the shelf while the fastest-moving items still gap; the result is simultaneously higher out-of-stocks, higher inventory and more waste.",
+     "support": [
+      {
+       "statement": "Store ordering and forecasting is the largest single identified source of out-of-stocks worldwide, ahead of both in-store execution and upstream causes.",
+       "evidence_id": "DB-20",
+       "quote": "Store Ordering and Forecasting 47%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Categories ordered manually show materially higher out-of-stock rates than categories running automatic replenishment with simple rules, so the ordering mechanism itself is a controllable lever.",
+       "evidence_id": "DB-55",
+       "quote": "for those categories where products were manually ordered the OOS was 11.7 percent.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Shelf space is commonly allocated from case-pack size rather than demand, which loads the shelf with excess days of supply and distorts availability and freshness.",
+       "evidence_id": "DB-81",
+       "quote": "91 percent of the SKUs are allocated shelf space based on case pack size",
+       "kind": "evidence"
+      }
+     ],
+     "diagnostic_test": "Reconstruct out-of-stock events by cause code from order logs and store audits, then compare manual-order versus system-order categories and case-pack-driven versus demand-driven planograms at matched stores; confirm whether Horizon's gaps concentrate in manually ordered, case-pack-constrained categories."
+    },
+    {
+     "id": "RC-02",
+     "kpi_ids": [
+      "K-OSA",
+      "K-INV",
+      "K-FA"
+     ],
+     "title": "Inventory records do not reflect physical stock, so replenishment and availability reporting are built on a false picture",
+     "mechanism": "When perpetual inventory diverges from what is on the shelf, the system both fails to trigger replenishment for items that are genuinely empty and suppresses orders for items the record believes are in stock; because availability is then read from those same records, the reported figure overstates what the shopper actually sees and hides the failure.",
+     "support": [
+      {
+       "statement": "Large-scale audits of grocery inventory records find most records inaccurate, so record error is a structural condition rather than an exception.",
+       "evidence_id": "DB-31",
+       "quote": "Examining nearly 370,000 inventory records from 37 stores of one retailer, we find 65% to be inaccurate.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Out-of-stock levels are substantially higher where perpetual inventory disagrees with physical on-hand stock.",
+       "evidence_id": "DB-33",
+       "quote": "OOS levels were about 2.2 times greater when PI did not match the on-hand inventory.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Most retailers derive their availability signal from inventory records, which tends to overstate true on-shelf availability.",
+       "evidence_id": "DB-75",
+       "quote": "Inventory record signals are used by 90.9% of retailers as an OSA signal.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Horizon's headline availability figure may therefore flatter true shelf conditions; this must be verified with a physical shelf audit before any availability target is accepted.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "hypothesis"
+      }
+     ],
+     "diagnostic_test": "Run a stratified physical shelf audit against the perpetual-inventory record across a sample of stores and high-velocity SKUs, quantify exact-match and within-one-unit accuracy, and compare out-of-stock rates on matched versus mismatched records."
+    },
+    {
+     "id": "RC-03",
+     "kpi_ids": [
+      "K-FA",
+      "K-WASTE",
+      "K-LOST"
+     ],
+     "title": "Forecast accuracy is measured and managed at a granularity that hides the error that actually drives orders",
+     "mechanism": "Error rises sharply as forecasts are cut by product and by day, so an aggregate accuracy number can look respectable while the product-day decisions that trigger replenishment are wrong; targets set on the aggregate metric therefore do not translate into fewer stockouts or less waste unless the metric and the model are re-based to the decision granularity.",
+     "support": [
+      {
+       "statement": "Measured forecast error is dramatically lower at product-group and weekly aggregation than at product-week and product-day level, so the choice of metric changes the apparent quality of the same forecast.",
+       "evidence_id": "DB-36",
+       "quote": "the 33% we got when calculating MAPE based on week and product level data and the 3% we got when calculating it based on week and product-group level data",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Machine-learning methods outperform top statistical benchmarks on real retail unit-sales data, indicating genuine method headroom rather than only process effort.",
+       "evidence_id": "DB-74",
+       "quote": "the improvements reported for the winning submissions over the top-performing benchmarks being higher than 20%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Horizon's forecast accuracy definition \u2014 sell-in versus sell-out, and the product-time granularity behind the headline number \u2014 is not stated and must be fixed before any accuracy target is judged or promised.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "diagnostic_test": "Re-compute Horizon's accuracy at several product and time granularities from the same history, decompose error by category and store cluster, and test whether the current headline metric correlates with stockout and waste outcomes."
+    },
+    {
+     "id": "RC-04",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-GM",
+      "K-INV"
+     ],
+     "title": "Waste is driven by date-label and over-ordering behaviour rather than by spoilage in the supply chain alone",
+     "mechanism": "Short shelf-life products ordered against inflated days-of-supply rules reach their date code before they sell, and disposal or markdown follows; because the loss is booked as waste or shrink it never appears as an ordering error, so the underlying ordering rule and shelf-life policy stay unchanged.",
+     "support": [
+      {
+       "statement": "Date-label concerns dominate retail surplus food, ahead of spoilage and handling errors, so expiry-driven ordering and rotation discipline determine most of the waste outcome.",
+       "evidence_id": "DB-12",
+       "quote": "Causes Date Label Concerns - 1.82M Tons (45.8%)",
+       "kind": "evidence"
+      },
+      {
+       "statement": "AI-assisted ordering in live grocery pilots reduced food waste per store, confirming waste is an ordering-decision outcome rather than an unavoidable property of fresh retail.",
+       "evidence_id": "DB-45",
+       "quote": "which led to a 14.8% average reduction in food waste per store",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Sector shrink runs at a level that erodes margin alongside waste, so waste and shrink must be sized together rather than treated as separate programmes.",
+       "evidence_id": "DB-78b",
+       "quote": "shrink rose to 3.9 percent of sales",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Even a large grocer with a long-running waste programme missed its own halving target, so the pace of waste reduction must be tested against Horizon's starting point rather than assumed.",
+       "evidence_id": "DB-18",
+       "quote": "we missed our Group-wide target to halve food waste across our own operations by December 2025, recording a decrease of 24%",
+       "kind": "evidence"
+      }
+     ],
+     "diagnostic_test": "Build a waste and shrink decomposition by cause, category and store from disposal, markdown and date-code data, then correlate it with days-of-supply and order-quantity rules to isolate how much waste is order-driven versus handling-driven."
+    },
+    {
+     "id": "RC-05",
+     "kpi_ids": [
+      "K-OTD",
+      "K-OSA",
+      "K-LOST"
+     ],
+     "title": "Upstream supplier reliability and inconsistent delivery definitions constrain what stores can put on shelf",
+     "mechanism": "When deliveries arrive late or short, stores absorb the shortfall with safety stock or with gaps; and because on-time-in-full is defined differently across the trade, both the supplier scorecard and the reported service level can look acceptable while the store still cannot replenish.",
+     "support": [
+      {
+       "statement": "Supplier on-time delivery to retailers averages well below the level Horizon is targeting, so upstream reliability is a genuine constraint rather than a formality.",
+       "evidence_id": "DB-60",
+       "quote": "suppliers deliver goods on time to retailers 75% of the time",
+       "kind": "evidence"
+      },
+      {
+       "statement": "There is no standard industry definition of in-full delivery, so Horizon's supplier metric may not be measuring the service its stores actually experience.",
+       "evidence_id": "DB-77",
+       "quote": "79 percent of respondents also prefer to define",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Upstream causes account for a meaningful minority of out-of-stocks, so supplier performance and store ordering must be addressed as one system.",
+       "evidence_id": "DB-20",
+       "quote": "Total Upstream Causes 28%",
+       "kind": "evidence"
+      }
+     ],
+     "diagnostic_test": "Match supplier delivery records against store receipt and out-of-stock events, test Horizon's on-time-in-full definition against case-level and order-level variants, and quantify which stockouts are attributable to late, short or substituted deliveries."
+    },
+    {
+     "id": "RC-06",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST",
+      "K-INV"
+     ],
+     "title": "Inventory exists but is invisible to the shopper, and short stockout events go undetected",
+     "mechanism": "Stock held in the backroom or not yet put out is unavailable to the customer while still counted as inventory, so the same item can register as in stock and as a lost sale; because most out-of-stock events are short, slow detection converts a routine gap into a lost basket.",
+     "support": [
+      {
+       "statement": "A material share of total inventory sits in the backroom and is not represented on the shop floor, creating deadweight loss that appears simultaneously as stockout and as excess inventory.",
+       "evidence_id": "DB-25",
+       "quote": "6.5% of total inventory was in the backroom and not represented on the shop floor",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Most out-of-stock events resolve within a day or two, so detection speed and shelf-recovery routines matter as much as the initial order quantity.",
+       "evidence_id": "DB-30",
+       "quote": "This shows that 40 percent were one day or less",
+       "kind": "evidence"
+      }
+     ],
+     "diagnostic_test": "Instrument backroom-to-shelf dwell time and shelf-gap detection in a sample of stores, reconcile backroom stock to the shop floor, and correlate detection latency with lost-sales events at item level."
+    },
+    {
+     "id": "RC-07",
+     "kpi_ids": [
+      "K-REV",
+      "K-GM",
+      "K-WASTE",
+      "K-OSA"
+     ],
+     "title": "The value pool is concentrated in margin and lost-sales recovery, and the targets sit at leader-class levels the sector has reached only slowly",
+     "mechanism": "Grocery net margins are thin and sector same-store growth is flat, so a revenue and margin ambition of this size cannot come from market growth \u2014 it must come from recapturing sales lost to gaps and from removing waste and excess inventory; and because the availability and waste targets sit at best-in-class levels, the plan must be sequenced to bank the recoverable value early rather than assume the full target is reachable at once.",
+     "support": [
+      {
+       "statement": "Grocery net profit margins are extremely thin, so small percentage-point moves in margin and waste dominate the economics of any improvement programme.",
+       "evidence_id": "DB-01",
+       "quote": "profit margins in the grocery industry hit 1.6%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Comparable independent grocers carry a total-store gross margin above Horizon's current level on essentially flat same-store sales, indicating margin headroom exists inside the grocery format rather than requiring a different business model.",
+       "evidence_id": "DB-78",
+       "quote": "Total store gross margin rose to 27.9 percent from 27.4 percent year over year",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Sector same-store sales growth is close to flat, so revenue growth must be won from competitors and from recaptured lost sales rather than carried by the market.",
+       "evidence_id": "DB-78",
+       "quote": "same-store sales grew 0.4 percent against intense competition for value-conscious consumers",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A typical retailer forgoes a meaningful share of sales to out-of-stocks, which defines the recapturable pool behind the revenue and lost-sales targets.",
+       "evidence_id": "DB-22",
+       "quote": "a typical retailer loses about 4 percent of sales due to having items out-of-stock",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Availability close to Horizon's target is observed only among the best-performing surveyed retailers while the average sits far below, so the availability target is a leader-class outcome requiring top-quartile execution rather than incremental improvement.",
+       "evidence_id": "DB-23b",
+       "quote": "average 97.3% availability compared with 86.2% among Shelf Learners",
+       "kind": "evidence"
+      }
+     ],
+     "diagnostic_test": "Size the value pool bottom-up \u2014 lost sales recoverable by category, waste and shrink removable by cause, inventory released by days-of-supply rule \u2014 then stress-test each target against observed improvement rates in comparable retailers to classify each as committed, stretch or not realistic within the plan horizon."
+    }
+   ],
+   "workstreams": [
+    {
+     "pillar": "Sales growth: availability, assortment, pricing, promotions",
+     "summary": "Horizon's growth problem is predominantly an availability problem: the evidence locates the dominant source of out-of-stocks in store ordering, forecasting and shelf execution rather than upstream supply, and shows that a meaningful slice of inventory is held in the backroom but never made sellable on the shelf. The recoverable value therefore sits first in lost sales, and can be attacked with low-data-maturity operating disciplines that produce measurable effect quickly, ahead of model-driven forecasting and assortment change. The revenue ambition cannot be funded by market growth alone - the grocery market is growing only marginally in nominal terms - so the stretch beyond lost-sales recovery depends on share gain and pricing that this evidence pack does not support; we flag that openly rather than promise it.",
+     "levers": [
+      {
+       "id": "LV-SALES-1",
+       "name": "Shelf-gap elimination and backroom-to-shelf flow",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-SALES-2",
+       "name": "Automatic replenishment and order discipline in priority categories",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-SALES-3",
+       "name": "Availability truth: shelf-level measurement instead of inventory-record signals",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-SALES-4",
+       "name": "Shelf capacity and assortment allocated by demand, not case-pack size",
+       "ttv": "6-18 months"
+      },
+      {
+       "id": "LV-SALES-5",
+       "name": "Promotion and price effectiveness as an availability and growth driver",
+       "ttv": "6-18 months"
+      }
+     ]
+    },
+    {
+     "pillar": "Supply & demand: forecasting, replenishment, suppliers",
+     "summary": "Horizon's supply-and-demand problem is not primarily a modelling problem: the evidence points to store-level ordering and forecasting decisions, inaccurate inventory records and unreliable upstream supplier performance as the root causes of both gaps on shelf and excess stock sitting in the backroom. We therefore sequence the workstream availability-first - automating and constraining the order decision, and fixing what the system believes is in the store - because those levers move the lost-sales and inventory lines quickly and with limited data maturity, while granular machine-learning forecasting and supplier collaboration build the durable margin benefit later. The forecast-accuracy and supplier on-time targets are achievable only if Horizon first fixes the definition and granularity at which accuracy and delivery reliability are measured, and supplier maturity is genuinely uneven, so we stage supplier commitments by segment rather than applying one standard to all.",
+     "levers": [
+      {
+       "id": "LV-SD-1",
+       "name": "Automated store and category replenishment with shelf-life guardrails",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-SD-2",
+       "name": "Inventory record accuracy and backroom-to-shelf flow",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-SD-3",
+       "name": "Granular machine-learning demand forecasting with one agreed accuracy definition",
+       "ttv": "6-18 months"
+      },
+      {
+       "id": "LV-SD-4",
+       "name": "Fresh waste-aware ordering, date-label and markdown discipline",
+       "ttv": "6-18 months"
+      },
+      {
+       "id": "LV-SD-5",
+       "name": "Supplier on-time/in-full measurement, scorecards and joint planning",
+       "ttv": "6-18 months"
+      }
+     ]
+    },
+    {
+     "pillar": "Waste & margin: expiry, spoilage, overstock, shrinkage",
+     "summary": "This workstream attacks waste and margin through date-code discipline, AI-assisted ordering, inventory accuracy and supplier freshness collaboration. It protects availability and food safety while converting waste reduction into margin and inventory benefits. Stretch targets are treated as directional and will be validated category by category in the diagnostic.",
+     "levers": [
+      {
+       "id": "LV-WASTE-1",
+       "name": "Expiry and date-code sell-through",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-WASTE-2",
+       "name": "AI-assisted fresh ordering and replenishment",
+       "ttv": "6-18 months"
+      },
+      {
+       "id": "LV-WASTE-3",
+       "name": "Inventory record accuracy and shrink root-cause analytics",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-WASTE-4",
+       "name": "Supplier and DC freshness collaboration",
+       "ttv": "6-18 months"
+      }
+     ]
+    },
+    {
+     "pillar": "Data & AI: models, optimisation, integration, governance",
+     "summary": "Horizon's forecasting problem is not solved by buying a better model: accuracy is measured inconsistently across aggregation levels, perpetual inventory records are unreliable, and order quantities are driven by case-pack and shelf-space conventions rather than demand, so no forecast improvement compounds into availability, inventory or waste gains. We therefore sequence data governance and measurement first, then item-store-level machine learning, then replenishment and fresh-expiry decision support, treating forecast accuracy, availability and supplier reliability as enablers that are deliberately excluded from the business case so benefits are counted once. Evidence quality is mixed, with several vendor testimonials and cross-industry analyst claims that must be validated inside the diagnostic before any benefit is committed.",
+     "levers": [
+      {
+       "id": "LV-DAI-1",
+       "name": "Forecast accuracy measurement standard and data governance foundation",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-DAI-2",
+       "name": "Item-store-week machine-learning demand forecasting, fresh-aware",
+       "ttv": "6-18 months"
+      },
+      {
+       "id": "LV-DAI-3",
+       "name": "Inventory record accuracy and availability sensing",
+       "ttv": "0-6 months"
+      },
+      {
+       "id": "LV-DAI-4",
+       "name": "Replenishment policy and order-multiple optimisation with guardrails",
+       "ttv": "6-18 months"
+      },
+      {
+       "id": "LV-DAI-5",
+       "name": "Fresh waste, expiry and markdown decision support",
+       "ttv": "6-18 months"
+      }
+     ]
+    }
+   ],
+   "claims_verified": 80,
+   "claims_total": 82
+  }
+ },
+ {
+  "seq": 13,
+  "ts": 1796559678.091,
+  "type": "node_end",
+  "node": "research",
+  "msg": null,
+  "data": {
+   "agent": "research",
+   "duration_s": 0.49
+  }
+ },
+ {
+  "seq": 14,
+  "ts": 1796559678.092,
+  "type": "node_start",
+  "node": "storyboard",
+  "msg": null,
+  "data": {
+   "agent": "strategy",
+   "round": 0
+  }
+ },
+ {
+  "seq": 15,
+  "ts": 1796559678.096,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "ghost_deck",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20290,
+   "output_tokens": 8758,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.01622,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 16,
+  "ts": 1796559678.096,
+  "type": "log",
+  "node": "storyboard",
+  "msg": "ghost deck: 15 slides; governing thought: Horizon's ambitions are directionally right but not all deliverable inside the reduced cap: we recommend the C",
+  "data": {
+   "governing_thought": "Horizon's ambitions are directionally right but not all deliverable inside the reduced cap: we recommend the CEO commit {{bc.g0_y1}} in year one to an availability-first programme, release the remaining {{bc.g1_total}} only after the pilot readout, and reset the gross-margin, forecast-accuracy and on-shelf-availability targets to evidence-backed ranges while committing to realistic, auditable improvements in waste, lost sales, inventory and supplier delivery.",
+   "slides": [
+    {
+     "id": "S01",
+     "title": "Horizon can bank real value under the cap, but three headline targets are not achievable",
+     "layout": "title",
+     "chart": null
+    },
+    {
+     "id": "S02",
+     "title": "Our ask: fund a staged, availability-first programme and reset three targets to evidence",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S03",
+     "title": "Horizon's metrics sit at or behind verified sector benchmarks on every measured KPI",
+     "layout": "table_left",
+     "chart": "benchmark_table"
+    },
+    {
+     "id": "S04",
+     "title": "Weak forecasts are a symptom; ordering rules, inventory records and shelf execution cause the loss",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S05",
+     "title": "Three of the eight targets are unrealistic; we commit to evidence-backed ranges instead",
+     "layout": "table_left",
+     "chart": "kpi_realism_table"
+    },
+    {
+     "id": "S06",
+     "title": "Market growth cannot carry the revenue target; only recovered lost sales are ours to claim",
+     "layout": "chart_left",
+     "chart": "revenue_bridge"
+    },
+    {
+     "id": "S07",
+     "title": "We attack lost sales and waste first, then lock in margin and inventory gains",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S08",
+     "title": "Models come later; measurement, record accuracy and governance must unlock the value first",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S09",
+     "title": "Pilots in a limited store cohort prove the gains before any scale-up funding releases",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S10",
+     "title": "Base case earns modest recurring profit plus inventory cash, with no benefit counted twice",
+     "layout": "chart_left",
+     "chart": "benefit_waterfall"
+    },
+    {
+     "id": "S11",
+     "title": "The programme fits the reduced cap, but returns depend on inventory cash being released",
+     "layout": "table_left",
+     "chart": "scenario_table"
+    },
+    {
+     "id": "S12",
+     "title": "Funding releases in stages; inventory comes only after availability is proven in pilot",
+     "layout": "table_left",
+     "chart": "roadmap_table"
+    },
+    {
+     "id": "S13",
+     "title": "Every material risk has an owner, a trigger and a stop rule that protects service",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S14",
+     "title": "What we cannot yet cost or prove is a decision for the CEO now",
+     "layout": "two_column",
+     "chart": null
+    },
+    {
+     "id": "S15",
+     "title": "Every requirement and claim in this deck traces to a source you can audit",
+     "layout": "table_left",
+     "chart": "traceability_table"
+    }
+   ]
+  }
+ },
+ {
+  "seq": 17,
+  "ts": 1796559678.096,
+  "type": "node_end",
+  "node": "storyboard",
+  "msg": null,
+  "data": {
+   "agent": "strategy",
+   "duration_s": 0.0
+  }
+ },
+ {
+  "seq": 18,
+  "ts": 1796559678.097,
+  "type": "node_start",
+  "node": "skeleton_review",
+  "msg": null,
+  "data": {
+   "agent": "qa",
+   "round": 0
+  }
+ },
+ {
+  "seq": 19,
+  "ts": 1796559678.099,
+  "type": "llm_call",
+  "node": "qa",
+  "msg": null,
+  "data": {
+   "purpose": "skeleton_review",
+   "provider": "gemini",
+   "model": "gemini-4-hydrogen",
+   "input_tokens": 6241,
+   "output_tokens": 479,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.0,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 20,
+  "ts": 1796559678.099,
+  "type": "log",
+  "node": "skeleton_review",
+  "msg": "Partner verdict on storyline: PASS (0 issues)",
+  "data": {
+   "verdict": "PASS",
+   "issues": []
+  }
+ },
+ {
+  "seq": 21,
+  "ts": 1796559678.099,
+  "type": "node_end",
+  "node": "skeleton_review",
+  "msg": null,
+  "data": {
+   "agent": "qa",
+   "duration_s": 0.0
+  }
+ },
+ {
+  "seq": 22,
+  "ts": 1796559678.1,
+  "type": "node_start",
+  "node": "write_slides",
+  "msg": null,
+  "data": {
+   "agent": "strategy",
+   "round": 0
+  }
+ },
+ {
+  "seq": 23,
+  "ts": 1796559678.112,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S01",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20079,
+   "output_tokens": 300,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.00612,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 24,
+  "ts": 1796559678.117,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S02",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20088,
+   "output_tokens": 1883,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.008023,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 25,
+  "ts": 1796559678.119,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S04",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20051,
+   "output_tokens": 2831,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.009149,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 26,
+  "ts": 1796559678.122,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S03",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20160,
+   "output_tokens": 476,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.006356,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 27,
+  "ts": 1796559678.124,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S05",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20305,
+   "output_tokens": 1687,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.007852,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 28,
+  "ts": 1796559678.127,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S06",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20132,
+   "output_tokens": 1640,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.007744,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 29,
+  "ts": 1796559678.129,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S07",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20078,
+   "output_tokens": 2869,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.00909,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 30,
+  "ts": 1796559678.131,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S08",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20067,
+   "output_tokens": 3413,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.009739,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 31,
+  "ts": 1796559678.134,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S09",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20050,
+   "output_tokens": 2165,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.008237,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 32,
+  "ts": 1796559678.138,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S10",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20122,
+   "output_tokens": 3938,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.010386,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 33,
+  "ts": 1796559678.139,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S11",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20161,
+   "output_tokens": 2143,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.008244,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 34,
+  "ts": 1796559678.14,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S12",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20116,
+   "output_tokens": 1973,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.008026,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 35,
+  "ts": 1796559678.14,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S13",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20033,
+   "output_tokens": 2338,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.008439,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 36,
+  "ts": 1796559678.142,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S14",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20081,
+   "output_tokens": 2018,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.00807,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 37,
+  "ts": 1796559678.142,
+  "type": "llm_call",
+  "node": "strategy",
+  "msg": null,
+  "data": {
+   "purpose": "slide:S15",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "input_tokens": 20074,
+   "output_tokens": 1323,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.007233,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 38,
+  "ts": 1796559678.143,
+  "type": "log",
+  "node": "write_slides",
+  "msg": "15 slides written",
+  "data": {
+   "slides": [
+    {
+     "id": "S01",
+     "title": "Horizon can bank real value under the cap, but three headline targets are not achievable",
+     "takeaway": "Fund an availability-first programme of {{bc.cost_total}} inside the {{c.budget_cap}} cap, and reset three targets to evidence-backed ranges."
+    },
+    {
+     "id": "S02",
+     "title": "Our ask: fund a staged, availability-first programme and reset three targets to evidence",
+     "takeaway": "Approve staged funding within the {{c.budget_cap}} cap and three target resets; the base case delivers {{bc.base.runrate_y3}} recurring run-rate plus {{bc.wc_total}} inventory cash, modelled not promised."
+    },
+    {
+     "id": "S03",
+     "title": "Horizon trails verified benchmarks on every measured KPI, and its availability baseline is flattering",
+     "takeaway": "We are behind on the levers that respond fastest, and the reported availability figure cannot be trusted until measured on shelf."
+    },
+    {
+     "id": "S04",
+     "title": "Weak forecasts are a symptom; ordering rules, inventory records and shelf execution cause the loss",
+     "takeaway": "The loss is created in the store, not in the forecast: ordering rules, record accuracy and shelf execution are the levers we fund first."
+    },
+    {
+     "id": "S05",
+     "title": "Three headline targets are unrealistic; we commit to evidence-backed ranges instead",
+     "takeaway": "Adopt this scorecard now: commit inside the ranges and withdraw the three targets the evidence does not support."
+    },
+    {
+     "id": "S06",
+     "title": "Market growth cannot carry the revenue target; only recovered lost sales are ours to claim",
+     "takeaway": "Market growth is deadweight and recovered lost sales are modest, so we commit to {{real.rev.range}} and book revenue above it strictly as upside."
+    },
+    {
+     "id": "S07",
+     "title": "We attack lost sales and waste first, then lock in margin and inventory gains",
+     "takeaway": "Sequencing buys the fastest value first: recurring profit builds from {{lv.L1.y3}} to {{lv.L2.y3}}, while {{lv.L3.total}} of inventory cash waits on proven availability."
+    },
+    {
+     "id": "S08",
+     "title": "Models come later; measurement, record accuracy and governance must unlock the value first",
+     "takeaway": "Measurement, record accuracy and governance unlock the value; the model follows, and its benefit is counted once in the replenishment and waste lines."
+    },
+    {
+     "id": "S09",
+     "title": "Pilots in a limited store cohort prove the gains before any scale-up funding releases",
+     "takeaway": "The pilot is the release valve: {{bc.g1_total}} moves only when shelf availability, record accuracy and waste all clear their agreed thresholds."
+    },
+    {
+     "id": "S10",
+     "title": "Base case earns modest recurring profit plus inventory cash, with no benefit counted twice",
+     "takeaway": "The base case commits to {{bc.runrate_y3}} of recurring profit by year three plus {{bc.wc_total}} of one-off inventory cash; enablers are excluded."
+    },
+    {
+     "id": "S11",
+     "title": "The programme fits the reduced cap, but returns depend on inventory cash being released",
+     "takeaway": "The base case is affordable, but the return rests on inventory cash that is earned in pilot and modelled, not promised, on this slide."
+    },
+    {
+     "id": "S12",
+     "title": "Funding releases in stages; inventory comes only after availability is proven in pilot",
+     "takeaway": "Every later dollar is conditional on the pilot readout, so the cap is protected and inventory cash is described as modelled, not promised."
+    },
+    {
+     "id": "S13",
+     "title": "Every material risk has an owner, a trigger and a stop rule that protects service",
+     "takeaway": "Every risk carries an owner, a mitigation and a stop rule; the {{bc.g1_total}} balance releases only after the pilot proves availability."
+    },
+    {
+     "id": "S14",
+     "title": "What we cannot cost or prove becomes your decision now, with named owners",
+     "takeaway": "Every unproven item gets an owner and a definition now: {{bc.g0_y1}} committed, {{bc.g1_total}} released only after the pilot readout."
+    },
+    {
+     "id": "S15",
+     "title": "Every requirement and claim in this deck traces to a source you can audit",
+     "takeaway": "Nothing here asks you to trust a figure you cannot trace; the ask is {{bc.g0_y1}} now and {{bc.g1_total}} at pilot readout."
+    }
+   ]
+  }
+ },
+ {
+  "seq": 39,
+  "ts": 1796559678.144,
+  "type": "node_end",
+  "node": "write_slides",
+  "msg": null,
+  "data": {
+   "agent": "strategy",
+   "duration_s": 0.04
+  }
+ },
+ {
+  "seq": 40,
+  "ts": 1796559678.145,
+  "type": "node_start",
+  "node": "qa",
+  "msg": null,
+  "data": {
+   "agent": "qa",
+   "round": 0
+  }
+ },
+ {
+  "seq": 41,
+  "ts": 1796559678.186,
+  "type": "llm_call",
+  "node": "qa",
+  "msg": null,
+  "data": {
+   "purpose": "entailment_r1",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "input_tokens": 15506,
+   "output_tokens": 4630,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.0,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 42,
+  "ts": 1796559678.191,
+  "type": "llm_call",
+  "node": "qa",
+  "msg": null,
+  "data": {
+   "purpose": "critique:partner:r1",
+   "provider": "gemini",
+   "model": "gemini-4-hydrogen",
+   "input_tokens": 8855,
+   "output_tokens": 861,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.0,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 43,
+  "ts": 1796559678.192,
+  "type": "llm_call",
+  "node": "qa",
+  "msg": null,
+  "data": {
+   "purpose": "critique:ceo:r1",
+   "provider": "gemini",
+   "model": "gemini-4-hydrogen",
+   "input_tokens": 8826,
+   "output_tokens": 729,
+   "usd": 0.0,
+   "list_usd": 0.0,
+   "latency_s": 0.0,
+   "cache_hit": true,
+   "repairs": 0,
+   "fallback": false,
+   "ok": true,
+   "saved_usd": 0.0,
+   "run_usd": 0
+  }
+ },
+ {
+  "seq": 44,
+  "ts": 1796559678.192,
+  "type": "log",
+  "node": "qa",
+  "msg": "round 1: 14/14 gates passed; failed none; 0 issues routed",
+  "data": {
+   "round": 1,
+   "gates": [
+    {
+     "gate": "G0",
+     "name": "RFP parsed into typed requirements and constraints",
+     "passed": true,
+     "blocking": true,
+     "details": "19 requirements, 6 constraints, 8 KPIs"
+    },
+    {
+     "gate": "G1",
+     "name": "Claims grounded: verbatim quote matches cached source",
+     "passed": true,
+     "blocking": true,
+     "details": "80/82 evidenced claims verified (98%); 2 dropped; 0 unknown citations on slides"
+    },
+    {
+     "gate": "G2",
+     "name": "Every requirement covered by at least one slide",
+     "passed": true,
+     "blocking": true,
+     "details": "19/19 covered"
+    },
+    {
+     "gate": "G3",
+     "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+     "passed": true,
+     "blocking": true,
+     "details": "15 invariants checked"
+    },
+    {
+     "gate": "G4",
+     "name": "Investment cap in every scenario; benefits measurable in time",
+     "passed": true,
+     "blocking": true,
+     "details": "all scenarios <= $6.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP'], 'base': ['CO-FTE', 'CO-SUP'], 'high': ['CO-FTE', 'CO-SUP']}"
+    },
+    {
+     "gate": "G5",
+     "name": "Scope: no ERP/POS replacement or other excluded work",
+     "passed": true,
+     "blocking": true,
+     "details": "3 forbidden patterns checked; 0 breaches"
+    },
+    {
+     "gate": "G6",
+     "name": "Number provenance: every number on a slide comes from the facts registry",
+     "passed": true,
+     "blocking": true,
+     "details": "0 violations"
+    },
+    {
+     "gate": "G7",
+     "name": "Realism labels match code-computed verdicts",
+     "passed": true,
+     "blocking": true,
+     "details": "0 mismatches"
+    },
+    {
+     "gate": "G9",
+     "name": "Format: 10-15 slides, two columns, word budgets",
+     "passed": true,
+     "blocking": true,
+     "details": "15 slides; 0 budget violations"
+    },
+    {
+     "gate": "G10",
+     "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+     "passed": true,
+     "blocking": true,
+     "details": "all sections present; 67 assumption/data-gap flags"
+    },
+    {
+     "gate": "G12",
+     "name": "Client language: no internal system vocabulary on slides",
+     "passed": true,
+     "blocking": true,
+     "details": "0 internal terms found"
+    },
+    {
+     "gate": "G8",
+     "name": "Claim-evidence entailment (cheap LLM verifier)",
+     "passed": true,
+     "blocking": false,
+     "details": "104/104 statements supported"
+    },
+    {
+     "gate": "G11-partner",
+     "name": "PARTNER critique (different model family)",
+     "passed": true,
+     "blocking": true,
+     "details": "round 1: 10/10 checks passed; verdict PASS; 0 blocker/major, 0 minor"
+    },
+    {
+     "gate": "G11-ceo",
+     "name": "CEO critique (different model family)",
+     "passed": true,
+     "blocking": true,
+     "details": "round 1: 8/8 checks passed; verdict PASS; 0 blocker/major, 0 minor"
+    }
+   ],
+   "issues": []
+  }
+ },
+ {
+  "seq": 45,
+  "ts": 1796559678.193,
+  "type": "node_end",
+  "node": "qa",
+  "msg": null,
+  "data": {
+   "agent": "qa",
+   "duration_s": 0.05
+  }
+ },
+ {
+  "seq": 46,
+  "ts": 1796559678.194,
+  "type": "node_start",
+  "node": "finalize",
+  "msg": null,
+  "data": {
+   "agent": "system",
+   "round": 1
+  }
+ },
+ {
+  "seq": 47,
+  "ts": 1796559678.194,
+  "type": "log",
+  "node": "finalize",
+  "msg": "done after 1 QA round(s); 0 issues disclosed as open",
+  "data": {
+   "kept_round": 1,
+   "unresolved": []
+  }
+ },
+ {
+  "seq": 48,
+  "ts": 1796559678.194,
+  "type": "node_end",
+  "node": "finalize",
+  "msg": null,
+  "data": {
+   "agent": "system",
+   "duration_s": 0.0
+  }
+ }
+]

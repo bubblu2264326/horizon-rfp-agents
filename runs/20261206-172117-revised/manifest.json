@@ -1,0 +1,83 @@
+{
+ "run_id": "20261206-172117-revised",
+ "created_utc": "2026-12-06T12:21:18+00:00",
+ "rfp_version": "v1+rev",
+ "revision_note": "Client cuts the 3-year investment cap from $8M to $6M",
+ "profile": "budget",
+ "models": {
+  "research": "deepseek-flash",
+  "strategy": "deepseek-flash",
+  "judge": "gemini-4-hydrogen",
+  "verifier": "gemini-3.5-flash-lite",
+  "fallback": "gemini-3.5-flash-lite"
+ },
+ "llm_mode": "replay",
+ "python": "3.12.16",
+ "input_hashes": {
+  "evidence.yaml": "a0ad42c15ce8",
+  "business_case.yaml": "58f6be971911",
+  "kpi_ranges.yaml": "1a3d7c75ba08"
+ },
+ "qa_rounds": 1,
+ "unresolved_issues": 0,
+ "final_gates": {
+  "G0": true,
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "G7": true,
+  "G9": true,
+  "G10": true,
+  "G12": true,
+  "G8": true,
+  "G11-partner": true,
+  "G11-ceo": true
+ },
+ "kept_round": 1,
+ "cost": {
+  "calls": 27,
+  "live_calls": 0,
+  "cache_hits": 27,
+  "repairs": 0,
+  "fallbacks": 0,
+  "failures": 0,
+  "usd_paid": 0,
+  "usd_saved_by_cache": 0.2119,
+  "usd_list_price": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "by_agent": {
+   "research": {
+    "calls": 7,
+    "cache_hits": 7,
+    "usd": 0.0,
+    "list_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+   },
+   "strategy": {
+    "calls": 16,
+    "cache_hits": 16,
+    "usd": 0.0,
+    "list_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+   },
+   "qa": {
+    "calls": 4,
+    "cache_hits": 4,
+    "usd": 0.0,
+    "list_usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0
+   }
+  },
+  "wall_clock_s": 1.5
+ }
+}

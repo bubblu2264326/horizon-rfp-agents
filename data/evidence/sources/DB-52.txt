@@ -1,0 +1,245 @@
+SOURCE-URL: https://www.retail-systems.com/rs/Morrisons_Reduces_Shelf_Gaps_With_AI_Tech.php
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Established 1996
+
+Home
+
+About Us
+
+Sign Up
+
+Events
+
+Videos
+
+Whitepapers
+
+News Archive
+
+Digital Archive
+
+Key Suppliers Directory
+
+Features
+
+Podcasts
+
+Home
+
+About Us
+
+Sign Up
+
+Events
+
+Videos
+
+Whitepapers
+
+News Archive
+
+Digital Archive
+
+Key Suppliers Directory
+
+Features
+
+Podcasts
+
+Retail Systems Awards
+
+Payments Awards
+
+National Technology Awards
+
+Global AI Awards
+
+Roundtables
+
+Latest News
+
+Black Friday fails to reverse decline in Welsh retail footfall
+
+John Lewis Partnership names Sarah Nelson director of finance and strategy
+
+DoorDash Instacart acquisition 'appears to violate antitrust laws’
+
+Auchan tests humanoid robots in Polish supermarket
+
+OpenAI’s personal agent launches in UK with John Lewis, Tesco, partnerships
+
+Dunelm launches TikTok Shop
+
+Morrisons reduces shelf gaps with AI technology
+
+By Anthony Strzalek
+20/03/2017
+
+Morrisons has announced the success of a partnership with artificial intelligence (AI) and machine learning firm Blue Yonder, who has helped to reduce shelf gaps by 30 per cent in the supermarket chain’s 491 stores.
+
+The Blue Yonder Replenishment Optimisation technology automatically analyses sales data and other data sources from Morrisons and combines this with external data such as weather forecasts and public holidays.
+
+Through the automated analysis of data, the system can predict the level of demand down to the individual product and store location. Blue Yonder’s technology then fully automates ordering per store and per product.
+
+Blue Yonder’s Replenishment Optimisation uses cloud and machine learning technology, allowing the system to learn as it goes, using a vast and complex amount of data to make accurate ordering decisions.
+
+The system was launched in Morrisons during 2016 and now covers all 491 stores, automating over 13 million ordering decisions per day.
+
+David Potts, CEO of Morrisons, said: “Our biggest new initiative has been our new automated ordering system. The system is capital light, utilising cloud technology and store-specific historic sales data to forecast stock requirements. It is reducing costs and stock levels, while also saving time for colleagues, and providing a better offer for customers.”
+
+Markus Juhr-De Benedetti, chief revenue officer of Blue Yonder, added: “We are delighted to have supported Morrisons in improving their product availability and therefore better serving their customers.”
+
+Share Story:
+
+Recent Stories
+
+UK retail footfall recovery remains sluggish
+
+READ STORY
+
+AllSaints gets creditor approval for CVA plan
+
+READ STORY
+
+Hugo Boss hires sales chief for online push
+
+READ STORY
+
+From CapEx to AI: Understanding the evolving cost structure of retail technology
+
+Your browser does not support HTML5 video.
+
+This Retail Systems webinar, sponsored by Aptos, brings together leading voices from across the retail technology ecosystem to examine how modern PoS has transformed the cost ownership model – and how the emergence of agentic commerce is poised to rewrite the rules once again.
+
+Popular
+
+Recent
+
+1
+
+UK Black Friday footfall falls 9.9% as cautious shoppers curb spending
+
+2
+
+The ambition behind Pay with Smile: Inside Revolut’s biometric push
+
+3
+
+Amazon staff strike from Black Friday in international protest
+
+4
+
+Sainsbury’s apologises after facial recognition ‘wrongly bans woman for shoplifting’
+
+5
+
+Oxford Street pedestrianisation: has the first month been a success?
+
+6
+
+Lidl plans 36 new stores, creating more than 1,300 jobs
+
+7
+
+Tesco rolls out crime-reporting software nationwide
+
+8
+
+MPs call for end to fake discounts by Black Friday 2027
+
+9
+
+Auchan tests AI-powered store technology at Bordeaux hypermarket
+
+10
+
+Poundstretcher ‘is up for sale’, CEO says
+
+1
+
+Auchan tests humanoid robots in Polish supermarket
+
+2
+
+DoorDash Instacart acquisition 'appears to violate antitrust laws’
+
+3
+
+Black Friday fails to reverse decline in Welsh retail footfall
+
+4
+
+Just Eat builds on Boots partnership adding 400 additional stores
+
+5
+
+Dunelm launches TikTok Shop
+
+6
+
+Amazon announces departure of UK country manager Boumphrey in January
+
+7
+
+OpenAI’s personal agent launches in UK with John Lewis, Tesco, partnerships
+
+8
+
+Colruyt rolls out AI-powered checkout technology across all stores
+
+9
+
+Australian government extends jobs offer to workers at collapsed David Jones
+
+10
+
+Poundstretcher ‘is up for sale’, CEO says
+
+Expert Views
+
+1
+
+What does it take to build a resilient hospitality business?
+
+2
+
+The shelf as a negotiation tool
+
+3
+
+Retail Insight launches AI analytics platform that turns retail questions into actions
+
+4
+
+Why delivery is retail's next smart marketing channel
+
+5
+
+Why AI commerce will reward the most boring companies
+
+6
+
+The right lighting recipe: The secret ingredient to the ultimate experience
+
+7
+
+3 ways adidas maintains consistent retail operations across 30+ countries
+
+8
+
+Fulfilment as Inventory Strategy
+
+Beyond Channels: Redefining retail with Unified Commerce
+
+Your browser does not support HTML5 video.
+
+This Retail Systems fireside chat with Nikki Baird, Vice President, Strategy & Product at Aptos will explore how unified commerce strategies enable retailers to tear down these barriers and unlock new levels of operational agility and customer satisfaction.
+
+We use cookies to ensure you get the best experience on our website. Learn More
+
+Accept
+
+© 2024 Perspective Publishing Privacy & Cookies

@@ -1,0 +1,111 @@
+[
+ {
+  "round": 1,
+  "partner": {
+   "persona": "partner",
+   "reasoning": "The deterministic checks confirm that all 19 RFP requirements are met, investment caps are respected ($5.82M vs $6.0M), no forbidden ERP/POS work is included, citations and number provenances are fully valid, and claims are supported by cached sources. Reviewing the qualitative structure and commercial rigor: the storyline correctly starts with realistic baseline resetting, builds transparently through operational levers (store ordering, inventory records, waste), separates one-off inventory cash from recurring profit, and rigorously guards service, food safety, and availability. All assumptions and data gaps are clearly stated. The deck is tight, coherent, and commercially credible.",
+   "checks": [
+    {
+     "check": "Governing thought is clear and the executive summary answers it",
+     "passed": true,
+     "note": "S01 and S02 clearly state the governing thought: fund an availability-first programme under the cap, reset unrealistic targets, and stage funding."
+    },
+    {
+     "check": "Titles alone tell a coherent story (horizontal logic)",
+     "passed": true,
+     "note": "Titles flow logically from baseline reality and target resetting to store-level loss causes, valuation, sequencing, pilots, waterfall, scenarios, roadmap, risks, and traceability."
+    },
+    {
+     "check": "Each slide body proves its own title and nothing else (vertical logic)",
+     "passed": true,
+     "note": "Every slide body provides direct evidentiary support for its title."
+    },
+    {
+     "check": "Quantitative claims are traceable to evidence or the business case; nothing unsupported",
+     "passed": true,
+     "note": "G1 and G6 pass completely with 0 provenance violations and 98% verbatim claim matching."
+    },
+    {
+     "check": "No overpromising: unrealistic targets are called out plainly with what is achievable instead",
+     "passed": true,
+     "note": "S01, S02, and S05 explicitly reject three unrealistic targets and replace them with evidence-backed ranges."
+    },
+    {
+     "check": "Hard constraints respected: investment cap, benefits within the time-to-value window, no ERP/POS replacement, no harm to availability, food safety or service",
+     "passed": true,
+     "note": "G4 and G5 pass; investment is $5.82M (<= $6M cap), early levers deliver within 4-6 months, and no ERP/POS replacement is proposed."
+    },
+    {
+     "check": "Benefits are not double counted; one-off cash is separated from recurring profit",
+     "passed": true,
+     "note": "G3 passes; S06, S10, and S11 explicitly separate recurring profit ($3.3M) from one-off inventory cash ($6.0M)."
+    },
+    {
+     "check": "Assumptions and data gaps are explicitly flagged",
+     "passed": true,
+     "note": "Every slide includes explicit assumption/data-gap flags (67 total flags across the deck)."
+    },
+    {
+     "check": "Risks include availability and food safety with concrete mitigations",
+     "passed": true,
+     "note": "S13 covers availability, food safety (date codes), store labour, benefit shortfall, and supplier reliability with specific owners, triggers, and stop rules."
+    },
+    {
+     "check": "There is a clear decision ask and next step",
+     "passed": true,
+     "note": "S02, S13, and S14 clearly articulate the decision ask ($2.27M now, $1.00M gated on pilot) and assign specific owners."
+    }
+   ],
+   "issues": [],
+   "verdict": "PASS"
+  },
+  "ceo": {
+   "persona": "ceo",
+   "reasoning": "As CEO of Horizon Retail Group, I have reviewed the proposal deck against my strict constraints: investment under $6M, measurable benefits within six months, no ERP/POS replacement, no harm to availability or food safety, and no double-counting of benefits. The deterministic gate checks all passed, including the investment cap ($5.82M <= $6.0M), word budgets, and claim entailment. The deck is refreshingly honest, calling out unrealistic targets and explicitly separating recurring profit from one-off inventory cash. The phased funding ($2.27M now, $1.00M post-pilot) and clear ownership of uncosted store labor give me commercial comfort. No blocker or major issues found.",
+   "checks": [
+    {
+     "check": "In two minutes I understand what I get, what it costs and when",
+     "passed": true,
+     "note": "S01 and S02 immediately lay out the $5.82M cost, the $3.3M recurring profit plus $6.0M inventory cash, and the staged timing."
+    },
+    {
+     "check": "The view on my targets is honest and tells me what you WILL commit to",
+     "passed": true,
+     "note": "S01 and S05 openly reject three headline targets as unrealistic and provide concrete, evidence-backed ranges we commit to."
+    },
+    {
+     "check": "I can see what is measurable within six months and how it will be measured",
+     "passed": true,
+     "note": "S09 and S12 establish a concrete 6-month pilot cohort, clear gating thresholds, and shelf-audit measurement."
+    },
+    {
+     "check": "I know what this needs from my organisation (data, people, suppliers)",
+     "passed": true,
+     "note": "S04, S13 and S14 detail store labor requirements, supplier tiering, and data gaps with named executive owners."
+    },
+    {
+     "check": "Risks to my customers (availability, food safety, service) are protected",
+     "passed": true,
+     "note": "S13 sets explicit stop rules: date-code discipline overrides availability, and inventory release requires pilot proof."
+    },
+    {
+     "check": "Investment is within my cap with headroom, and I know what happens if benefits disappoint",
+     "passed": true,
+     "note": "S11 confirms total cost at $5.82M against the $6M cap, outlines NPV/payback sensitivities, and gates the $1.00M tranche."
+    },
+    {
+     "check": "Language is plain, specific and free of jargon or vague filler",
+     "passed": true,
+     "note": "G12 verified zero internal system vocabulary, and tone is commercially sharp and direct."
+    },
+    {
+     "check": "I would sign this as is",
+     "passed": true,
+     "note": "The deck is rigorous, transparent, and protects my board credibility. I am prepared to approve the year-one commitment."
+    }
+   ],
+   "issues": [],
+   "verdict": "PASS"
+  }
+ }
+]

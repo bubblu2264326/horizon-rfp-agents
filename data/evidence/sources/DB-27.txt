@@ -1,0 +1,574 @@
+SOURCE-URL: https://www.fmi.org/blog/view/fmi-blog/2024/07/25/progress-on-supply-chain-efficiency---performance
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+About Us
+
+About FMI, The Food Industry Association
+
+History
+
+Leadership
+
+Staff
+
+Policy Statements
+
+Contact Us
+
+Careers
+
+Job Listings
+
+Year in Review
+
+Join FMI
+
+Careers
+
+Job Listings
+
+Newsroom
+
+Latest News
+
+News Archive
+
+2026
+
+2025
+
+2024
+
+2023
+
+2022
+
+2021
+
+2020
+
+2019
+
+2018
+
+2017
+
+2016
+
+2015
+
+2014
+
+2013
+
+2012
+
+2011
+
+2010
+
+2009
+
+2008
+
+2007
+
+2006
+
+2005
+
+2004
+
+2003
+
+2002
+
+2001
+
+2000
+
+1999
+
+1998
+
+Press Credentials
+
+Voice of The Food Industry Blog
+
+FMI Blog
+
+Store
+
+Store
+
+Top Sellers
+
+How to Place an Order
+
+View Cart
+
+Industry Topics
+
+Asset Protection
+
+Asset Protection and Grocery Resilience Conference
+
+Biotechnology
+
+Biotechnology Vocabulary
+
+Biotechnology Frequently Asked Questions
+
+Bioengineering aka GMO
+
+Gene Editing
+
+Crisis Management
+
+Hurricane Resources
+
+Cybersecurity
+
+Asset Protection and Grocery Resilience Conference
+
+GroceryLab
+
+Food Assistance Programs
+
+Feeding Assistance Toolkit
+
+Facts About SNAP
+
+Food Price Inflation
+
+Fresh Foods
+
+Seafood
+
+UPC Random Weight Perishables
+
+FreshForward
+
+Frozen Foods
+
+Health & Well-being
+
+Grocery Health Hub
+
+Independent Operator
+
+Labeling
+
+Product Code Dating
+
+GMO Labeling
+
+Labor & Employment
+
+Nonfoods
+
+Omnichannel
+
+Payments
+
+Pharmacy
+
+Private Brands
+
+SmartLabel® Implementation Recommendations
+
+Supply Chain
+
+Supply Chain Forum
+
+Sustainability
+
+The FoodKeeper
+
+Food Waste
+
+Trading Partner Collaboration
+
+SmartLabel® Implementation Recommendations
+
+Technology
+
+FMItech Pitch Competition
+
+Wholesaler
+
+Workforce & Talent
+
+Supermarket Employee Day
+
+Store Manager Awards
+
+Research & Insights
+
+U.S. Grocery Shopper Trends
+
+Research Reports
+
+U.S. Grocery Trends 2026
+
+2026 Food Retailing Industry Speaks
+
+The Food Retailing Industry Speaks
+
+Food Industry Facts
+
+Grocery Store Chains Net Profit
+
+Average Total Store Size – Square Feet
+
+Food Industry Glossary
+
+U.S. Grocery Shopper Sentiment Index
+
+FMIResearch.ai
+
+Events & Education
+
+Calendar
+
+Conferences
+
+Webinars
+
+On-Demand Learning
+
+Retail Management Certificate
+
+Future Leaders Experience
+
+Event Session Proposals Form
+
+Food Safety
+
+Food Safety News
+
+Food Safety Resources
+
+Backgrounders
+
+Recalls
+
+SafeMark Food Safety Training
+
+Safe Quality Food Institute
+
+Partnership For Food Safety Education
+
+Food Protection Committee Portal
+
+FSMA Resource Center
+
+Traceability Rule
+
+Government Affairs
+
+Priority Issues
+
+Regulatory
+
+State Affairs
+
+Issue Papers
+
+State Associations
+
+Advocacy Center
+
+FoodPAC and FMI LEAD Fund
+
+Tariff Resources
+
+Facts About SNAP
+
+FMI v. Argus Leader
+
+Government Relations Newsletters
+
+Government Relations Staff
+
+Get Involved
+
+Newsletters
+
+Committees
+
+Directories
+
+Awards
+
+Store Manager Awards
+
+Supermarket Employee Day
+
+Executive Leadership Awards
+
+Share Groups
+
+FMI Member Plus Program
+
+Frequently Asked Questions
+
+FMI Foundation
+
+Family Meals
+
+Sponsorships & Advertising
+
+Community Uplift
+
+Nominees
+
+Best Practices
+
+Store Manager Awards
+
+Maximizing Your FMI Membership
+
+Profile
+
+Profile
+
+Logout
+
+Login
+
+Search the site
+
+SEARCH
+
+Asset Protection
+
+Education
+
+Food Safety
+
+Fresh Foods
+
+Frozen Foods
+
+Government Relations
+
+Health and Well-being
+
+Nonfoods
+
+Omnichannel
+
+Private Brands
+
+Research
+
+Retail Operations
+
+Supply Chain
+
+Sustainability
+
+Technology
+
+Workforce
+
+Stay Connected
+
+Manage your subscriptions >
+
+Related Posts
+
+Financial Flexibility: Supporting a Resilient Food Industry
+
+Behind the Price Tag: What’s Really Driving Food Costs
+
+Home
+/
+Voice of The Food Industry Blog
+
+Progress on Supply Chain Efficiency & Performance
+
+Jul 25, 20244 min read
+
+By: Doug Baker, Vice President, Industry Relations, FMI
+
+Out-of-stocks are one of the most frustrating experiences for online and in-store shoppers. In some industry verticals, shoppers experience stockouts as frequently as every third shopping trip.
+
+There are many causal factors which impact out of stock rates and on-shelf availability. During COVID, the impacts were related to heightened consumer demand and pantry loading behaviors coupled with the inability of suppliers to source ingredients, packaging materials, labor shortages, which caused significant and protracted delays in product replenishment.
+
+While it is widely acknowledged by retailers, wholesalers and suppliers that growth is much harder to come by in 2024 given the significant economic and financial pressures consumers are experiencing, today, the grocery industry thankfully is operating in a very different supply chain ecosystem due to trading partners’ efforts that have restored supply chain equilibrium and resiliency.
+
+In the recently released FMI The Food Retailing Industry Speaks report, out-of-stocks improved in the last year. In fact, improvements due to declining pressures from supply chain and improved transportation capacity have helped drive a dramatic drop in retail out-of-stock rates, which fell from 10.7% in 2022 to 6.5% in 2023. This new level is even lower than the typical historical rate of 8%. Essentially, the grocery industry has regained much of the efficiencies lost during the pandemic due to the implementation of business practices, processes and efficiency initiatives. The trajectory of continuous supply chain improvement initiatives will accelerate in the years ahead based on the investment and application of new technology solutions that will impact how companies do business.
+
+Additionally, a recent supply chain benchmark report from KS International which will be featured at the upcoming FMI Supply Chain Forum in September indicates that fill rates and service levels improved in 2023. Fill rates improved with fewer than 6% of companies reporting a service level of less than 90% versus 23% in 2022 and 66% in 2021. Out-of-stock rates and other key metrics in the food retail supply chain are improving due to several factors, including:
+
+Supply Chain Optimization and Technology: The implementation of advanced technologies like artificial intelligence, machine learning and data analytics allows retailers to better forecast demand, manage inventory and optimize timely replenishment.
+
+Enhanced Collaboration: Improved collaboration and communication among retailers, suppliers, and distributors lead to more synchronized supply chain processes. This ensures that stock levels are maintained appropriately, reducing the chances of out-of-stock situations.
+
+Just-in-Time Inventory Systems: The adoption of just-in-time inventory systems helps in reducing excess inventory and ensures that products are restocked as needed, thereby minimizing out-of-stock scenarios.
+
+E-commerce and Omnichannel Strategies: The rise of e-commerce and omnichannel retailing has prompted retailers to improve their inventory management systems. With better tracking and visibility of stock across multiple channels, retailers can manage inventory more efficiently and ensure product availability both online and in-store.
+
+Supply Chain Resilience: Lessons learned from disruptions, such as those experienced during the COVID-19 pandemic, have led retailers and suppliers to strengthen their supply chain performance. This includes diversifying suppliers, increasing safety stock levels, and enhancing supply chain agility to quickly respond to changes in demand.
+
+Automation and Robotics: The use of automation and robotics in warehousing and distribution centers enhances the efficiency and accuracy of inventory management, leading to fewer out-of-stock incidents.
+
+Consumer Behavior Insights: Leveraging consumer behavior data helps trading partners to better understand purchasing patterns and trends, enabling them to adjust inventory levels accordingly and prevent out of stocks
+
+These improvements are collectively contributing to lower out-of-stock rates and a more reliable and predictable grocery supply chain.
+
+The FMI Supply Chain Forum will be held in Nashville Sept.16-18,2024. Forum participants will focus their discussions on driving efficiency and resiliency.
+
+Register Today
+
+Browse All Blog Topics
+
+Asset Protection
+
+Education
+
+Food Safety
+
+Fresh Foods
+
+Frozen Foods
+
+Government Relations
+
+Health and Well-being
+
+Nonfoods
+
+Omnichannel
+
+Private Brands
+
+Research
+
+Retail Operations
+
+Supply Chain
+
+Sustainability
+
+Technology
+
+Workforce
+
+Mega Menu
+
+Industry Topics address your specific area of expertise with resources, reports, events and more.
+
+Our Research covers consumer behavior and retail operation benchmarks so you can make informed business decisions.
+
+Events and Education including online and in-person help you advance your food retail career.
+
+Food Safety training, resources and guidance that help you create a company food safety culture.
+
+Government Affairs work — federal and state — on the latest food industry policy, regulatory and legislative issues.
+
+Get Involved. From industry awards to newsletters and committees, these resources help you take advantage of your membership.
+
+Best practices, guidance documents, infographics, signage and more for the food industry on the COVID-19 pandemic.
+
+Privacy Policy
+
+Terms of Use
+
+© FMI All rights reserved.
+
+251 18th Street S, Suite 1200, Arlington, VA 22202 | phone: 202-452-8444
+
+Website design by Matrix Group International, Inc. ®
+
+Terms of Use | Privacy Policy
+
+Sign Up for the
+
+FREE daily briefing on top stories in food retailing.
+
+Sign up
+
+fmi-icon-frozen-goods
+
+fmi-icon-newsroom force-icon-3
+
+fmi-icon-workforce
+
+fmi-icon-certificate
+
+fmi-icon-cybersecurity1
+
+fmi-icon-pharmacy
+
+fmi-icon-food-safety
+
+fmi-icon-asset-protection
+
+fmi-icon-education force-icon-3
+
+fmi-icon-research
+
+fmi-icon-government-affairs
+
+fmi-icon-get-involved
+
+fmi-icon-industry-topic force-icon-3
+
+fmi-icon-labeling
+
+fmi-icon-corporate-social-responsibility
+
+fmi-icon-payments
+
+fmi-icon-crisis-management
+
+fmi-icon-private-brands
+
+fmi-icon-food-assistance
+
+fmi-icon-supplier-diversity
+
+fmi-icon-fresh-foods
+
+fmi-icon-supply-chain
+
+fmi-icon-general-merchandise
+
+fmi-icon-technology
+
+fmi-icon-health-wellness
+
+fmi-icon-total-store-collaboration
+
+fmi-icon-Health-Reform
+
+fmi-icon-wage-labor
+
+fmi-icon-independent-operator
+
+fmi-icon-wholesaler-topic
+
+fmi-icon-newsroom force-icon-3
+
+fmi-icon-tax-reform
+
+fmi-icon-about_icon force-icon-4
+
+fmi-icon-about_icon
+
+fmi-icon-cart
+
+fmi-icon-blog_icon force-icon-5
+
+fmi-icon-cart
+
+fmi-icon-Communications
+
+fmi-icon-omnichannel
+
+fmi-icon-biotechnology-topic

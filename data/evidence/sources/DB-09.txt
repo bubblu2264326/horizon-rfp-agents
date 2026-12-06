@@ -1,0 +1,940 @@
+SOURCE-URL: https://stockanalysis.com/stocks/aci/financials/ratios/
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Skip to main content
+
+Help Log In Sign Up
+
+Home
+
+Watchlist
+
+Stocks
+
+Stock Screener
+
+Stock Exchanges
+
+By Country
+
+Comparison Tool
+
+Earnings Calendar
+
+Earnings CallsNew
+
+By Industry
+
+Stock Lists
+
+Top Stocks
+
+Corporate Actions
+
+IPOs
+
+Recent IPOs
+
+IPO Calendar
+
+IPO Lockups
+
+IPO Statistics
+
+IPO News
+
+IPO Screener
+
+ETFs
+
+ETF Screener
+
+Comparison Tool
+
+New Launches
+
+ETF Providers
+
+Analysts
+
+News
+
+Trending
+
+Private Companies
+
+Technical Chart
+
+Fundamental Chart
+
+Market Movers
+
+Top Gainers
+
+Top Losers
+
+Most Active
+
+Premarket
+
+After Hours
+
+Market Heatmap
+
+Market Newsletter
+
+Stock Analysis Pro
+
+Tools
+
+Collapse
+
+Sign Up Log In Help
+
+Albertsons Companies, Inc. (ACI)
+
+NYSE: ACI · Real-Time Price · USD
+
+Full Chart Watchlist Alerts Compare
+
+12.40
+
++0.40 (3.33%)
+
+Dec 4, 2026, 4:00 PM EST - Market closed
+
+Overview
+
+Financials
+
+Forecast
+
+Statistics
+
+Dividends
+
+History
+
+Profile
+
+Chart
+
+Financials
+
+Income Statement
+
+Balance Sheet
+
+Cash Flow
+
+Ratios
+
+KPIs
+
+Annual
+
+Quarterly
+
+TTM
+
+Albertsons Companies Ratios and Metrics
+
+Market cap in millions USD. Fiscal year is March - February.
+
+Millions USD. Fiscal year is Mar - Feb.
+
+Total Valuation
+
+Current
+Mil Millions
+
+Data Data Source
+
+USD
+
+USD
+
+More
+
+Download
+Full Width
+
+Fiscal Year
+
+Current
+
+FY 2026
+
+FY 2025
+
+FY 2024
+
+FY 2023
+
+FY 2022
+
+Period Ending
+
+Dec '26 Dec 4, 2026
+
+Feb '26 Feb 28, 2026
+
+Feb '25 Feb 22, 2025
+
+Feb '24 Feb 24, 2024
+
+Feb '23 Feb 25, 2023
+
+Feb '22 Feb 26, 2022
+
+Market Capitalization
+
+5,834
+
+9,220
+
+11,906
+
+12,350
+
+11,700
+
+14,510
+
+Market Cap Growth
+
+-40.80%
+
+-22.56%
+
+-3.60%
+
+5.56%
+
+-19.37%
+
+92.76%
+
+Enterprise Value
+
+21,460
+
+24,443
+
+25,896
+
+26,831
+
+23,058
+
+27,589
+
+Last Close Price
+
+12.40
+
+17.28
+
+19.20
+
+19.51
+
+18.28
+
+19.47
+
+Price Ratios
+
+Current
+Mil Millions
+
+Data Data Source
+
+USD
+
+USD
+
+More
+
+Download
+Full Width
+
+Fiscal Year
+
+Current
+
+FY 2026
+
+FY 2025
+
+FY 2024
+
+FY 2023
+
+FY 2022
+
+Period Ending
+
+Dec '26 Dec 4, 2026
+
+Feb '26 Feb 28, 2026
+
+Feb '25 Feb 22, 2025
+
+Feb '24 Feb 24, 2024
+
+Feb '23 Feb 25, 2023
+
+Feb '22 Feb 26, 2022
+
+PE Ratio
+
+-
+
+42.41
+
+12.42
+
+9.54
+
+9.67
+
+11.30
+
+Forward PE
+
+7.47
+
+7.90
+
+9.21
+
+8.20
+
+6.79
+
+10.79
+
+PS Ratio
+
+0.07
+
+0.11
+
+0.15
+
+0.16
+
+0.15
+
+0.20
+
+PB Ratio
+
+4.12
+
+5.02
+
+3.52
+
+4.50
+
+7.06
+
+3.37
+
+P/FCF Ratio
+
+11.52
+
+17.49
+
+15.89
+
+19.66
+
+16.71
+
+7.61
+
+P/OCF Ratio
+
+2.54
+
+3.90
+
+4.44
+
+4.64
+
+4.10
+
+4.13
+
+PEG Ratio
+
+-
+
+3.89
+
+71.69
+
+1.82
+
+0.53
+
+3.13
+
+EV Ratios
+
+Current
+Mil Millions
+
+Data Data Source
+
+USD
+
+USD
+
+More
+
+Download
+Full Width
+
+Fiscal Year
+
+Current
+
+FY 2026
+
+FY 2025
+
+FY 2024
+
+FY 2023
+
+FY 2022
+
+Period Ending
+
+Dec '26 Dec 4, 2026
+
+Feb '26 Feb 28, 2026
+
+Feb '25 Feb 22, 2025
+
+Feb '24 Feb 24, 2024
+
+Feb '23 Feb 25, 2023
+
+Feb '22 Feb 26, 2022
+
+EV/Sales Ratio
+
+0.26
+
+0.29
+
+0.32
+
+0.34
+
+0.30
+
+0.38
+
+EV/EBITDA Ratio
+
+6.27
+
+6.79
+
+6.91
+
+6.61
+
+5.66
+
+6.49
+
+EV/EBIT Ratio
+
+13.66
+
+13.80
+
+12.88
+
+11.38
+
+9.89
+
+10.57
+
+EV/FCF Ratio
+
+42.37
+
+46.35
+
+34.56
+
+42.71
+
+32.94
+
+14.47
+
+Financial Efficiency
+
+Current
+Mil Millions
+
+Data Data Source
+
+USD
+
+USD
+
+More
+
+Download
+Full Width
+
+Fiscal Year
+
+Current
+
+FY 2026
+
+FY 2025
+
+FY 2024
+
+FY 2023
+
+FY 2022
+
+Period Ending
+
+Dec '26 Dec 4, 2026
+
+Feb '26 Feb 28, 2026
+
+Feb '25 Feb 22, 2025
+
+Feb '24 Feb 24, 2024
+
+Feb '23 Feb 25, 2023
+
+Feb '22 Feb 26, 2022
+
+Debt / Equity Ratio
+
+11.11
+
+8.33
+
+4.19
+
+5.18
+
+9.03
+
+3.26
+
+Debt / EBITDA Ratio
+
+3.50
+
+3.26
+
+2.97
+
+2.81
+
+2.96
+
+2.69
+
+Debt / FCF Ratio
+
+31.43
+
+29.01
+
+18.93
+
+22.67
+
+21.37
+
+7.36
+
+Net Debt / Equity Ratio
+
+10.91
+
+8.20
+
+4.09
+
+5.11
+
+8.74
+
+2.58
+
+Net Debt / EBITDA Ratio
+
+4.56
+
+4.18
+
+3.70
+
+3.46
+
+3.56
+
+2.62
+
+Net Debt / FCF Ratio
+
+30.85
+
+28.56
+
+18.48
+
+22.33
+
+20.69
+
+5.83
+
+Asset Turnover
+
+3.08
+
+3.11
+
+3.04
+
+3.03
+
+2.86
+
+2.63
+
+Inventory Turnover
+
+11.61
+
+11.92
+
+11.70
+
+11.76
+
+12.06
+
+11.53
+
+Quick Ratio
+
+0.16
+
+0.15
+
+0.16
+
+0.13
+
+0.14
+
+0.42
+
+Current Ratio
+
+0.82
+
+0.86
+
+0.91
+
+0.84
+
+0.74
+
+1.00
+
+Return on Equity (ROE)
+
+-2.27%
+
+8.33%
+
+31.26%
+
+58.86%
+
+50.79%
+
+44.82%
+
+Return on Assets (ROA)
+
+-0.19%
+
+0.81%
+
+3.62%
+
+4.94%
+
+4.46%
+
+4.69%
+
+Return on Invested Capital (ROIC)
+
+9.13%
+
+8.43%
+
+10.03%
+
+11.69%
+
+11.56%
+
+12.93%
+
+Return on Capital Employed (ROCE)
+
+8.50%
+
+9.40%
+
+10.30%
+
+12.60%
+
+13.10%
+
+13.20%
+
+Yields
+
+Current
+Mil Millions
+
+Data Data Source
+
+USD
+
+USD
+
+More
+
+Download
+Full Width
+
+Fiscal Year
+
+Current
+
+FY 2026
+
+FY 2025
+
+FY 2024
+
+FY 2023
+
+FY 2022
+
+Period Ending
+
+Dec '26 Dec 4, 2026
+
+Feb '26 Feb 28, 2026
+
+Feb '25 Feb 22, 2025
+
+Feb '24 Feb 24, 2024
+
+Feb '23 Feb 25, 2023
+
+Feb '22 Feb 26, 2022
+
+Earnings Yield
+
+-0.82%
+
+2.36%
+
+8.05%
+
+10.49%
+
+12.94%
+
+11.16%
+
+FCF Yield
+
+8.68%
+
+5.72%
+
+6.29%
+
+5.09%
+
+5.98%
+
+13.14%
+
+Dividend Yield
+
+5.48%
+
+3.25%
+
+2.46%
+
+2.24%
+
+2.34%
+
+1.48%
+
+Payout Ratio
+
+-
+
+148.44%
+
+30.78%
+
+21.31%
+
+21.17%
+
+19.88%
+
+Buyback Yield / Dilution
+
+12.24%
+
+6.27%
+
+-0.46%
+
+-8.82%
+
+-12.35%
+
+17.78%
+
+Total Shareholder Return
+
+17.73%
+
+9.52%
+
+2.00%
+
+-6.58%
+
+-10.01%
+
+19.26%
+
+SEC Filings: 10-K · 10-Q
+
+Data Source: S&P Global Market Intelligence Last updated: Oct 20, 2026
+
+Financial data is provided by S&P Global Market Intelligence and updates within hours after each earnings release, which is every three months for this company.
+
+Update frequency:
+
+Quarterly
+
+Last checked:
+
+Dec 4, 2026
+
+Data Sources Report a data error
+
+Install The App
+
+4.9
+
+8.1K
+
+4.9
+
+9.1K
+
+Sections
+
+Stocks
+
+IPOs
+
+ETFs
+
+Private Companies
+
+Services
+
+Stock Analysis Pro
+
+Free Newsletter
+
+Get Support
+
+Install The App
+
+Website
+
+Login
+
+Create Account
+
+Changelog
+
+Data Sources
+
+Advertise
+
+Help Center
+
+Company
+
+About
+
+Contact Us
+
+Terms of Use
+
+Privacy Policy
+
+Affiliate Program
+
+Market Newsletter
+
+Daily market news in bullet point format.
+
+Subscribe
+
+Site Theme
+
+Light Dark
+
+© 2026 StockAnalysis.com. All rights reserved.

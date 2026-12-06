@@ -1,0 +1,145 @@
+[
+ [
+  {
+   "gate": "G0",
+   "name": "RFP parsed into typed requirements and constraints",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19 requirements, 6 constraints, 8 KPIs",
+   "issues": []
+  },
+  {
+   "gate": "G1",
+   "name": "Claims grounded: verbatim quote matches cached source",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "80/82 evidenced claims verified (98%); 2 dropped; 0 unknown citations on slides",
+   "issues": [
+    {
+     "claim_id": "CL-037",
+     "evidence_id": "DB-79",
+     "problem": "quote missing or too short",
+     "origin": "lever:LV-SALES-5",
+     "action": "dropped - not passed to Strategy"
+    },
+    {
+     "claim_id": "CL-070",
+     "evidence_id": "DB-79",
+     "problem": "quote missing or too short",
+     "origin": "kpi:K-REV",
+     "action": "dropped - not passed to Strategy"
+    }
+   ]
+  },
+  {
+   "gate": "G2",
+   "name": "Every requirement covered by at least one slide",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19/19 covered",
+   "issues": []
+  },
+  {
+   "gate": "G3",
+   "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 invariants checked",
+   "issues": []
+  },
+  {
+   "gate": "G4",
+   "name": "Investment cap in every scenario; benefits measurable in time",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all scenarios <= $6.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP'], 'base': ['CO-FTE', 'CO-SUP'], 'high': ['CO-FTE', 'CO-SUP']}",
+   "issues": []
+  },
+  {
+   "gate": "G5",
+   "name": "Scope: no ERP/POS replacement or other excluded work",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "3 forbidden patterns checked; 0 breaches",
+   "issues": []
+  },
+  {
+   "gate": "G6",
+   "name": "Number provenance: every number on a slide comes from the facts registry",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 violations",
+   "issues": []
+  },
+  {
+   "gate": "G7",
+   "name": "Realism labels match code-computed verdicts",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 mismatches",
+   "issues": []
+  },
+  {
+   "gate": "G9",
+   "name": "Format: 10-15 slides, two columns, word budgets",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 slides; 0 budget violations",
+   "issues": []
+  },
+  {
+   "gate": "G10",
+   "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all sections present; 67 assumption/data-gap flags",
+   "issues": []
+  },
+  {
+   "gate": "G12",
+   "name": "Client language: no internal system vocabulary on slides",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 internal terms found",
+   "issues": []
+  },
+  {
+   "gate": "G8",
+   "name": "Claim-evidence entailment (cheap LLM verifier)",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "104/104 statements supported",
+   "issues": []
+  },
+  {
+   "gate": "G11-partner",
+   "name": "PARTNER critique (different model family)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 1: 10/10 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  },
+  {
+   "gate": "G11-ceo",
+   "name": "CEO critique (different model family)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 1: 8/8 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  }
+ ]
+]

@@ -1,0 +1,996 @@
+# Grounded evidence pack for the Horizon RFP agents. Built 2026-12-06. See README.md.
+- id: DB-01
+  claim: US grocery industry net profit margin was 1.6% in 2023, the lowest level since 1.0% in 2019 (FMI, The Food Retailing Industry Speaks 2024).
+  metric: grocery_net_margin_us
+  value: 1.6
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2023
+  geography: US
+  publisher: Grocery Dive (reporting FMI)
+  title: 'Grocery industry profit margins fall to pre-pandemic levels: FMI'
+  url: https://www.grocerydive.com/news/grocery-industry-profit-margins-fall-to-pre-pandemic-levels-fmi/720517/
+  source_type: media
+  reliability: B
+  quote: In 2023, profit margins in the grocery industry hit 1.6% — the lowest level since it was 1% in 2019 — as total expenses increased, FMI found.
+  source_file: sources/DB-01.txt
+  topics:
+  - margin
+  notes: 'Direct fetch returned HTTP 403; text cached from web.archive.org snapshot (11 Jul 2026). Pre- or after-tax basis not stated. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-02
+  claim: US independent grocers' overall net profit was 1.9% of sales in FY2024 (FMS Solutions/NGA US Independent Grocers Financial Study 2025).
+  metric: independent_grocer_net_margin_us
+  value: 1.9
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2024
+  geography: US (independent grocers)
+  publisher: The Shelby Report (reporting FMS Solutions / NGA)
+  title: 'Independent Grocers Show Resilience: Key Takeaways From The 2025 FMS-NGA U.S. Independent Grocers Financial Study'
+  url: https://theshelbyreport.com/2025/06/30/independent-grocers-show-resilience-key-takeaways-from-the-2025-fms-nga-u-s-independent-grocers-financial-study
+  source_type: media
+  reliability: B
+  quote: While overall net profit edged up to 1.9 percent, EBITDA varied widely by operator size.
+  source_file: sources/DB-02.txt
+  topics:
+  - margin
+  notes: 'Same article: overall shrink held steady at 3.5 percent (FY2024). EBITDA 1.52% single-store vs 3.28% multi-store. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-78
+  claim: US independent grocers' total store gross margin rose to 27.9% in FY2025 from 27.4% in FY2024 (FMS Solutions/NGA 2026 study).
+  metric: independent_grocer_gross_margin_us
+  value: 27.9
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2025
+  geography: US (independent grocers)
+  publisher: The Shelby Report (reporting FMS Solutions / NGA)
+  title: 'Annual FMS-NGA Study: Independents Held Firm In Fiscal 2025'
+  url: https://theshelbyreport.com/2026/07/30/annual-fms-nga-study-independents-held-firm-in-fiscal-2025/
+  source_type: media
+  reliability: B
+  quote: Total store gross margin rose to 27.9 percent from 27.4 percent year over year, and same-store sales grew 0.4 percent against intense competition for value-conscious consumers
+  source_file: sources/DB-78.txt
+  topics:
+  - margin
+  notes: 'File 12 also lists FY2025 net profit 2.20% (pre-tax); that figure is NOT in the cached article, so it is not part of this item. File 12''s quote wording (''increased from 27.4% to 27.9%'') differs from the live article; the quote here is the cached wording. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-78b
+  claim: US independent grocers reported out-of-stocks of 6.6%, shrink of 3.9% of sales and store inventory turns down from 17.8 to 16.1 in FY2025 (FMS Solutions/NGA 2026 study).
+  metric: independent_grocer_oos_rate_us
+  value: 6.6
+  unit: pct
+  low: null
+  high: null
+  year: 2025
+  geography: US (independent grocers)
+  publisher: The Shelby Report (reporting FMS Solutions / NGA)
+  title: 'Annual FMS-NGA Study: Independents Held Firm In Fiscal 2025'
+  url: https://theshelbyreport.com/2026/07/30/annual-fms-nga-study-independents-held-firm-in-fiscal-2025/
+  source_type: media
+  reliability: B
+  quote: Out-of-stock levels improved to 6.6 percent and wholesaler service levels stayed above 90 percent, but total store inventory turns fell from 17.8 to 16.1 and shrink rose to 3.9 percent of sales
+  source_file: sources/DB-78b.txt
+  topics:
+  - osa
+  - shrink
+  - inventory
+  notes: 'New item added in this pack (not in 03/12). Self-reported survey of independent operators; OOS measurement method not stated. Shrink 3.9% matches 03 DB-02''s FY2025 value. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-03
+  claim: Kroger's GAAP gross margin was 22.3% of sales in fiscal 2024, up from 21.8% the prior year (includes fuel and LIFO charge).
+  metric: gross_margin_kroger
+  value: 22.3
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2024
+  geography: US
+  publisher: The Kroger Co. (SEC Form 8-K Ex-99.1)
+  title: Kroger Reports Fourth Quarter and Full-Year 2024 Results
+  url: https://www.sec.gov/Archives/edgar/data/56873/000110465925021187/tm258221d1_ex99-1.htm
+  source_type: company_report
+  reliability: A
+  quote: Gross margin was 22.3% of sales for 2024 compared to 21.8% for the same period last year.
+  source_file: sources/DB-03.txt
+  topics:
+  - margin
+  notes: 'Fuel sales dilute gross margin; not directly comparable with a non-fuel grocer. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-08
+  claim: Kroger's inventory turnover was 16.09 in the fiscal year ending 31 Jan 2026 (15.92 in FY ending 1 Feb 2025), equivalent to about 22.7-22.9 days of inventory (365 / turnover).
+  metric: days_inventory_kroger
+  value: 22.7
+  unit: days
+  low: 22.7
+  high: 22.9
+  year: 2025
+  geography: US
+  publisher: Stock Analysis (stockanalysis.com, from company filings)
+  title: The Kroger Co. (KR) Ratios and Metrics
+  url: https://stockanalysis.com/stocks/kr/financials/ratios/
+  source_type: analyst
+  reliability: B
+  quote: Asset Turnover 2.96 2.88 2.85 3.00 3.00 2.82 Inventory Turnover 14.66 16.09 15.92 15.76 16.10 15.39
+  source_file: sources/DB-08.txt
+  topics:
+  - inventory
+  notes: 'Columns are Current (TTM to Dec 2026), FY2026 (ending Jan 31, 2026), FY2025 (ending Feb 1, 2025), FY2024, FY2023, FY2022. Days = 365 / turnover, derived in this pack (16.09 -> 22.7 d; 15.92 -> 22.9 d; TTM 14.66 -> 24.9 d). Kroger uses LIFO, which lowers reported inventory. Replaces 03''s GuruFocus 25.3 days (GuruFocus 403). File 12 says use ''~23-25 days depending on method''. year = fiscal year Feb 2025-Jan 2026. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-09
+  claim: Albertsons' inventory turnover was 11.92 in the fiscal year ending 28 Feb 2026 (11.70 in FY ending Feb 2025), equivalent to about 30.6-31.2 days of inventory (365 / turnover).
+  metric: days_inventory_albertsons
+  value: 30.6
+  unit: days
+  low: 30.6
+  high: 31.2
+  year: 2025
+  geography: US
+  publisher: Stock Analysis (stockanalysis.com, from company filings)
+  title: Albertsons Companies (ACI) Ratios and Metrics
+  url: https://stockanalysis.com/stocks/aci/financials/ratios/
+  source_type: analyst
+  reliability: B
+  quote: Asset Turnover 3.08 3.11 3.04 3.03 2.86 2.63 Inventory Turnover 11.61 11.92 11.70 11.76 12.06 11.53
+  source_file: sources/DB-09.txt
+  topics:
+  - inventory
+  notes: 'Columns are Current (TTM), FY2026 (ending Feb 28, 2026), FY2025 (ending Feb 22, 2025), ... Days = 365 / turnover, derived in this pack (11.92 -> 30.6 d; 11.70 -> 31.2 d; TTM 11.61 -> 31.4 d). Replaces 03''s GuruFocus 33.0 days. Peer range with DB-08: ~23-33 days. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-11
+  claim: US retail surplus food was valued at $30.3 billion in 2024, equivalent to 3% of food and beverage retail sales (ReFED, revised retail sheet).
+  metric: retail_surplus_pct_sales_us
+  value: 3.0
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2024
+  geography: US
+  publisher: ReFED
+  title: Retail sector fact sheet (2025 revision)
+  url: https://refed.org/downloads/by-sector-retail-2025.pdf
+  source_type: industry_body
+  reliability: B
+  quote: Surplus food from retail was valued at $30.3 billion dollars in 2024. 4 That’s equivalent to 3% of food & beverage retail sales.
+  source_file: sources/DB-11.txt
+  topics:
+  - waste
+  notes: '''4'' in the quote is a footnote marker in the PDF text. Surplus includes donated food, not only waste. Modelled estimate. Earlier sheet: $26.9bn. Extraction: pdftotext -layout.'
+- id: DB-12
+  claim: Of 3.98M tons of US retail surplus food in 2024, date-label concerns caused 45.8%, spoilage 18.7% and handling errors 15.8% (ReFED).
+  metric: retail_surplus_cause_date_label_share_us
+  value: 45.8
+  unit: pct_of_retail_surplus
+  low: null
+  high: null
+  year: 2024
+  geography: US
+  publisher: ReFED
+  title: Retailers (stakeholder page)
+  url: https://refed.org/stakeholders/retailers/
+  source_type: industry_body
+  reliability: B
+  quote: Causes Date Label Concerns - 1.82M Tons (45.8%) Spoiled - 744k Tons (18.7%) Handling Errors - 630k Tons (15.8%)
+  source_file: sources/DB-12.txt
+  topics:
+  - waste
+  - root_cause
+  - markdown
+  notes: 'Re-cited to ReFED''s retailer page per file 12 (the fact-sheet PDF does not contain these shares). Tied to the unrevised 3.98M t total. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-14
+  claim: UK retail food waste was about 3.5 kg per capita in 2021, a 26% per-capita reduction versus 2007 (absolute tonnes fell 19.3%, from 290 kt to 234 kt).
+  metric: uk_retail_food_waste_change_per_capita
+  value: -26.0
+  unit: pct_change_vs_2007
+  low: null
+  high: null
+  year: 2021
+  geography: UK
+  publisher: WRAP
+  title: 'Food Waste and Food Surplus: Key Facts (July 2025)'
+  url: https://www.publicsectorcatering.co.uk/sites/default/files/attachment/news/Food-Waste-and-Food-Surplus-Key-Facts-July-2025.pdf
+  source_type: industry_body
+  reliability: B
+  quote: Retail food waste per capita in the UK amounted to around 3.5 kg in 2021, 1.2 kg per person lower than in 2007. This represents a 26% reduction compared to 2007
+  source_file: sources/DB-14.txt
+  topics:
+  - waste
+  notes: 'WRAP PDF cached from a mirror host (publicsectorcatering.co.uk). -26% is PER CAPITA; absolute retail tonnage fell 19.3% (table: 290 -> 234 kt, 2007 -> 2021). 03 grade A/B; conservative B used. Extraction: pdftotext -layout.'
+- id: DB-14b
+  claim: UK retail food waste was 0.44% of food handled in 2021 (about 234,000 tonnes, worth £0.74bn) (WRAP).
+  metric: uk_retail_food_waste_pct_handled
+  value: 0.44
+  unit: pct_of_food_handled_by_weight
+  low: null
+  high: null
+  year: 2021
+  geography: UK
+  publisher: WRAP
+  title: 'Food Waste and Food Surplus: Key Facts (July 2025)'
+  url: https://www.publicsectorcatering.co.uk/sites/default/files/attachment/news/Food-Waste-and-Food-Surplus-Key-Facts-July-2025.pdf
+  source_type: industry_body
+  reliability: B
+  quote: For manufacturing the percentage food waste as a proportion of food handled is 3.8%, whilst for retail the figure is 0.44%
+  source_file: sources/DB-14b.txt
+  topics:
+  - waste
+  notes: 'Weight basis (share of food handled), not % of sales value; not directly comparable with a $-of-sales waste figure. 234,000 t / £0.74bn from Table 1 of the same document. Extraction: pdftotext -layout.'
+- id: DB-15
+  claim: UK retailers with comparable data cut food waste by over 19,000 tonnes (8%) between 2018 and 2021, worth almost £62 million (WRAP Roadmap Progress Report 2022).
+  metric: uk_retailer_food_waste_change_2018_2021
+  value: -8.0
+  unit: pct_change
+  low: null
+  high: null
+  year: 2021
+  geography: UK
+  publisher: WRAP
+  title: Food Waste Reduction Roadmap Progress Report 2022
+  url: https://wrap.ngo/resources/report/food-waste-reduction-roadmap-progress-report-2022
+  source_type: industry_body
+  reliability: B
+  quote: For retailers that provided comparable tonnage data for 2018 and 2021, a reduction in food waste by over 19,000 tonnes (8%), equivalent to almost £62 million of food
+  source_file: sources/DB-15.txt
+  topics:
+  - waste
+  notes: 'Covers only retailers with comparable 2018 and 2021 data. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-18
+  claim: Tesco cut Group food waste (tonnes wasted as a share of food handled) by 24% versus its 2016/17 baseline by December 2025, missing its target to halve it (14% in the previous year).
+  metric: tesco_food_waste_reduction_vs_baseline
+  value: -24.0
+  unit: pct_change_vs_2016_17
+  low: null
+  high: null
+  year: 2025
+  geography: UK/ROI + Central Europe (Tesco Group)
+  publisher: Tesco PLC
+  title: Tesco Sustainability Report 2026
+  url: https://www.tescoplc.com/media/yjmlhji0/tesco-sustainability-report-2026.pdf
+  source_type: company_report
+  reliability: A
+  quote: we missed our Group-wide target to halve food waste across our own operations by December 2025, recording a decrease of 24%. This is an improvement from 14% in the previous full year.
+  source_file: sources/DB-18.txt
+  topics:
+  - waste
+  notes: 'Metric is an intensity ratio (waste / food handled). Span ~9 years (2016/17 -> Dec 2025). Same page: Booker and Central Europe met the 50% reduction target; the miss followed an internal review finding UK ''animal feed'' was actually going to anaerobic digestion (earlier 45% claim restated to 18% in Tesco''s Jan 2024 food waste report, not cached in this pack). Extraction: pdftotext (reading order, no -layout).'
+- id: DB-76
+  claim: Tesco's residual food waste was 73,390 tonnes, 0.5% of total food handled, in 2025/26.
+  metric: tesco_food_waste_pct_handled
+  value: 0.5
+  unit: pct_of_food_handled_by_weight
+  low: null
+  high: null
+  year: 2025
+  geography: UK/ROI + Central Europe (Tesco Group)
+  publisher: Tesco PLC
+  title: Tesco Sustainability Report 2026
+  url: https://www.tescoplc.com/media/yjmlhji0/tesco-sustainability-report-2026.pdf
+  source_type: company_report
+  reliability: A
+  quote: The residual food waste amounted to 73,390 tonnes, representing 0.5% of total food handled.
+  source_file: sources/DB-76.txt
+  topics:
+  - waste
+  notes: 'Weight basis; best-in-class intensity benchmark, not comparable with % of sales value. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-45
+  claim: In NGO-convened pilots at two large US grocery chains (>1,300 stores, produce plus deli at one, 2020-22), AI ordering (Shelf Engine, Afresh) cut food waste by 14.8% per store on average.
+  metric: ai_ordering_waste_reduction_pilot
+  value: -14.8
+  unit: pct_change_per_store
+  low: null
+  high: null
+  year: 2022
+  geography: US (along and outside the West Coast)
+  publisher: Pacific Coast Food Waste Commitment / WWF
+  title: Grocery Retail Progress on the Path to Cut Food Waste in Half by 2030 (AI case study, Fall 2022)
+  url: https://pacificcoastcollaborative.org/wp-content/uploads/2022/12/PCFWC-Case-Study_AI_Final.pdf
+  source_type: industry_body
+  reliability: B
+  quote: Two large retailers used artificial intelligence (AI) solutions Shelf Engine and Afresh to improve their order accuracy, which led to a 14.8% average reduction in food waste per store.
+  source_file: sources/DB-45.txt
+  topics:
+  - waste
+  - forecasting
+  - replenishment
+  - data_ai
+  notes: 'NOT West Coast only: pilots ran ''along and outside the West Coast''. Retailers anonymised; pilot lengths 18 months vs 8 weeks; data aggregated by the vendors. Same doc: profits ''more than covered the cost of the AI solution''. Extraction: pdftotext -layout.'
+- id: DB-46
+  claim: Afresh reports an 18% produce shrink reduction, 2.5% sales increase and 6.7% faster inventory turns at CUB (US Midwest) during a 3-month pilot (vendor-reported).
+  metric: ai_ordering_shrink_reduction_vendor
+  value: -18.0
+  unit: pct_change
+  low: null
+  high: null
+  year: 2022
+  geography: US (Minnesota)
+  publisher: Afresh (vendor)
+  title: Improving product freshness with faster inventory turns at CUB
+  url: https://www.afresh.com/resources/improving-product-freshness-with-faster-inventory-turns-at-cub
+  source_type: vendor
+  reliability: C
+  quote: Improving product freshness with faster inventory turns at CUB 2.5% sales increase 18% shrink reduction 6.7% faster inventory turns
+  source_file: sources/DB-46.txt
+  topics:
+  - waste
+  - shrink
+  - replenishment
+  - data_ai
+  notes: 'Vendor-reported, produce only. Vendor page says 3-month pilot; Tech Brew (Oct 2022, 403, not cached) attributes the 18% to full rollout per CUB''s CIO. Year approximate (2022). Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-71
+  claim: 1.05 billion tonnes of food were wasted globally in 2022 (132 kg per capita); about 60% came from households, 28% from food service and 12% from retail (UNEP Food Waste Index 2024).
+  metric: global_food_waste_retail_share
+  value: 12.0
+  unit: pct_of_global_food_waste
+  low: null
+  high: null
+  year: 2022
+  geography: Global
+  publisher: UNEP
+  title: Food Waste Index Report 2024
+  url: https://sdg2advocacyhub.org/wp-content/uploads/2024/03/food_waste_index_report_2024.pdf
+  source_type: government
+  reliability: A
+  quote: The results indicate that 1.05 billion tonnes of food were wasted across the three sectors considered in this report in 2022 (Table 23), equal to 132 kilograms per capita per year.
+  source_file: sources/DB-71.txt
+  topics:
+  - waste
+  notes: 'Cached from a mirror of the UNEP PDF (sdg2advocacyhub.org). Next sentence in source gives the 60/28/12 split. Text truncated to 400k chars (quote is within). Extraction: pdftotext -layout.'
+- id: DB-19
+  claim: The worldwide average retail out-of-stock rate in FMCG was 8.3% (Europe 8.6%, USA 7.9%), from 40 of 52 studies across 29 countries (GMA 2002).
+  metric: oos_rate_worldwide_avg
+  value: 8.3
+  unit: pct_of_items
+  low: null
+  high: null
+  year: 2002
+  geography: Worldwide (29 countries)
+  publisher: Grocery Manufacturers of America (GMA)
+  title: 'Gruen, Corsten & Bharadwaj, Retail Out-of-Stocks: A Worldwide Examination of Extent, Causes and Consumer Responses'
+  url: https://www.supplychain247.com/images/pdfs/GMA_2002_Worldwide_OOS_Study.pdf
+  source_type: academic
+  reliability: A
+  quote: The overall average OOS rate worldwide is estimated at 8.3 percent and is illustrated on Exhibit 1.
+  source_file: sources/DB-19.txt
+  topics:
+  - osa
+  notes: 'Industry-funded academic study. 52 studies (40 on OOS extent), 71,000 consumers (the 2008 guide''s ''72,000 shoppers'' is an internal inconsistency). The 8.3% dates from 2002, not 2008. Extraction: pdftotext -layout.'
+- id: DB-20
+  claim: Worldwide, 47% of out-of-stocks stem from store ordering and forecasting, 25% from product in the store but not on the shelf, and 28% from upstream causes (GMA 2002, 20 root-cause studies).
+  metric: oos_root_cause_store_ordering_share
+  value: 47.0
+  unit: pct_of_oos
+  low: null
+  high: null
+  year: 2002
+  geography: Worldwide
+  publisher: Grocery Manufacturers of America (GMA)
+  title: 'Gruen, Corsten & Bharadwaj, Retail Out-of-Stocks: A Worldwide Examination of Extent, Causes and Consumer Responses'
+  url: https://www.supplychain247.com/images/pdfs/GMA_2002_Worldwide_OOS_Study.pdf
+  source_type: academic
+  reliability: A
+  quote: 'OOS Causes: Worldwide Averages Total Upstream Causes 28% In the Store, Not on the Shelf 25% Store Ordering and Forecasting 47%'
+  source_file: sources/DB-20.txt
+  topics:
+  - osa
+  - root_cause
+  - forecasting
+  - replenishment
+  - supplier
+  notes: 'Exhibit 2 of the Executive Summary (chart text). Restated as Fig. 3 in Gruen & Corsten 2008. Text also says 70-75 percent of out-of-stocks are a direct result of retail store practices. Extraction: pdftotext -layout.'
+- id: DB-21
+  claim: When facing an out-of-stock, shoppers buy the item at another store 31%, substitute a different brand 26%, substitute the same brand 19%, delay purchase 15% and do not purchase 9% (average across 8 categories, worldwide).
+  metric: oos_response_buy_elsewhere
+  value: 31.0
+  unit: pct_of_shoppers
+  low: null
+  high: null
+  year: 2002
+  geography: Worldwide
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: A
+  quote: 'Do not purchase item 9% Substitute different brand 26% But item at another store 31% Substitute same brand 19% Delay Purchase 15% Credit: Gruen, Corsten, and Bharadwaj 2002'
+  source_file: sources/DB-21.txt
+  topics:
+  - osa
+  - lost_sales
+  notes: 'Figure 4 text (''But item'' is a typo in the source for ''Buy item''). Data from Gruen, Corsten & Bharadwaj 2002. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-21b
+  claim: On average an out-of-stock costs retailers 40% of the intended sales and manufacturers 35% (Gruen & Corsten).
+  metric: oos_retailer_lost_share_of_intended_sales
+  value: 40.0
+  unit: pct_of_intended_sales
+  low: null
+  high: null
+  year: 2008
+  geography: Worldwide
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: A
+  quote: At minimum, the cost to manufacturers on average is 35 percent of intended sales, and the cost to retailers is 40 percent of intended sales.
+  source_file: sources/DB-21b.txt
+  topics:
+  - lost_sales
+  - osa
+  notes: 'Use for netting lost sales of substitution. GMA 2002 said ''almost one-half''; file 12 recommends the 40% with the 2008 cite. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-22
+  claim: A typical retailer loses about 4% of sales due to out-of-stocks (GMA 2002).
+  metric: oos_lost_sales_pct
+  value: 4.0
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2002
+  geography: Worldwide
+  publisher: Grocery Manufacturers of America (GMA)
+  title: 'Gruen, Corsten & Bharadwaj, Retail Out-of-Stocks: A Worldwide Examination of Extent, Causes and Consumer Responses'
+  url: https://www.supplychain247.com/images/pdfs/GMA_2002_Worldwide_OOS_Study.pdf
+  source_type: academic
+  reliability: A
+  quote: Our findings show that a typical retailer loses about 4 percent of sales due to having items out-of-stock.
+  source_file: sources/DB-22.txt
+  topics:
+  - lost_sales
+  - osa
+  notes: 'ECR 2026 restates this as ''up to 4% of total sales''. Extraction: pdftotext -layout.'
+- id: DB-23
+  claim: Average self-reported on-shelf availability across a 2026 survey of 55 major retailers was 92.6% (standard deviation 5.1%) (ECR Retail Loss, Nov 2026).
+  metric: osa_rate_avg
+  value: 92.6
+  unit: pct
+  low: null
+  high: null
+  year: 2026
+  geography: Global (55 major retailers, Europe and North America mainly)
+  publisher: ECR Retail Loss
+  title: 'On-Shelf Availability Leadership: From Seeing the Shelf to Owning the Outcome (Corsten, Gruen & Peacock)'
+  url: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+  source_type: industry_body
+  reliability: B
+  quote: The average OSA across all respondents is 92.6%, with a standard deviation of 5.1%, indicating significant dispersion across firms.
+  source_file: sources/DB-23.txt
+  topics:
+  - osa
+  notes: Cached text is an EXCERPT (verbatim paragraphs incl. all cited figures) captured from the live page with the in-app browser on 2026-12-06 because curl returned HTTP 403 and no web.archive.org copy exists. OSA figures are self-reported by retailers (Table 1 note); Table 1 shows N=53 for the OSA row although the survey covers 55 retailers. Published 30 Nov 2026. 03 grade A/B; conservative B used. Also states ~8% of items out of stock 'for more than two decades'.
+- id: DB-23b
+  claim: ECR's 'Shelf Leaders' (18 of 55 retailers) report average OSA of 97.3% versus 86.2% for 'Shelf Learners' (16 retailers); the remaining 21 are neutral (2026, self-reported).
+  metric: osa_rate_shelf_leaders
+  value: 97.3
+  unit: pct
+  low: 86.2
+  high: 97.3
+  year: 2026
+  geography: Global (55 major retailers)
+  publisher: ECR Retail Loss
+  title: 'On-Shelf Availability Leadership: From Seeing the Shelf to Owning the Outcome (Corsten, Gruen & Peacock)'
+  url: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+  source_type: industry_body
+  reliability: B
+  quote: Shelf Leaders, the higher-performing group based on reported OSA, average 97.3% availability compared with 86.2% among Shelf Learners, the lower-performing group.
+  source_file: sources/DB-23b.txt
+  topics:
+  - osa
+  notes: Cached text is an EXCERPT (verbatim paragraphs incl. all cited figures) captured from the live page with the in-app browser on 2026-12-06 because curl returned HTTP 403 and no web.archive.org copy exists. OSA figures are self-reported by retailers (Table 1 note); Table 1 shows N=53 for the OSA row although the survey covers 55 retailers. Published 30 Nov 2026. Leaders n=18, Learners n=16 (Table 1 header). No OSA cut-off between groups is published, so 'Horizon is in the Learner band' cannot be claimed; say '88% is nearer the Learner average (86.2%)'. low/high = Learner and Leader averages.
+- id: DB-24
+  claim: One ECR OSA Working Group retailer raised on-shelf availability from 93.2% to 94.7% (+1.5 pp) over two years of a deliberate programme (2026).
+  metric: osa_improvement_case_pp
+  value: 1.5
+  unit: pp
+  low: 93.2
+  high: 94.7
+  year: 2026
+  geography: Europe/North America (unnamed retailer)
+  publisher: ECR Retail Loss
+  title: 'On-Shelf Availability Leadership: From Seeing the Shelf to Owning the Outcome (Corsten, Gruen & Peacock)'
+  url: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+  source_type: industry_body
+  reliability: B
+  quote: The potential prize is significant. One retailer we studied increased OSA from 93.2% to 94.7%.
+  source_file: sources/DB-24.txt
+  topics:
+  - osa
+  notes: Cached text is an EXCERPT (verbatim paragraphs incl. all cited figures) captured from the live page with the in-app browser on 2026-12-06 because curl returned HTTP 403 and no web.archive.org copy exists. OSA figures are self-reported by retailers (Table 1 note); Table 1 shows N=53 for the OSA row although the survey covers 55 retailers. Published 30 Nov 2026. The 'over two years' timeframe is in a separate passage of the same report ('Over two years, the retailer combined multiple availability signals...'). +1.5 pp is derived (94.7 - 93.2). low/high = start and end OSA.
+- id: DB-25
+  claim: Across five grocery retailers (3,000+ stores), 6.5% of total inventory sat in the backroom but not on the shop floor, equal to 36.9% of backroom stock (ECR 2026).
+  metric: backroom_stock_not_on_shelf_pct
+  value: 6.5
+  unit: pct_of_total_inventory
+  low: null
+  high: null
+  year: 2026
+  geography: Europe/North America (5 grocers)
+  publisher: ECR Retail Loss
+  title: 'On-Shelf Availability Leadership: From Seeing the Shelf to Owning the Outcome (Corsten, Gruen & Peacock)'
+  url: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+  source_type: industry_body
+  reliability: B
+  quote: Even more surprising, 6.5% of total inventory was in the backroom and not represented on the shop floor; they represent a deadweight loss because customers cannot buy inventory that is not visible or available on the shelf.
+  source_file: sources/DB-25.txt
+  topics:
+  - osa
+  - inventory
+  - root_cause
+  notes: 'Cached text is an EXCERPT (verbatim paragraphs incl. all cited figures) captured from the live page with the in-app browser on 2026-12-06 because curl returned HTTP 403 and no web.archive.org copy exists. OSA figures are self-reported by retailers (Table 1 note); Table 1 shows N=53 for the OSA row although the survey covers 55 retailers. Published 30 Nov 2026. Same report: 37% of retailers claimed to rarely or never analyse OOS root causes (ad-hoc working-group survey).'
+- id: DB-75
+  claim: 90.9% of surveyed retailers use inventory-record signals as an OSA signal, and ECR notes inventory-based signals often overstate availability (2026).
+  metric: osa_signal_inventory_records_usage
+  value: 90.9
+  unit: pct_of_retailers
+  low: null
+  high: null
+  year: 2026
+  geography: Global (55 major retailers)
+  publisher: ECR Retail Loss
+  title: 'On-Shelf Availability Leadership: From Seeing the Shelf to Owning the Outcome (Corsten, Gruen & Peacock)'
+  url: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+  source_type: industry_body
+  reliability: B
+  quote: Inventory record signals are used by 90.9% of retailers as an OSA signal.
+  source_file: sources/DB-75.txt
+  topics:
+  - osa
+  - inventory
+  - data_ai
+  notes: 'Cached text is an EXCERPT (verbatim paragraphs incl. all cited figures) captured from the live page with the in-app browser on 2026-12-06 because curl returned HTTP 403 and no web.archive.org copy exists. OSA figures are self-reported by retailers (Table 1 note); Table 1 shows N=53 for the OSA row although the survey covers 55 retailers. Published 30 Nov 2026. Say ''use'', not ''rely on''. Overstatement sentence: ''inventory-based signals often overstate availability performance despite their broad coverage.'''
+- id: DB-27
+  claim: US grocery retail out-of-stock rates fell from 10.7% in 2022 to 6.5% in 2023, below the typical historical rate of 8% (FMI, self-reported).
+  metric: oos_rate_us
+  value: 6.5
+  unit: pct
+  low: null
+  high: null
+  year: 2023
+  geography: US
+  publisher: FMI - The Food Industry Association
+  title: Progress on Supply Chain Efficiency & Performance (blog, citing The Food Retailing Industry Speaks 2024)
+  url: https://www.fmi.org/blog/view/fmi-blog/2024/07/25/progress-on-supply-chain-efficiency---performance
+  source_type: industry_body
+  reliability: B
+  quote: a dramatic drop in retail out-of-stock rates, which fell from 10.7% in 2022 to 6.5% in 2023. This new level is even lower than the typical historical rate of 8%.
+  source_file: sources/DB-27.txt
+  topics:
+  - osa
+  notes: 'Self-reported by retailers; post-pandemic recovery inflates the improvement. Same page: fewer than 6% of companies reported service level <90% in 2023 vs 23% (2022) and 66% (2021) (KSI benchmark). Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-30
+  claim: Of 1,084 OOS events on the 200 fastest-moving items at one US retailer over 14 days, 40% lasted one day or less, a further 20% lasted two days and almost one-quarter lasted three days or more.
+  metric: oos_duration_le_1_day_share
+  value: 40.0
+  unit: pct_of_oos_events
+  low: null
+  high: null
+  year: 2008
+  geography: US (one retailer)
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: B
+  quote: This shows that 40 percent were one day or less, and an additional 20 percent lasted two days. Particularly troubling is the fact that almost one-quarter lasted three days or more.
+  source_file: sources/DB-30.txt
+  topics:
+  - osa
+  - root_cause
+  notes: 'Data credited to Standard Analytics. A DIFFERENT retailer (100 items) could cut overall OOS >60% by fixing OOS lasting 7+ days; do not merge the two. 03 grade A/B; conservative B used. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-31
+  claim: 65% of nearly 370,000 inventory records across 37 stores of one US retailer were inaccurate (DeHoratius & Raman, Management Science 2008).
+  metric: inventory_record_inaccuracy_rate
+  value: 65.0
+  unit: pct_of_records
+  low: null
+  high: null
+  year: 2008
+  geography: US (one retailer)
+  publisher: Management Science (INFORMS), abstract via RePEc/IDEAS
+  title: 'Inventory Record Inaccuracy: An Empirical Analysis (DeHoratius & Raman, 54(4):627-641)'
+  url: https://ideas.repec.org/a/inm/ormnsc/v54y2008i4p627-641.html
+  source_type: academic
+  reliability: A
+  quote: Examining nearly 370,000 inventory records from 37 stores of one retailer, we find 65% to be inaccurate.
+  source_file: sources/DB-31.txt
+  topics:
+  - inventory
+  - data_ai
+  - shrink
+  notes: 'Abstract only (RePEc). Single retailer, not grocery-specific. Same abstract: 26.4% of IRI variance lies between product categories vs 2.7% between stores (file 12 DB-80). Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-32
+  claim: Perpetual-inventory exact-match accuracy ranged from 32% to 45% across four FMCG retail studies (Gruen & Corsten).
+  metric: pi_exact_match_accuracy
+  value: null
+  unit: pct_of_items
+  low: 32.0
+  high: 45.0
+  year: 2008
+  geography: US/Europe (four studies)
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: A
+  quote: PI accuracy (where the PI exactly matched the on-hands) ranged from 32 percent to 45 percent in the four studies we conducted or examined.
+  source_file: sources/DB-32.txt
+  topics:
+  - inventory
+  - data_ai
+  notes: 'Best case: one chain 45.4% exact (166 items, 121 stores). Extraction: pdftotext (reading order, no -layout).'
+- id: DB-33
+  claim: At one US retailer, OOS was 4.1% where perpetual inventory matched on-hand stock versus 8.9% where it did not, about 2.2 times higher.
+  metric: oos_ratio_inaccurate_vs_accurate_pi
+  value: 2.2
+  unit: ratio
+  low: 4.1
+  high: 8.9
+  year: 2008
+  geography: US (one retailer)
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: A
+  quote: However, for the remaining items where the PI did not match the actual on-hand inventory, OOS levels were 8.9 percent. Thus OOS levels were about 2.2 times greater when PI did not match the on-hand inventory.
+  source_file: sources/DB-33.txt
+  topics:
+  - inventory
+  - osa
+  - root_cause
+  notes: 'low/high = OOS % with accurate vs inaccurate PI. OOS here is physical shelf absence, not lost sales. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-34
+  claim: In a five-month test in 20 stores, targeted cycle counting raised perpetual-inventory exact-match accuracy from 45% to 53% and within-one-unit accuracy from 64% to 74%.
+  metric: pi_accuracy_cycle_count_case
+  value: 53.0
+  unit: pct_of_items
+  low: 45.0
+  high: 53.0
+  year: 2008
+  geography: US (one retailer)
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: B
+  quote: In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent, and cumulative accuracy within 1 item (where PI is accurate or +- 1) improved from 64 percent to 74 percent.
+  source_file: sources/DB-34.txt
+  topics:
+  - inventory
+  - data_ai
+  notes: 'This is perpetual-inventory (record) ACCURACY, not ''phantom inventory 45->53%''. Adjacent Fig. 18 caption says ''100 items across 24 Stores''; cite the text (20 stores). Also ~20% fewer counts. 03 grade A/B; conservative B. Extraction: pdftotext -layout.'
+- id: DB-55
+  claim: In a 10-store, 100-SKU, two-week field study, order-related OOS was 11.7% in manually ordered categories versus 3.1% with automatic replenishment, a reduction of more than 70%.
+  metric: oos_manual_vs_auto_ordering
+  value: 3.1
+  unit: pct
+  low: 3.1
+  high: 11.7
+  year: 2008
+  geography: Europe (field experiment)
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: B
+  quote: for those categories where products were manually ordered the OOS was 11.7 percent. In contrast the OOS rate in the categories that used an automatic ordering and replenishment system with simple heuristics was only 3.1 percent
+  source_file: sources/DB-55.txt
+  topics:
+  - replenishment
+  - osa
+  - forecasting
+  notes: 'Small sample; overall order-related OOS was 4.7%. A European drugstore''s 70-80% OOS cut after CAO is a company claim relayed by the authors. 03 grade A/B; conservative B. low/high = automatic vs manual OOS. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-81
+  claim: 91% of SKUs were allocated shelf space based on case-pack size and 86% of shelf inventory exceeded seven days of supply (Gruen & Corsten).
+  metric: shelf_space_allocated_by_case_pack
+  value: 91.0
+  unit: pct_of_skus
+  low: null
+  high: null
+  year: 2008
+  geography: US (several chains)
+  publisher: GMA / FMI / NACDS (Gruen & Corsten)
+  title: Gruen & Corsten, A Comprehensive Guide to Retail Out-of-Stock Reduction in the Fast-Moving Consumer Goods Industry (GMA/FMI/NACDS, P&G-funded; footers 2008, copyright 2007)
+  url: https://www.nacds.org/pdfs/membership/out_of_stock.pdf
+  source_type: academic
+  reliability: A
+  quote: We found that 91 percent of the SKUs are allocated shelf space based on case pack size, and that 86 percent of the inventory on shelves is in excess of seven days supply.
+  source_file: sources/DB-81.txt
+  topics:
+  - assortment
+  - inventory
+  - replenishment
+  notes: 'New ID in this pack: from 03 QW3, verified in file 12. Same paragraph: fast movers have six times the lost sales due to OOS. Extraction: pdftotext (reading order, no -layout).'
+- id: DB-36
+  claim: On the same illustrative data set, MAPE reads 3% at product-group-week level, 33% at product-week level and 54% at product-day level (RELEX guide, 2024).
+  metric: mape_by_aggregation_level
+  value: null
+  unit: pct_MAPE
+  low: 3.0
+  high: 54.0
+  year: 2024
+  geography: n/a (illustrative)
+  publisher: RELEX Solutions (vendor)
+  title: 'Measuring Forecast Accuracy: The Complete Guide'
+  url: https://317879.fs1.hubspotusercontent-na1.net/hubfs/317879/EN%20-%202024%20Measuring%20Forecast%20Accuracy%20Guide%20-%20PDF%20Download/Forecast%20Accuracy%20Guide_Digital.pdf
+  source_type: vendor
+  reliability: B
+  quote: This score is again quite different from the 33% we got when calculating MAPE based on week and product level data and the 3% we got when calculating it based on week and product-group level data.
+  source_file: sources/DB-36.txt
+  topics:
+  - forecasting
+  notes: 'Methodological vendor white paper; arithmetic illustrative. Shows ''forecast accuracy %'' is meaningless without metric, level, horizon and weighting. Same guide: a 0.23 units/day item with 1-WAPE accuracy of only 15% can still be fine for replenishment. Extraction: pdftotext -layout.'
+- id: DB-74
+  claim: In the M5 competition on Walmart unit-sales data, winning machine-learning submissions improved on the top-performing statistical benchmarks by more than 20% on the competition's accuracy measures.
+  metric: m5_ml_vs_benchmark_improvement
+  value: 20.0
+  unit: pct_error_reduction_min
+  low: 20.0
+  high: null
+  year: 2022
+  geography: US (Walmart data)
+  publisher: International Journal of Forecasting (preprint on arXiv)
+  title: 'The M5 competition: Background, organization, and implementation (Makridakis, Spiliotis & Assimakopoulos)'
+  url: https://arxiv.org/pdf/2103.02941
+  source_type: academic
+  reliability: A
+  quote: were outperformed by state-of-the-art machine learning ones, with the improvements reported for the winning submissions over the top-performing benchmarks being higher than 20% according to the competition's evaluation measures.
+  source_file: sources/DB-74.txt
+  topics:
+  - forecasting
+  - data_ai
+  notes: 'arXiv 2103.02941 restating IJF 38(4) (2022). An error REDUCTION of >20%, not +20 pts accuracy. Paper title per arXiv; verify title against the PDF header if used on a slide. Extraction: pdftotext -layout.'
+- id: DB-40
+  claim: McKinsey states AI-driven forecasting in supply chains can reduce forecast errors by 20-50% and translate into up to a 65% reduction in lost sales and product unavailability (cross-industry, 'up to').
+  metric: ai_forecasting_lost_sales_reduction_max
+  value: 65.0
+  unit: pct_reduction_max
+  low: 20.0
+  high: 50.0
+  year: 2022
+  geography: Cross-industry (global)
+  publisher: McKinsey & Company
+  title: AI-driven operations forecasting in data-light environments
+  url: https://www.mckinsey.com/capabilities/operations/our-insights/ai-driven-operations-forecasting-in-data-light-environments
+  source_type: analyst
+  reliability: C
+  quote: Applying AI-driven forecasting to supply chain management, for example, can reduce errors by between 20 and 50 percent—and translate into a reduction in lost sales and product unavailability of up to 65 percent.
+  source_file: sources/DB-40.txt
+  topics:
+  - forecasting
+  - lost_sales
+  - data_ai
+  notes: 'mckinsey.com timed out; text cached from web.archive.org snapshot (2 Feb 2024). low/high = forecast-error reduction range; value = ''up to'' lost-sales reduction. Cross-industry ceiling, not a grocery result. 03 grade B/C; conservative C. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-42
+  claim: RELEX reports that One Stop (UK convenience, 900+ stores) gained 3.2 pp forecast accuracy at product-week level and 1.8 pp at product-store-week level within four months of AI forecasting (vendor-reported).
+  metric: forecast_accuracy_uplift_pp_vendor
+  value: 3.2
+  unit: pp
+  low: 1.8
+  high: 3.2
+  year: 2024
+  geography: UK
+  publisher: RELEX Solutions (vendor)
+  title: 'Case study: One Stop - How AI-Based Demand Planning Drives Forecast Accuracy, Availability, and Sales'
+  url: https://www.relexsolutions.com/resources/case-one-stop/
+  source_type: vendor
+  reliability: C
+  quote: 3.2 pp increase in forecast accuracy on product-week level 1.8 pp increase in forecast accuracy on product-store-week level 1.5 pp increase in availability across the assortment
+  source_file: sources/DB-42.txt
+  topics:
+  - forecasting
+  - osa
+  - data_ai
+  notes: 'Precise values 3.17 pp / 1.82 pp. Availability +1.5 pp across assortment (AI phase). File 12: +1.9 pp availability and -4% spoilage belong to the earlier 2019 rollout - do not combine. Ultra-fresh availability +8.5% is relative %, not pp. Store count in AI phase not stated. Year approximate. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-43
+  claim: RELEX reports ICA Sverige (Sweden) increased forecast accuracy by 6.69 pp through recent improvement initiatives (vendor-reported; no baseline or period given).
+  metric: forecast_accuracy_uplift_pp_vendor
+  value: 6.69
+  unit: pp
+  low: null
+  high: null
+  year: 2024
+  geography: Sweden
+  publisher: RELEX Solutions (vendor)
+  title: ICA Sverige enhances inventory efficiency and forecast accuracy with RELEX
+  url: https://www.relexsolutions.com/news/ica-sverige-enhances-inventory-efficiency-and-forecast-accuracy-with-relex/
+  source_type: vendor
+  reliability: C
+  quote: Increased forecast accuracy by 6.69pp through recent improvement initiatives, leading to improved sustainability through reduced waste
+  source_file: sources/DB-43.txt
+  topics:
+  - forecasting
+  - data_ai
+  notes: 'No baseline, level or period disclosed. Year approximate. With DB-42 and OXXO (+2.3 pp, groceries category, not cached here) named vendor cases span ~+1.8 to +6.7 pp. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-44
+  claim: Blue Yonder reports Supermercados Peruanos (Peru, ~600 stores) improved forecast accuracy from 65-70% to 90-95% 'for some products' (fresh/ultra-fresh; vendor testimonial).
+  metric: forecast_accuracy_after_vendor_some_products
+  value: null
+  unit: pct_accuracy
+  low: 90.0
+  high: 95.0
+  year: 2023
+  geography: Peru
+  publisher: Blue Yonder (vendor)
+  title: Supermercados Peruanos Success Story
+  url: https://blueyonder.com/customers/supermercados-peruanos
+  source_type: vendor
+  reliability: C
+  quote: Blue Yonder's Demand Planning improved our accuracy from 65-70% to 90-95% for some products.
+  source_file: sources/DB-44.txt
+  topics:
+  - forecasting
+  - data_ai
+  notes: 'Headline on the page omits ''for some products''. Metric and aggregation level undisclosed. Do not generalise to the whole range. Year approximate. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-52
+  claim: Morrisons (UK, 491 stores) reported that Blue Yonder replenishment optimisation reduced shelf gaps by 30% (2017).
+  metric: shelf_gap_reduction_case
+  value: -30.0
+  unit: pct_change
+  low: null
+  high: null
+  year: 2017
+  geography: UK
+  publisher: Retail Systems
+  title: Morrisons reduces shelf gaps with AI technology
+  url: https://www.retail-systems.com/rs/Morrisons_Reduces_Shelf_Gaps_With_AI_Tech.php
+  source_type: media
+  reliability: C
+  quote: Morrisons has announced the success of a partnership with artificial intelligence (AI) and machine learning firm Blue Yonder, who has helped to reduce shelf gaps by 30 per cent in the supermarket chain’s 491 stores.
+  source_file: sources/DB-52.txt
+  topics:
+  - osa
+  - replenishment
+  - data_ai
+  notes: 'Blue Yonder, NOT RELEX. Other outlets say ''up to 30%''. ''2-3 days less stockholding'' is secondary only and not in this source. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-60
+  claim: Suppliers delivered on time to US retailers about 75% of the time on average, according to analysts interviewed by the Wall Street Journal (2017).
+  metric: supplier_on_time_rate_us
+  value: 75.0
+  unit: pct_of_deliveries
+  low: null
+  high: null
+  year: 2017
+  geography: US
+  publisher: Grocery Dive (citing WSJ)
+  title: Walmart and Kroger fine suppliers for late or incomplete deliveries
+  url: https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461/
+  source_type: media
+  reliability: C
+  quote: On average, suppliers deliver goods on time to retailers 75% of the time, according to analysts interviewed by The Journal.
+  source_file: sources/DB-60.txt
+  topics:
+  - supplier
+  notes: 'Direct fetch 403; cached from web.archive.org snapshot (19 May 2024). On-time only, not OTIF; analyst estimate; dated. Same article: Kroger charges $500/day past a two-day window; Walmart fines 3% of the value of each late or incomplete shipment; Walmart 95% OTIF from Feb 2018. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-61
+  claim: Walmart lowered its OTIF thresholds from 98% on-time and 98% in-full (set September 2020) to 90% on-time and 95% in-full (reported by SPS Commerce citing SupplyChainBrain and RetailWire).
+  metric: walmart_otif_threshold_on_time
+  value: 90.0
+  unit: pct
+  low: 90.0
+  high: 95.0
+  year: 2024
+  geography: US
+  publisher: SPS Commerce (vendor)
+  title: 'Supplier compliance program: how retailers reduce fines without alienating suppliers'
+  url: https://www.spscommerce.com/community/articles/supplier-compliance-program-how-retailers-reduce-fines-without-alienating-suppliers
+  source_type: vendor
+  reliability: C
+  quote: Walmart lowered its OTIF thresholds from 98% on-time and 98% in-full (set in September 2020) to 90% on-time and 95% in-full.
+  source_file: sources/DB-61.txt
+  topics:
+  - supplier
+  notes: 'Secondary (vendor article citing trade press); applies to prepaid orders per file 12; year of change ~Feb 2024 per file 12, not stated in this quote. low/high = on-time and in-full thresholds. ''Kroger 93%'' from 03 is UNVERIFIABLE and excluded. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-63
+  claim: SPS Commerce reports a US grocer (~500 stores) using its supplier performance portal and scorecards increased on-time performance by 4-8% and in-full by 2-6% in a year, and cut late-ship violations 52% (vendor-reported).
+  metric: supplier_on_time_uplift_vendor
+  value: null
+  unit: pct_or_pp_unclear
+  low: 4.0
+  high: 8.0
+  year: 2024
+  geography: US
+  publisher: SPS Commerce (vendor)
+  title: 'Case study: grocery supply chain performance management'
+  url: https://www.spscommerce.com/resources/case-study-grocery-scpm/
+  source_type: vendor
+  reliability: C
+  quote: Increased on-time performance by 4-8%, depending on commodity Increased in-full by 2-6% Decreased late ship violations by 52%
+  source_file: sources/DB-63.txt
+  topics:
+  - supplier
+  notes: 'Unclear whether % or pp. Same page: OTIF violations -33%, short-shipment violations -30%. Case undated; year approximate. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-77
+  claim: A TPA/McKinsey survey of 24 North American CPG retailers and manufacturers found no standard OTIF definition; 79% prefer to define 'in-full' at case level.
+  metric: otif_case_level_preference
+  value: 79.0
+  unit: pct_of_respondents
+  low: null
+  high: null
+  year: 2019
+  geography: North America
+  publisher: McKinsey & Company / Trading Partner Alliance
+  title: Defining 'on-time, in-full' in the consumer sector
+  url: https://www.mckinsey.com/capabilities/operations/our-insights/defining-on-time-in-full-in-the-consumer-sector
+  source_type: analyst
+  reliability: B
+  quote: Likewise, 79 percent of respondents also prefer to define “in-full” at the “case” rather the “order” or “line” level.
+  source_file: sources/DB-77.txt
+  topics:
+  - supplier
+  notes: 'mckinsey.com timed out; cached from web.archive.org snapshot (20 Oct 2023). Same page: ''there is no standard definition for OTIF'' and the survey covered 24 major retailers and manufacturers (also covers 03 DB-65). Year approximate (~2019). Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-67
+  claim: VendorBenchmark estimates a 300-store regional grocer pays $0.7-1.1M a year for RELEX forecasting plus replenishment, with the fresh extension adding 25-35% (no disclosed method).
+  metric: fr_saas_annual_cost_300_store
+  value: null
+  unit: usd_million_per_year
+  low: 0.7
+  high: 1.1
+  year: 2026
+  geography: Global (vendor pricing)
+  publisher: VendorBenchmark (third party)
+  title: Relex Solutions pricing
+  url: https://vendorbenchmark.com/vendors/relex-solutions-pricing
+  source_type: analyst
+  reliability: D
+  quote: A 300-store regional grocer typically pays $700K to $1.1M annually for forecasting plus replenishment. The fresh-food replenishment extension, covering short-shelf-life items, multi-daily replenishment, and expiration date optimization, adds 25 to 35% on top of base pricing.
+  source_file: sources/DB-67.txt
+  topics:
+  - cost
+  - forecasting
+  - replenishment
+  notes: 'No methodology. 03''s ''mid-size $0.7-1.5M'' is WRONG (page gives $1.2-2.3M for 200-600 stores). Treat as RFQ assumption. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-67b
+  claim: VendorBenchmark lists RELEX annual contract value of $0.6-1.2M for regional grocers with 50-150 stores (forecasting + replenishment, 16-24% achieved discount) and $1.2-2.3M for 200-600-store grocers (full fresh suite + promotions).
+  metric: fr_saas_annual_cost_regional_50_150_stores
+  value: null
+  unit: usd_million_per_year
+  low: 0.6
+  high: 1.2
+  year: 2026
+  geography: Global (vendor pricing)
+  publisher: VendorBenchmark (third party)
+  title: Relex Solutions pricing
+  url: https://vendorbenchmark.com/vendors/relex-solutions-pricing
+  source_type: analyst
+  reliability: D
+  quote: Regional Grocery (50 to 150 stores) $600K to $1.2M Forecasting + Replenishment 16 to 24% Mid-Size Grocery (200 to 600 stores) $1.2M to $2.3M Full fresh-food suite + promotions 22 to 28%
+  source_file: sources/DB-67b.txt
+  topics:
+  - cost
+  - forecasting
+  - replenishment
+  notes: 'New sub-item: the 50-150-store tier matches a 150-store chain and was not cited in 03/12. Table text: Retailer Profile | Annual Contract Value | Scope | Achieved Discount. Grade D, no methodology; RFQ assumption only. Extraction: html-to-text (stdlib HTMLParser).'
+- id: DB-66
+  claim: US food & beverage store sales (NAICS 445) grew 2.4% and grocery store sales (NAICS 4451) 2.7% in full-year 2025 versus 2024, nominal (US Census Bureau advance estimates).
+  metric: us_grocery_store_sales_growth_2025
+  value: 2.7
+  unit: pct_yoy_nominal
+  low: 2.4
+  high: 2.7
+  year: 2025
+  geography: US
+  publisher: US Census Bureau
+  title: Advance Monthly Sales for Retail and Food Services, December 2025 (Table 1)
+  url: https://www2.census.gov/retail/releases/historical/marts/adv2512.pdf
+  source_type: government
+  reliability: A
+  quote: 445 Food & beverage stores…………….………. 1,015,406 2.4 91,327 86,096 86,128 89,736 85,222 85,162 85,002 85,116 84,202 83,430 4451 Grocery stores …………………..………..… 915,354 2.7
+  source_file: sources/DB-66.txt
+  topics:
+  - market
+  notes: 'Table row: NAICS, kind of business, 12-month total 2025 ($M), % change 2025 vs 2024, then monthly values. Nominal (includes inflation). Dec 2025 alone YoY was F&B +1.1%, grocery +1.5% - the ''+2.4% Dec 2025'' in 03 is really the full-year figure. low/high = F&B and grocery. Extraction: pdftotext -layout.'
+- id: DB-79
+  claim: US grocery store sales (NAICS 4451) grew only 1.0% and food & beverage stores 0.9% in Jan-Oct 2026 versus Jan-Oct 2025, nominal (US Census Bureau advance estimates, released Nov 2026).
+  metric: us_grocery_store_sales_growth_2026_ytd
+  value: 1.0
+  unit: pct_yoy_nominal
+  low: 0.9
+  high: 1.0
+  year: 2026
+  geography: US
+  publisher: US Census Bureau
+  title: Advance Monthly Sales for Retail and Food Services, October 2026 (Table 1)
+  url: https://www.census.gov/retail/marts/www/marts_current.pdf
+  source_type: government
+  reliability: A
+  quote: 445 Food & beverage stores…………….………. 838,211 0.9 86,408 83,208 85,435 85,352 81,532 85,057 85,211 84,709 84,309 84,230 4451 Grocery stores …………………..………..… 762,037 1.0
+  source_file: sources/DB-79.txt
+  topics:
+  - market
+  notes: 'Table row: 10-month total 2026 ($M), % change vs same period 2025. ''marts_current.pdf'' is overwritten monthly; cached copy is the October 2026 release. BLS 12-month CPI for Oct 2026 unavailable (2025 data gap), so real growth cannot be cleanly separated. Extraction: pdftotext -layout.'

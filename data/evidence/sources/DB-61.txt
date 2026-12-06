@@ -1,0 +1,208 @@
+SOURCE-URL: https://www.spscommerce.com/community/articles/supplier-compliance-program-how-retailers-reduce-fines-without-alienating-suppliers
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Explore SPS CommerceContact Sales
+
+Videos
+
+Learn
+
+Articles
+
+Tools
+
+Login
+
+Open main menu
+
+Table of Contents
+
+Introduction
+
+How Retailers Reduce Supplier Compliance Fines Without Alienating Suppliers
+
+By Jarrod Davis, Sr. Content Marketing Strategist
+
+Last Updated November 30, 2026
+
+10 min read
+
+Sign in to save article
+
+In this article, learn about:
+
+Why recurring fines often point to a rule, threshold, or data problem instead of a supplier problem
+
+How to define each on-time, in-full (OTIF) requirement once, with a clear way to measure it
+
+How notice, a cure window, and a dispute window keep fines fair
+
+How shared scorecard data, available through the Supply Chain Performance Suite, lets both sides work from the same facts
+
+Retailers are constantly looking for ways to improve their supply chains. Small adjustments to a purchase order (PO) process or labeling requirement can end up saving money and speeding up deliveries. To reinforce the importance of supply chain efficiency, a retailer sets delivery and shipping standards for its suppliers, then issues fines to suppliers that do not meet them.
+
+The goal of a supplier compliance program should be to reduce violations and fines without the retailer having to lower quality standards. A fine works best as a defect report on the program itself. When the same violation keeps recurring, the requirement may be unclear, the threshold unrealistic, the data wrong, or the retailer may have caused the miss. Programs that fix those causes first use fines as the last resort instead of the first response.
+
+Pressure on suppliers to improve their supply chain quality has been rising. In a 2022 McKinsey survey of 35 senior leaders at 28 consumer packaged goods (CPG) companies, more than half reported that retailers had tightened OTIF requirements by narrowing delivery windows and increasing fines.
+
+Why Do Recurring Supplier Compliance Fines Often Point to a Broken Program?
+
+When a fine is issued that a requirement was not met, the “why” behind it is as important for the retailer as it is for the supplier. For example, if one violation type keeps appearing across many suppliers, the issue may be the requirement itself and not the suppliers.
+
+Large retailers adjust requirements as well as enforce them. According to reports in SupplyChainBrain and RetailWire, Walmart lowered its OTIF thresholds from 98% on-time and 98% in-full (set in September 2020) to 90% on-time and 95% in-full. While the change is one retailer’s practice and not a standard, it shows that a threshold is a design choice a retailer can revisit.
+
+Delivery windows have moved as well. A McKinsey and Trading Partner Alliance survey found that one large North American retailer shortened its delivery window by more than 75% over three years. Another cut its window by more than 90% for some product types. A supplier that met the previous delivery window can easily miss the new one without changing anything it does, so a violation says little about supplier effort until the rule itself has been checked.
+
+How Should a Supplier Compliance Program Define Each Requirement?
+
+Definitions come first, because a fine is only as fair as the rule behind it. The same McKinsey and Trading Partner Alliance research surveyed 24 major retailers and manufacturers and found no standard definition of OTIF. Open questions include whether on-time is measured against a retailer’s requested date or a manufacturer’s promised date, against a specific delivery slot or a broader window, and whether in-full is counted by order, line item, or case. Of the 24 respondents, 92% agreed that an industry standard would create value. However, the survey found no consensus on how long a delivery window should be.
+
+In the same survey, 79% preferred one combined metric, 79% preferred measuring in-full at the case level, and 67% preferred the requested delivery date. The report proposed a working definition: case quantity delivered to the destination by the requested delivery date, as a percentage of ordered quantity, with the requested date adjusted for retailer-caused appointment delays and a one-day early allowance. It also noted that carriers get caught in the middle when retailers and manufacturers push for improvement using inconsistent data and requirements.
+
+What Goes Into a Requirement Category?
+
+Every rule in the program can be written as one row with the same five categories. The template carries no fine amounts, since those belong to each retailer’s own agreements.
+
+Requirement: what the supplier must do, in one sentence
+
+How it is measured: the formula, including what counts as on time and in full
+
+System of record: the data that proves the result, such as an advance ship notice (ASN), a dock scan, or a receiving record
+
+Fine trigger: the specific event that moves a violation toward a fine
+
+Cure window: how long the supplier has to fix the cause before a fine applies
+
+A category that doesn’t include its system of record describes a rule the retailer can’t prove, and an unproven rule is where disputes begin.
+
+Related Reading: Vendor Compliance Checklist
+
+Which Misses Belong to the Supplier and Which to the Retailer?
+
+A miss that the retailer caused should not carry a fine, so the program needs a way to tell the two apart. Retailer-caused misses can include limited distribution center (DC) appointment availability, PO changes, and late retailer data. SPS Commerce says on its retail page that PO changes are more common and more expensive than retailers tend to realize. The McKinsey and Trading Partner Alliance working definition adjusts the requested date for retailer-caused appointment delays.
+
+A promise of fairness also needs a dispute path to be believable. In 2017, Supply Chain Dive reported that Walmart planned to track why deliveries were late and would not fine suppliers when the delay was not their fault. However, Walmart also stated that it would not accept disputes over the fines. The report does not explain how fault would be decided. Without a dispute path, a supplier has no way to show that a miss belongs to the retailer.
+
+Burlington took a communication-first approach. According to an SPS case study, the retailer contacted suppliers as soon as shipments were flagged as out of compliance, and it began with basic requirements such as carton markings and consistent packs before moving to more business-specific ones.
+
+What Does a Fair Escalation Ladder Look Like?
+
+An escalation ladder gives every violation the same path: notice, a cure window, a substantiated fine, a dispute window, and a program review. The fine is the third rung, so a supplier sees the problem and has a chance to fix it before money moves. The following table shows what each rung on the escalation ladder holds:
+
+Stage
+
+Trigger
+
+Retailer action
+
+Supplier action
+
+Exit condition
+
+Notice
+
+A violation is flagged against a defined requirement
+
+Sends the supplier the requirement and the record that shows the miss
+
+Reviews the record and looks for the cause
+
+The cure window opens
+
+Cure window
+
+Notice has been sent
+
+Holds the fine and watches for a repeat
+
+Fixes the cause, or disputes the data
+
+No repeat closes the case, and a repeat moves to a fine
+
+Substantiated fine
+
+The violation repeats, or the supplier does not respond
+
+Issues the fine with evidence in sufficient detail
+
+Reviews the evidence
+
+The fine is accepted, or the supplier files a dispute
+
+Dispute window
+
+A fine has been issued
+
+Pauses the deduction while the dispute is open
+
+Files the dispute with supporting documents
+
+The fine is upheld or reversed
+
+Program review
+
+Fines or reversals recur for the same requirement
+
+Checks the rule, the threshold, and the data before the supplier
+
+Shares what blocks compliance on its side
+
+The rule is fixed, or the cause is traced to the supplier
+
+URBN’s supplier site is one published example of the notice and dispute steps. Its distribution center compliance team issues warnings and chargebacks, and suppliers are notified by email. URBN says it provides photographs or documentation when possible. Suppliers have 90 days to dispute a chargeback and URBN may raise the amount for a repeat violation.
+
+Why Should Suppliers See the Same Scorecard Data Retailers Use?
+
+A fine should not arrive as a surprise. The best way to prevent surprise fines is giving suppliers access to the same requirements, training, and scorecards the retailer uses. An SPS case study describes one of the largest US grocery retailers (with nearly 500 locations) doing this through a customized supplier portal built on SPS Supply Chain Performance Management.
+
+Suppliers in the case study could reach requirements, training documents, videos, and scorecards in one place. Over the previous year, the grocer reported late ship violations down 52%, stock-keeping unit (SKU) short shipment violations down 30%, and OTIF violations down 33%.
+
+The direction fits broader practice. In the previously cited McKinsey survey, 80% of respondents were involved in new supplier-collaboration programs, and most retailers were seeking implementation within three to six months.
+
+How Do You Measure a Supplier Compliance Program?
+
+A good supplier compliance program measures itself as well as the suppliers. The McKinsey and Trading Partner Alliance report recommends near-real-time delivery data reported by delivery characteristics, so teams can find root causes, along with metrics and accountability for each step from order to delivery.
+
+For a fine program, those principles suggest these measures:
+
+The trend in fine volume over time, with a falling trend as the goal
+
+The share of fines that go to repeat offenders
+
+The dispute reversal rate, where a high rate suggests the rules or the data are wrong
+
+The time from violation to notice
+
+In-stock and OTIF results, which are the outcomes the fines exist to protect
+
+Fine revenue does not belong on this list. A program that counts fine income as a result gives the retail team a reason to keep violations coming. Don't count fine revenue as a result. If you compare it to anything, compare it to the cost of out-of-stocks.
+
+Frequently Asked Questions
+
+What is a supplier compliance program?
+
+A supplier compliance program is the set of requirements, measures, notices, fines, and dispute steps a retailer uses to hold suppliers to its delivery and shipping rules. A well-run program also tracks whether the rules themselves cause violations.
+
+What does OTIF mean, and is there a standard definition?
+
+OTIF means on-time in-full, and an order is only in compliance if it arrives by the required date/time and in the required quantity. The McKinsey and Trading Partner Alliance research found no standard definition, so each retailer needs to state how it measures both parts.
+
+Should retailers stop issuing fines?
+
+No, fines still have a place in the ladder. They sit at the third rung, after notice and a cure window, so a fine follows a documented violation that was not fixed.
+
+Want To Run a Fair Escalation Ladder at Scale?
+
+A fair escalation ladder depends on both sides seeing the same supplier data. The Supply Chain Performance Suite gives retailers network-benchmarked scorecards and early visibility into order and shipment exceptions. Its Performance Management component lets suppliers see their own scorecard, and the data behind it, through a shared portal.
+
+Not ready to look at software? The Supply Chain Source has more guides on supplier compliance and retailer-supplier relationships.
+
+This article is general information and not legal advice. Retailers should review their supplier agreements with counsel before relying on them.
+
+Related Content
+
+Footer
+
+© 2026 The Supply Chain Source by SPS Commerce, Inc. All rights reserved.

@@ -1,0 +1,3 @@
+summary: "Client adds private-label margin expansion to the scope"
+requirement_changes:
+  - {op: add, id: R-20, category: scope, text: "Sales growth: private-label range and margin expansion"}

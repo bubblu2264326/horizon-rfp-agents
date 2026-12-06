@@ -1,0 +1,492 @@
+SOURCE-URL: https://www.relexsolutions.com/news/ica-sverige-enhances-inventory-efficiency-and-forecast-accuracy-with-relex/
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+RELEX acquires autone to expand AI-powered planning | Read more
+
+Community
+
+Partners
+
+Analysts
+
+Events
+
+News
+
+Menu
+
+Platform
+
+Artificial Intelligence
+
+Data Management
+
+Integrations
+
+Meet the Agents
+
+Sustainability
+
+Unified Merchandising
+
+Solutions
+
+Demand Planning
+
+Demand planning
+
+Demand sensing
+
+Retail connected planning for manufacturers
+
+Manufacturing Planning
+
+Master planning
+
+Production scheduling
+
+Distribution planning
+
+Collaboration
+
+Supply chain collaboration
+
+Inventory & Replenishment
+
+End-to-end inventory planning
+
+Fresh inventory
+
+Automatic replenishment and allocation
+
+Channel planning
+
+Planner diagnostics
+
+Store Operations
+
+Fresh expiration management
+
+Fresh markdowns
+
+Fresh recipe management
+
+Fresh store ordering
+
+In-store production planning
+
+Retail Operations
+
+Workload forecasting
+
+Store execution
+
+Predictive inventory
+
+Space & Assortment
+
+Assortment planning
+
+Planogram optimization
+
+Retail floor planning
+
+Diagnostics
+
+Diagnostics
+
+Pricing & Promotions
+
+Deal management
+
+Price optimization
+
+Promotion planning
+
+Seasonal planning
+
+Strategic Planning
+
+Integrated Business Planning (IBP)
+
+S&OE and S&OP
+
+MFP/OTB
+
+Industries
+
+Retail
+
+Convenience
+
+DIY and home improvement
+
+Electronics retailers
+
+General merchandise and discount
+
+Grocery
+
+Health, beauty, and pharmacy
+
+Specialty retailers
+
+Wholesale & distribution
+
+Automotive parts and tools
+
+Building, construction and technical trade
+
+Grocery and foodservice
+
+Pharmaceutical
+
+Manufacturing
+
+Apparel and footwear
+
+Baked goods
+
+Beverage consumer brands
+
+Dairy processors
+
+Fresh and Shelf-stable food manufacturers
+
+Beauty, personal, home care
+
+Home and living
+
+Industrial manufacturing
+
+Meat, poultry, and fish processors
+
+RELEX Lifestyle
+
+Accessories
+
+Beauty and cosmetics
+
+Fashion and apparel
+
+Furniture and home
+
+Sport and outdoor
+
+Customers
+
+Resources
+
+Company
+
+About us
+
+Collaboration
+
+Contact info
+
+In the news
+
+Leadership
+
+Media
+
+Sustainability
+
+Careers
+
+Careers overview
+
+Customer operations
+
+Marketing
+
+Operational functions
+
+Product & technology
+
+Sales
+
+People stories
+
+Community
+
+Partners
+
+Analysts
+
+Events
+
+News
+
+EN
+
+English
+
+Deutsch
+
+Español
+
+Italiano
+
+Français
+
+Suomi
+
+Svenska
+
+Norsk
+
+Dansk
+
+Português-BR
+
+Polski
+
+日本語
+
+中文
+
+Request a demo
+
+EnglishDeutsch
+Español
+Italiano
+Français
+Suomi
+Svenska
+Norsk
+Dansk
+Português-BR
+Polski
+日本語
+中文
+
+News & Press Releases
+
+/
+
+Customer Story
+
+,
+
+Press Release
+
+ICA Sverige Enhances Inventory Efficiency and Forecast Accuracy with RELEX
+
+Mar 19, 2024
+•
+
+2 min
+
+Sweden’s largest grocery retailer reports substantial improvements with AI-driven forecasting and replenishment solution.
+
+ICA Sverige AB (ICA), Sweden’s largest and leading grocery retailer, has realized notable improvements to their sustainability measures and inventory cost savings using RELEX Solutions. The gains come after implementing RELEX forecasting and replenishment capabilities.
+
+ICA has five main distribution centers (DCs) and some 1,300 stores across Sweden. The independent ICA retailers own and operate their own stores and benefit from coordinated sourcing, logistics, market communication, and store development, allowing each retailer to tailor concepts and offers to local demand, all the while keeping their costs in check. As a long-standing customer of RELEX, ICA is committed to enhancing the sustainability and efficiency of their supply chain with innovative, AI-driven planning solutions.
+
+Since adopting RELEX for their forecasting and replenishment solution in 2017, ICA has experienced significant improvements in their supply chain management processes. In the last two years, to elevate ICA’s operational processes, RELEX and ICA initiated a project focusing on forecast accuracy and the dynamic calculation of safety stock, both of which are essential for navigating seasonal variances and peak periods like the year-end holiday season. These strategic initiatives have resulted in a noticeable increase in forecast accuracy and a reduction in inventory levels and safety stock, ensuring ICA remains a leader in the grocery retail business while maintaining the efficiency of its distribution network.
+
+The results have exceeded expectations, driving operational efficiency and cost savings for ICA.
+
+Some of the results ICA achieved include the following:
+
+32% decrease in safety stock inventory: Utilizing RELEX has led to a reduction of around 32% in safety stock inventory
+
+Reduction in capital tied to safety stock: Freed up capital by minimizing the amount tied up in safety stock, allowing for more strategic investments in other areas of the business
+
+Increased forecast accuracy by 6.69pp through recent improvement initiatives, leading to improved sustainability through reduced waste
+
+“Relying on RELEX Solutions to help us achieve our goals has proven to be a great choice,” said Andreas Persson, Head of Replenishment at ICA. “Not only has our collaboration produced tangible results, such as the 32% decrease in safety stock inventory, but working with RELEX has been easy and innovative.”
+
+“These results showcase that with our solutions, our customers can reach their goals on multiple fronts at the same time: reduced operational costs, more sustainable business, and greater forecast accuracy,” said Tiina Kanninen, Vice President of Customer Success at RELEX Solutions. “We are very pleased to get to work with the wonderful ICA team.”
+
+Share
+
+Share in Linkedin
+
+Share in X
+
+Share in Facebook
+
+Related Articles
+
+Partner Collaboration
+
+almeera to Introduce Unified, AI-driven Planning Across Its Store Network with RELEX
+
+Qatar grocery retailer to enhance forecasting, replenishment and space planning through a unified AI-driven platform
+
+Read more
+
+Press Release
+
+mon-marché.fr Selects RELEX to Transform Planning at the Online Fresh Food Expert and Reduce Waste
+
+French online fresh food expert to automate forecasting, replenishment and delivery capacity planning across its entire business.
+
+Read more
+
+Press Release
+
+Atria Finland to Plan Manufacturing End to End with RELEX
+
+Atria Finland is expanding its use of RELEX from demand forecasting to production and inventory planning, building on more than 10 years of cooperation.
+
+Read more
+
+Company
+
+About us
+
+Careers
+
+Customers
+
+Events
+
+Request a demo
+
+Resources
+
+Unified platform
+
+REFERENCE INDEX
+
+RFP support: F&R
+
+RFP support: Demand Planning & Sensing
+
+Vendor comparison
+
+RELEX vs Afresh
+
+Helpful guides
+
+Build a better DIY and home improvement supply chain
+
+Business case development for supply chain technology investment
+
+Category management: How to develop and execute a customer-first product strategy
+
+Demand forecasting for retail and consumer goods
+
+Demand planning: Key features and best practices for success
+
+How to take inventory planning to the next level
+
+Machine learning in retail demand forecasting
+
+Measuring forecast accuracy
+
+Promotion optimization: Maximizing results
+
+Promotion planning & optimization: Building a case for technology investment
+
+Retail space planning: Building a business case for technology investment
+
+Supply chain planning: The key to optimizing the end-to-end value chain
+
+The best inventory planning software: AI-powered, planner-driven
+
+Wholesale supply chain optimization: Benefits, challenges, & tips
+
+Our Solutions
+
+Assortment planning
+
+Automatic replenishment and allocation
+
+Channel planning
+
+Deal management
+
+Demand planning
+
+Demand sensing
+
+Diagnostics
+
+Distribution planning
+
+End-to-end inventory planning
+
+Fresh inventory
+
+Fresh store ordering
+
+Fresh markdowns
+
+In-store production planning
+
+Integrated Business Planning (IBP)
+
+Master planning
+
+MFP/OTB
+
+Planogram optimization
+
+Predictive inventory
+
+Price optimization
+
+Production scheduling
+
+Promotion planning
+
+Retail connected planning for manufacturers
+
+Retail floor planning
+
+S&OE and S&OP
+
+Seasonal planning
+
+Store execution
+
+Supply chain collaboration
+
+Workload forecasting
+
+Security at RELEX
+
+Privacy Trust Center​
+
+Information Security FAQ
+
+AI Governance & Trust At RELEX
+
+Report a vulnerability
+
+Security Compliance
+
+Ethical compliance
+
+Anti-Bribery & Anti-Corruption Policy
+
+Code of Conduct
+
+Corporate Responsibility
+
+Environmental Policy
+
+German Impressum
+
+Modern Slavery Statement 2025
+
+Whistleblowing channel
+
+Whistleblowing Policy
+
+Privacy Policy
+
+Cookies Settings
+
+Terms of Use
+
+Sitemap
+
+Copyright © 2026 RELEX Solutions

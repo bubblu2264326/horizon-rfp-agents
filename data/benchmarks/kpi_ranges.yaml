@@ -1,0 +1,45 @@
+# Evidence-backed 3-year achievable ranges per KPI (absolute year-3 values).
+# Verdict is COMPUTED by code (realism.py), never chosen by an LLM:
+#   ratio = |target - today| / |realistic_high - today|
+#   ratio <= 1.0 -> Realistic, < 1.5 -> Stretch, >= 1.5 -> Unrealistic
+# Sources: research/03 §3, research/08, corrected by research/12.
+K-REV:
+  low: 530.6     # 1%/yr market (2026 YTD) x3 + programme +3%
+  high: 565.4    # 2.5%/yr market x3 + programme +5%
+  evidence_ids: [DB-66, DB-79, DB-21]
+  basis: "Market growth is deadweight (not programme credit); programme adds lost-sales recovery only"
+K-GM:
+  low: 25.6
+  high: 27.5
+  evidence_ids: [DB-01, DB-02, DB-03, DB-78]
+  basis: "Waste and shrink reduction moves GM by ~0.5-1.5 pts; 30% would exceed most listed grocers"
+K-WASTE:
+  low: 12.0      # -20%
+  high: 9.75     # -35%
+  evidence_ids: [DB-45, DB-18, DB-14]
+  basis: "Independent multi-retailer pilot ~-15%; Tesco -24% over ~9 years; WRAP UK retail -19% absolute"
+K-LOST:
+  low: 21.0      # -30%
+  high: 16.5     # -45%
+  evidence_ids: [DB-20, DB-21, DB-52]
+  basis: "Only the store-ordering and shelf-replenishment share of OOS is addressable quickly"
+K-INV:
+  low: 58.5      # -10%
+  high: 50.7     # -22%
+  evidence_ids: [DB-08, DB-09, DB-52]
+  basis: "Forecast error alone frees ~4-6%; more needs order frequency, excess clearance, assortment"
+K-FA:
+  low: 67
+  high: 72
+  evidence_ids: [DB-42, DB-43, DB-36]
+  basis: "Named grocers report +2 to +7 pts at a fixed aggregation level; the KPI is undefined in the RFP"
+K-OSA:
+  low: 92
+  high: 94
+  evidence_ids: [DB-23, DB-23b, DB-24, DB-75]
+  basis: "97% matches the self-reported average of ECR's 18 'Shelf Leaders'; chain-wide 3-yr gains are slower"
+K-OTD:
+  low: 85
+  high: 90
+  evidence_ids: [DB-60, DB-63, DB-77]
+  basis: "Scorecards lift top suppliers fast; long tail of 450 suppliers lags; OTD differs from OTIF"

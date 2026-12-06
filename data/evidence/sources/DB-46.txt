@@ -1,0 +1,286 @@
+SOURCE-URL: https://www.afresh.com/resources/improving-product-freshness-with-faster-inventory-turns-at-cub
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Platform
+
+Solutions
+
+Departments
+
+Customers
+
+Resources
+
+Company
+
+Request a demo
+
+Request a demo
+
+Request a demo
+
+Improving product freshness with faster inventory turns at CUB
+
+2.5%
+
+sales increase
+
+18%
+
+shrink reduction
+
+6.7%
+
+faster inventory turns
+
+"At CUB, the local community is at the center of everything we do. Afresh has helped us keep our community front and center by delivering better, fresher products to our shoppers, while also helping us reduce waste and lessen our environmental footprint."
+
+Mike Stigers
+
+CEO
+
+CEO
+
+Region
+
+Midwest
+
+Number of stores
+
+100
+
+CUB, a Midwest grocery chain, piloted the Afresh platform to drive faster inventory turns and reduce waste, seeing a sales lift, faster turns, and lower inventory holds within a 3-month pilot.
+
+The challenge
+
+Forecasting and inventory inaccuracies led to over-ordering on some items and under-ordering others, creating excess waste and missed sales opportunities, impacting both revenue and gross profit on the P&L.
+
+Similar to many retailers, CUB’s store teams primarily relied on experiential knowledge to manage forecasting, ordering, and store operations, which left even the most experienced produce veterans with opportunities to improve store conditions and increase product shelf life.
+
+“I really like how Afresh has led to a much lighter cooler and back room. It makes inventory so much easier and quicker.”
+
+— Veteran Produce Manager
+
+During the 3-month pilot period, Afresh significantly reduced CUB’s backroom inventory while simultaneously keeping floors full and in stock, leading to +2.5% increase in sales, +6.7% improvement in turns, and ultimately, fresher product for their consumer.
+
+“One week using Afresh, our sales floor is mint and the cooler looks so much better!”
+
+— Fresh Operations Specialist
+
+“Incredible tool that not only drives profitable incremental sales, but improves customer experience by providing fresher in-home produce.”
+
+— Darren Caudill, Senior Vice President of Sales, Merchandising, and Marketing
+
+The solution
+
+CUB increased sales and reduced inventory holds through Afresh’s AI-driven inventory management and order recommendations.
+
+Once implemented, Afresh delivered nearly immediate (under 1 week) performance improvements to both the top-line revenue and bottom-line profitability. With intuitive digital workflows and AI-driven order recommendations that incorporate pricing, display sizing, and historical item-store-day insights, employees consistently placed truck-to-shelf orders that eliminated overstocked inventory and drove sales, generating improved product freshness.
+
+During the 3-month pilot period, Afresh optimized ordering and inventory management for CUB stores, delivering +2.5% sales lift while also reducing inventory holds by 7.4%, leading to 6.7% faster inventory turns.
+
+Delivering ROI that maximizes efficiency and freshness
+
+The communities that CUB supports rely on the fresh produce they know they can find in every store. With cumbersome ordering processes behind them, each team member now writes truck-to-shelf orders for every item in every store, every order day. But stocking shelves with fresher produce doesn’t just offer customers a better shopping experience, it also creates far less waste and simplifies the complexity in stores every day.
+
+With Afresh implemented across every item in every produce department, pilot results suggest that CUB should expect to prevent at least 2.1 million pounds of food waste annually, reduce greenhouse gas emissions by 1,264 tons, and save 43 million gallons of water, a massively positive impact on the communities their stores serve.
+
+Platform
+
+Platform overview
+
+Data foundations
+
+Decision making
+
+Agentic workflow
+
+Solutions
+
+Solutions overview
+
+Store Ordering
+
+Period Ending Inventory
+
+Production Planning
+
+Recipe Management
+
+DC Buying
+
+Departments
+
+Center Store
+
+Produce
+
+Meat & Seafood
+
+Bakery
+
+Deli
+
+Resources
+
+All resources
+
+Customers
+
+Customer stories
+
+Company
+
+About us
+
+Careers
+
+News
+
+Contact us
+
+Sustainability
+
+Privacy
+
+Privacy policy
+
+© 2026 Afresh Technologies Inc.
+
+564 Market Street, Suite 525 San Francisco, CA 94104
+
+Afresh Mobile App is protected by U.S. Copyright TX-951-256
+
+Platform
+
+Platform overview
+
+Data foundations
+
+Decision making
+
+Agentic workflow
+
+Solutions
+
+Solutions overview
+
+Store Ordering
+
+Period Ending Inventory
+
+Production Planning
+
+Recipe Management
+
+DC Buying
+
+Departments
+
+Center Store
+
+Produce
+
+Meat & Seafood
+
+Bakery
+
+Deli
+
+Resources
+
+All resources
+
+Customers
+
+Customer stories
+
+Company
+
+About us
+
+Careers
+
+News
+
+Contact us
+
+Sustainability
+
+Privacy
+
+Privacy policy
+
+© 2026 Afresh Technologies Inc.
+
+564 Market Street, Suite 525 San Francisco, CA 94104
+
+Afresh Mobile App is protected by U.S. Copyright TX-951-256
+
+Platform
+
+Platform overview
+
+Data foundations
+
+Decision making
+
+Agentic workflow
+
+Resources
+
+All resources
+
+Privacy
+
+Privacy policy
+
+Solutions
+
+Solutions overview
+
+Store Ordering
+
+Period Ending Inventory
+
+Production Planning
+
+Recipe Management
+
+DC Buying
+
+Customers
+
+Customer stories
+
+Departments
+
+Center Store
+
+Produce
+
+Meat & Seafood
+
+Bakery
+
+Deli
+
+Company
+
+About us
+
+Careers
+
+News
+
+Contact us
+
+Sustainability
+
+© 2026 Afresh Technologies Inc.
+
+564 Market Street, Suite 525 San Francisco, CA 94104
+
+Afresh Mobile App is protected by U.S. Copyright TX-951-256

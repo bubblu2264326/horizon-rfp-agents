@@ -1,0 +1,468 @@
+SOURCE-URL: https://www.spscommerce.com/resources/case-study-grocery-scpm/
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Login
+
+Contact Sales
+
+Why SPS
+
+Solutions
+
+Partners
+
+Resources
+
+Company
+
+Customer Hub
+
+The Intelligent Supply Chain Network
+
+Connect every partner and workflow in one intelligent supply chain ecosystem
+
+The SPS Network Advantage
+
+Tap into the power of SPS’s connected ecosystem and built-in supply chain expertise.
+
+SPS MAX: Supply Chain Agentic AI
+
+Automate tasks, detect risks, and improve performance with embedded network intelligence.
+
+By Products
+
+By Business
+
+By Challenge
+
+By Industry
+
+Fulfillment
+
+Gain EDI capability, attain EDI compliance, connect systems and onboard trading partners
+
+Order Central
+
+Simplify how you create and manage digital orders across all your channels and suppliers
+
+Manufacturing Supply Chain
+
+Enhance processes and improve information exchange between you, your suppliers, and co-manufacturing partners
+
+Decision Intelligence
+
+Turn data into meaningful insights to win across all sales channels
+
+EDI Testing and Certification
+
+Meet the compliance requirements of your trading partners and customers
+
+E-Invoicing
+
+Meet compliance, exchange e-invoice documents without managing varying requirements
+
+Assortment
+
+Comprehensive solution for complete and accurate product information across all channels
+
+Revenue Recovery
+
+Automated deduction management that helps brands see, understand, recover, and prevent revenue loss
+
+SPS for 3PLs
+
+Standardize and automate customer communications for easy, streamlined operations
+
+Supply Chain Performance Suite
+
+Discover the clear path to a more profitable retail supply chain
+
+Relationship Management
+
+Get every supplier ready before the first order ships — and keep them aligned as your requirements evolve.
+
+Visibility Management
+
+See every active PO across every team that depends on it — before execution gaps become expensive problems.
+
+Performance Management
+
+Network-benchmarked scorecards and cost-of-failure data that turn supplier performance measurement into
+behavior change.
+
+See All Products
+
+Retail & Grocery
+
+End-to-end supply chain solutions for retailers
+
+Distribution
+
+Streamline distribution operations
+
+Manufacturing
+
+Inbound automation and supplier onboarding at scale
+
+Brands
+
+Tap into the power of SPS’s connected ecosystem and built-in supply chain expertise.
+
+E-Commerce & Marketplace
+
+Omnichannel commerce enablement
+
+Third-Party Logistics
+
+3PL integration and management
+
+Streaming Commerce
+
+Supply chain solutions built for the speed of live commerce
+
+AI Enabled Commerce
+
+Power AI shopping, smarter replenishment, and agentic commerce with clean, connected supply chain data
+
+International Commerce
+
+Confident expansion starts with supply chains that adapt to every market.
+
+Social Commerce
+
+Turn unpredictable demand into reliable order execution.
+
+EBOOK
+
+Working with Distributors
+
+This playbook provides a clear overview of how suppliers can work best with distributors—from compliance and disputing to standard terms, processes, and expectations.
+
+Download Now
+
+Accelerate Partner Onboarding
+
+Get new customers live faster with cleaner, more scalable onboarding
+
+Simplify EDI/B2B Data Exchange
+
+Streamline electronic data interchange
+
+Recover Deductions
+
+Minimize revenue loss
+
+Improve Supplier Performance
+
+Enhance vendor relationships
+
+Centralize Supply Chain Data
+
+Reducing data fragmentation keeps partners aligned and operations on track
+
+Improve Data Quality for AI
+
+Fix the data gaps holding your AI back across supply chain systems and trading partners
+
+EBOOK
+
+EDI for Retail Supply Chains Cheat Sheet
+
+Electronic Data Interchange (EDI) is a common language of documents in the supply chain industry to facilitate clear and secure communication between supplier and buyer.
+
+A myriad of codes are used between supply chain functions like Transportation, Logistics, Manufacturing, and Finance.
+
+Download this Retail Supplier EDI Cheat Sheet to have all the industry-specific EDI codes at your fingertips.
+
+Download Now
+
+Retail
+
+Optimize your retail supply chain performance and compliance
+
+Grocery & Food
+
+Transform grocery industry operations with automated EDI, real‑time visibility, and performance tools that
+reduce risk and improve execution.
+
+Fashion, Apparel & Footwear
+
+Automated compliance and retail data tools keep fashion moving.
+
+Industrial Supplies
+
+Reliable supply chains keep industrial operations on schedule.
+
+Beauty, Health & Wellness
+
+Connected supply chains help beauty brands scale and stay ahead.
+
+Automotive Parts & Supplies
+
+Improve accuracy and speed across your entire supply chain network.
+
+White Label & Private Label
+
+Supply chain solutions for white label and private label manufacturers and the retail buying organizations
+they supply.
+
+Healthcare & Medical
+
+Supply chain solutions for brands selling medical supplies to hospitals, pharmacy chains, and healthcare
+distributors.
+
+Home Improvement
+
+Supply chain solutions built for the complexity of home improvement retail.
+
+Electronics
+
+Keep brands, retailers, and distributors in sync from launch day to last unit.
+
+Find a Retail Partner
+
+Search the largest retail network to find your next partner connection
+
+View All EDI Integrations
+
+Pre-built solutions to integrate EDI with over 100 ERP, WMS and other systems
+
+Find a Business Partner
+
+Systems that work better when technology providers collaborate
+
+View Partner Directory
+
+View current SPS Commerce Partners
+
+The Supply Chain Source
+
+A community-driven resource where supply chain and retail professionals find answers, share expertise, and stay current on industry news.
+
+Case Studies
+
+Discover customer case studies with proven results and measurable impact
+
+Business Needs
+
+What business problems are you facing? SPS Commerce can help
+
+Retail Supply Chain 101
+
+Find the answers to common supply chain data problems that affect companies like yours
+
+EDI 101: What is EDI
+
+Learn what EDI is and how it’s used in the retail industry and supply chain
+
+EDI Transactions
+
+Common documents and transactions supported and automated with EDI
+
+What is Retail Analytics
+
+Learn what retail analytics is and how it’s used in the retail industry
+
+API Development
+
+Learn how to build, implement, and manage your retail network API services with SPS Dev Center
+
+INNOVATION DROP
+
+Get a New Outlook on 2026
+
+Unlock critical supply chain insights.
+
+Download Now
+
+About SPS Commerce
+
+The industry’s most broadly adopted retail cloud services platform
+
+Careers
+
+Our growth is your opportunity – be a part of the SPS story
+
+SPS Leadership
+
+Read our SPS Commerce leadership team bios and see their latest insights
+
+Corporate Responsibility
+
+SPS makes a positive impact in our global communities
+
+Investor Relations
+
+Investor news and events, financial information and corporate governance
+
+AI Responsibility
+
+SPS maintains rigorous standards of data security, transparency, and accountability
+
+Events & Tradeshows
+
+Connect in person with SPS Commerce experts
+
+Office Locations
+
+A global presence with localized support for your convenience
+
+Customer Support
+
+Need help? SPS Commerce support is available via chat, phone or email
+
+Training Center
+
+On-demand learning with an ever-expanding library of training content
+
+Login
+
+Login to your SPS products like Fulfillment, Assortment & Analytics
+
+Dev Center
+
+Login to Dev Center to authenticate your API map
+
+Payment Portal
+
+View your invoices and make payments through VersaPay portal
+
+SPS Connect
+
+SPS makes a positive impact in our global communities
+
+SPS Invoice Financing
+
+Get funded early and enhance financial flexibility to fuel growth
+
+Reducing grocery out-of-stocks
+
+Increasing on-time and in-full performance through better collaboration
+
+One of the largest grocery retailers in the United States, with nearly 500 locations, sought to improve its performance around out-of-stocks and on-time and in-full (OTIF) shipments. Reducing out-of-stocks is critical to both grocer and vendor success, but difficult without a shared version of the truth. Without a system to facilitate collaboration, both the grocer and its vendors were missing out on sales opportunities and experiencing slow inventory turns.
+
+By using the SPS Commerce Supply Chain Performance Management solution, the grocer can collaborate more seamlessly and effectively with vendors—boosting on-time performance by 4-8%, in-full performance by 2-6% and reducing overall out-of-stocks. The result is a higher-performing and more profitable supply chain.
+
+The challenge
+
+Prior to working with SPS, the grocer and its vendors could not share and work from a single version of the truth. This affected OTIF performance, increased out-of-stocks and hindered the company’s ability to deliver the best customer experience possible.
+
+Real-world results
+
+Leveraging the SPS Commerce Supply Chain Performance Management solution, the grocer:
+
+Gained complete visibility into every part of the purchase order lifecycle
+
+Increased on-time performance by 4-8%, depending on commodity
+
+Increased in-full by 2-6%
+
+Decreased late ship violations by 52%
+
+Decreased SKU short shipment violations by 30%
+
+Reduced overall out-of-stocks
+
+On-time and in-full challenges
+
+While the grocer and its vendors worked together to improve performance, they lacked the collaboration tools needed to optimize their efforts. Core business data and metrics, from fill rate and OTIF to ASN accuracy, were locked away in core execution systems requiring significant time and effort to navigate. By the time stakeholders had worked through the phone calls, emails and spreadsheets required to get answers to their questions, the data was out of date.
+
+Without a single version of the truth, the grocer and its vendors struggled to increase inventory turns, which are critical to grocery success. According to one estimate, stockouts cost retailers nearly $1 trillion worldwide annually. And research shows that 75% of customers leave a grocery store without purchasing due to empty shelves alone.
+
+Due to these challenges, the grocer brought in SPS. Using the SPS Commerce Supply Chain Performance Management solution, the grocer can aggregate data from disparate systems to develop a unified understanding of their supply chain and share it with their vendors. That shared truth helped the grocer and its vendors become true partners and improve each other’s success. Over the course of a year, the company increased on-time performance by 4-8% and in-full by 2-6%.
+
+In addition to improving vendor relationships and communication, the SPS Commerce Supply Chain Performance Management solution helped accelerate inventory turns and—most importantly—provided a comprehensive view of the entire supply chain that got all stakeholders on the same page.
+
+Unlocking increased performance through better collaboration
+
+Traditionally, vendor coordination requires navigating phone calls, emails and spreadsheets to get even the most basic information.
+
+With the SPS Commerce Supply Chain Performance Management solution, the grocer and its vendors can seamlessly share information critical to their success. Through their customized vendor portal, the grocer’s vendors could access vendor requirements, training documents, videos and vendor scorecards.
+
+With everyone on the same page, the grocer and its vendors significantly improved supply chain performance. Over the previous year, the company decreased late ship violations by 52%, short shipment violations by 30% and OTIF violations by 33%.
+
+Join thousands of other companies on the SPS Network
+
+Seven of the top 10 retailers lead with SPS Commerce
+
+Source: NRF 2025 Top 100 Retailers
+
+Two-thirds of the fastest-growing brands grow with SPS Commerce
+
+Source: Bain & Company's 2026 List of Insurgent Brands
+
+Over 80% of the small and big brands to watch in 2026
+
+Source: Numerator’s List of Brands to Watch in 2026
+
+Ten of the top ten U.S. Food & Beverage Manufacturers trust SPS Commerce
+
+Source: Industry Week’s 2025 IW US 500
+
+Contact Sales
+
+COMPANY
+
+About SPS
+
+SPS Leadership
+
+Investor Relations
+
+Corporate Responsibility
+
+The Supply Chain Source
+
+Developers
+
+Press
+
+CONTACT
+
+Support
+
+Sales Demo
+
+Office Locations
+
+Careers
+
+RESOURCES
+
+EDI 101
+
+View Our Products
+
+Systems
+
+Retailer & Trading Partner List
+
+Resource Center
+
+Events & Tradeshows
+
+Training Center
+
+EDI Documents
+
+LEGAL
+
+Privacy Notice
+
+Sub Processor List
+
+Terms of Use
+
+Security
+
+Trademark Notice
+
+AODA
+
+Sign Up for Our Newsletter!
+
+|
+
+© 2026 SPS COMMERCE, INC.

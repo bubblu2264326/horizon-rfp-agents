@@ -1,0 +1,5 @@
+summary: "Client lowers the on-shelf availability target from 97% to 95%"
+kpi_changes:
+  - {id: K-OSA, field: target, new_value: 95}
+requirement_changes:
+  - {op: edit, id: R-18, text: "On-shelf availability 88% -> 95% (+7 pts)"}

@@ -1,0 +1,54 @@
+SOURCE-URL: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+RETRIEVED: 2026-12-06 (in-app browser)
+EXTRACTION: excerpt captured via in-app browser (curl 403)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+On-Shelf Availability Leadership: From Seeing The Shelf To Owning The Outcome
+
+Research Paper
+
+By ECR Retail Loss
+
+Published On: November 30th, 2026
+
+On-shelf availability has barely moved in more than two decades: around 8% of items are still out of stock at any moment. Our research with 55 retailers shows what Shelf Leaders do differently, and sets out the Shelf Leadership Flywheel, a practical way to turn seeing the shelf into owning the outcome.
+
+The potential prize is significant. One retailer we studied increased OSA from 93.2% to 94.7%.
+
+On-shelf availability (OSA) remains one of retail’s most persistent operational challenges. For more than two decades, research has consistently shown that approximately 8% of items are out of stock at any given moment—roughly one missing product for every twelve to thirteen items a shopper intends to purchase. Despite sustained investment in supply chain systems, inventory management and shelf technology, this rate has not materially improved.
+
+The stakes are significant. When shoppers encounter an out-of-stock, they may substitute, switch brands or stores, or abandon the purchase altogether. Previous research estimates that retailers can lose up to 4% of total sales because of out-of-stocks. Yet OSA remains surprisingly weakly governed. It rarely receives the management attention given to sales, margin or shrink, and accountability is often spread across supply chain, merchandising and store operations rather than clearly owned by one department.
+
+This report draws on a survey of 55 major retailers and extensive work with retailers participating in the ECR OSA Working Group. Average reported OSA is 92.6%, remarkably close to the historical benchmark, but performance varies substantially. Shelf Leaders, the higher-performing group based on reported OSA, average 97.3% availability compared with 86.2% among Shelf Learners, the lower-performing group. The central question of this report is what explains this difference.
+
+The persistence of OSA failures is not due to a lack of understanding of their causes. Earlier studies attributed more than two thirds of out-of-stock causes to store-level processes. This historical classification should not be read as a universal allocation of responsibility because a failure observed in a store can originate in data, distribution or commercial decisions elsewhere. Strikingly, a recent ECR OSA ad-hoc working group survey showed that 37% of retailers claimed to rarely or never analyse root causes and counter measures. Because these failures are small, frequent, and local, they often escape senior management attention. They arise over time from a combination of inaccurate inventory records, suboptimal ordering decisions, and weaknesses in shelf replenishment processes paired with an ever-increasing pressure on labour budgets.
+
+Counterintuitively, more inventories do not resolve availability issues. A separate analysis conducted with five participating grocery retailers found that, across the aggregate sample, 17.7% of total inventory was held in the backroom. More importantly, 6.5% of total inventory was in the backroom but not represented on the shop floor—equivalent to 36.9% of all backroom inventory. The pattern was especially pronounced in categories such as general merchandise, beer, wine and spirits, fresh and frozen products. (ECR OSA Working Group, ad-hoc backroom analysis, 2026). Yet, higher levels of backroom inventories are associated with higher out-of-stock rates, as they complicate store operations, delay replenishment and create an illusion of availability. This reinforces the view that availability is fundamentally a process and execution challenge rather than a question of stock levels.
+
+The 55 retailers in this survey represent a substantial share of global grocery and non-grocery consumables retailing, with combined revenues approaching two trillion US dollars. While the sample is not statistically representative of the retail industry, it does reflect a group of important organisations with a relatively high level of interest in availability-related topics. As such, it provides insights into current leading practice. The report also draws selectively on smaller, ad-hoc ECR OSA Working Group surveys and analyses to illustrate specific management practices or operational conditions. These supplementary inputs should not be interpreted as representative surveys; the 55-retailer survey is the primary empirical basis for the comparative analysis of signals and routines.
+
+Our analysis follows a comparative logic. Retailers are grouped based on their reported OSA performance into a higher-performing (Shelf Leaders), a neutral, and a lower-performing segment (Shelf Learners). By comparing the Leaders with the Learners, the objective is to identify consistent patterns in how these groups combine signals, routines, and organisational practices, rather than to isolate the effect of individual variables.
+
+The average OSA across all respondents is 92.6%, with a standard deviation of 5.1%, indicating significant dispersion across firms. Compared to the OSA of the full sample, Shelf Leaders, the top group, report an average availability of 97.3% and Shelf Learners, the bottom group, report an average availability of 86.2%, as shown in Figure 5. Importantly, these differences are not explained by scale or structural characteristics.
+
+	N	Total Mean	S.D.	Shelf Leaders (18)	Shelf Learners (16)
+
+OSA	53	92.6%	5.1%	97.3%	86.2%
+
+Note: Estimates self-reported by the retailer
+
+Our survey finds that the average reported OSA is 92.6%. Figure 6 shows that the OSA levels range from the low eighties to almost hundred percent with a median between 93-95%. This confirms the persistence highlighted earlier. Average OSA rates have not significantly changed over the past two decades. The stability of this number raises the question of what constitutes an ideal and realistic OSA target.
+
+Inventory record signals are used by 90.9% of retailers as an OSA signal. Despite known accuracy issues, retailers still rate them relatively high on precision (2nd place) and recall (1st place). The appeal of inventory records lies in their scalability and low cost for labour (5th place) and capital (6th place).
+
+Many retailers use inventory records as a proxy for OSA. But without high accuracy, they cannot replace customer facing OSA measures, particularly for categories where replenishment is infrequent and gaps remain unobserved for longer periods of time. This explains why inventory-based signals often overstate availability performance despite their broad coverage.
+
+An evaluation for the ECR working group of inventory records from over 3,000 stores and five different grocery retailers looked at backroom-versus-shop floor analysis and makes this point concrete. Across the aggregate sample, 82.3% of inventory was displayed on the sales floor and 17.7% of total inventory was held in the backroom. Even more surprising, 6.5% of total inventory was in the backroom and not represented on the shop floor; they represent a deadweight loss because customers cannot buy inventory that is not visible or available on the shelf. Within the backroom these 6.5% represent 36.9% of the stock. The pattern is especially visible in categories such as general merchandise, where 23.0% of inventory sits in the backroom and 47.4% of backroom stock is not on the shelf, and in beer, wines and spirits, where 26.1% of inventory is in the backroom and 35.7% of backroom stock is not on the shelf. The same pattern appears in frozen and fresh categories as well.
+
+The Shelf Leadership Flywheel in Action
+
+Starting position. An ECR OSA Working Group retailer began with average OSA of 93.2%, a meaningful lower tail and almost three-quarters of stores concentrated in the 92–94% range.
+
+Management approach and operating routine. Over two years, the retailer combined multiple availability signals with explicit senior ownership, regular cross-functional reviews and systematic root-cause analysis. Management identified weaker stores, kept them visible and investigated their underperformance. Diagnosis distinguished store-related, supply-chain and systemic problems; the resulting learning informed revised routines and wider application of successful practices.
+
+For more than two decades, average on-shelf availability has remained stubbornly close to 92%, despite major investments in forecasting, inventory systems, analytics and shelf technologies. This report helps explain why. Retailers have become much better at seeing availability problems, but not equally better at resolving them.

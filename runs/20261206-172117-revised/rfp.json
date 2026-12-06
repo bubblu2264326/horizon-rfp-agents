@@ -1,0 +1,251 @@
+{
+ "version": "v1+rev",
+ "client": "Horizon Retail Group",
+ "profile": {
+  "sector": "Grocery retail",
+  "revenue_usd_m": 500,
+  "stores": 150,
+  "distribution_centres": 4,
+  "skus": 25000,
+  "suppliers": 450
+ },
+ "context": "Grocery retailer. Weak forecasts, stockouts and waste are eroding profit. The client asks for a proposal covering diagnosis, growth, supply and demand, waste and margin, data and AI, and a business case, delivered as an executive deck.\n",
+ "kpis": [
+  {
+   "id": "K-REV",
+   "name": "Annual revenue",
+   "unit": "$M",
+   "today": 500.0,
+   "target": 575.0,
+   "better": "higher"
+  },
+  {
+   "id": "K-GM",
+   "name": "Gross margin",
+   "unit": "%",
+   "today": 25.0,
+   "target": 30.0,
+   "better": "higher"
+  },
+  {
+   "id": "K-WASTE",
+   "name": "Product wastage",
+   "unit": "$M",
+   "today": 15.0,
+   "target": 7.5,
+   "better": "lower"
+  },
+  {
+   "id": "K-LOST",
+   "name": "Lost sales (stockouts)",
+   "unit": "$M",
+   "today": 30.0,
+   "target": 12.0,
+   "better": "lower"
+  },
+  {
+   "id": "K-INV",
+   "name": "Average inventory",
+   "unit": "$M",
+   "today": 65.0,
+   "target": 48.75,
+   "better": "lower"
+  },
+  {
+   "id": "K-FA",
+   "name": "Forecast accuracy",
+   "unit": "%",
+   "today": 65.0,
+   "target": 85.0,
+   "better": "higher"
+  },
+  {
+   "id": "K-OSA",
+   "name": "On-shelf availability",
+   "unit": "%",
+   "today": 88.0,
+   "target": 97.0,
+   "better": "higher"
+  },
+  {
+   "id": "K-OTD",
+   "name": "Supplier on-time delivery",
+   "unit": "%",
+   "today": 78.0,
+   "target": 95.0,
+   "better": "higher"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "R-01",
+   "text": "Diagnostic: identify root causes of weak forecasts, stockouts and waste",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-02",
+   "text": "Diagnostic: verified global benchmarks for each KPI",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-03",
+   "text": "Sales growth: availability, assortment, pricing and promotions",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-04",
+   "text": "Supply and demand: forecasting, replenishment and suppliers",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-05",
+   "text": "Waste and margin: expiry, spoilage, overstock and shrinkage",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-06",
+   "text": "Data and AI: models, optimisation, integration and governance",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-07",
+   "text": "Business case: benefits, costs, ROI, risks and roadmap",
+   "category": "scope",
+   "source": "RFP"
+  },
+  {
+   "id": "R-08",
+   "text": "10-15 slide executive deck, 16:9, two columns per slide",
+   "category": "output",
+   "source": "RFP"
+  },
+  {
+   "id": "R-09",
+   "text": "Evidence-backed: every claim traceable to a source",
+   "category": "output",
+   "source": "RFP"
+  },
+  {
+   "id": "R-10",
+   "text": "Assumptions and data gaps explicitly flagged",
+   "category": "output",
+   "source": "RFP"
+  },
+  {
+   "id": "R-11",
+   "text": "Honest view of which 3-year targets are realistic",
+   "category": "output",
+   "source": "RFP"
+  },
+  {
+   "id": "R-12",
+   "text": "Revenue $500M -> $575M (+15%) in 3 years",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-13",
+   "text": "Gross margin 25% -> 30% (+5 pts)",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-14",
+   "text": "Product wastage $15M -> $7.5M (-50%)",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-15",
+   "text": "Lost sales from stockouts $30M -> $12M (-60%)",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-16",
+   "text": "Average inventory $65M -> $48.75M (-25%)",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-17",
+   "text": "Forecast accuracy 65% -> 85%+ (+20 pts)",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-18",
+   "text": "On-shelf availability 88% -> 97% (+9 pts)",
+   "category": "kpi",
+   "source": "RFP"
+  },
+  {
+   "id": "R-19",
+   "text": "Supplier on-time delivery 78% -> 95% (+17 pts)",
+   "category": "kpi",
+   "source": "RFP"
+  }
+ ],
+ "constraints": [
+  {
+   "id": "C-01",
+   "text": "Total investment of at most $6M over three years",
+   "kind": "budget_cap",
+   "params": {
+    "cap_usd_m": 6.0,
+    "horizon_years": 3
+   }
+  },
+  {
+   "id": "C-02",
+   "text": "Measurable benefits within six months",
+   "kind": "time_to_value",
+   "params": {
+    "months": 6
+   }
+  },
+  {
+   "id": "C-03",
+   "text": "No ERP or POS replacement",
+   "kind": "exclusion",
+   "params": {
+    "forbidden_patterns": [
+     "replac\\w*\\s+(the\\s+|its\\s+|their\\s+)?(ERP|POS)",
+     "(new|re-?platform\\w*|migrat\\w*\\s+(to|off))\\s+(an?\\s+)?(ERP|POS)",
+     "(ERP|POS)\\s+(replacement|re-?implementation|migration|upgrade programme)"
+    ]
+   }
+  },
+  {
+   "id": "C-04",
+   "text": "Uneven data and supplier maturity",
+   "kind": "data_maturity",
+   "params": {}
+  },
+  {
+   "id": "C-05",
+   "text": "No harm to availability, food safety or service",
+   "kind": "no_harm",
+   "params": {}
+  },
+  {
+   "id": "C-06",
+   "text": "No double-counting of financial benefits",
+   "kind": "no_double_count",
+   "params": {}
+  }
+ ],
+ "deck": {
+  "min_slides": 10,
+  "max_slides": 15,
+  "columns": 2,
+  "aspect": "16:9"
+ },
+ "revision_note": "Client cuts the 3-year investment cap from $8M to $6M"
+}

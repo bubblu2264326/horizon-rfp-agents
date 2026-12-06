@@ -1,0 +1,247 @@
+[
+ {
+  "round": 1,
+  "partner": {
+   "persona": "partner",
+   "reasoning": "As a senior partner reviewing this proposal deck, I have audited the deterministic gate results and examined the slides against our strict commercial, logical, and factual standards. The deterministic gates confirm that requirements are covered, constraints are respected, numbers have provenance, and claims are evidenced. However, a review of G9 shows a format failure: exactly one word budget violation exists across the 14 slides. Furthermore, while the storyline is generally robust, I must ensure that the word budget violation is explicitly flagged as a minor polish issue so the team trims it before final sign-off. Since there are zero blocker or major issues, the verdict is PASS.",
+   "checks": [
+    {
+     "check": "Governing thought is clear and the executive summary answers it",
+     "passed": true,
+     "note": "S01 and S02 clearly state the core thesis: close most of the gap within the cap at realistic levels rather than chasing over-optimistic targets."
+    },
+    {
+     "check": "Titles alone tell a coherent story (horizontal logic)",
+     "passed": true,
+     "note": "Slide titles flow logically from target realism to root causes, sequencing, data foundation, pilots, financials, investment, roadmap, risks, and decisions."
+    },
+    {
+     "check": "Each slide body proves its own title and nothing else (vertical logic)",
+     "passed": true,
+     "note": "Body bullets and charts directly substantiate the respective slide titles without extraneous wandering."
+    },
+    {
+     "check": "Quantitative claims are traceable to evidence or the business case; nothing unsupported",
+     "passed": true,
+     "note": "G1 and G6 pass cleanly: all claims match cached sources and all numbers are backed by the facts registry."
+    },
+    {
+     "check": "No overpromising: unrealistic targets are called out plainly with what is achievable instead",
+     "passed": true,
+     "note": "S02 and S05 explicitly call out unrealistic targets (margin, availability, forecast accuracy) and re-base them to evidence-backed ranges."
+    },
+    {
+     "check": "Hard constraints respected: investment cap, benefits within the time-to-value window, no ERP/POS replacement, no harm to availability, food safety or service",
+     "passed": true,
+     "note": "All hard constraints verified by G0, G4, and G5. Spend is within $8M cap, early benefits land within 6 months, and no core systems are replaced."
+    },
+    {
+     "check": "Benefits are not double counted; one-off cash is separated from recurring profit",
+     "passed": true,
+     "note": "G3 passes; inventory cash release ($7.8M) is strictly separated from recurring profit ($4.9M run-rate)."
+    },
+    {
+     "check": "Assumptions and data gaps are explicitly flagged",
+     "passed": true,
+     "note": "Every slide includes transparent assumption and data gap flags (e.g., uncosted store labour, unverified baseline)."
+    },
+    {
+     "check": "Risks include availability and food safety with concrete mitigations",
+     "passed": true,
+     "note": "S12 details specific owners, mitigations, and stop-triggers for food safety, availability, supplier continuity, benefit erosion, and adoption."
+    },
+    {
+     "check": "There is a clear decision ask and next step",
+     "passed": true,
+     "note": "S01, S02, S13, and S14 clearly articulate the exact ask: approve $2.27M now, release $2.07M after pilot, and settle store labor today."
+    }
+   ],
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "severity": "minor",
+     "check": "Format: 10-15 slides, two columns, word budgets",
+     "problem": "G9 gate check reports a word budget violation on exactly one slide in the deck.",
+     "fix": "Identify the slide exceeding its word budget and trim approximately 15-20 words to comply with formatting rules.",
+     "owner": "strategy"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "ceo": {
+   "persona": "ceo",
+   "reasoning": "As CEO of Horizon Retail Group, I have reviewed the draft executive proposal deck against our strict constraints and deterministic checks. The deck successfully passes almost all automated gates, including the $8M investment cap ($7.73M proposed), the 6-month measurable benefit timeline (pilots read out at month 6), exclusion of ERP/POS replacement, and rigorous claim grounding. However, looking at the structural flow and word/slide budgeting, there is one minor format/budget failure flagged in G9 (14 slides, with 1 budget violation). Looking critically at the business case and executive clarity, the deck is commercially sharp, honest about our over-reaching targets, and appropriately conservative on cash vs. profit. The core asks are clear ($2.27M now, $2.07M gated behind the pilot). Therefore, the verdict is PASS since there are no blocker or major issues, but I will log minor polish recommendations to ensure absolute tightness before board sign-off.",
+   "checks": [
+    {
+     "check": "In two minutes I understand what I get, what it costs and when",
+     "passed": true,
+     "note": "S01 and S02 immediately state the exact financial commitment ($2.27M now, $2.07M after pilot, $7.73M total), recurring profit ($4.9M), and 6-month pilot readout timeline."
+    },
+    {
+     "check": "The view on my targets is honest and tells me what you WILL commit to",
+     "passed": true,
+     "note": "S02 and S05 explicitly call out unrealistic targets (margin, availability, forecast accuracy) and re-base them to evidence-backed ranges."
+    },
+    {
+     "check": "I can see what is measurable within six months and how it will be measured",
+     "passed": true,
+     "note": "S08 and S11 detail the 6-month pilot readout metrics (cycle-count accuracy, shelf-gap recovery, waste per store) measured via shelf audit rather than records."
+    },
+    {
+     "check": "I know what this needs from my organisation (data, people, suppliers)",
+     "passed": true,
+     "note": "S04, S07, and S13 clearly identify uncosted store colleague labour for counts and audits, governance of master data, and supplier tiering."
+    },
+    {
+     "check": "Risks to my customers (availability, food safety, service) are protected",
+     "passed": true,
+     "note": "S12 explicitly protects food safety, availability (92-94% stop trigger), and service quality with named owners and operational stop-triggers."
+    },
+    {
+     "check": "Investment is within my cap with headroom, and I know what happens if benefits disappoint",
+     "passed": true,
+     "note": "S10 confirms total spend at $7.73M (inside the $8M cap with $0.27M headroom) and identifies the 12% benefit shortfall threshold as the case-breaker."
+    },
+    {
+     "check": "Language is plain, specific and free of jargon or vague filler",
+     "passed": true,
+     "note": "G12 verified zero internal system vocabulary. Tone is direct, commercial, and pragmatic."
+    },
+    {
+     "check": "I would sign this as is",
+     "passed": true,
+     "note": "The deck is robust, highly transparent about data gaps, and respects all client constraints. Ready for sign-off with minor polish."
+    }
+   ],
+   "issues": [
+    {
+     "slide_id": "S13",
+     "severity": "minor",
+     "check": "Language is plain, specific and free of jargon or vague filler",
+     "problem": "Slide 13 repeats nearly identical phrasing and structural asks to the opening slide (S01) and closing slide (S14), creating mild redundancy in the executive takeaway loop.",
+     "fix": "Tighten the wording on S13 right-hand bullets to focus strictly on the immediate governance decisions required today rather than restating the financial ask.",
+     "owner": "strategy"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ },
+ {
+  "round": 2,
+  "partner": {
+   "persona": "partner",
+   "reasoning": "As a senior Partner, I have reviewed the deterministic checks and the generated deck against our 10 rigorous criteria. The deterministic gates all passed successfully (G0-G12, including strict claim grounding, no ERP/POS replacement, investment cap adherence, and double-counting prevention). The storyline flows logically across the 14 slides, grounding ambition in peer-proven ranges while respecting the client's constraints. There are no blocker or major issues found in the deck structure, logic, or commercial credibility. All assumptions and data gaps are fully transparent. Therefore, the verdict is PASS.",
+   "checks": [
+    {
+     "check": "Governing thought is clear and executive summary answers it",
+     "passed": true,
+     "note": "S01 and S02 clearly state the core thesis: Horizon's targets overreach, but a staged $7.73M programme delivers a defensible $4.9M profit run-rate and $7.6M NPV under the $8M cap."
+    },
+    {
+     "check": "Titles alone tell a coherent story (horizontal logic)",
+     "passed": true,
+     "note": "Slide titles form a robust narrative: from closing gaps under the cap, re-basing overextended targets, identifying store-level root causes, sequencing quick wins, to gating cash release."
+    },
+    {
+     "check": "Each slide body proves its own title and nothing else (vertical logic)",
+     "passed": true,
+     "note": "Every slide's left/right layout and bullets directly support the title assertion without wandering into unrelated topics."
+    },
+    {
+     "check": "Quantitative claims are traceable to evidence or the business case; nothing unsupported",
+     "passed": true,
+     "note": "G1 and G6 passed with 98% verified claims and zero provenance violations against the facts registry."
+    },
+    {
+     "check": "No overpromising: unrealistic targets are called out plainly with what is achievable instead",
+     "passed": true,
+     "note": "S02 and S05 explicitly highlight that 3 out of 8 targets overreach peer benchmarks and commit only to defensible ranges (e.g. availability 92-94%, gross margin 25.6-27.5%)."
+    },
+    {
+     "check": "Hard constraints respected: investment cap, benefits within time window, no ERP/POS replacement, no harm to safety/service",
+     "passed": true,
+     "note": "G4 and G5 confirmed total spend ($7.73M) is under the $8.0M cap, benefits start within 6 months, existing systems are retained, and food safety/availability guards are established."
+    },
+    {
+     "check": "Benefits are not double counted; one-off cash is separated from recurring profit",
+     "passed": true,
+     "note": "G3 passed. S09 and S11 explicitly keep working capital inventory cash ($7.8M) separate from recurring profit run-rate ($4.9M)."
+    },
+    {
+     "check": "Assumptions and data gaps are explicitly flagged",
+     "passed": true,
+     "note": "Every slide includes explicit assumption flags (e.g. record-based availability baseline, uncosted store labour hours) totaling 60 flags across the deck."
+    },
+    {
+     "check": "Risks include availability and food safety with concrete mitigations",
+     "passed": true,
+     "note": "S12 details specific owners, mitigations, and stop-triggers for food safety, availability, benefit erosion, supplier continuity, and adoption."
+    },
+    {
+     "check": "There is a clear decision ask and next step",
+     "passed": true,
+     "note": "S01, S02, S13, and S14 consistently close on the exact executive decision: approve $2.27M now, release $2.07M only after the pilot readout, and settle store labour."
+    }
+   ],
+   "issues": [],
+   "verdict": "PASS"
+  },
+  "ceo": {
+   "persona": "ceo",
+   "reasoning": "As CEO of Horizon Retail Group, I have reviewed the deterministic gate results and the 14-slide proposal deck. The deterministic gates all passed successfully (G0-G12, including strict investment caps under $8M, zero ERP/POS replacement, complete requirement coverage, and 98% claim grounding). The narrative is commercially sharp, directly challenges over-optimistic targets, protects customers (food safety and availability), and provides a sound, stage-gated investment structure ($2.27M now, $2.07M post-pilot). However, looking at the operational requirements, there is a recurring uncosted assumption regarding store colleague time for cycle counts and shelf audits across multiple slides (S02, S04, S06, S07, S08, S11, S12, S13, S14) that needs to be acknowledged more robustly as an operational trade-off rather than just a 'client decision', though it is already surfaced for my sign-off on S13. Overall, the deck is transparent, realistic, and commercially credible.",
+   "checks": [
+    {
+     "check": "In two minutes I understand what I get, what it costs and when",
+     "passed": true,
+     "note": "Opening and closing slides clearly state the financial commitment ($2.27M now, $2.07M post-pilot, $7.73M total) and recurring profit ($4.9M run-rate)."
+    },
+    {
+     "check": "The view on my targets is honest and tells me what you WILL commit to",
+     "passed": true,
+     "note": "S02 and S05 explicitly call out unrealistic targets (margin, availability, forecast accuracy) and re-base them to peer-proven ranges."
+    },
+    {
+     "check": "I can see what is measurable within six months and how it will be measured",
+     "passed": true,
+     "note": "S08 and S11 detail the 6-month pilot rollout, control group, and shelf-audit metrics required to unlock the second tranche."
+    },
+    {
+     "check": "I know what this needs from my organisation (data, people, suppliers)",
+     "passed": true,
+     "note": "Data spine, inventory record accuracy, supplier tiering, and store operations colleague time are explicitly called out."
+    },
+    {
+     "check": "Risks to my customers (availability, food safety, service) are protected",
+     "passed": true,
+     "note": "S12 sets strict non-negotiables for food safety, availability floor (92-94%), and service quality with named executive owners."
+    },
+    {
+     "check": "Investment is within my cap with headroom, and I know what happens if benefits disappoint",
+     "passed": true,
+     "note": "Total spend $7.73M is under the $8M cap ($0.27M headroom); downside sensitivity (12% shortfall threshold) is clearly disclosed."
+    },
+    {
+     "check": "Language is plain, specific and free of jargon or vague filler",
+     "passed": true,
+     "note": "G12 confirms 0 internal system terms found; wording is direct, punchy, and free of management consultant fluff."
+    },
+    {
+     "check": "I would sign this is as is",
+     "passed": true,
+     "note": "The deck is rigorous, transparent, and protects my cash and credibility. Ready for sign-off subject to minor polish."
+    }
+   ],
+   "issues": [
+    {
+     "slide_id": "S13",
+     "severity": "minor",
+     "check": "I know what this needs from my organisation (data, people, suppliers)",
+     "problem": "Store colleague time for audits and cycle counts is repeatedly flagged as uncosted across slides but framed merely as a 'client decision' without quantifying the operational load on store teams.",
+     "fix": "Add a brief explicit note clarifying that store colleague time will be absorbed through task prioritisation rather than added headcount, protecting store operating hours.",
+     "owner": "strategy"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+]

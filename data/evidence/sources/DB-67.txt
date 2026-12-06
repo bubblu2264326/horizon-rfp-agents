@@ -1,0 +1,383 @@
+SOURCE-URL: https://vendorbenchmark.com/vendors/relex-solutions-pricing
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+New
+AI agents now run renewals end to end, from the first read to the e signature.
+See how it works →
+
+VVera AI
+
+Platform
+
+Benchmarking
+
+Benchmark ProgramHuman benchmark and strategy in 24 hours
+Benchmark Library4,100 vendors, priced down to the SKU
+Benchmarking overviewThree ways to know the fair price
+
+AI agents
+
+The AI agents libraryEvery agent, how far it goes, real screens
+AI contract managementUpload, renew and sign, run by agents
+Spend AgentYour top 10, 25 or 50 savings, ranked
+Negotiation AgentThe strategy, the talking points, the counters
+Document Agent5,000 contracts, any answer in seconds
+Reporting Agent100+ reports in Word, PowerPoint and Excel
+
+Licensing and tools
+
+Same Day ELPA checked license position in 24 hours
+Software DiscoveryAI licensing with no human operator
+AI toolsEmails, briefs and redlines, drafted
+Every appThe whole platform, app by app
+Vera in Microsoft 365Word, Excel, PowerPoint and Outlook
+IntegrationsDocuSign, Coupa, Ariba, Microsoft 365
+
+Day one
+Benchmark 500 contracts on day one
+Upload the estate in the morning. The Spend Agent tells you where to save by evening.
+
+512 contracts read
+498 benchmarked
+141 to fix first
+
+See how →
+
+Solutions
+
+By outcome
+
+Estate visibilityEverything you own, in one place
+Cloud optimizationAWS, Azure and Google Cloud spend
+Commit optimizersSize every commit before you sign it
+Renewal calendarEvery notice date, a quarter ahead
+Use casesHow procurement, IT and finance use it
+
+Services
+
+Same Day servicesAnalyst work delivered within 24 hours
+Negotiation servicesRenewals, new buys and audits, to signature
+Playbooks and briefsVendor by vendor negotiation guides
+Getting startedFrom the first upload to the first saving
+
+Free tools
+
+Decode a contractRead any agreement in plain words
+ROI calculatorThe hours and money you get back
+Tool finderThe right app for the job in front of you
+
+Resources
+
+Learn
+
+Blog
+Research
+AI agents library
+Guides
+Glossary
+User guide
+FAQ
+
+Watch and listen
+
+Webinars and events
+Video library
+Shop Talk
+Podcast
+
+Company
+
+Company
+
+About
+News
+Methodology
+Partners
+Partnerships
+Investors
+Refer and earn
+Contact
+
+Trust
+
+Security
+Security review package
+Deployment options
+Agreements
+Terms of Service
+
+Pricing
+Start your trial
+
+Log in
+Start your trial
+
+Vendor desk
+
+Relex Solutions Pricing in 2026:
+What Enterprises Actually Pay
+
+Relex has become the default retail planning platform for grocery, convenience, and specialty, and has the confidence and pricing to match. Here is what benchmark data shows leading retailers actually pay.
+
+Relex Solutions Quick Facts
+
+Pricing Model
+
+SaaS subscription (stores + SKUs + modules)
+
+Typical Contract Length
+
+3 to 5 years
+
+Discount Range
+
+20 to 32% off list
+
+Renewal Notice Period
+
+120 days before expiry
+
+Average Annual Spend
+
+$600K to $5M+ (enterprise range)
+
+45 to 80% of first-year subscription
+
+Implementation Cost
+
+Relex Solutions has, over the past decade, established itself as the dominant retail supply chain and planning platform for grocery, convenience store, drug, and specialty retail segments. The platform covers demand forecasting, replenishment, space and assortment planning, promotional optimization, and workforce scheduling, all pre-integrated for retail operations. Within the broader supply chain management software market, Relex occupies a uniquely defensible position: it is the only platform purpose-built for fresh-food and high-SKU-velocity retail from the ground up.
+
+That defensibility translates directly into pricing power. Relex knows it is the shortlist vendor for virtually every serious grocery and convenience retailer worldwide, and the pricing proposals reflect that market position. Organizations that do not bring independent benchmark data to the table typically pay 25 to 35% more than comparable retailers who benchmarked aggressively. Across our $2.1B+ contract database, Relex is one of the vendors where benchmark preparation produces the most consistent savings, particularly for multi-country deployments and full-suite commitments.
+
+Relex Solutions Pricing Model Explained
+
+Relex prices its platform across three primary dimensions: the number of stores or point-of-sale locations, the SKU count (typically measured at a DC-store combination level rather than raw SKUs), and the specific modules licensed. The core platform subscription covers demand forecasting and replenishment, the entry-point capabilities for virtually all customers. Additional modules, space and assortment, promotional optimization, workforce, markdowns, and fresh-food capabilities, are licensed individually with their own annual fees.
+
+Relex's pricing scales non-linearly with store count. A retailer with 50 stores pays significantly more per store than a retailer with 2,000 stores, reflecting both volume economics and the fixed-cost overhead of the platform. Fresh-food retailers, who use Relex most intensively, often pay premium pricing due to the additional complexity of perishable inventory management, expiration date tracking, and multi-frequency replenishment cycles.
+
+Store Count Tiers
+
+Store count tiers typically run: 1 to 50 stores, 51 to 200, 201 to 500, 501 to 1,500, and 1,500+. Each tier carries a distinct per-store price, with substantial step-down pricing as retailers move into higher tiers. A retailer with 180 stores paying $2,500 per store annually might drop to $1,800 per store at 250 stores, creating an incentive to bundle future store openings into the initial commitment. However, committed store count that does not materialize is effectively wasted spend, so forecast carefully.
+
+SKU and DC-Store Combination Pricing
+
+Relex measures SKU complexity not by raw SKU count but by DC-store combinations, a single SKU stocked at 200 stores via two DCs counts as 400 combinations. This measurement approach catches many retailers off guard during contract negotiation. Understand your DC-store combination count carefully and negotiate growth buffers to accommodate planned store openings and assortment expansion without triggering tier escalation.
+
+What Enterprises Actually Pay for Relex Solutions
+
+Retailer Profile
+
+Annual Contract Value
+
+Scope
+
+Achieved Discount
+
+Regional Grocery (50 to 150 stores)
+
+$600K to $1.2M
+
+Forecasting + Replenishment
+
+16 to 24%
+
+Mid-Size Grocery (200 to 600 stores)
+
+$1.2M to $2.3M
+
+Full fresh-food suite + promotions
+
+22 to 28%
+
+National Grocery (600 to 2,000+ stores)
+
+$2.5M to $4.5M
+
+Full platform + workforce + space
+
+26 to 32%
+
+Convenience / Specialty
+
+$800K to $2M
+
+Forecasting + Replenishment + Promotions
+
+20 to 28%
+
+Benchmark This Vendor
+
+Relex Discount Benchmarks, What's Achievable?
+
+Annual Contract Value
+
+Typical Discount
+
+Best-Case Discount
+
+Primary Lever
+
+Under $1M
+
+14 to 20%
+
+26%
+
+Competitive evaluation (Blue Yonder, SAS)
+
+$1M to $2M
+
+20 to 26%
+
+30%
+
+Multi-module bundle + multi-year
+
+$2M to $4M
+
+24 to 30%
+
+34%
+
+Q4 calendar year-end + full suite
+
+$4M+
+
+28 to 32%
+
+38%
+
+Multi-country deployment + executive sponsorship
+
+The most effective competitive alternatives to use as leverage with Relex are Blue Yonder Luminate Planning (particularly for retailers with existing Blue Yonder WMS or Order Management footprints), SAS Intelligent Planning Suite (demand and forecasting focus), o9 Solutions (advanced planning and assortment), and Oracle Retail Demand Forecasting for organizations with heavy Oracle footprints. A documented evaluation of Blue Yonder specifically tends to move Relex pricing, as Blue Yonder is the most credible head-to-head competitor for mid-to-large grocery retailers.
+
+Relex Pricing by Module
+
+Demand Forecasting and Replenishment
+
+Demand forecasting and replenishment is the Relex entry point and typically accounts for 55 to 70% of total subscription cost. Pricing scales with store count and DC-store combinations. A 300-store regional grocer typically pays $700K to $1.1M annually for forecasting plus replenishment. The fresh-food replenishment extension, covering short-shelf-life items, multi-daily replenishment, and expiration date optimization, adds 25 to 35% on top of base pricing.
+
+Space and Assortment Planning
+
+The space and assortment module, covering planogram optimization, assortment localization, and category role management, is a common add-on for grocery and specialty retailers. Pricing is typically $200K to $600K annually depending on category count, store complexity, and planogram granularity. This module frequently competes with JDA/Blue Yonder Space Planning and Aptos Assortment as alternatives.
+
+Promotional Planning and Optimization
+
+The promotional planning module adds price optimization, promotion forecasting, and markdown optimization capabilities. Pricing ranges from $150K to $500K annually based on promotion frequency and markdown complexity. For grocery retailers running weekly circulars and high-frequency promotions, this module often carries the highest per-module ROI and also the highest list-price margin, making it a legitimate target for aggressive discount negotiation.
+
+Workforce Optimization
+
+The workforce planning and scheduling module, which integrates labor planning with demand forecasting, is priced per store plus a base platform fee. Typical pricing ranges from $100K to $400K annually depending on store count and labor complexity. This module frequently competes with Legion, Reflexis (now Zebra), and UKG for retail workforce management dollars.
+
+Benchmark This Vendor
+
+Common Relex Contract Traps
+
+Store Count Growth Without Protection
+
+Retailers with active store opening programs can blow through committed store counts within 12 to 18 months, triggering true-ups or forced renegotiation. Protection: negotiate growth buffers covering at least 15 to 25% of committed store count, with pre-agreed per-store pricing for incremental stores rather than open-ended true-up exposure.
+
+Module Upsell Pressure Post-Go-Live
+
+Relex's land-and-expand strategy involves securing an initial forecasting-plus-replenishment deployment and then selling additional modules 12 to 24 months later. Once you are live on Relex and deriving measurable value, leverage for module expansion pricing collapses. Price additional modules at initial contract signing with firm ceilings, even if you do not commit to activate them immediately, this preserves future leverage.
+
+Implementation Partner Dependencies
+
+Relex implementations are typically delivered through a combination of Relex direct services and third-party system integrator partners. SI dependencies can create commercial friction when scope expands or timelines slip. Negotiate clear ownership, ideally with Relex carrying full delivery responsibility on the initial project rather than distributed partner responsibilities.
+
+Annual Escalators on Expanding Base
+
+Relex standard contracts include 3 to 5% annual escalators applied across all components. As retailers expand stores, SKUs, and modules, the escalator compounds on a growing base, creating substantial multi-year cost inflation. Cap escalation at CPI or 3%, whichever is lower, and exempt store-count true-ups from escalation.
+
+Relex Renewal Pricing: What to Expect
+
+Relex renewals typically come with the contractual escalator plus any growth in store count, SKU combinations, or module scope. The renewal trap with Relex is success-based pricing reset: once a retailer has achieved measurable ROI from the platform, Relex account teams sometimes propose pricing uplifts beyond the standard escalator on the basis of realized value. This is negotiable but rarely offered proactively, push back firmly and require documentation of any proposed uplift beyond contractual escalators.
+
+The most effective approach at Relex renewal: engage 120 days before expiry, commission a benchmark, and present market pricing data alongside a documented Blue Yonder or o9 evaluation. Relex leadership has demonstrated willingness to work within documented benchmark ranges when the alternative is a serious competitive process that threatens customer retention and creates internal resource cost.
+
+Related retail and supply chain vendor benchmarks: Blue Yonder Pricing · o9 Solutions Pricing · Kinaxis Pricing · Logility Pricing.
+
+Get the full Relex Solutions pricing benchmark, free
+
+Enter your work email and we will send the complete Relex Solutions discount ranges, contract benchmarks, and negotiation levers. No sales call.
+
+Frequently Asked Questions
+
+How much does Relex Solutions cost per year?
+
+Annual subscriptions typically range from $600K to $5M+ depending on store count, SKU volume, and modules licensed. Mid-size grocery chains (200 to 600 stores) typically pay $1.2M to $2.3M annually; national grocery retailers with full-suite deployments pay $2.5M to $4.5M+.
+
+What discounts are achievable with Relex?
+
+Retailers with credible alternatives typically achieve 20 to 32% off list pricing. The largest discounts, above 28%, require a documented Blue Yonder, o9, or SAS evaluation plus multi-year commitment and ideally a full-suite purchase covering forecasting, replenishment, space, and promotions.
+
+How does Relex price its platform?
+
+Relex prices based on store count, SKU count (measured as DC-store combinations), and licensed modules including Demand Forecasting, Replenishment, Space Planning, Promotional Optimization, and Workforce Optimization. Each module carries its own annual subscription layered on the base platform.
+
+Does Relex charge separately for implementation?
+
+Yes. Budget 45 to 80% of first-year subscription for implementation, delivered through a mix of Relex direct services and system integrator partners. Negotiate fixed-fee implementation with specific milestones rather than time-and-materials arrangements.
+
+When is the best time to negotiate a Relex contract?
+
+Relex's fiscal year ends in December. Q4 calendar-year timing, particularly November to December, delivers the strongest discounts. For renewals, engage 120 days before expiry with benchmark data and a documented competitive alternative.
+
+Benchmark Your Contract
+
+Know What Relex Should Cost You
+
+Your free Vera AI trial opens the benchmarking database, 4,100 vendors covered, plus the negotiation guides, playbooks, and talking points for your own renewals. No card needed, a corporate email is all it takes.
+
+Start your free Vera AI trial →
+
+FREE RESEARCH REPORT
+
+AI Platform Pricing: Enterprise Buyer's Guide →
+
+Benchmark data and methodology. Free download.
+
+Related Supply Chain Pricing Benchmarks
+
+See how Relex Solutions compares with other Supply Chain vendors enterprise procurement teams benchmark most often. Each page shows real discount ranges and negotiation leverage data.
+
+Slimstock pricing benchmark →ToolsGroup pricing benchmark →Anaplan Supply Chain pricing benchmark →Blue Yonder (JDA) pricing benchmark →Coupa Supply Chain pricing benchmark →E2open pricing benchmark →Garvis AI Supply Chain pricing benchmark →Infor Nexus pricing benchmark →
+
+See the full Supply Chain pricing benchmark →
+
+SEE YOUR OWN NUMBERS
+
+Benchmark your contract against modelled deal cohorts, or decode an agreement free in about a minute.
+Decode a contract free →
+
+V
+Vera AI
+
+The AI procurement platform, built on your side of the table. Independent and buyer-side, we take no vendor money.
+
+Contact
+
+info@vendorbenchmark.com
++1 754 219 4706
+1007 N Orange St, 4th Floor, Suite #5951, Wilmington, Delaware 19801, United States
+
+Platform
+BenchmarkingNegotiationsContract managementAI workflowsDocument searchRenewal calendarClause library
+
+Solutions
+Playbooks & briefsCommit optimizersCloud optimizationSame Day servicesExpert advisoryIntegrationsDeployment methodsAgent protocol
+
+Product
+Use casesFeaturesSecurityPricingPartnersAboutNewsCareersInvestors
+
+Resources
+Getting startedUser guideROI calculatorRefer and earnFAQBlogRequest access
+
+© 2026 VendorBenchmark LLC. All rights reserved. Vera AI is a VendorBenchmark product.
+
+Agreements
+Terms of Service
+Security
+Contact

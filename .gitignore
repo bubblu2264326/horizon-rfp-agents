@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+runs/*/
+!runs/.gitkeep
+# Submission runs: the deliverable deck, trace and change report
+!runs/20261206-172114-base/
+!runs/20261206-172117-revised/
+runs/LATEST
+# Recorded model responses: lets anyone `horizon replay` the submission for $0
+.cache/*
+!.cache/llm_cache.sqlite
+.ruff_cache/
+.pytest_cache/

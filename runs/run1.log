@@ -1,0 +1,36 @@
+[intake] 19 requirements, 6 constraints, 8 KPIs; 50 evidence items; base case cost $7.73M; 156 facts registered
+[research] 7 root causes, 20 levers, 85/87 evidenced claims verified (unverified dropped)
+[storyboard] ghost deck: 15 slides; governing thought: Horizon can close most of its availability, waste and inventory gap inside the investment cap by fixing store 
+[skeleton_review] Partner verdict on storyline: REVISE (2 issues)
+[storyboard] ghost deck: 15 slides; governing thought: Horizon can close most of its availability, waste and inventory gap inside the investment cap by fixing store 
+[skeleton_review] Partner verdict on storyline: PASS (0 issues)
+[write_slides] 15 slides written
+[qa] round 1: 10/13 gates passed; failed ['G7', 'G11-partner', 'G11-ceo']; 6 issues routed
+[research_address] answered 2 research issues; 15/18 new claims verified
+[revise] rewrote 15 slides (S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15); deck-level replans: 1
+[qa] round 2: 11/13 gates passed; failed ['G11-partner', 'G11-ceo']; 6 issues routed
+[finalize] done after 2 QA round(s); 6 issues disclosed as open
+Traceback (most recent call last):
+  File "/home/saad/Documents/AI FDE/rfp-agent/.venv/bin/horizon", line 12, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/saad/Documents/AI FDE/rfp-agent/src/horizon_rfp_agents/cli.py", line 127, in main
+  File "/home/saad/Documents/AI FDE/rfp-agent/src/horizon_rfp_agents/cli.py", line 57, in cmd_run
+    
+  File "/home/saad/Documents/AI FDE/rfp-agent/src/horizon_rfp_agents/cli.py", line 31, in _run
+    out, c = run.dir, m["cost"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saad/Documents/AI FDE/rfp-agent/src/horizon_rfp_agents/report.py", line 121, in write_outputs
+    write_trace(st, out, sl, gates, manifest, chg, ev)
+  File "/home/saad/Documents/AI FDE/rfp-agent/src/horizon_rfp_agents/report.py", line 207, in write_trace
+    html = TRACE.render(m=manifest, rfp=st["rfp"], slides=slides, gates=gates, kpis=st["kpis"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saad/Documents/AI FDE/rfp-agent/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/saad/Documents/AI FDE/rfp-agent/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 37, in top-level template code
+  File "/home/saad/Documents/AI FDE/rfp-agent/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'jinja2.runtime.LoopContext object' has no attribute 'parentloop'

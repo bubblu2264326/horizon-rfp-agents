@@ -1,0 +1,23 @@
+{
+ "id": "20261206-172117-revised",
+ "kind": "revised",
+ "mode": "replay",
+ "status": "succeeded",
+ "baseline": "20261206-172114-base",
+ "created": 1796559677.1817467,
+ "finished": 1796559678.6949265,
+ "error": null,
+ "summary": {
+  "slides": null,
+  "qa_rounds": 1,
+  "gates_passed": 14,
+  "gates_total": 14,
+  "open_issues": 0,
+  "usd_paid": 0,
+  "usd_list_price": 0,
+  "llm_calls": 27,
+  "cache_hits": 27,
+  "wall_clock_s": 1.5,
+  "rfp_version": "v1+rev"
+ }
+}

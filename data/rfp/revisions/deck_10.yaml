@@ -1,0 +1,2 @@
+summary: "CEO wants a shorter deck: at most 11 slides"
+deck_changes: {min_slides: 10, max_slides: 11}

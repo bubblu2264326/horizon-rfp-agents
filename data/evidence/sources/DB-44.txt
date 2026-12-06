@@ -1,0 +1,490 @@
+SOURCE-URL: https://blueyonder.com/customers/supermercados-peruanos
+RETRIEVED: 2026-12-06 (curl)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Supermercados Peruanos
+
+Skip to main content
+
+Customer Portal
+
+Training
+
+Back
+Training
+
+Course Catalog
+
+Training Portal
+
+Partners
+
+Back
+Partners
+
+Overview
+
+Find a Partner
+
+Partner Portal
+
+Blue Yonder Network
+
+Back
+Blue Yonder Network
+
+Trading Partner Services
+
+Carrier / LSP Network
+
+Supplier / Shipper Network
+
+Login / Register
+
+Make a Payment
+
+Back
+/
+
+English
+
+日本語
+
+简体中文
+
+繁體中文
+
+Français
+
+Deutsch
+
+Italiano
+
+Español
+
+Why Blue Yonder
+
+Back
+Why Blue Yonder
+
+Unlock 12x ROI with a true end-to-end supply chain platform
+
+Learn More
+
+Why Blue Yonder
+
+Back
+Why Blue Yonder
+
+Why Blue Yonder
+
+End-to-End Planning & Execution
+
+AI & Machine Learning
+
+Data Cloud & Platform
+
+Journey to Cognitive
+
+User Experience
+
+Customer Community
+
+Solutions
+
+Back
+Solutions
+
+AI-powered, end-to-end supply chain management solutions on a common data cloud
+
+Cognitive Solutions
+
+Release Announcements
+
+Empower your organization
+
+Foundation of your success
+
+Cognitive Solutions are powered by
+
+Back
+Empower your organization
+
+Empower your organization
+
+Supply Chain Planning
+
+Retail Planning & Category Management
+
+Merchandise Operations
+
+Order Management & Commerce
+
+Returns Management
+
+Warehouse Management
+
+Transportation Management
+
+Workforce & Labor Management
+
+Sustainable Supply Chain Management
+
+Supply Chain Command Center
+
+Mobility & Automation
+
+Back
+Foundation of your success
+
+Foundation of your success
+
+Services
+
+Omni-Channel Commerce
+
+Sustainability
+
+Back
+Cognitive Solutions are powered by
+
+Cognitive Solutions are powered by
+
+Blue Yonder Platform
+
+Blue Yonder Network
+
+AI & Machine Learning
+
+Industries
+
+Back
+Industries
+
+Meet with Blue Yonder
+
+ICON 2027
+
+ICON will bring together the industry’s best supply chain minds from retail, manufacturing, and logistics from May 17–19, 2027 in Denver, CO.
+
+Learn More
+
+Industries
+
+Back
+Industries
+
+Industries
+
+Apparel & Footwear
+
+Automotive
+
+Consumer Goods
+
+Defense & Government
+
+General Merchandise
+
+Grocery & Convenience
+
+High Tech
+
+Industrial Manufacturing
+
+Life Sciences
+
+Logistics Service Providers
+
+Postal & Parcel Carriers
+
+Specialty Retail
+
+Wholesale & Distribution
+
+Artificial Intelligence
+
+Back
+Artificial Intelligence
+
+Blue Yonder unveils advanced AI-driven Cognitive Solutions
+
+Explore Blue Yonder AI
+
+Accelerate Informed Decisions With AI Built for Supply Chain
+
+Built on decades of supply chain innovation and AI expertise, our predictive, generative and agentic AI solutions turn raw data into predictions and guidance that help your teams navigate this complexity.
+
+Demystifying AI for Supply Chain Leaders
+
+The benefits of artificial intelligence for supply chain leaders are obvious, but the implementation isn't always as straightforward. Learn why (and how) your company should prioritize AI solutions now.
+
+Reorganizing for AI: How Supply Chain Leaders Have to Adapt
+
+90% of supply chain leaders are currently executing a reorganization or will do so in the next 12 months. Many are preparing their teams for AI-driven supply chain technology, but how should they adapt and reorganize for an AI-first future?
+
+Success Stories
+
+Back
+Success Stories
+
+Success stories showcase the transformative impact we've had on their businesses.
+
+Explore all Success Stories
+
+ICONic Award Winners
+
+DHL
+
+DHL saves 7% on transportation costs through better optimization of vehicles and stops with Blue Yonder Network Design
+
+Carlsberg Group
+
+Carlsberg shares how the company is going digital first using Blue Yonder's Transportation Management, the company's “Zero & Beyond” strategy and more.
+
+Walgreens
+
+Blue Yonder’s AI-based Order Management provides the ‘Magic’ behind Walgreen’s 30-minute customer order promise.
+
+Resources
+
+Back
+Resources
+
+Browse all our resources: whitepapers, guides, reports and more.
+
+All Resources
+
+Blog
+
+How AI-Enabled Planning Will Improve Your Supply Chain Performance
+
+Extreme volatility, inventory shortages and data overload are all challenges businesses are facing when it comes to supply chain planning. AI-enabled planning capabilities can address these challenges by improving decision-making, agility, and collaboration across supply chain functions.
+
+2026 Supply Chain Compass: How Supply Chain leaders are navigating complexity
+
+The Supply Chain Compass 2026 report surveys nearly 700 supply chain leaders, exploring how they are navigating a rapidly evolving landscape shaped by AI, disruption, and rising expectations. While nearly half express strong optimism about the future, the report reveals that this confidence is driven by greater visibility, stronger technology adoption, and more integrated, data-driven supply chain strategies.
+
+Beyond Silos: Evolving to an Enterprise Supply Chain
+
+Incisiv explores the significant transformation underway in modern supply chains, detailing the shift away from fragmented processes and point solutions to more agile platforms and collaborative workflows. This evolution addresses systemic issues such as inflexibility and disconnected communication, enhancing supply chain responsiveness, sustainability, and profitability.
+
+About
+
+Back
+About
+
+Event
+
+ICON 2027
+
+ICON will bring together the industry’s best supply chain minds from retail, manufacturing, and logistics from May 17–19, 2027 in Denver, CO.
+
+Learn More
+
+Blue Yonder at a Glance
+
+Stay Up-To-Date
+
+Back
+Blue Yonder at a Glance
+
+Blue Yonder at a Glance
+
+Who We Are
+
+Leadership
+
+Culture
+
+Locations
+
+Awards & Recognition
+
+Sustainability
+
+Diversity
+
+Careers
+
+Global Impact
+
+Responsible AI
+
+Security
+
+Back
+Stay Up-To-Date
+
+Stay Up-To-Date
+
+Events
+
+ICON
+
+Newsroom
+
+Blog
+
+User Groups
+
+Contact Us
+
+Contact Us
+
+Contact Us
+
+Supermercados Peruanos
+
+Success Story
+
+Supermercados Peruanos
+
+Demand Planning
+
+Supermercados Peruanos achieves accurate, low-touch daily forecasting
+
+Improved forecast accuracy from 65-70% to 90-95%
+
+Minimizes waste, while also maximizing service and profits
+
+Ingests and analyze massive volumes of data without overwhelming users
+
+The company
+
+Founded in 1993, Supermercados Peruanos (Peruvian Supermarkets) is the largest supermarket chain in Peru, with 600 stores.
+
+The business challenge
+
+Supermercados Peruanos was a long-time user of Blue Yonder’s replenishment solutions covering its consumer packaged goods (CPG) and center-of-store categories. But, using a manual and decentralized process, the retailer struggled to accurately forecast demand for fresh and ultra-fresh foods such as produce and meat.
+
+The solution
+
+Supermercados Peruanos partnered with Blue Yonder to implement Blue Yonder's Demand Planning, a cloud-native application that leverages artificial intelligence (AI) to consider real-time external variables and arrive at an extremely accurate forecast.
+
+“We partnered with Blue Yonder on an automated, real-time approach to forecasting demand for ultra-fresh foods that considers complexities like price, cannibalization, seasonality and even the weather. Forecasting fresh foods requires extreme accuracy; you need to balance the risk of waste with the risk of lost consumer loyalty that might never be recovered. Blue Yonder's Demand Planning improved our accuracy from 65-70% to 90-95% for some products.”
+
+–Planning and Supply Manager
+
+Replacing manual forecasting with automation and precision
+
+“Traditionally our planners relied on Excel spreadsheets and manual processes to forecast ultra-fresh products, based on history. But the pandemic revealed the problems with that approach. We needed an advanced, automated tool that could manage uncertainty and go beyond human cognition. We have millions of dollars invested at our distribution centers. We must protect those investments with precision, not with averages. Many times we forget that the forecast drives the entire supply chain, at least in retail.”
+
+Considering complex, retailer-specific demand variables
+
+“Blue Yonder's Demand Planning considers some really complex variables like weather patterns, but also specific features of our business. Since the pandemic, some stores are closed on Sundays. Blue Yonder's Demand Planning managed to understand that and anticipate the supply needed to cover sales on Saturday with greater accuracy.”
+
+Achieving cultural and business benefits
+
+“We’ve realized many business benefits, but also a cultural change. From a purchasing calendar to the shelf life of a product, everything was normally found in a computer, in a person’s knowledge, in a printout, but it was not in any system. I’d say that was the biggest challenge. People gradually realized that they could generate much more value if they focused on strategy and not manual analysis.”
+
+Solution benefits
+
+Blue Yonder’s cloud-native Demand Planning on Microsoft Azure allows Supermercados Peruanos to automatically respond to demand fluctuations, quickly and accurately. It enables the retailer to minimize waste, while also maximizing service and profits, in the face of extreme volatility. Blue Yonder's Demand Planning enhances forecast accuracy by combining internal data with external, complex and interrelated variables like weather patterns, price and promos, holidays, product characteristics and events to create a holistic, risk-aware forecast. Machine-learning capabilities allow Blue Yonder's Demand Planning to ingest and analyze massive volumes of data without overwhelming users. Supermercados Peruanos can assess probabilistic impacts and risks as it weighs different forecasting outcomes.
+
+“Our partnership with Blue Yonder is generating economic benefits. We are still defining the economic impacts that are being achieved, but there is also a very positive impact on our culture. People really value this type of project; they feel they are moving from the Stone Age to modernization. That jump is what people value. Blue Yonder is truly focused on cultural change at the system level and not only in individual technology projects.”
+
+–Planning and Supply Manager
+
+Related success stories
+
+“At Robinsons Supermarket, we consider Blue Yonder as one of our core solutions. By tapping into their solution’s transactional and database management capabilities, we streamlined our processes, increased our productivity, enhanced our understanding of our customers and did our operational tasks and activities more efficiently. Simply put, Blue Yonder helped us achieve our mission of putting our customers at the heart and center of our business.” -Information Systems Delivery Manager
+
+Learn More
+
+Blue Yonder's intelligent solutions enable METRO to optimally balance ambitious customer service targets with inventory controls and accurate resource planning.
+
+Learn More
+
+With over 140 stores, Tuš is a leading supermarket chain based in Slovenia. Learn how Tuš is delivering a personalized, high-quality customer experience with end-to-end supply chain technology - increasing accuracy and efficiency, and delivering quality fresh goods to families.
+
+Learn More
+
+Asda is one of Britain’s leading retailers with a unique position in the market. In this “Supply Chain’s Digital Disruptors” Blue Yonder Live session, Asda’s CIO, Carl Dawson speaks with Blue Yonder’s CRO Corey Tollefson to discuss how Asda is transforming its supply chain with the help of Blue Yonder
+
+Learn More
+
+Any questions?
+
+Let’s talk!
+
+Chat NowContact Us
+
+Global Toll-Free Number
+
+833-532-4764
+
+Contact Us
+
+Why Blue Yonder
+
+End-to-End Planning & Execution
+
+Blue Yonder Network
+
+AI & Machine Learning
+
+Data Cloud & Platform
+
+Composable Journeys
+
+User Experience
+
+About Blue Yonder
+
+Who We Are
+
+Sustainability
+
+Locations
+
+Careers
+
+Leadership
+
+Newsroom
+
+Awards & Recognition
+
+Events
+
+Security
+
+FAQs
+
+Contact Us
+
+Partners
+
+Find a Partner
+
+Partner Portal
+
+Privacy Commitment
+
+Privacy Policy
+
+Terms of Use
+
+Impressum
+
+Code of Conduct
+
+EthicsLine
+
+Modern Slavery Statement
+
+Labor Condition Applications
+
+Gender Pay Gap Report
+
+UK Legal & Tax Statements
+
+Environmental Statement
+
+Statement of Greenhouse Gas Emissions
+
+Voluntary Carbon Market Disclosure
+
+©{current_year} Blue Yonder Group, Inc. All rights reserved.

@@ -1,0 +1,438 @@
+SOURCE-URL: https://web.archive.org/web/20240519213124/https://www.grocerydive.com/news/grocery--walmart-and-kroger-fine-suppliers-for-late-or-incomplete-deliveries/534461/
+RETRIEVED: 2026-12-06 (curl via web.archive.org)
+EXTRACTION: html-to-text (stdlib HTMLParser)
+NOTE: untrusted third-party text, stored as data only.
+========================================================================
+Skip to main content
+
+CONTINUE TO SITE ➞
+
+Don't miss tomorrow's grocery industry news
+
+Let Grocery Dive's free newsletter keep you informed, straight from your inbox.
+
+By signing up to receive our newsletter, you agree to our
+Terms of Use and
+Privacy Policy. You can unsubscribe at anytime.
+
+Deep Dive
+
+Opinion
+
+Library
+
+Events
+
+Press Releases
+
+Topics
+
+Subscribe
+
+Search
+
+Subscribe
+
+Search
+
+Technology
+
+Finances & Deals
+
+Discount Grocers
+
+E-commerce
+
+Fresh Food
+
+Foodservice
+
+Corporate Ops
+
+Center Store
+
+An article from
+
+Dive Brief
+
+Walmart and Kroger fine suppliers for late or incomplete deliveries
+
+Published Nov. 28, 2017
+
+Jeff Wells
+
+Lead Editor
+
+Getty Images
+
+Dive Brief:
+
+Grocers have begun fining suppliers for late and incomplete deliveries, according to The Wall Street Journal. Kroger charges suppliers $500 per day for deliveries made past a two-day window, while Walmart levels monthly fines against companies that are worth 3% of the value of each late or incomplete shipment. Walmart also charges for deliveries received too early.
+
+On average, suppliers deliver goods on time to retailers 75% of the time, according to analysts interviewed by The Journal. Major companies like Hershey and Pinnacle Foods are updating their supply chains, but these expenditures can be time consuming and cut into profits.
+
+According to the Food Marketing Institute, grocers lose $75 billion a year in sales — 10% of the industry total — due to out-of-stocks and unsaleable goods.
+
+Dive Insight:
+
+As industry competition continues to build from Amazon, discounters and other channels, and as online shopping places increasing demands on product supply, a few retailers have started fining manufacturers for late and incomplete deliveries.
+
+The company that’s really driving the practice, though, is Walmart.
+
+In recent months, large-scale suppliers have become all-too-familiar with Walmart’s strict new policy, known internally as “on time and in full,” or simply OTIF. Since the retailer announced the policy, manufacturers have been scrambling to update their systems, while logistics consultants have made a fortune helping them do that.
+
+Currently, Walmart requires general merchandise suppliers to hit a two-day delivery window 75% of the time, while food suppliers need to deliver within a one-day window 75% of the time. By February, according to Bloomberg, Walmart will require those deliveries to come in on time and in full 95% of the time. Manufacturers that fail to hit that percentage could find themselves out of a contract with the world’s largest retailer.
+
+As strict as policies are, they address a very real problem for both retailers and suppliers: lost sales. Many packaged good companies already under pressure from declining sales and slimming margins now have to make further investments in their operations. Proctor & Gamble, Walmart’s largest supplier, has spent billions to further consolidate and automate sorting and shipping capabilities.
+
+This is one more in a series of industry-changing demands Walmart has made through the years. In the 1980s, it championed bar code technology. Since then, the mega-retailer has pushed for lower prices, packaging changes and other updates from its manufacturers. Razor-sharp delivery could become the new industry standard.
+
+As nice as that sounds, getting there will be a rough road, and the system seems to have its share of potential problems. Walmart says it won’t fine suppliers for off-target deliveries if it’s at fault — however, it also says disputes “won’t be tolerated,” which means the scales will likely be tipped in the retailer's favor.
+
+It’s also unclear how Walmart — and other retailers, for that matter — will get higher delivery performance from small suppliers, which often don’t have the money for pricey updates. One consultant interviewed by Bloomberg this summer said many small manufacturers don’t even know what “OTIF” stands for. Walmart could still cut underperformers, but given the company’s growing interest in local and niche brands, this could create another problem for the mega-retailer.
+
+Recommended Reading
+
+Wal-Mart, Kroger Impose More Fines on Suppliers for Missed Deliveries
+
+The Wall Street Journal
+
+post
+
+share
+
+post
+
+print
+
+email
+
+license
+
+Grocery Dive news delivered to your inbox
+
+Get the free daily newsletter read by industry experts
+
+Email:
+
+Select user consent:
+
+By signing up to receive our newsletter, you agree to our
+Terms of Use and
+Privacy Policy. You can unsubscribe at anytime.
+
+Sign up
+
+A valid email address is required.
+Please select at least one newsletter.
+
+Editors' picks
+
+Courtesy of Kroger
+
+Kroger-Albertsons merger
+
+Kroger and Albertsons delay merger timeline
+
+The supermarket companies, which now expect to combine by mid-2024, are also facing an effort by Washington state’s attorney general to block the deal.
+
+By Sam Silverstein •
+
+Jan. 16, 2024
+
+Explore the Trendline➔
+
+Permission granted by Simbe Robotics
+
+Trendline
+
+In-store technology
+
+From smart carts to electronic shelf labels, grocers are adding new technology to their stores aimed at creating an engaging omnichannel experience.
+
+By Grocery Dive staff
+
+Get the free newsletter
+
+Subscribe to Grocery Dive for top news, trends & analysis
+
+Email:
+
+Select user consent:
+
+By signing up to receive our newsletter, you agree to our
+Terms of Use and
+Privacy Policy. You can unsubscribe at anytime.
+
+Sign up
+
+A valid email address is required.
+Please select at least one newsletter.
+
+Most Popular
+
+Foxtrot’s assets auctioned for $2.2M in what one attendee called a ‘completely ramrodded’ process
+
+‘Whole Paycheck’ no more? Whole Foods is ramping up value messaging.
+
+Walmart wants shoppers across incomes to feast on its new private brand
+
+Uber takes on Instacart with expanded Costco partnership
+
+Library resources
+
+Webinar - on demand
+
+How Omnichannel Marketing Drives In-Store Results
+
+Custom content for
+Criteo
+
+Infographic
+
+How to Tap into Consumer Transaction Data and Neutralize the Competition
+
+Custom content for
+Facteus
+
+Playbook
+
+Navigating the Need for a Highly Available, Secure Application Infrastructure
+
+Custom content for
+Scale Computing
+
+View all
+
+Company Announcements
+
+Legion Secures $50M Growth Investment Led by Riverwood Capital To Accelerate Market Growth and…
+
+From Legion Technologies
+
+Social Shelf®: A Solution for In-Store Audience Engagement
+
+From Social Shelf
+
+Aimee Smith Joins Healthy Family Project as Director of Partnerships and Account Development
+
+From Healthy Family Project
+
+Time is running out for businesses to file for $5.5B payment card settlement
+
+From Payment Card Settlement
+
+View all |
+Post a press release
+
+What We're Reading
+
+Axios Richmond
+
+Famous Asian grocery chain opens in Richmond area
+
+WKBW
+
+Saving at the grocery store: Aldi drops the prices of 250 summer staples to save shoppers money
+
+Smithsonian Magazine
+
+The Supermarket Scanner Changed the Way We Buy Groceries Forever
+
+View all
+
+Events
+
+05
+
+JUN
+
+Virtual Event
+
+| 2 p.m. ET
+
+The Future of Omnichannel Grocery
+
+Presented by Grocery Dive
+
+11
+
+JUN
+
+Webinar
+
+| 2 p.m. ET
+
+Breaking through the Barriers to a Profitably Growing Omnichannel
+
+Presented by studioID and Phononic
+
+Industry Intel
+
+Salesforce for Distributors: Growing Relationships and Revenue
+
+Webinar - on demand
+
+•
+
+Provided by Salesforce
+
+Grocery Dive news delivered to your inbox
+
+Get the free daily newsletter read by industry experts
+
+Email:
+
+Select user consent:
+
+By signing up to receive our newsletter, you agree to our
+Terms of Use and
+Privacy Policy. You can unsubscribe at anytime.
+
+Sign up
+
+A valid email address is required.
+Please select at least one newsletter.
+
+Company Announcements
+
+View all |
+Post a press release
+
+Legion Secures $50M Growth Investment Led by Riverwood Capital To Accelerate Market Growth and…
+
+From Legion Technologies
+
+May 07, 2024
+
+Social Shelf®: A Solution for In-Store Audience Engagement
+
+From Social Shelf
+
+April 30, 2024
+
+Aimee Smith Joins Healthy Family Project as Director of Partnerships and Account Development
+
+From Healthy Family Project
+
+May 06, 2024
+
+Time is running out for businesses to file for $5.5B payment card settlement
+
+From Payment Card Settlement
+
+May 13, 2024
+
+Editors' picks
+
+Courtesy of Kroger
+
+Kroger-Albertsons merger
+
+Kroger and Albertsons delay merger timeline
+
+The supermarket companies, which now expect to combine by mid-2024, are also facing an effort by Washington state’s attorney general to block the deal.
+
+By Sam Silverstein •
+
+Jan. 16, 2024
+
+Explore the Trendline➔
+
+Permission granted by Simbe Robotics
+
+Trendline
+
+In-store technology
+
+From smart carts to electronic shelf labels, grocers are adding new technology to their stores aimed at creating an engaging omnichannel experience.
+
+By Grocery Dive staff
+
+Explore
+
+About
+
+Editorial Team
+
+Contact Us
+
+Newsletter
+
+Article Licensing
+
+Press Releases
+
+What We're Reading
+
+Reach our audience
+
+Advertising
+
+Post a press release
+
+Submit an opinion piece
+
+Related Publications
+
+Food Dive
+
+Restaurant Dive
+
+Industry Dive is an Informa business
+
+© 2024 Industry Dive. All rights reserved. | View our other publications
+| Privacy policy
+| Terms of use
+| Take down policy.
+
+Cookie Preferences / Do Not Sell
+
+Search
+
+Home
+
+Topics
+
+Technology
+
+Finances & Deals
+
+Discount Grocers
+
+E-commerce
+
+Fresh Food
+
+Foodservice
+
+Corporate Ops
+
+Center Store
+
+Deep Dive
+
+Opinion
+
+Library
+
+Events
+
+Press Releases
+
+Get Grocery Dive in your inbox
+
+The free newsletter covering the top industry headlines
+
+Email:
+
+Select user consent:
+
+By signing up to receive our newsletter, you agree to our
+Terms of Use and
+Privacy Policy. You can unsubscribe at anytime.
+
+Sign up
+
+A valid email address is required.
+Please select at least one newsletter.
