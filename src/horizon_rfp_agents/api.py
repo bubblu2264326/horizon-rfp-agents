@@ -210,6 +210,24 @@ def health() -> dict[str, Any]:
     }
 
 
+def _default_residency() -> dict[str, Any] | None:
+    """Read-only: the residency a run gets when it names no tenant (HORIZON_TENANT / HORIZON_RESIDENCY)."""
+    from .gateway.policy import Policy, resolve_context
+
+    try:
+        pol = Policy.load()
+        ctx = resolve_context(pol)
+        res = pol.residency(ctx.residency)
+    except Exception:  # a broken policy file must not take the console's config down with it
+        return None
+    return {
+        "profile": ctx.residency,
+        "description": " ".join(res.description.split()),
+        "home_region": ctx.home_region,
+        "allowed_regions": list(res.allowed_regions),
+    }
+
+
 @app.get("/api/config")
 def config() -> dict[str, Any]:
     p = SETTINGS.profile
@@ -223,6 +241,7 @@ def config() -> dict[str, Any]:
         "gates": GATE_CATALOGUE,
         "judge_panel": [role(s) for s in p.panel],
         "support_verifiers": [role(s) for s in p.verifiers],
+        "residency": _default_residency(),
         "models": {
             "research": role(p.research),
             "strategy": role(p.strategy),

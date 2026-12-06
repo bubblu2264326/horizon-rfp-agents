@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleAlert, FilePlus2, GitBranch, LoaderCircle, Menu, Play, Sparkles, X, Zap } from "lucide-react";
+import { BookOpenText, CircleAlert, FilePlus2, GitBranch, Globe2, LoaderCircle, Menu, Play, Server, Sparkles, X, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { api, type Run } from "@/lib/api";
-import { ago, cn, runLabel } from "@/lib/ui";
+import { useConfig, useHealth } from "@/lib/use-api";
+import { ago, cn, residencyLabel, runLabel, STATUS } from "@/lib/ui";
 
 export function useRuns() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -49,10 +50,10 @@ export function Logo() {
 export function useStartProposal() {
   const router = useRouter();
   const [busy, setBusy] = useState<"live" | "replay" | "refresh" | null>(null);
-  const start = async (mode: "live" | "replay" | "refresh") => {
+  const start = async (mode: "live" | "replay" | "refresh", requireApproval: boolean | null = null) => {
     setBusy(mode);
     try {
-      const run = await api.start(mode);
+      const run = await api.start(mode, requireApproval);
       toast.success(mode === "replay" ? "Demo started" : "Proposal started", {
         description: mode === "replay" ? "Replaying a recorded run. Ready in a few seconds." : mode === "refresh" ? "Every step is redone. Usually 2 to 5 minutes." : "Seconds if the brief is unchanged, otherwise 2 to 5 minutes.",
       });
@@ -69,7 +70,10 @@ export function useStartProposal() {
 export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg"; className?: string }) {
   const [open, setOpen] = useState(false);
   const [fresh, setFresh] = useState(false);
+  const [review, setReview] = useState(false);
   const { start, busy } = useStartProposal();
+  // Unticked leaves the server's default (HORIZON_REQUIRE_APPROVAL), so a deployment can make review mandatory.
+  const approval = review ? true : null;
   return (
     <>
       <button
@@ -114,9 +118,21 @@ export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg";
             <span className="block text-faint">For a second take on the same brief. Always takes the full time and cost.</span>
           </span>
         </label>
+        <label className="mt-2 flex cursor-pointer items-start gap-2.5 rounded-lg border border-line p-3 text-[12.5px] transition hover:bg-white/[0.03]">
+          <input
+            type="checkbox"
+            checked={review}
+            onChange={(e) => setReview(e.target.checked)}
+            className="mt-0.5 size-3.5 accent-[#f0663a]"
+          />
+          <span>
+            <span className="font-medium">Require a named reviewer before the deck is released</span>
+            <span className="block text-faint">The deck can&apos;t be downloaded until someone approves it here. Use it for client work.</span>
+          </span>
+        </label>
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button
-            onClick={() => start("replay")}
+            onClick={() => start("replay", approval)}
             disabled={busy != null}
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong px-4 py-2 text-[13px] text-muted transition hover:bg-white/[0.05] hover:text-fg disabled:opacity-50"
           >
@@ -124,7 +140,7 @@ export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg";
             Instant demo (free)
           </button>
           <button
-            onClick={() => start(fresh ? "refresh" : "live")}
+            onClick={() => start(fresh ? "refresh" : "live", approval)}
             disabled={busy != null}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-fg px-4 py-2 text-[13px] font-medium text-ink transition hover:bg-white disabled:opacity-50"
           >
@@ -174,16 +190,11 @@ export function Dialog({ open, onClose, children }: { open: boolean; onClose: ()
 
 /* ------------------------------------------------------------------ navigation */
 
-const STATUS_DOT: Record<Run["status"], string> = {
-  queued: "bg-faint",
-  running: "bg-brand animate-pulse",
-  succeeded: "bg-pass",
-  failed: "bg-fail",
-};
-
 export function proposalTitle(r: Run) {
-  if (r.status === "running" || r.status === "queued") return "Building proposal…";
+  if (r.status === "running") return "Building proposal…";
+  if (r.status === "queued") return "Waiting to start…";
   if (r.status === "failed") return "Proposal failed";
+  if (r.status === "cancelled") return "Proposal cancelled";
   return r.summary?.headline ?? `Proposal of ${runLabel(r.id)}`;
 }
 
@@ -199,11 +210,14 @@ function NavItem({ r, active, onNavigate }: { r: Run; active: boolean; onNavigat
       {active && <motion.span layoutId="nav-active" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-brand" />}
       <p className={cn("line-clamp-2 text-[12.5px] leading-snug", active ? "text-fg" : "text-fg/80")}>{proposalTitle(r)}</p>
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-faint">
-        <span className={cn("size-1.5 rounded-full", STATUS_DOT[r.status])} />
+        <span className={cn("size-1.5 rounded-full", STATUS[r.status]?.dot ?? "bg-faint")} />
         <span>{ago(r.created) || runLabel(r.id)}</span>
+        {(r.status === "awaiting_approval" || r.status === "rejected" || r.status === "cancelled") && (
+          <span className={cn("rounded px-1.5", STATUS[r.status].pill)}>{STATUS[r.status].label}</span>
+        )}
         {r.kind === "revised" && <span className="rounded bg-strategy/10 px-1.5 text-strategy">client change</span>}
         {r.mode === "replay" && <span className="rounded bg-white/5 px-1.5 text-muted">demo</span>}
-        {r.status === "succeeded" && s.gates_total ? (
+        {(r.status === "succeeded" || r.status === "awaiting_approval") && s.gates_total ? (
           <span className={allPassed ? "text-pass" : "text-warn"}>
             {allPassed ? "✓ all checks" : `${s.gates_passed}/${s.gates_total} checks`}
           </span>
@@ -243,6 +257,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         >
           <GitBranch className="size-4" /> Client change
         </Link>
+        <Link
+          onClick={onNavigate}
+          href="/knowledge"
+          className={cn(
+            "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition",
+            path === "/knowledge" ? "bg-white/[0.06] text-fg" : "text-muted hover:bg-white/[0.03] hover:text-fg",
+          )}
+        >
+          <BookOpenText className="size-4" /> Knowledge
+        </Link>
       </div>
       <p className="px-6 pb-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">Proposals</p>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
@@ -266,7 +290,53 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </AnimatePresence>
       </nav>
+      <SystemStatus />
     </>
+  );
+}
+
+const BACKEND_LABEL: Record<string, string> = {
+  file: "files",
+  inline: "in-process",
+  db: "database",
+  local: "local",
+  redis: "Redis",
+  s3: "S3",
+};
+const backend = (v: string | undefined) => (v ? (BACKEND_LABEL[v] ?? v.replace(/^sql:/, "")) : "–");
+
+/** Footer of the sidebar: where data is processed, and which backends the engine runs on. */
+function SystemStatus() {
+  const { health, down } = useHealth();
+  const cfg = useConfig();
+  const b = health?.backends;
+  const res = cfg?.residency;
+  const region = res ? residencyLabel(res.profile, res.home_region) : null;
+  return (
+    <div className="space-y-2 border-t border-line px-5 py-3.5 text-[11px] leading-snug">
+      {region && (
+        <p className="flex items-start gap-2 text-muted" title={res?.description}>
+          <Globe2 className="mt-px size-3.5 shrink-0 text-research" />
+          <span>
+            <span className="text-fg/90">AI processing: {region.name}</span>
+            {region.where && <span className="text-faint"> · {region.where}</span>}
+          </span>
+        </p>
+      )}
+      <p className="flex items-start gap-2 text-faint">
+        <Server className={cn("mt-px size-3.5 shrink-0", down ? "text-fail" : health ? "text-pass" : "text-faint")} />
+        {down ? (
+          <span className="text-fail">Engine unreachable</span>
+        ) : b ? (
+          <span title="Run store · job queue · live events · file storage">
+            <span className="text-muted">Engine up</span> · store {backend(b.store)} · queue {backend(b.queue)} · events{" "}
+            {backend(b.events)} · files {backend(b.object_store)}
+          </span>
+        ) : (
+          <span>Checking the engine…</span>
+        )}
+      </p>
+    </div>
   );
 }
 

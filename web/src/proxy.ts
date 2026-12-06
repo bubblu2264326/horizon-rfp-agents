@@ -4,7 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * Optional password gate for when the console is reachable beyond this machine (LAN or tunnel).
  * Set ACCESS_PASSWORD to enable HTTP Basic auth on every page and on the proxied /api/* routes;
  * leave it unset for local development. Requests made directly to localhost on this machine are
- * trusted; tunnels and LAN clients arrive with another hostname, so they are not.
+ * trusted in development (see TRUST_LOCALHOST); tunnels and LAN clients arrive with another hostname, so they are not.
+ * /healthz is never gated, so container probes work without credentials.
  * Browsers cache the credentials per origin, so the EventSource run stream is covered too.
  */
 const PASSWORD = process.env.ACCESS_PASSWORD;
@@ -17,7 +18,20 @@ function safeEqual(a: string, b: string) {
   return diff === 0;
 }
 
+/**
+ * Whether "the request came from this machine" may skip the password.
+ *
+ * - ACCESS_TRUST_LOCALHOST=1: always trust localhost (e.g. behind a sidecar that terminates auth).
+ * - ACCESS_TRUST_LOCALHOST=0: never trust it.
+ * - unset: trust it in development only. In production (NODE_ENV=production) the Host header is whatever an
+ *   upstream proxy or the client sends, so "localhost" proves nothing and the password always applies.
+ */
+const TRUST_LOCALHOST =
+  process.env.ACCESS_TRUST_LOCALHOST === "1" ||
+  (process.env.ACCESS_TRUST_LOCALHOST !== "0" && process.env.NODE_ENV !== "production");
+
 function isLocal(request: NextRequest) {
+  if (!TRUST_LOCALHOST) return false;
   // Tunnels route by public hostname, so a request that reaches us as "localhost" came from this machine.
   const host = (request.headers.get("host") ?? "").replace(/:\d+$/, "");
   return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
@@ -50,5 +64,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|healthz$).*)"],
 };

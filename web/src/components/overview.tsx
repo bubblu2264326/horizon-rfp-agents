@@ -2,10 +2,11 @@
 
 import { motion } from "motion/react";
 import { ArrowRight, CircleAlert, GitCompareArrows, Quote, ShieldCheck } from "lucide-react";
-import type { ChangeReport, CritiqueRound, Fact, RequirementDiff, Run } from "@/lib/api";
+import type { ChangeReport, CritiqueRound, Fact, Manifest, QualityReport, RequirementDiff, Run } from "@/lib/api";
 import type { StreamState } from "@/lib/run-stream";
 import { cn, kpiValue } from "@/lib/ui";
 import { SlideCanvas, type DeckData } from "./slides";
+import { TrustSummary } from "./quality";
 
 const VERDICT_STYLE: Record<string, { cls: string; note: string }> = {
   Realistic: { cls: "bg-pass/10 text-pass border-pass/25", note: "Evidence supports it" },
@@ -26,6 +27,9 @@ export function Overview({
   critiques,
   change,
   diff,
+  quality,
+  manifest,
+  withheld,
   onOpen,
 }: {
   run: Run | null;
@@ -34,6 +38,9 @@ export function Overview({
   critiques?: CritiqueRound[];
   change?: ChangeReport;
   diff?: RequirementDiff;
+  quality?: QualityReport;
+  manifest?: Manifest;
+  withheld?: boolean;
   onOpen: (tab: "slides" | "quality" | "changes", slide?: number) => void;
 }) {
   const facts = deck.facts ?? {};
@@ -70,7 +77,13 @@ export function Overview({
           {ready ? <ShieldCheck className="size-5" /> : <CircleAlert className="size-5" />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-medium">{ready ? "Ready for partner review" : "Needs a look before sending"}</p>
+          <p className="text-[15px] font-medium">
+            {!ready
+              ? "Needs a look before sending"
+              : withheld
+                ? "Checks passed: waiting for a named reviewer to release it"
+                : "Ready for partner review"}
+          </p>
           <p className="mt-0.5 text-[13px] text-muted">
             {passed} of {total} quality checks passed
             {s.gates.length > 0 && ` after ${s.gates.length} review round${s.gates.length > 1 ? "s" : ""}`}
@@ -81,6 +94,13 @@ export function Overview({
           See the review <ArrowRight className="size-3.5" />
         </button>
       </motion.div>
+
+      {quality && (
+        <motion.div {...fade(1)}>
+          <p className="mb-2 text-[12px] font-medium text-muted">Why you can trust this deck</p>
+          <TrustSummary q={quality} manifest={manifest} onOpen={() => onOpen("quality")} />
+        </motion.div>
+      )}
 
       {/* What changed (client change) */}
       {diff && change && (

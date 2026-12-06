@@ -3,21 +3,43 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import { ArrowUpRight, ChevronLeft, CircleAlert, Download, FileSearch, GitBranch, GitCompareArrows } from "lucide-react";
+import {
+  ArrowUpRight,
+  Ban,
+  ChevronLeft,
+  CircleAlert,
+  Download,
+  FileSearch,
+  GitBranch,
+  GitCompareArrows,
+  Globe2,
+  LoaderCircle,
+  RotateCcw,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   api,
   type BusinessCase,
+  type Approval,
   type ChangeReport,
   type CritiqueRound,
+  type DeckQa,
   type Fact,
+  type Gate,
+  type Manifest,
+  type QualityReport,
   type RequirementDiff,
   type RfpDoc,
   type Run,
   type Slide,
 } from "@/lib/api";
-import { AGENT_LABEL, useRunStream } from "@/lib/run-stream";
-import { AGENT_COLOR, cn, runLabel, usd } from "@/lib/ui";
+import { AGENT_LABEL, NODE_LABEL, useRunStream } from "@/lib/run-stream";
+import { useConfig } from "@/lib/use-api";
+import { AGENT_COLOR, cn, hasDeck, isActive, residencyLabel, runLabel, statusOf, usd } from "@/lib/ui";
+import { CompliancePanel } from "./compliance";
+import { DeckPlayer, DeckQaBadge } from "./deck-player";
+import { GateCatalogue, QualityPanel } from "./quality";
+import { ReviewGate, WithheldButton } from "./review";
 import { PipelineGraph } from "./pipeline-graph";
 import { Timeline } from "./timeline";
 import { Critique, GateBoard } from "./gates";
@@ -25,18 +47,27 @@ import { Overview } from "./overview";
 import { BuildProgress } from "./progress";
 import { SlideGrid, type DeckData } from "./slides";
 
-type Tab = "overview" | "slides" | "quality" | "trace" | "changes" | "activity" | "cost";
+type Tab = "overview" | "present" | "slides" | "quality" | "compliance" | "trace" | "changes" | "activity" | "cost";
 
 interface Artefacts {
   deck: DeckData;
   critiques?: CritiqueRound[];
   change?: ChangeReport;
   diff?: RequirementDiff;
+  quality?: QualityReport;
+  manifest?: Manifest;
+  gates?: Gate[][];
+  /** Absent: the run had no release gate, so the deck is released. */
+  approval?: Approval;
+  deckQa?: DeckQa;
+  /** HTTP status of deck.html: 200 ready, 404 not produced (older runs), 409 withheld. */
+  deckHtml: number;
+  hasPdf: boolean;
 }
 
 async function loadArtefacts(id: string, revised: boolean): Promise<Artefacts> {
   const opt = <T,>(p: Promise<T>) => p.catch(() => undefined);
-  const [slides, bc, facts, rfp, critiques, change, diff] = await Promise.all([
+  const [slides, bc, facts, rfp, critiques, change, diff, quality, manifest, gates, approval, deckQa, deckHtml, pdf] = await Promise.all([
     api.file<Slide[]>(id, "slides.json"),
     opt(api.file<BusinessCase>(id, "business_case.json")),
     opt(api.file<Record<string, Fact>>(id, "facts.json")),
@@ -44,8 +75,27 @@ async function loadArtefacts(id: string, revised: boolean): Promise<Artefacts> {
     opt(api.file<CritiqueRound[]>(id, "critiques.json")),
     revised ? opt(api.file<ChangeReport>(id, "change_report.json")) : undefined,
     revised ? opt(api.file<RequirementDiff>(id, "requirement_diff.json")) : undefined,
+    opt(api.file<QualityReport>(id, "quality.json")),
+    opt(api.file<Manifest>(id, "manifest.json")),
+    opt(api.file<Gate[][]>(id, "gates.json")),
+    opt(api.file<Approval>(id, "approval.json")),
+    opt(api.file<DeckQa>(id, "deck_qa.json")),
+    api.probe(id, "deck.html"),
+    api.probe(id, "deck.pdf"),
   ]);
-  return { deck: { slides, bc, facts, rfp }, critiques, change, diff };
+  return {
+    deck: { slides, bc, facts, rfp },
+    critiques,
+    change,
+    diff,
+    quality,
+    manifest,
+    gates,
+    approval,
+    deckQa,
+    deckHtml,
+    hasPdf: pdf === 200,
+  };
 }
 
 export function RunView({ id }: { id: string }) {
@@ -54,26 +104,46 @@ export function RunView({ id }: { id: string }) {
   const [art, setArt] = useState<Artefacts | null>(null);
   const [tab, setTab] = useState<Tab>("overview");
   const [slide, setSlide] = useState<number | null>(null);
-  const [budget, setBudget] = useState(1.5);
+  const cfg = useConfig();
+  const budget = cfg?.budget_usd ?? 1.5;
   const [missing, setMissing] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   useEffect(() => {
     api
       .run(id)
       .then(setRun)
       .catch((e: Error) => e.message.startsWith("404") && setMissing(true));
-    api.config().then((c) => setBudget(c.budget_usd)).catch(() => {});
   }, [id, s.status]);
 
   // A finished run is finished as soon as the API says so; don't wait for its event log to replay.
-  const finished = run?.status === "succeeded" || s.status === "succeeded";
+  // Awaiting approval and rejected runs have a deck too: it is written, only its download is withheld.
+  const finished = hasDeck(run?.status) || hasDeck(s.status);
   const failed = run?.status === "failed" || s.status === "failed";
+  const cancelled = run?.status === "cancelled" || s.status === "cancelled";
+  const status = run?.status && run.status !== "running" && run.status !== "queued" ? run.status : s.status;
   useEffect(() => {
     if (!finished || !run?.kind) return;
     loadArtefacts(id, run.kind === "revised")
       .then(setArt)
       .catch(() => {});
   }, [id, finished, run?.kind]);
+
+  const approval = art?.approval;
+  const withheld = !!approval && approval.status !== "approved";
+  const rejected = approval?.status === "rejected" || run?.status === "rejected";
+
+  async function cancel() {
+    setCancelling(true);
+    try {
+      setRun(await api.cancel(id));
+      toast("Cancelling the proposal", { description: "It stops at the end of the current step. Nothing is charged after that." });
+    } catch (e) {
+      toast.error("Could not cancel", { description: (e as Error).message });
+    } finally {
+      setCancelling(false);
+    }
+  }
 
   // Announce completion once, only for runs watched live.
   const wasLive = useRef(false);
@@ -82,6 +152,9 @@ export function RunView({ id }: { id: string }) {
     if (!wasLive.current) return;
     if (s.status === "succeeded") {
       toast.success("Your proposal is ready", { description: "Read the recommendation, then download the deck." });
+      wasLive.current = false;
+    } else if (s.status === "awaiting_approval") {
+      toast.success("Your proposal is ready for review", { description: "A named reviewer must approve it before the deck is released." });
       wasLive.current = false;
     } else if (s.status === "failed") {
       toast.error("The proposal could not be finished", { description: s.error });
@@ -107,8 +180,10 @@ export function RunView({ id }: { id: string }) {
 
   const tabs: { key: Tab; label: string }[] = [
     { key: "overview", label: "Overview" },
+    ...(art && art.deckHtml !== 404 ? [{ key: "present" as Tab, label: "Present" }] : []),
     { key: "slides", label: "Slides" },
     { key: "quality", label: "Review" },
+    { key: "compliance", label: "Compliance" },
     { key: "trace", label: "Evidence trail" },
     ...(isRevised ? [{ key: "changes" as Tab, label: "What changed" }] : []),
     { key: "activity", label: "Activity" },
@@ -138,7 +213,8 @@ export function RunView({ id }: { id: string }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
             <span className="text-faint">{runLabel(id)}</span>
-            <StatusPill status={finished ? "succeeded" : failed ? "failed" : s.status} />
+            <StatusPill status={status} />
+            <ResidencyChip residency={run?.summary?.compliance?.residency ?? s.compliance?.residency} />
             {isRevised && <span className="rounded-full bg-strategy/10 px-2 py-0.5 text-strategy">client change</span>}
             {run?.mode === "replay" && (
               <span title="Replayed from a recorded run: instant and free" className="rounded-full bg-white/5 px-2 py-0.5 text-muted">
@@ -152,8 +228,12 @@ export function RunView({ id }: { id: string }) {
             animate={{ opacity: 1, y: 0 }}
             className="mt-2 max-w-4xl text-[24px] font-semibold leading-tight tracking-tight md:text-[30px]"
           >
-            {failed
+            {!run && s.status === "connecting"
+              ? "Loading proposal…"
+              : failed
               ? "This proposal could not be finished"
+              : cancelled
+                ? "This proposal was cancelled"
               : !finished
                 ? "Building your proposal…"
                 : `${isRevised ? "Updated proposal" : "Proposal"} for ${art?.deck.rfp?.client ?? "Horizon Retail Group"}`}
@@ -162,6 +242,16 @@ export function RunView({ id }: { id: string }) {
             <p className="mt-2 text-[13px] text-strategy">Change: {run.summary.revision_note}</p>
           )}
         </div>
+        {isActive(status) && (
+          <button
+            onClick={cancel}
+            disabled={cancelling}
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-line-strong bg-white/[0.03] px-3 py-2 text-[12.5px] text-muted transition hover:border-fail/40 hover:text-fail disabled:opacity-50 lg:self-auto"
+          >
+            {cancelling ? <LoaderCircle className="size-3.5 animate-spin" /> : <Ban className="size-3.5" />}
+            Cancel
+          </button>
+        )}
         {art && (
           <div className="flex flex-wrap gap-2">
             <Link
@@ -177,15 +267,58 @@ export function RunView({ id }: { id: string }) {
             >
               <FileSearch className="size-3.5" /> Evidence report <ArrowUpRight className="size-3 text-faint" />
             </a>
-            <a
-              href={api.fileUrl(id, "deck.pptx")}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3.5 py-2 text-[12.5px] font-medium text-ink transition hover:bg-white"
-            >
-              <Download className="size-3.5" /> Download PowerPoint
-            </a>
+            {withheld ? (
+              <WithheldButton rejected={rejected} />
+            ) : (
+              <>
+                {art.hasPdf && (
+                  <a
+                    href={api.fileUrl(id, "deck.pdf")}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.03] px-3 py-2 text-[12.5px] transition hover:bg-white/[0.07]"
+                  >
+                    <Download className="size-3.5" /> PDF
+                  </a>
+                )}
+                <a
+                  href={api.fileUrl(id, "deck.pptx")}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3.5 py-2 text-[12.5px] font-medium text-ink transition hover:bg-white"
+                >
+                  <Download className="size-3.5" /> Download PowerPoint
+                </a>
+              </>
+            )}
           </div>
         )}
       </div>
+
+      {s.recoveries.length > 0 && !finished && !failed && (
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-line-strong bg-white/[0.02] p-4 text-[13px]">
+          <RotateCcw className="mt-0.5 size-4 shrink-0 text-research" />
+          <p className="text-muted">
+            <RecoveryLine r={s.recoveries[s.recoveries.length - 1]} />
+          </p>
+        </div>
+      )}
+
+      {cancelled && (
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-line-strong bg-white/[0.02] p-4 text-[13px]">
+          <Ban className="mt-0.5 size-4 shrink-0 text-faint" />
+          <p className="text-muted">Someone cancelled this proposal before it finished. Nothing more was spent. Start a new one from the home page.</p>
+        </div>
+      )}
+
+      {art && approval?.required && (
+        <div className="mt-6">
+          <ReviewGate
+            id={id}
+            approval={approval}
+            onDecided={(r, a) => {
+              setRun(r);
+              setArt((x) => (x ? { ...x, approval: a, deckHtml: a.status === "approved" ? 200 : x.deckHtml } : x));
+            }}
+          />
+        </div>
+      )}
 
       {failed && (
         <div className="mt-6 flex items-start gap-3 rounded-xl border border-fail/30 bg-fail/5 p-4 text-[13px]">
@@ -202,9 +335,10 @@ export function RunView({ id }: { id: string }) {
         </div>
       )}
 
-      {!finished && !failed && (
+      {!finished && !failed && !cancelled && (
         <div className="mt-8">
-          <BuildProgress s={s} elapsed={elapsed} />
+          {/* Until the run record arrives we don't know whether it is still building: don't flash the progress view. */}
+          {!run && s.status === "connecting" ? <div className="card h-72 animate-pulse" /> : <BuildProgress s={s} elapsed={elapsed} />}
         </div>
       )}
 
@@ -237,15 +371,45 @@ export function RunView({ id }: { id: string }) {
           >
             {!art && <div className="card h-64 animate-pulse" />}
             {art && tab === "overview" && (
-              <Overview run={run} deck={art.deck} s={s} critiques={art.critiques} change={art.change} diff={art.diff} onOpen={open} />
+              <Overview
+                run={run}
+                deck={art.deck}
+                s={s}
+                critiques={art.critiques}
+                change={art.change}
+                diff={art.diff}
+                quality={art.quality}
+                manifest={art.manifest}
+                withheld={withheld}
+                onOpen={open}
+              />
+            )}
+            {art && tab === "present" && (
+              <>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="max-w-2xl text-[13px] leading-relaxed text-muted">
+                    The deck as the client will see it, with its builds and transitions.
+                  </p>
+                  {art.deckQa && <DeckQaBadge qa={art.deckQa} />}
+                </div>
+                <DeckPlayer id={id} withheld={withheld} rejected={rejected} />
+              </>
             )}
             {art && tab === "slides" && (
               <>
-                <TabIntro>Click a slide to enlarge it and see where each number comes from. Use the arrow keys to move between slides.</TabIntro>
+                <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+                  <p className="max-w-3xl text-[13px] leading-relaxed text-muted">
+                    Click a slide to enlarge it and see where each number comes from. Use the arrow keys to move between slides.
+                  </p>
+                  {art.deckQa && <DeckQaBadge qa={art.deckQa} />}
+                </div>
                 <SlideGrid key={slide ?? -1} deck={art.deck} initial={slide} />
               </>
             )}
-            {tab === "quality" && <QualityTab s={s} critiques={art?.critiques} />}
+            {tab === "quality" && (
+              <QualityTab s={s} critiques={art?.critiques} quality={art?.quality} manifest={art?.manifest} gates={art?.gates} />
+            )}
+            {tab === "compliance" && <CompliancePanel key={approval?.status ?? "none"} id={id} />}
             {art && tab === "trace" && <TraceTab deck={art.deck} id={id} />}
             {art && tab === "changes" && <ChangesTab art={art} />}
             {tab === "activity" && <LiveTab s={s} />}
@@ -262,19 +426,39 @@ function TabIntro({ children }: { children: React.ReactNode }) {
 }
 
 function StatusPill({ status }: { status: string }) {
-  const map: Record<string, [string, string]> = {
-    connecting: ["bg-white/5 text-muted", "loading"],
-    queued: ["bg-white/5 text-muted", "queued"],
-    running: ["bg-brand/15 text-brand", "in progress"],
-    succeeded: ["bg-pass/10 text-pass", "ready"],
-    failed: ["bg-fail/10 text-fail", "failed"],
-  };
-  const [cls, label] = map[status] ?? map.connecting;
+  const meta = statusOf(status);
+  const [cls, label] = meta ? [meta.pill, meta.label] : ["bg-white/5 text-muted", "loading"];
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-medium", cls)}>
       {status === "running" && <span className="size-1.5 animate-pulse rounded-full bg-brand" />}
       {label}
     </span>
+  );
+}
+
+function ResidencyChip({ residency }: { residency?: string }) {
+  if (!residency) return null;
+  const r = residencyLabel(residency);
+  return (
+    <span title={r.where} className="inline-flex items-center gap-1 rounded-full bg-research/10 px-2 py-0.5 text-research">
+      <Globe2 className="size-3" /> {r.name}
+    </span>
+  );
+}
+
+function RecoveryLine({ r }: { r: ReturnType<typeof useRunStream>["recoveries"][number] }) {
+  if (r.kind === "retry")
+    return (
+      <>
+        Attempt {r.attempt ?? 1} hit a problem, so the proposal went back in the queue and will try again on its own.
+        {r.error && <span className="mt-1 block font-mono text-[11.5px] text-faint">{r.error}</span>}
+      </>
+    );
+  return (
+    <>
+      Picked up again on attempt {r.attempt ?? 2}
+      {r.after ? `, carrying on after “${NODE_LABEL[r.after] ?? r.after}”` : ""}. Finished steps are not redone or paid for twice.
+    </>
   );
 }
 
@@ -295,18 +479,36 @@ function LiveTab({ s }: { s: ReturnType<typeof useRunStream> }) {
   );
 }
 
-function QualityTab({ s, critiques }: { s: ReturnType<typeof useRunStream>; critiques?: CritiqueRound[] }) {
+function QualityTab({
+  s,
+  critiques,
+  quality,
+  manifest,
+  gates,
+}: {
+  s: ReturnType<typeof useRunStream>;
+  critiques?: CritiqueRound[];
+  quality?: QualityReport;
+  manifest?: Manifest;
+  gates?: Gate[][];
+}) {
   const last = critiques?.[critiques.length - 1];
+  const catalogue = useConfig()?.gates;
+  // Older event logs carry no gate rounds; fall back to gates.json.
+  const rounds = s.gates.length ? s.gates : (gates ?? []).map((g, i) => ({ round: i + 1, gates: g, issues: [] }));
   return (
     <div className="space-y-6">
       <TabIntro>
         Before you see a deck, it goes through automatic checks (sources match, numbers come from the calculations, the budget is
-        respected) and two reviews: a Partner and the client&apos;s CEO. Anything that fails goes back to the agent that owns it.
+        respected), two independent fact-checkers, a panel of reviewers playing the Partner and the client&apos;s CEO, and seven
+        method critics. Anything that fails goes back to the agent that owns it.
       </TabIntro>
+      {quality && <QualityPanel q={quality} manifest={manifest} gates={gates} verdicts={s.verdicts} />}
       <section className="card p-4">
         <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-faint">Quality checks by review round · click one for details</p>
-        <GateBoard rounds={s.gates} />
+        <GateBoard rounds={rounds} catalogue={catalogue} />
       </section>
+      {catalogue && <GateCatalogue gates={catalogue} />}
       {last && (
         <div className="grid gap-6 lg:grid-cols-2">
           <Critique persona="partner" data={last.partner} />

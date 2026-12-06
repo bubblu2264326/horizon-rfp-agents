@@ -47,6 +47,10 @@ export interface StreamState {
   draft?: SlideStub[];
   verdicts: { verdict: string; issues: Issue[] }[];
   error?: string;
+  /** Worker restarts: a retry after a failed attempt, or a resume from the last finished step. */
+  recoveries: { kind: "retry" | "resumed"; attempt?: number; after?: string | null; error?: string; ts: number }[];
+  /** From the `compliance` event, written just before the run ends. */
+  compliance?: { residency?: string; human_review?: string; policy_refusals?: number };
 }
 
 const initial: StreamState = {
@@ -60,12 +64,14 @@ const initial: StreamState = {
   listUsd: 0,
   tokens: { input: 0, output: 0 },
   verdicts: [],
+  recoveries: [],
 };
 
 type Action = { type: "event"; ev: RunEvent } | { type: "reset" } | { type: "eof" };
 
 function reduce(s: StreamState, a: Action): StreamState {
   if (a.type === "reset") return initial;
+  // The stream ended without a run_end (older logs): the run record is the source of truth from here.
   if (a.type === "eof") return s.status === "running" || s.status === "connecting" ? { ...s, status: "succeeded" } : s;
   const ev = a.ev;
   if (s.events.length && ev.seq <= s.events[s.events.length - 1].seq) return s; // replayed duplicate
@@ -76,6 +82,22 @@ function reduce(s: StreamState, a: Action): StreamState {
     case "run_start":
       next.status = "running";
       next.started = ev.ts;
+      break;
+    case "run_resumed":
+      next.status = "running";
+      next.recoveries = [...s.recoveries, { kind: "resumed", attempt: d.attempt, after: d.after_node, ts: ev.ts }];
+      break;
+    case "run_retry":
+      // The attempt failed and the run went back to the queue; a later run_resumed or run_start follows.
+      next.status = "queued";
+      next.active = null;
+      next.nodes = Object.fromEntries(
+        Object.entries(s.nodes).map(([k, n]) => [k, n.state === "running" ? { ...n, state: "error" as const } : n]),
+      );
+      next.recoveries = [...s.recoveries, { kind: "retry", attempt: d.attempt, error: d.error, ts: ev.ts }];
+      break;
+    case "compliance":
+      next.compliance = { residency: d.residency, human_review: d.human_review, policy_refusals: d.policy_refusals };
       break;
     case "run_end":
       next.status = d.status ?? "failed";
@@ -136,7 +158,18 @@ export function useRunStream(runId: string | null) {
       lastSeq.current = ev.seq;
       dispatch({ type: "event", ev });
     };
-    const types = ["run_start", "run_end", "node_start", "node_end", "node_error", "log", "llm_call"];
+    const types: RunEvent["type"][] = [
+      "run_start",
+      "run_end",
+      "run_resumed",
+      "run_retry",
+      "compliance",
+      "node_start",
+      "node_end",
+      "node_error",
+      "log",
+      "llm_call",
+    ];
     types.forEach((t) => es.addEventListener(t, onEvent));
     es.addEventListener("eof", () => {
       dispatch({ type: "eof" });
@@ -173,7 +206,7 @@ export const NODE_BLURB: Record<string, string> = {
   storyboard: "Governing thought and ghost deck",
   skeleton_review: "Partner checks the storyline before writing",
   write_slides: "Two-column slides, numbers as fact keys",
-  qa: "12 gates · Partner & CEO critique",
+  qa: "Quality gates · judge panel · method critics",
   research_address: "Research answers evidence gaps",
   revise: "Targeted rewrites of flagged slides",
   finalize: "Render deck, trace and change report",
@@ -186,7 +219,7 @@ export const STEP_COPY: Record<string, { title: string; doing: string }> = {
   storyboard: { title: "Drafting the storyline", doing: "Writing the one-line answer and the outline of every slide" },
   skeleton_review: { title: "Partner reviews the storyline", doing: "A senior reviewer checks the argument before any slide is written" },
   write_slides: { title: "Writing the slides", doing: "Two-column slides; every number comes from the calculations, never typed" },
-  qa: { title: "Quality checks and critique", doing: "Automatic checks, then a Partner and a client-CEO review" },
+  qa: { title: "Quality checks and critique", doing: "Automatic checks, two fact-checkers, a reviewer panel and method critics" },
   research_address: { title: "Filling evidence gaps", doing: "Research answers the reviewers' questions" },
   revise: { title: "Fixing what reviewers flagged", doing: "Rewriting only the slides with issues" },
   finalize: { title: "Packaging the deck", doing: "PowerPoint, evidence trail and change report" },
