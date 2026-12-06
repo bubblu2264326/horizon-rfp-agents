@@ -68,3 +68,7 @@ ignore = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "slow: runs the full pipeline from the replay cache (seconds each); deselect with -m 'not slow'",
+    "postgres: needs a Postgres server (embedded via pgserver); skipped if it cannot start",
+]

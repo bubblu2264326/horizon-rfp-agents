@@ -34,7 +34,7 @@ def upgrade() -> None:
         sa.Column("attempt", sa.Integer, nullable=False, server_default="0"),
         sa.Column("error", sa.Text),
         sa.Column("summary", Json, nullable=False),
-        sa.Column("inputs", Json, nullable=False),
+        sa.Column("inputs", sa.JSON(), nullable=False),  # json, not jsonb: key order feeds the prompts
     )
     op.create_index("ix_runs_tenant_created", "runs", ["tenant_id", "created"])
     op.create_index("ix_runs_status", "runs", ["status"])

@@ -83,7 +83,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Horizon RFP agents", version="1.1.0", lifespan=lifespan)
-app.add_middleware(ApiKeyMiddleware, keys=parse_keys(RuntimeSettings.from_env().api_keys))
+API_KEYS = parse_keys(RuntimeSettings.from_env().api_keys)  # {sha256: tenant}; empty = auth off
+app.add_middleware(ApiKeyMiddleware, keys=lambda: API_KEYS)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],

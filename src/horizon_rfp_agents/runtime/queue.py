@@ -65,23 +65,24 @@ class SqlQueue:
         self.engine = engine
         self.s = settings
 
-    def enqueue(self, run_id: str, tenant_id: str, delay_s: float = 0.0) -> None:
+    def new_job(self, delay_s: float = 0.0) -> dict:
+        """Column values for a fresh job (run_id/tenant_id added by the caller), so the run store can
+        insert it in the same transaction as the run."""
         now = time.time()
+        return {
+            "status": "queued",
+            "attempts": 0,
+            "max_attempts": self.s.job_max_attempts,
+            "run_after": now + delay_s,
+            "cancel_requested": False,
+            "created": now,
+            "updated": now,
+        }
+
+    def enqueue(self, run_id: str, tenant_id: str, delay_s: float = 0.0) -> None:
         try:
             with self.engine.begin() as c:
-                c.execute(
-                    insert(db.jobs).values(
-                        run_id=run_id,
-                        tenant_id=tenant_id,
-                        status="queued",
-                        attempts=0,
-                        max_attempts=self.s.job_max_attempts,
-                        run_after=now + delay_s,
-                        cancel_requested=False,
-                        created=now,
-                        updated=now,
-                    )
-                )
+                c.execute(insert(db.jobs).values(**self.new_job(delay_s), run_id=run_id, tenant_id=tenant_id))
         except IntegrityError:
             log.info("job for run %s already enqueued", run_id)  # idempotent enqueue
 

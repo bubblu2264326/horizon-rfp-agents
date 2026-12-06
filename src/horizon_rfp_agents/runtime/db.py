@@ -33,6 +33,9 @@ from sqlalchemy.dialects.postgresql import JSONB
 MIGRATIONS = Path(__file__).parent / "migrations"
 
 Json = JSON().with_variant(JSONB(), "postgresql")
+# Run inputs must round-trip byte-for-byte: JSONB re-orders object keys, which would change the prompts built
+# from the RFP and therefore the LLM cache keys. Plain `json` on Postgres preserves the document as written.
+ExactJson = JSON()
 # SQLite only auto-increments INTEGER PRIMARY KEY, so job ids are BIGINT on Postgres and INTEGER there.
 JobId = BigInteger().with_variant(Integer(), "sqlite")
 
@@ -54,7 +57,7 @@ runs = Table(
     Column("attempt", Integer, nullable=False, server_default="0"),
     Column("error", Text),
     Column("summary", Json, nullable=False),
-    Column("inputs", Json, nullable=False),
+    Column("inputs", ExactJson, nullable=False),
     Index("ix_runs_tenant_created", "tenant_id", "created"),
     Index("ix_runs_status", "status"),
 )

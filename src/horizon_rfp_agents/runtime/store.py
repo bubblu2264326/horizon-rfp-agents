@@ -102,7 +102,13 @@ def check_limits(rows: list[dict[str, Any]], limits: Limits, mode: str) -> None:
 
 
 class RunStore(Protocol):
-    def create_run(self, rec: dict[str, Any], inputs: dict[str, Any], limits: Limits | None = None) -> None: ...
+    def create_run(
+        self,
+        rec: dict[str, Any],
+        inputs: dict[str, Any],
+        limits: Limits | None = None,
+        job: dict[str, Any] | None = None,
+    ) -> None: ...
     def get_run(self, run_id: str, tenant_id: str | None = None) -> dict[str, Any] | None: ...
     def get_inputs(self, run_id: str) -> dict[str, Any] | None: ...
     def list_runs(self, tenant_id: str | None = None, limit: int = 500) -> list[dict[str, Any]]: ...
@@ -148,7 +154,15 @@ class FileRunStore:
             return None
         return self.root / run_id
 
-    def create_run(self, rec: dict[str, Any], inputs: dict[str, Any], limits: Limits | None = None) -> None:
+    def create_run(
+        self,
+        rec: dict[str, Any],
+        inputs: dict[str, Any],
+        limits: Limits | None = None,
+        job: dict[str, Any] | None = None,
+    ) -> None:
+        if job is not None:
+            raise ValueError("the filesystem store has no job table; use the inline queue")
         d = self._dir(rec["id"])
         if d is None:
             raise ValueError(f"invalid run id {rec['id']!r}")
@@ -306,7 +320,14 @@ class SqlRunStore:
         self.engine = engine
         self._pg = engine.dialect.name == "postgresql"
 
-    def create_run(self, rec: dict[str, Any], inputs: dict[str, Any], limits: Limits | None = None) -> None:
+    def create_run(
+        self,
+        rec: dict[str, Any],
+        inputs: dict[str, Any],
+        limits: Limits | None = None,
+        job: dict[str, Any] | None = None,
+    ) -> None:
+        """Insert the run - and, if given, its queue job - in one transaction, after the admission check."""
         if not valid_run_id(rec["id"]):
             raise ValueError(f"invalid run id {rec['id']!r}")
         now = time.time()
@@ -337,6 +358,8 @@ class SqlRunStore:
                     ).all()
                     check_limits([_row(r) for r in rows], limits, row["mode"])
                 c.execute(insert(db.runs).values(**row))
+                if job is not None:
+                    c.execute(insert(db.jobs).values(**job, run_id=row["id"], tenant_id=row["tenant_id"]))
         except IntegrityError as e:
             raise RunExists(rec["id"]) from e
 

@@ -16,6 +16,7 @@ import hmac
 import json
 import re
 import secrets
+from collections.abc import Callable
 from typing import Any
 
 from .settings import DEFAULT_TENANT
@@ -65,16 +66,21 @@ def tenant_for(key: str | None, keys: dict[str, str]) -> str | None:
 class ApiKeyMiddleware:
     """Pure ASGI middleware (does not buffer streaming responses such as SSE)."""
 
-    def __init__(self, app: Any, keys: dict[str, str]):
+    def __init__(self, app: Any, keys: dict[str, str] | Callable[[], dict[str, str]]):
         self.app = app
-        self.keys = keys
+        self._keys = keys if callable(keys) else (lambda: keys)
+
+    @property
+    def keys(self) -> dict[str, str]:
+        return self._keys()
 
     async def __call__(self, scope: dict, receive: Any, send: Any) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
         state = scope.setdefault("state", {})
-        if not self.keys:
+        keys = self.keys
+        if not keys:
             state["tenant_id"] = DEFAULT_TENANT
             await self.app(scope, receive, send)
             return
@@ -84,7 +90,7 @@ class ApiKeyMiddleware:
             await self.app(scope, receive, send)
             return
         headers = {k.decode().lower(): v.decode() for k, v in scope.get("headers", [])}
-        tenant = tenant_for(headers.get("x-api-key"), self.keys)
+        tenant = tenant_for(headers.get("x-api-key"), keys)
         if tenant is None:
             body = json.dumps({"detail": "missing or invalid API key (send X-API-Key)"}).encode()
             await send(

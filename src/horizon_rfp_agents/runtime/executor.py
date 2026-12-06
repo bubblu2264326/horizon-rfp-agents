@@ -180,6 +180,8 @@ def _execute(rt: Runtime, job: Job, rec: dict[str, Any], cancel: threading.Event
         with rt.checkpointer() as cp:
             st, how = run_graph(pipe, rfp, run_id, cp)
             log.info("graph finished (%s)", how)
+            if lost.is_set():  # a zombie must not publish outputs over the new owner's
+                raise LeaseLost(run_id)
             manifest = write_outputs(st, pipe, workdir, baseline_dir, started)
             rt.publish_artifacts(run_id, workdir)
             if cp is not None:
@@ -209,6 +211,10 @@ def _execute(rt: Runtime, job: Job, rec: dict[str, Any], cancel: threading.Event
         log.warning("lost ownership of run (%s); stopping without touching its state", type(e).__name__)
         return "lost"
     except Exception as e:
+        if lost.is_set():  # whatever went wrong, the run belongs to another worker now
+            tracer.end("lost", str(e))
+            log.warning("attempt ended after losing the lease (%s); leaving the run to its new owner", e)
+            return "lost"
         err = f"{type(e).__name__}: {e}"
         tb = traceback.format_exc(limit=6)
         retry = not isinstance(e, _non_retryable()) and job.attempts < job.max_attempts

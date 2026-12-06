@@ -106,9 +106,10 @@ class Runtime:
             "summary": {},
         }
         inputs = {"rfp": rfp.model_dump(mode="json")}
+        transactional = isinstance(self.queue, SqlQueue)  # run row + job row commit together
         for _ in range(5):
             try:
-                self.store.create_run(rec, inputs, limits)
+                self.store.create_run(rec, inputs, limits, self.queue.new_job() if transactional else None)
                 break
             except RunExists:  # two submissions in the same second (or replicas): disambiguate
                 rec["id"] = f"{new_run_id(kind)}-{secrets.token_hex(2)}"
@@ -116,7 +117,8 @@ class Runtime:
             raise RuntimeError("could not allocate a run id")
         for name, data in (files or {}).items():
             self.objects.put_bytes(key_for(rec["id"], name), data)
-        self.queue.enqueue(rec["id"], tenant_id)
+        if not transactional:
+            self.queue.enqueue(rec["id"], tenant_id)
         log.info("run %s enqueued", rec["id"], extra={"run_id": rec["id"], "tenant_id": tenant_id})
         return public(self.store.get_run(rec["id"]) or rec)
 
