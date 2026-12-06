@@ -38,6 +38,26 @@
   @keyframes dash {
     to { stroke-dashoffset: -12; }
   }
+
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-border: border-spin 6s linear infinite;
+
+  @keyframes aurora {
+    0% { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
+    50% { transform: translate3d(4%, 3%, 0) rotate(12deg) scale(1.08); }
+    100% { transform: translate3d(-2%, 6%, 0) rotate(-8deg) scale(0.96); }
+  }
+  @keyframes border-spin {
+    to { --border-angle: 360deg; }
+  }
+}
+
+/* Animatable angle for conic gradient borders */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 :root { color-scheme: dark; }
@@ -79,3 +99,68 @@ body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
 .react-flow__attribution { display: none; }
 .react-flow__edge-path { stroke: rgb(255 255 255 / 0.14); stroke-width: 1.5; }
 .react-flow__handle { opacity: 0; }
+
+/* Film grain over everything: keeps large dark areas from looking flat. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Spotlight card: a soft light follows the pointer (--x/--y set from JS). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--spot, rgb(255 255 255 / 0.07)), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--spot-edge, rgb(255 255 255 / 0.35)), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight:hover::after { opacity: 1; }
+
+/* Rotating conic border for the primary call to action. */
+.glow-border {
+  position: relative;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) padding-box,
+    conic-gradient(from var(--border-angle), transparent 20%, var(--color-brand), #f59e6b, var(--color-strategy), transparent 80%) border-box;
+  border: 1px solid transparent;
+  animation: var(--animate-border);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-brand) 0%, #f59e6b 35%, var(--color-strategy) 75%, var(--color-research) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+  .motion-packet { display: none; }
+}

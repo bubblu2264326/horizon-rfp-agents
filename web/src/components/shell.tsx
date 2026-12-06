@@ -4,18 +4,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  GitBranch,
-  LoaderCircle,
-  Menu,
-  Play,
-  Plus,
-  RotateCcw,
-  X,
-} from "lucide-react";
+import { CircleAlert, FilePlus2, GitBranch, LoaderCircle, Menu, Play, Sparkles, X, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { api, type Run } from "@/lib/api";
-import { cn, runLabel, usd } from "@/lib/ui";
+import { ago, cn, runLabel } from "@/lib/ui";
 
 export function useRuns() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -45,167 +37,217 @@ export function Logo() {
         <span className="size-1.5 rounded-full bg-white" />
       </span>
       <span className="text-[14px] font-semibold tracking-tight">
-        Horizon <span className="font-normal text-muted">Agent Studio</span>
+        Horizon <span className="font-normal text-muted">Proposal Studio</span>
       </span>
     </Link>
   );
 }
 
-export function StartRunButton({
-  mode = "live",
-  label,
-  compact,
-}: {
-  mode?: "live" | "replay";
-  label?: string;
-  compact?: boolean;
-}) {
+/* ------------------------------------------------------------------ starting a proposal */
+
+/** Starts a proposal and opens it. "demo" replays the recorded run: instant and free. */
+export function useStartProposal() {
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"live" | "replay" | null>(null);
+  const start = async (mode: "live" | "replay") => {
+    setBusy(mode);
+    try {
+      const run = await api.start(mode);
+      toast.success(mode === "replay" ? "Demo started" : "Proposal started", {
+        description: mode === "replay" ? "Replaying a recorded run. Ready in a few seconds." : "Usually ready in 2 to 5 minutes.",
+      });
+      router.push(`/runs/${run.id}`);
+    } catch (e) {
+      toast.error("Could not start the proposal", { description: (e as Error).message });
+      setBusy(null);
+    }
+  };
+  return { start, busy };
+}
+
+/** Primary action with a confirmation step, because a real run spends AI credit. */
+export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg"; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const { start, busy } = useStartProposal();
   return (
-    <button
-      disabled={busy}
-      onClick={async () => {
-        setBusy(true);
-        try {
-          const run = await api.start(mode);
-          toast.success(
-            mode === "replay"
-              ? "Replay started: recorded responses, $0"
-              : "Live run started",
-          );
-          router.push(`/runs/${run.id}`);
-        } catch (e) {
-          toast.error(`Could not start run: ${(e as Error).message}`);
-        } finally {
-          setBusy(false);
-        }
-      }}
-      className={cn(
-        "group inline-flex items-center gap-2 rounded-lg font-medium transition-all disabled:opacity-60",
-        mode === "live"
-          ? "bg-fg text-ink hover:bg-white hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.5)]"
-          : "border border-line-strong bg-white/[0.03] text-fg hover:bg-white/[0.07]",
-        compact ? "px-3 py-1.5 text-[12px]" : "px-4 py-2.5 text-[13px]",
-      )}
-    >
-      {busy ? (
-        <LoaderCircle className="size-3.5 animate-spin" />
-      ) : mode === "live" ? (
-        <Play className="size-3.5 fill-current" />
-      ) : (
-        <RotateCcw className="size-3.5" />
-      )}
-      {label ?? (mode === "live" ? "Run live" : "Replay ($0)")}
-    </button>
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        className={cn(
+          "glow-border group inline-flex items-center justify-center gap-2 rounded-xl font-medium text-fg transition hover:shadow-[0_0_40px_-10px_#f0663a]",
+          size === "lg" ? "px-5 py-3 text-[14px]" : "px-3 py-2 text-[12px]",
+          className,
+        )}
+      >
+        <Sparkles className="size-4 text-brand transition group-hover:rotate-12" />
+        Generate proposal
+      </button>
+      <Dialog open={open} onClose={() => setOpen(false)}>
+        <p className="text-[17px] font-semibold">Generate a new proposal?</p>
+        <p className="mt-2 text-[13px] leading-relaxed text-muted">
+          The three agents research the brief, write the deck and review it. You can watch every step as it happens.
+        </p>
+        <dl className="mt-5 grid grid-cols-2 gap-3 text-[13px]">
+          <div className="rounded-lg border border-line bg-white/[0.02] p-3">
+            <dt className="text-[11px] text-faint">Usually takes</dt>
+            <dd className="mt-0.5 font-medium">2 to 5 minutes</dd>
+          </div>
+          <div className="rounded-lg border border-line bg-white/[0.02] p-3">
+            <dt className="text-[11px] text-faint">AI cost</dt>
+            <dd className="mt-0.5 font-medium">about $0.15 to $0.40</dd>
+          </div>
+        </dl>
+        <p className="mt-3 text-[12px] text-faint">Answers already worked out are reused, so repeating the same brief costs nothing.</p>
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button
+            onClick={() => start("replay")}
+            disabled={busy != null}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong px-4 py-2 text-[13px] text-muted transition hover:bg-white/[0.05] hover:text-fg disabled:opacity-50"
+          >
+            {busy === "replay" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Zap className="size-3.5" />}
+            Instant demo (free)
+          </button>
+          <button
+            onClick={() => start("live")}
+            disabled={busy != null}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fg px-4 py-2 text-[13px] font-medium text-ink transition hover:bg-white disabled:opacity-50"
+          >
+            {busy === "live" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Play className="size-3.5 fill-current" />}
+            Generate
+          </button>
+        </div>
+      </Dialog>
+    </>
   );
 }
 
-const DOT: Record<Run["status"], string> = {
+export function Dialog({ open, onClose, children }: { open: boolean; onClose: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal
+            className="w-full max-w-md rounded-2xl border border-line-strong bg-panel p-6 shadow-2xl"
+            initial={{ y: 24, scale: 0.97, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1 }}
+            exit={{ y: 16, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/* ------------------------------------------------------------------ navigation */
+
+const STATUS_DOT: Record<Run["status"], string> = {
   queued: "bg-faint",
   running: "bg-brand animate-pulse",
   succeeded: "bg-pass",
   failed: "bg-fail",
 };
 
-/** Logo, actions and run history. `onNavigate` lets the mobile drawer close itself on tap. */
+export function proposalTitle(r: Run) {
+  if (r.status === "running" || r.status === "queued") return "Building proposal…";
+  if (r.status === "failed") return "Proposal failed";
+  return r.summary?.headline ?? `Proposal of ${runLabel(r.id)}`;
+}
+
+function NavItem({ r, active, onNavigate }: { r: Run; active: boolean; onNavigate?: () => void }) {
+  const s = r.summary ?? {};
+  const allPassed = s.gates_total && s.gates_passed === s.gates_total;
+  return (
+    <Link
+      onClick={onNavigate}
+      href={`/runs/${r.id}`}
+      className={cn("relative block rounded-lg px-3 py-2.5 transition-colors", active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]")}
+    >
+      {active && <motion.span layoutId="nav-active" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-brand" />}
+      <p className={cn("line-clamp-2 text-[12.5px] leading-snug", active ? "text-fg" : "text-fg/80")}>{proposalTitle(r)}</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-faint">
+        <span className={cn("size-1.5 rounded-full", STATUS_DOT[r.status])} />
+        <span>{ago(r.created) || runLabel(r.id)}</span>
+        {r.kind === "revised" && <span className="rounded bg-strategy/10 px-1.5 text-strategy">client change</span>}
+        {r.mode === "replay" && <span className="rounded bg-white/5 px-1.5 text-muted">demo</span>}
+        {r.status === "succeeded" && s.gates_total ? (
+          <span className={allPassed ? "text-pass" : "text-warn"}>
+            {allPassed ? "✓ all checks" : `${s.gates_passed}/${s.gates_total} checks`}
+          </span>
+        ) : null}
+      </div>
+    </Link>
+  );
+}
+
+/** Logo, actions and proposal history. `onNavigate` lets the mobile drawer close itself on tap. */
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { runs, offline } = useRuns();
   const path = usePathname();
   return (
     <>
-      <div className="px-4 pb-3 pt-4">
+      <div className="px-4 pb-4 pt-4">
         <Logo />
       </div>
-      <div className="flex gap-2 px-4 pb-4">
+      <div className="space-y-1 px-3 pb-4">
         <Link
           onClick={onNavigate}
           href="/"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.03] py-1.5 text-[12px] text-fg transition hover:bg-white/[0.07]"
+          className={cn(
+            "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition",
+            path === "/" ? "bg-white/[0.06] text-fg" : "text-muted hover:bg-white/[0.03] hover:text-fg",
+          )}
         >
-          <Plus className="size-3.5" /> New run
+          <FilePlus2 className="size-4" /> New proposal
         </Link>
         <Link
           onClick={onNavigate}
           href="/revise"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.03] py-1.5 text-[12px] text-fg transition hover:bg-white/[0.07]"
+          className={cn(
+            "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition",
+            path === "/revise" ? "bg-white/[0.06] text-fg" : "text-muted hover:bg-white/[0.03] hover:text-fg",
+          )}
         >
-          <GitBranch className="size-3.5" /> Revise
+          <GitBranch className="size-4" /> Client change
         </Link>
       </div>
-      <p className="px-4 pb-1.5 text-[11px] uppercase tracking-[0.08em] text-faint">
-        Runs
-      </p>
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 pb-4">
+      <p className="px-6 pb-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">Proposals</p>
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-4">
         {offline && (
-          <p className="mx-2 rounded-md border border-fail/30 bg-fail/5 p-2 text-[11px] text-fail">
-            API offline. Start it with{" "}
-            <code className="font-mono">uv run horizon serve</code>
-          </p>
+          <div className="mx-1 flex gap-2 rounded-lg border border-warn/25 bg-warn/5 p-2.5 text-[11.5px] leading-snug text-warn">
+            <CircleAlert className="mt-px size-3.5 shrink-0" />
+            <span>
+              Can&apos;t reach the proposal engine. It may be restarting; this list refreshes on its own.
+            </span>
+          </div>
         )}
         {runs == null &&
           !offline &&
-          Array.from({ length: 5 }).map((_, i) => (
-            <div
-              key={i}
-              className="mx-2 my-1 h-10 animate-pulse rounded-md bg-white/[0.03]"
-            />
-          ))}
+          Array.from({ length: 5 }).map((_, i) => <div key={i} className="mx-1 my-1.5 h-12 animate-pulse rounded-lg bg-white/[0.03]" />)}
+        {runs?.length === 0 && <p className="px-3 text-[12px] text-faint">No proposals yet.</p>}
         <AnimatePresence initial={false}>
-          {runs?.map((r) => {
-            const active = path === `/runs/${r.id}`;
-            return (
-              <motion.div
-                key={r.id}
-                layout
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-              >
-                <Link
-                  onClick={onNavigate}
-                  href={`/runs/${r.id}`}
-                  className={cn(
-                    "relative block rounded-md px-2.5 py-2 transition-colors",
-                    active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]",
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="run-active"
-                      className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-brand"
-                    />
-                  )}
-                  <div className="flex items-center gap-2 text-[12px]">
-                    <span
-                      className={cn("size-1.5 rounded-full", DOT[r.status])}
-                    />
-                    <span className="text-fg/90">{runLabel(r.id)}</span>
-                    <span
-                      className={cn(
-                        "ml-auto rounded px-1.5 font-mono text-[10px]",
-                        r.kind === "revised"
-                          ? "bg-strategy/10 text-strategy"
-                          : "bg-white/5 text-muted",
-                      )}
-                    >
-                      {r.kind}
-                    </span>
-                  </div>
-                  <div className="mt-0.5 flex gap-2 pl-3.5 font-mono text-[10px] text-faint">
-                    <span>{r.mode}</span>
-                    {r.summary?.gates_total ? (
-                      <span>
-                        gates {r.summary.gates_passed}/{r.summary.gates_total}
-                      </span>
-                    ) : null}
-                    {r.summary?.usd_paid != null && r.mode === "live" && (
-                      <span>{usd(r.summary.usd_paid, 3)}</span>
-                    )}
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
+          {runs?.map((r) => (
+            <motion.div key={r.id} layout initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
+              <NavItem r={r} active={path === `/runs/${r.id}`} onNavigate={onNavigate} />
+            </motion.div>
+          ))}
         </AnimatePresence>
       </nav>
     </>
@@ -214,13 +256,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-ink/60 backdrop-blur-xl md:flex">
+    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col border-r border-line bg-ink/70 backdrop-blur-xl md:flex">
       <SidebarContent />
     </aside>
   );
 }
 
-/** Phones and narrow windows: a top bar with the run history in a slide-in drawer. */
+/** Phones and narrow windows: a top bar with the navigation in a slide-in drawer. */
 function MobileNav() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -229,7 +271,7 @@ function MobileNav() {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-ink/80 px-4 py-3 backdrop-blur-xl md:hidden">
         <Logo />
         <button
-          aria-label="Open runs"
+          aria-label="Open menu"
           onClick={() => setOpen(true)}
           className="grid size-9 place-items-center rounded-lg border border-line-strong bg-white/[0.03]"
         >
@@ -247,14 +289,14 @@ function MobileNav() {
               onClick={close}
             />
             <motion.aside
-              className="fixed inset-y-0 left-0 z-50 flex w-[82vw] max-w-72 flex-col border-r border-line bg-ink md:hidden"
+              className="fixed inset-y-0 left-0 z-50 flex w-[84vw] max-w-80 flex-col border-r border-line bg-ink md:hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 380, damping: 36 }}
             >
               <button
-                aria-label="Close"
+                aria-label="Close menu"
                 onClick={close}
                 className="absolute right-3 top-3.5 grid size-8 place-items-center rounded-lg text-muted hover:text-fg"
               >
@@ -271,10 +313,10 @@ function MobileNav() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="backdrop flex min-h-dvh flex-col md:flex-row">
+    <div className="backdrop grain flex min-h-dvh flex-col md:flex-row">
       <Sidebar />
       <MobileNav />
-      <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
+      <main className="relative min-w-0 flex-1 overflow-x-hidden">{children}</main>
     </div>
   );
 }

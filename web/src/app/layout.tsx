@@ -5,8 +5,8 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Horizon · RFP Agent Studio",
-  description: "Three grounded agents turn an RFP into a CEO-grade proposal deck, with every number traced.",
+  title: "Horizon · Proposal Studio",
+  description: "Three AI agents turn a client RFP into a reviewed, evidence-backed proposal deck.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

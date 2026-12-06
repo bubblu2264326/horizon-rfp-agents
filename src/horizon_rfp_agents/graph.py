@@ -26,7 +26,7 @@ from .business_case import BusinessCase
 from .config import SETTINGS
 from .events import EventBus
 from .evidence import EvidencePack
-from .facts import build_facts
+from .facts import build_facts, render_text
 from .gates import g0_rfp, run_code_gates
 from .llm import LLM
 from .realism import assess
@@ -221,15 +221,22 @@ class Pipeline:
             "digest": make_digest(res, [c for c in claims if c.verified or c.kind != "evidence"], st["kpis"]),
         }
 
+    @staticmethod
+    def _display(st: S):
+        """Fill fact placeholders for text that leaves the pipeline as an event (people read it live)."""
+        facts = st["facts"]
+        return lambda text: render_text(text or "", facts)[0]
+
     def storyboard(self, st: S) -> S:
         fb = st["skeleton_reviews"][-1].issues if st.get("skeleton_reviews") else None
         ghost = self.strategy.ghost_deck(st["rfp"], st["digest"], st["facts"], fb, st.get("ghost"))
+        r = self._display(st)
         self._log(
             st,
             "storyboard",
-            f"ghost deck: {len(ghost.slides)} slides; governing thought: {ghost.governing_thought[:110]}",
-            governing_thought=ghost.governing_thought,
-            slides=[{"id": p.id, "title": p.title, "layout": p.layout, "chart": p.chart} for p in ghost.slides],
+            f"ghost deck: {len(ghost.slides)} slides; governing thought: {r(ghost.governing_thought)[:110]}",
+            governing_thought=r(ghost.governing_thought),
+            slides=[{"id": p.id, "title": r(p.title), "layout": p.layout, "chart": p.chart} for p in ghost.slides],
         )
         return {"ghost": ghost}
 
@@ -252,11 +259,12 @@ class Pipeline:
     def write_slides(self, st: S) -> S:
         contents = self.strategy.write_all(st["rfp"], st["ghost"], st["digest"], st["facts"])
         slides = [Slide(id=p.id, plan=p, content=contents[p.id]) for p in st["ghost"].slides]
+        r = self._display(st)
         self._log(
             st,
             "write_slides",
             f"{len(slides)} slides written",
-            slides=[{"id": s.id, "title": s.content.title, "takeaway": s.content.takeaway} for s in slides],
+            slides=[{"id": s.id, "title": r(s.content.title), "takeaway": r(s.content.takeaway)} for s in slides],
         )
         return {"slides": slides}
 

@@ -178,3 +178,16 @@ export const NODE_BLURB: Record<string, string> = {
   revise: "Targeted rewrites of flagged slides",
   finalize: "Render deck, trace and change report",
 };
+
+/** How each step reads to someone who has never seen the pipeline. */
+export const STEP_COPY: Record<string, { title: string; doing: string }> = {
+  intake: { title: "Reading the client brief", doing: "Extracting targets, constraints and requirements; computing the business case" },
+  research: { title: "Researching root causes", doing: "Building the issue tree and checking every claim against its source" },
+  storyboard: { title: "Drafting the storyline", doing: "Writing the one-line answer and the outline of every slide" },
+  skeleton_review: { title: "Partner reviews the storyline", doing: "A senior reviewer checks the argument before any slide is written" },
+  write_slides: { title: "Writing the slides", doing: "Two-column slides; every number comes from the calculations, never typed" },
+  qa: { title: "Quality checks and critique", doing: "Automatic checks, then a Partner and a client-CEO review" },
+  research_address: { title: "Filling evidence gaps", doing: "Research answers the reviewers' questions" },
+  revise: { title: "Fixing what reviewers flagged", doing: "Rewriting only the slides with issues" },
+  finalize: { title: "Packaging the deck", doing: "PowerPoint, evidence trail and change report" },
+};

@@ -49,18 +49,22 @@ hashes, gates, cost), `gates.json`, `critiques.json`, `claims.json`, `business_c
 ### Web console
 
 `make dev` starts the API (`horizon serve`, FastAPI) and the web console (Next.js 16, React 19,
-Tailwind v4, Motion, React Flow). From the console you can:
+Tailwind v4, Motion, React Flow). It is written for the person who owns the proposal, not for engineers:
 
-- **start a run** (live, or replay for $0) and watch it live: the orchestration graph lights up node by
-  node, the agent timeline streams each step with its model calls, tokens, latency and cost, and the
-  storyline appears as soon as Strategy drafts it;
-- **inspect the result**: the deck as 16:9 previews (click a slide for the numbers on it, their
-  provenance, the evidence ids and speaker notes), gate pass/fail by round, the Partner and CEO
-  checklists, a requirement-to-slide coverage matrix, and the cost split by agent;
-- **revise a requirement**: type the client's change in plain words, review the typed change set the
-  model proposes (out-of-scope requests are flagged), confirm, and the pipeline re-runs; the Changes
-  tab shows which slides moved;
-- download `deck.pptx` and open `trace.html`.
+- **Home:** the client brief (targets today vs asked, the rules the proposal must respect), one
+  *Generate proposal* button (with time and cost shown before you commit, or an instant free demo
+  replayed from the recorded run), and past proposals listed by their one-line answer.
+- **Watching it build:** plain-language steps ("Researching root causes", "Partner reviews the
+  storyline"...) with what each agent is doing right now, and the storyline appearing as it is drafted.
+  The agent graph and raw event log sit behind a *Technical view* toggle.
+- **The proposal:** an Overview with the verdict (ready for partner review or not), the recommendation
+  and the ask, a Realistic / Stretch / Unrealistic verdict for every client target, the business case
+  against the cap, and the Partner and CEO sign-off. Then Slides (click for the source of every number),
+  Review (each check by round), Evidence trail, What changed (for client changes), Activity and Cost.
+  *Download PowerPoint* and the evidence report are one click away.
+- **Client change:** describe it in your own words, see how it was understood ("Rule C-01 updated: at
+  most $6M"), confirm, and only the affected slides are rewritten. Out-of-scope requests are shown as
+  not applied.
 
 **On a phone or another machine:** `make share` builds the console and serves it on your network at
 `http://<this-machine's-ip>:3000`. The browser only talks to Next.js, which proxies `/api/*` to the

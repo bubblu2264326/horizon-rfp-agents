@@ -16,6 +16,11 @@ export interface RunSummary {
   cache_hits?: number;
   wall_clock_s?: number;
   rfp_version?: string;
+  /** Opening slide title: the proposal's answer in one line. */
+  headline?: string;
+  /** Opening slide takeaway: what we ask the client to approve. */
+  ask?: string;
+  revision_note?: string | null;
 }
 
 export interface Run {
@@ -109,10 +114,24 @@ export interface Fact {
   description?: string;
 }
 
+export interface RfpKpi {
+  id: string;
+  name: string;
+  unit: string;
+  today: number;
+  target: number;
+  better: "higher" | "lower";
+}
+
 export interface RfpDoc {
   version: string;
-  kpis: { id: string; name: string }[];
+  client?: string;
+  context?: string;
+  revision_note?: string | null;
+  profile?: { sector?: string; revenue_usd_m?: number; stores?: number; distribution_centres?: number; skus?: number; suppliers?: number };
+  kpis: RfpKpi[];
   requirements: { id: string; text: string; category: string }[];
+  constraints?: { id: string; text: string; kind: string }[];
 }
 
 export interface Checklist {
@@ -206,6 +225,7 @@ export const api = {
     j<{ nodes: { id: string; agent: Agent }[]; edges: { source: string; target: string; conditional: boolean }[] }>(
       "/api/graph",
     ),
+  rfp: () => j<RfpDoc>("/api/rfp"),
   runs: () => j<Run[]>("/api/runs"),
   run: (id: string) => j<Run>(`/api/runs/${id}`),
   start: (mode: "live" | "replay") => j<Run>("/api/runs", { method: "POST", body: JSON.stringify({ mode }) }),

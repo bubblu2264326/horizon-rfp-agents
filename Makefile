@@ -40,7 +40,7 @@ share:              ## Console on your network (phones etc.): http://<this-machi
 
 tunnel:             ## Public HTTPS link to the console (needs `make share` running + ACCESS_PASSWORD set)
 	@grep -q '^ACCESS_PASSWORD=.' web/.env.local || { echo 'Set ACCESS_PASSWORD in web/.env.local first'; exit 1; }
-	cloudflared tunnel --no-autoupdate --url http://localhost:3000
+	cloudflared tunnel --no-autoupdate --edge-ip-version 4 --url http://localhost:3000
 
 tunnel-ssh:         ## Fallback public link over plain SSH (localhost.run), same password rule
 	@grep -q '^ACCESS_PASSWORD=.' web/.env.local || { echo 'Set ACCESS_PASSWORD in web/.env.local first'; exit 1; }

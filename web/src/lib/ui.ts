@@ -31,6 +31,24 @@ export function runLabel(id: string) {
   return d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
+/** Format a KPI value in its own unit: 575 "$M" -> "$575M", 85 "%" -> "85%". */
+export function kpiValue(v: number, unit: string) {
+  const n = Number.isInteger(v) ? v.toString() : v.toFixed(2).replace(/\.?0+$/, "");
+  if (unit === "$M") return `$${n}M`;
+  if (unit === "%") return `${n}%`;
+  return `${n} ${unit}`;
+}
+
+/** "just now", "12 min ago", "3 h ago", else the date. */
+export function ago(epochSeconds: number | null | undefined) {
+  if (!epochSeconds) return "";
+  const d = Date.now() / 1000 - epochSeconds;
+  if (d < 60) return "just now";
+  if (d < 3600) return `${Math.floor(d / 60)} min ago`;
+  if (d < 86400) return `${Math.floor(d / 3600)} h ago`;
+  return new Date(epochSeconds * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
 export function agentOf(node: string | null | undefined): Agent {
   switch (node) {
     case "research":

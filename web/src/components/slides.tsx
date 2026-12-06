@@ -208,8 +208,8 @@ function Table({ head, rows, verdictCol }: { head: string[]; rows: (string | und
   );
 }
 
-export function SlideGrid({ deck }: { deck: DeckData }) {
-  const [open, setOpen] = useState<number | null>(null);
+export function SlideGrid({ deck, initial = null }: { deck: DeckData; initial?: number | null }) {
+  const [open, setOpen] = useState<number | null>(initial);
   useEffect(() => {
     if (open == null) return;
     const onKey = (e: KeyboardEvent) => {

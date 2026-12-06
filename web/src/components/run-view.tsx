@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { ArrowUpRight, CircleAlert, Download, FileCode2, GitCompareArrows, Sparkles } from "lucide-react";
+import { LayoutGroup, motion } from "motion/react";
+import { ArrowUpRight, ChevronLeft, CircleAlert, Download, FileSearch, GitBranch, GitCompareArrows } from "lucide-react";
 import { toast } from "sonner";
 import {
   api,
@@ -16,14 +17,15 @@ import {
   type Slide,
 } from "@/lib/api";
 import { AGENT_LABEL, useRunStream } from "@/lib/run-stream";
-import { AGENT_COLOR, cn, runLabel, secs, usd } from "@/lib/ui";
+import { AGENT_COLOR, cn, runLabel, usd } from "@/lib/ui";
 import { PipelineGraph } from "./pipeline-graph";
 import { Timeline } from "./timeline";
 import { Critique, GateBoard } from "./gates";
-import { AnimatedNumber, BudgetBar, Stat } from "./metrics";
+import { Overview } from "./overview";
+import { BuildProgress } from "./progress";
 import { SlideGrid, type DeckData } from "./slides";
 
-type Tab = "live" | "deck" | "quality" | "trace" | "cost" | "changes";
+type Tab = "overview" | "slides" | "quality" | "trace" | "changes" | "activity" | "cost";
 
 interface Artefacts {
   deck: DeckData;
@@ -50,20 +52,28 @@ export function RunView({ id }: { id: string }) {
   const s = useRunStream(id);
   const [run, setRun] = useState<Run | null>(null);
   const [art, setArt] = useState<Artefacts | null>(null);
-  const [tab, setTab] = useState<Tab>("live");
+  const [tab, setTab] = useState<Tab>("overview");
+  const [slide, setSlide] = useState<number | null>(null);
   const [budget, setBudget] = useState(1.5);
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
-    api.run(id).then(setRun).catch(() => {});
+    api
+      .run(id)
+      .then(setRun)
+      .catch((e: Error) => e.message.startsWith("404") && setMissing(true));
     api.config().then((c) => setBudget(c.budget_usd)).catch(() => {});
   }, [id, s.status]);
 
+  // A finished run is finished as soon as the API says so; don't wait for its event log to replay.
+  const finished = run?.status === "succeeded" || s.status === "succeeded";
+  const failed = run?.status === "failed" || s.status === "failed";
   useEffect(() => {
-    if (s.status !== "succeeded" || !run?.kind) return;
+    if (!finished || !run?.kind) return;
     loadArtefacts(id, run.kind === "revised")
       .then(setArt)
       .catch(() => {});
-  }, [id, s.status, run?.kind]);
+  }, [id, finished, run?.kind]);
 
   // Announce completion once, only for runs watched live.
   const wasLive = useRef(false);
@@ -71,10 +81,10 @@ export function RunView({ id }: { id: string }) {
     if (s.status === "running" && s.events.length < 5) wasLive.current = true;
     if (!wasLive.current) return;
     if (s.status === "succeeded") {
-      toast.success("Deck ready", { description: "Gates, critiques and the trace are in." });
+      toast.success("Your proposal is ready", { description: "Read the recommendation, then download the deck." });
       wasLive.current = false;
     } else if (s.status === "failed") {
-      toast.error("Run failed", { description: s.error });
+      toast.error("The proposal could not be finished", { description: s.error });
       wasLive.current = false;
     }
   }, [s.status, s.events.length, s.error]);
@@ -87,212 +97,200 @@ export function RunView({ id }: { id: string }) {
     return () => clearInterval(t);
   }, [s.status]);
 
-  const last = s.gates[s.gates.length - 1];
-  const passed = last ? last.gates.filter((g) => g.passed).length : 0;
   const elapsed = s.started ? Math.max(0, (s.ended ?? now) - s.started) : 0;
-  const saved = useMemo(() => s.calls.reduce((a, c) => a + (c.saved_usd ?? 0), 0), [s.calls]);
   const isRevised = run?.kind === "revised";
+  const open = (t: Tab, i?: number) => {
+    setSlide(i ?? null);
+    setTab(t);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-  const tabs: { key: Tab; label: string; ready: boolean }[] = [
-    { key: "live", label: "Live", ready: true },
-    { key: "deck", label: "Deck", ready: !!art },
-    { key: "quality", label: "Quality", ready: s.gates.length > 0 },
-    { key: "trace", label: "Traceability", ready: !!art },
-    { key: "cost", label: "Cost", ready: s.calls.length > 0 },
-    ...(isRevised ? [{ key: "changes" as Tab, label: "Changes", ready: !!art }] : []),
+  const tabs: { key: Tab; label: string }[] = [
+    { key: "overview", label: "Overview" },
+    { key: "slides", label: "Slides" },
+    { key: "quality", label: "Review" },
+    { key: "trace", label: "Evidence trail" },
+    ...(isRevised ? [{ key: "changes" as Tab, label: "What changed" }] : []),
+    { key: "activity", label: "Activity" },
+    { key: "cost", label: "Cost" },
   ];
 
+  if (missing)
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center px-6 pt-28 text-center">
+        <FileSearch className="size-7 text-faint" />
+        <p className="mt-4 text-[18px] font-medium">Proposal not found</p>
+        <p className="mt-2 text-[13px] text-muted">The link may be mistyped, or the proposal was removed.</p>
+        <Link href="/" className="mt-6 rounded-lg bg-fg px-4 py-2 text-[13px] font-medium text-ink">
+          Back to proposals
+        </Link>
+      </div>
+    );
+
   return (
-    <div className="mx-auto max-w-[1400px] px-6 pb-24 pt-8 md:px-10">
+    <div className="mx-auto max-w-[1280px] px-5 pb-24 pt-6 md:px-10 md:pt-8">
+      <Link href="/" className="inline-flex items-center gap-1 text-[12px] text-faint transition hover:text-fg">
+        <ChevronLeft className="size-3.5" /> All proposals
+      </Link>
+
       {/* Header */}
-      <div className="flex flex-wrap items-end gap-4">
-        <div>
-          <p className="flex items-center gap-2 font-mono text-[11px] text-faint">
-            <span>{id}</span>
-            {run?.baseline && (
-              <span className="rounded bg-strategy/10 px-1.5 text-strategy">revision of {runLabel(run.baseline)}</span>
-            )}
-          </p>
-          <h1 className="mt-1 flex items-center gap-3 text-2xl font-semibold tracking-tight">
-            {isRevised ? "Revised proposal" : "Proposal run"}
-            <StatusPill status={s.status} />
-            {run?.mode && (
-              <span className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] font-normal text-muted">
-                {run.mode}
+      <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
+            <span className="text-faint">{runLabel(id)}</span>
+            <StatusPill status={finished ? "succeeded" : failed ? "failed" : s.status} />
+            {isRevised && <span className="rounded-full bg-strategy/10 px-2 py-0.5 text-strategy">client change</span>}
+            {run?.mode === "replay" && (
+              <span title="Replayed from a recorded run: instant and free" className="rounded-full bg-white/5 px-2 py-0.5 text-muted">
+                demo
               </span>
             )}
-          </h1>
-        </div>
-        <div className="ml-auto flex gap-2">
-          {art && (
-            <>
-              <a
-                href={api.fileUrl(id, "trace.html")}
-                target="_blank"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.03] px-3 py-1.5 text-[12px] hover:bg-white/[0.07]"
-              >
-                <FileCode2 className="size-3.5" /> Trace <ArrowUpRight className="size-3 text-faint" />
-              </a>
-              <a
-                href={api.fileUrl(id, "deck.pptx")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-white"
-              >
-                <Download className="size-3.5" /> deck.pptx
-              </a>
-            </>
+          </div>
+          <motion.h1
+            key={finished ? "done" : "building"}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-2 max-w-4xl text-[24px] font-semibold leading-tight tracking-tight md:text-[30px]"
+          >
+            {failed
+              ? "This proposal could not be finished"
+              : !finished
+                ? "Building your proposal…"
+                : `${isRevised ? "Updated proposal" : "Proposal"} for ${art?.deck.rfp?.client ?? "Horizon Retail Group"}`}
+          </motion.h1>
+          {isRevised && run?.summary?.revision_note && (
+            <p className="mt-2 text-[13px] text-strategy">Change: {run.summary.revision_note}</p>
           )}
         </div>
+        {art && (
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={`/revise?from=${id}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.03] px-3 py-2 text-[12.5px] transition hover:bg-white/[0.07]"
+            >
+              <GitBranch className="size-3.5" /> Client changed something?
+            </Link>
+            <a
+              href={api.fileUrl(id, "trace.html")}
+              target="_blank"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white/[0.03] px-3 py-2 text-[12.5px] transition hover:bg-white/[0.07]"
+            >
+              <FileSearch className="size-3.5" /> Evidence report <ArrowUpRight className="size-3 text-faint" />
+            </a>
+            <a
+              href={api.fileUrl(id, "deck.pptx")}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3.5 py-2 text-[12.5px] font-medium text-ink transition hover:bg-white"
+            >
+              <Download className="size-3.5" /> Download PowerPoint
+            </a>
+          </div>
+        )}
       </div>
 
-      {/* KPIs */}
-      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Stat label="Elapsed" hint={s.active ? `in ${s.active.replace("_", " ")}` : s.status === "running" ? "between steps" : "wall clock"}>
-          {secs(elapsed)}
-        </Stat>
-        <Stat label="Model calls" hint={`${s.calls.filter((c) => c.cache_hit).length} from cache`}>
-          <AnimatedNumber value={s.calls.length} format={(n) => Math.round(n).toString()} />
-        </Stat>
-        <Stat label="Spend" hint={saved > 0 ? `${usd(saved, 3)} saved by replay cache` : `of $${budget} run budget`}>
-          <AnimatedNumber value={s.usd} format={(n) => `$${n.toFixed(4)}`} />
-          <BudgetBar spent={s.usd} budget={budget} />
-        </Stat>
-        <Stat label="Gates" hint={last ? `round ${last.round}` : "not yet run"}>
-          {last ? (
-            <span className={passed === last.gates.length ? "text-pass" : "text-fg"}>
-              {passed}/{last.gates.length}
-            </span>
-          ) : (
-            "–"
-          )}
-        </Stat>
-        <Stat label="Tokens" hint="input → output (live calls)">
-          <span className="text-base">
-            {(s.tokens.input / 1000).toFixed(0)}k → {(s.tokens.output / 1000).toFixed(0)}k
-          </span>
-        </Stat>
-      </div>
-
-      {s.error && (
-        <div className="mt-4 flex items-start gap-2 rounded-lg border border-fail/30 bg-fail/5 p-3 text-[13px] text-fail">
-          <CircleAlert className="mt-0.5 size-4 shrink-0" /> {s.error}
+      {failed && (
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-fail/30 bg-fail/5 p-4 text-[13px]">
+          <CircleAlert className="mt-0.5 size-4 shrink-0 text-fail" />
+          <div>
+            <p className="font-medium text-fail">Something went wrong while building this proposal.</p>
+            <p className="mt-1 text-muted">
+              {s.error?.includes("ReplayMiss")
+                ? "This demo has no recorded answer for this exact request, so it stopped without spending anything. Run it for real instead."
+                : "Nothing was sent anywhere. You can start a new proposal from the home page."}
+            </p>
+            {s.error && <p className="mt-2 font-mono text-[11.5px] text-faint">{s.error}</p>}
+          </div>
         </div>
       )}
 
-      {/* Tabs */}
-      <LayoutGroup>
-        <div className="mt-8 flex gap-1 border-b border-line">
-          {tabs.map((t) => (
-            <button
-              key={t.key}
-              disabled={!t.ready}
-              onClick={() => setTab(t.key)}
-              className={cn(
-                "relative px-3.5 pb-2.5 pt-1 text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-35",
-                tab === t.key ? "text-fg" : "text-muted hover:text-fg",
-              )}
-            >
-              {t.label}
-              {tab === t.key && (
-                <motion.span layoutId="tab-underline" className="absolute inset-x-2 -bottom-px h-px bg-brand" />
-              )}
-            </button>
-          ))}
+      {!finished && !failed && (
+        <div className="mt-8">
+          <BuildProgress s={s} elapsed={elapsed} />
         </div>
-      </LayoutGroup>
+      )}
 
-        <motion.div
-          key={tab}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-          className="mt-6"
-        >
-          {tab === "live" && <LiveTab s={s} />}
-          {tab === "deck" && art && <SlideGrid deck={art.deck} />}
-          {tab === "quality" && <QualityTab s={s} critiques={art?.critiques} />}
-          {tab === "trace" && art && <TraceTab deck={art.deck} />}
-          {tab === "cost" && <CostTab s={s} budget={budget} />}
-          {tab === "changes" && art && <ChangesTab art={art} />}
-        </motion.div>
+      {finished && (
+        <>
+          <LayoutGroup>
+            <div className="mt-8 flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]">
+              {tabs.map((t) => (
+                <button
+                  key={t.key}
+                  onClick={() => open(t.key)}
+                  className={cn(
+                    "relative shrink-0 px-3.5 pb-2.5 pt-1 text-[13px] transition-colors",
+                    tab === t.key ? "text-fg" : "text-muted hover:text-fg",
+                  )}
+                >
+                  {t.label}
+                  {tab === t.key && <motion.span layoutId="tab-underline" className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-brand" />}
+                </button>
+              ))}
+            </div>
+          </LayoutGroup>
+
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="mt-6"
+          >
+            {!art && <div className="card h-64 animate-pulse" />}
+            {art && tab === "overview" && (
+              <Overview run={run} deck={art.deck} s={s} critiques={art.critiques} change={art.change} diff={art.diff} onOpen={open} />
+            )}
+            {art && tab === "slides" && (
+              <>
+                <TabIntro>Click a slide to enlarge it and see where each number comes from. Use the arrow keys to move between slides.</TabIntro>
+                <SlideGrid key={slide ?? -1} deck={art.deck} initial={slide} />
+              </>
+            )}
+            {tab === "quality" && <QualityTab s={s} critiques={art?.critiques} />}
+            {art && tab === "trace" && <TraceTab deck={art.deck} id={id} />}
+            {art && tab === "changes" && <ChangesTab art={art} />}
+            {tab === "activity" && <LiveTab s={s} />}
+            {tab === "cost" && <CostTab s={s} budget={budget} />}
+          </motion.div>
+        </>
+      )}
     </div>
   );
 }
 
+function TabIntro({ children }: { children: React.ReactNode }) {
+  return <p className="mb-5 max-w-3xl text-[13px] leading-relaxed text-muted">{children}</p>;
+}
+
 function StatusPill({ status }: { status: string }) {
-  const map: Record<string, string> = {
-    connecting: "bg-white/5 text-muted",
-    queued: "bg-white/5 text-muted",
-    running: "bg-brand/15 text-brand",
-    succeeded: "bg-pass/10 text-pass",
-    failed: "bg-fail/10 text-fail",
+  const map: Record<string, [string, string]> = {
+    connecting: ["bg-white/5 text-muted", "loading"],
+    queued: ["bg-white/5 text-muted", "queued"],
+    running: ["bg-brand/15 text-brand", "in progress"],
+    succeeded: ["bg-pass/10 text-pass", "ready"],
+    failed: ["bg-fail/10 text-fail", "failed"],
   };
+  const [cls, label] = map[status] ?? map.connecting;
   return (
-    <motion.span
-      key={status}
-      initial={{ scale: 0.85, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium", map[status])}
-    >
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-medium", cls)}>
       {status === "running" && <span className="size-1.5 animate-pulse rounded-full bg-brand" />}
-      {status}
-    </motion.span>
+      {label}
+    </span>
   );
 }
 
 function LiveTab({ s }: { s: ReturnType<typeof useRunStream> }) {
   return (
     <div className="space-y-6">
+      <TabIntro>
+        For the technically curious: how the three agents handed work to each other, every step they took and every AI call they
+        made, in order.
+      </TabIntro>
       <div className="card overflow-hidden p-2">
         <PipelineGraph nodes={s.nodes} active={s.active} />
       </div>
-      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <section className="card p-4">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-faint">Agent timeline</p>
-          <Timeline events={s.events} />
-        </section>
-        <div className="space-y-6">
-          <section className="card p-4">
-            <p className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-faint">
-              <Sparkles className="size-3.5 text-strategy" /> Storyline
-            </p>
-            {s.storyline ? (
-              <>
-                <p className="text-[14px] leading-relaxed text-fg">{s.storyline.governing_thought}</p>
-                <ol className="mt-4 space-y-1">
-                  <AnimatePresence initial={false}>
-                    {(s.draft ?? s.storyline.slides).map((sl, i) => (
-                      <motion.li
-                        key={sl.id + (s.draft ? "-d" : "")}
-                        initial={{ opacity: 0, x: -6 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.03 }}
-                        className="flex gap-3 text-[12px]"
-                      >
-                        <span className="w-7 shrink-0 font-mono text-faint">{sl.id}</span>
-                        <span className="text-muted">{sl.title}</span>
-                      </motion.li>
-                    ))}
-                  </AnimatePresence>
-                </ol>
-              </>
-            ) : (
-              <p className="text-[13px] text-muted">The storyline appears once Strategy drafts the ghost deck.</p>
-            )}
-          </section>
-          {s.verdicts.length > 0 && (
-            <section className="card p-4">
-              <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-faint">Storyline review (before writing)</p>
-              {s.verdicts.map((v, i) => (
-                <div key={i} className="flex items-center gap-2 py-1 text-[12px]">
-                  <span className="font-mono text-faint">#{i + 1}</span>
-                  <span className={v.verdict === "PASS" ? "text-pass" : "text-warn"}>{v.verdict}</span>
-                  <span className="truncate text-muted">{v.issues[0]?.problem ?? "no issues"}</span>
-                </div>
-              ))}
-            </section>
-          )}
-        </div>
-      </div>
+      <section className="card p-4">
+        <Timeline events={s.events} />
+      </section>
     </div>
   );
 }
@@ -301,8 +299,12 @@ function QualityTab({ s, critiques }: { s: ReturnType<typeof useRunStream>; crit
   const last = critiques?.[critiques.length - 1];
   return (
     <div className="space-y-6">
+      <TabIntro>
+        Before you see a deck, it goes through automatic checks (sources match, numbers come from the calculations, the budget is
+        respected) and two reviews: a Partner and the client&apos;s CEO. Anything that fails goes back to the agent that owns it.
+      </TabIntro>
       <section className="card p-4">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-faint">Quality gates by round · click a gate for details</p>
+        <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-faint">Quality checks by review round · click one for details</p>
         <GateBoard rounds={s.gates} />
       </section>
       {last && (
@@ -322,10 +324,19 @@ function QualityTab({ s, critiques }: { s: ReturnType<typeof useRunStream>; crit
   );
 }
 
-function TraceTab({ deck }: { deck: DeckData }) {
+function TraceTab({ deck, id }: { deck: DeckData; id: string }) {
   const reqs: { id: string; text: string; category: string }[] = deck.rfp?.requirements ?? [];
   const [hover, setHover] = useState<string | null>(null);
   return (
+    <div>
+    <TabIntro>
+      Every requirement in the client&apos;s brief, and the slides that answer it. A highlighted square means that slide covers the
+      requirement. The{" "}
+      <a href={api.fileUrl(id, "trace.html")} target="_blank" className="text-fg underline decoration-line-strong underline-offset-2">
+        evidence report
+      </a>{" "}
+      goes one level deeper: the source quote behind every claim and the calculation behind every number.
+    </TabIntro>
     <div className="card overflow-x-auto p-4">
       <p className="mb-3 text-[11px] uppercase tracking-[0.08em] text-faint">Requirement → slide coverage</p>
       <table className="text-[11px]">
@@ -369,10 +380,8 @@ function TraceTab({ deck }: { deck: DeckData }) {
           })}
         </tbody>
       </table>
-      <p className="mt-4 text-[12px] text-muted">
-        Every requirement maps to at least one slide (gate G2). Open the trace for the evidence quote behind each claim and the
-        provenance of every number.
-      </p>
+      <p className="mt-4 text-[12px] text-muted">Every requirement is answered by at least one slide; a requirement with none would fail the review.</p>
+    </div>
     </div>
   );
 }
@@ -502,22 +511,25 @@ function ChangesTab({ art }: { art: Artefacts }) {
 
 export function DiffList({ diff }: { diff: RequirementDiff }) {
   const items: { label: string; text: string }[] = [
-    ...(diff.constraint_changes ?? []).map((c) => ({ label: c.id ?? "new constraint", text: c.text })),
-    ...(diff.kpi_changes ?? []).map((k) => ({ label: k.id, text: `${k.field} → ${JSON.stringify(k.new_value)}` })),
-    ...(diff.requirement_changes ?? []).map((r) => ({ label: `${r.op} ${r.id}`, text: r.text ?? "" })),
-    ...Object.entries(diff.deck_changes ?? {}).map(([k, v]) => ({ label: "deck", text: `${k}: ${JSON.stringify(v)}` })),
+    ...(diff.constraint_changes ?? []).map((c) => ({ label: c.id ? `Rule ${c.id} updated` : "New rule", text: c.text })),
+    ...(diff.kpi_changes ?? []).map((k) => ({ label: `Target ${k.id} updated`, text: `${k.field.replace(/_/g, " ")} → ${String(k.new_value)}` })),
+    ...(diff.requirement_changes ?? []).map((r) => ({
+      label: { add: "New requirement", remove: "Requirement removed", edit: "Requirement edited" }[r.op] ?? r.op,
+      text: r.text ?? r.id,
+    })),
+    ...Object.entries(diff.deck_changes ?? {}).map(([k, v]) => ({ label: "Deck format", text: `${k.replace(/_/g, " ")}: ${String(v)}` })),
   ];
   return (
     <ul className="mt-3 space-y-1.5">
       {items.map((it, i) => (
         <li key={i} className="flex gap-3 text-[13px]">
-          <span className="shrink-0 rounded bg-strategy/10 px-1.5 py-0.5 font-mono text-[11px] text-strategy">{it.label}</span>
+          <span className="shrink-0 rounded bg-strategy/10 px-1.5 py-0.5 text-[11px] text-strategy">{it.label}</span>
           <span className="text-fg/85">{it.text}</span>
         </li>
       ))}
       {(diff.out_of_scope ?? []).map((o: string, i: number) => (
         <li key={`o${i}`} className="flex gap-3 text-[13px]">
-          <span className="shrink-0 rounded bg-fail/10 px-1.5 py-0.5 font-mono text-[11px] text-fail">out of scope</span>
+          <span className="shrink-0 rounded bg-fail/10 px-1.5 py-0.5 text-[11px] text-fail">Not applied: out of scope</span>
           <span className="text-fg/85">{o}</span>
         </li>
       ))}

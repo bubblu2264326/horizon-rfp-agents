@@ -65,11 +65,22 @@ def new_run_id(label: str) -> str:
     return f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{label}"
 
 
-def summarize(manifest: dict[str, Any]) -> dict[str, Any]:
+def _headline(run_dir: Path) -> dict[str, Any]:
+    """The deck's opening slide is the proposal's answer: its title is the headline, its takeaway the ask."""
+    f = run_dir / "slides.json"
+    if not f.exists():
+        return {}
+    slides = json.loads(f.read_text())
+    if not slides:
+        return {}
+    return {"slides": len(slides), "headline": slides[0].get("title"), "ask": slides[0].get("takeaway")}
+
+
+def summarize(manifest: dict[str, Any], run_dir: Path | None = None) -> dict[str, Any]:
     c = manifest.get("cost", {})
     gates = manifest.get("final_gates", {})
     return {
-        "slides": manifest.get("slides"),
+        "revision_note": manifest.get("revision_note"),
         "qa_rounds": manifest.get("qa_rounds"),
         "gates_passed": sum(gates.values()),
         "gates_total": len(gates),
@@ -80,6 +91,7 @@ def summarize(manifest: dict[str, Any]) -> dict[str, Any]:
         "cache_hits": c.get("cache_hits"),
         "wall_clock_s": c.get("wall_clock_s"),
         "rfp_version": manifest.get("rfp_version"),
+        **(_headline(run_dir) if run_dir else {}),
     }
 
 
@@ -106,7 +118,7 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
         st = pipe.run(rfp)
         baseline_dir = RUNS / run.baseline if run.baseline else None
         manifest = write_outputs(st, pipe, run.dir, baseline_dir, t0)
-        run.summary = summarize(manifest)
+        run.summary = summarize(manifest, run.dir)
         run.status = "succeeded"
         run.bus.emit("run_end", None, "run complete", status="succeeded", summary=run.summary)
         (RUNS / "LATEST").write_text(run.id)
@@ -172,7 +184,15 @@ class RunService:
                 return self._active[rid].to_json()
         f = RUNS / rid / "status.json"
         if f.exists():
-            return json.loads(f.read_text())
+            status = json.loads(f.read_text())
+            summary = status.setdefault("summary", {}) or {}
+            if status.get("status") == "succeeded" and not summary.get("headline"):
+                summary.update(_headline(RUNS / rid))  # runs saved before headlines were recorded
+                man = RUNS / rid / "manifest.json"
+                if man.exists():
+                    summary.setdefault("revision_note", json.loads(man.read_text()).get("revision_note"))
+                status["summary"] = summary
+            return status
         m = RUNS / rid / "manifest.json"
         if m.exists():  # runs made before status.json existed (CLI history)
             man = json.loads(m.read_text())
@@ -185,7 +205,7 @@ class RunService:
                 "created": (RUNS / rid).stat().st_mtime,
                 "finished": (RUNS / rid).stat().st_mtime,
                 "error": None,
-                "summary": summarize(man),
+                "summary": summarize(man, RUNS / rid),
             }
         return None
 
