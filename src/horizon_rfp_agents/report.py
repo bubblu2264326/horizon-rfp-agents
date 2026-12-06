@@ -15,6 +15,7 @@ from jinja2 import Template
 
 from .config import DATA, SETTINGS
 from .facts import PLACEHOLDER, render_text
+from .render.extras import load_extras
 from .render.pptx_renderer import DeckRenderer
 
 
@@ -84,7 +85,11 @@ def write_outputs(st, pipeline, out: Path, baseline: Path | None = None, started
     out.mkdir(parents=True, exist_ok=True)
     ev = pipeline.ev
     slides = st["slides"]
-    deck = DeckRenderer(st["rfp"], st["facts"], st["bc"], st["kpis"], ev, slides).render(out / "deck.pptx")
+    renderer = DeckRenderer(
+        st["rfp"], st["facts"], st["bc"], st["kpis"], ev, slides, extras=load_extras(out, st, st["facts"])
+    )
+    deck = renderer.render(out / "deck.pptx")
+    renderer.write_qa(out, deck, renderer.render_html(out / "deck.html"))
     pdf = None
     soffice = shutil.which("soffice") or shutil.which("libreoffice")
     if soffice:

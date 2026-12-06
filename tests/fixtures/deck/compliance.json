@@ -1,0 +1,18 @@
+{
+  "models": [
+    {"role": "research", "provider": "DeepSeek", "model": "deepseek-flash", "region": "SG"},
+    {"role": "strategy", "provider": "DeepSeek", "model": "deepseek-flash", "region": "SG"},
+    {"role": "judge", "provider": "Google", "model": "gemini-3.5-flash-lite", "region": "EU"}
+  ],
+  "regions": ["UAE (client data at rest)", "EU (judge model)"],
+  "data_classes": [
+    {"name": "Client financials", "classification": "Confidential", "handling": "aggregated before prompts"},
+    {"name": "Store-level KPIs", "classification": "Internal", "handling": "no personal data"}
+  ],
+  "redactions": [{"type": "person name", "count": 4}, {"type": "email", "count": 2}],
+  "human_review": [
+    {"stage": "Evidence pack", "reviewer": "Research lead", "status": "approved"},
+    {"stage": "Final deck", "reviewer": "Engagement partner", "status": "pending"}
+  ],
+  "frameworks": ["UAE PDPL", "KSA PDPL"]
+}

@@ -10,7 +10,7 @@
     POST /api/revisions                 apply a confirmed diff and start a revised run -> 202 {run}
     GET  /api/runs/{id}                 status + summary
     GET  /api/runs/{id}/events          Server-Sent Events; resumable with Last-Event-ID
-    GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, trace.html, *.json)
+    GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, deck.html, trace.html, *.json)
 
 Run with:  uv run horizon serve   (or: uvicorn horizon_rfp_agents.api:app)
 """
@@ -37,6 +37,8 @@ ARTEFACTS = {
     "deck.pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     "deck.pdf": "application/pdf",
     "trace.html": "text/html",
+    "deck.html": "text/html",
+    "deck_qa.json": "application/json",
     **{
         f"{n}.json": "application/json"
         for n in (
