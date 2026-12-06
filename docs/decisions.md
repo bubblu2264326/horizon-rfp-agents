@@ -55,3 +55,28 @@ providers.
 **Decision.** A model proposes a typed `RequirementDiff`; a person confirms; code applies it.
 **Why.** A revision changes what the client is promised. The model may misread the request, so it
 never edits the RFP directly, and anything conflicting with the scope is flagged as out of scope.
+
+## 10. Residency is enforced by our router, not delegated to the gateway
+**Decision.** Every call is routed by a rule-based router over a YAML policy: endpoints declare where
+they process prompts, whether they may train on them and the highest data class they are cleared for;
+residency profiles (`global`, `gcc`, `gcc-sa`) declare allowed regions and routes per role. Nothing is
+sent unless `Policy.check` passes; otherwise `PolicyViolation`. A LiteLLM / Cloudflare gateway is
+supported as one endpoint addressed by role aliases, with its region declared.
+**Why.** GCC clients need proof that personal data never left the country and confidential data never
+reached a provider that trains on it. A gateway's own fallbacks can silently cross regions; a refusal in
+our code is testable and lands in the audit log.
+**Cost.** Two configs to keep in sync (policy + gateway); the router trusts the declared gateway region.
+
+## 11. Redact with checksummed regexes; keep clean prompts byte-identical
+**Decision.** Offline regex + checksum detectors (GCC phones, Saudi ID/Iqama, Emirates ID, IBAN, cards,
+secrets, names with context) with reversible per-call tokenisation; Presidio is an optional plug-in.
+**Why.** No model download, deterministic, Arabic honorifics covered, and the record/replay cache keeps
+working because clean text is returned unchanged.
+**Cost.** Bare person names in free text are missed; the report says so.
+
+## 12. Audit log stores hashes, chained; compliance report per run
+**Decision.** One hash-chained (optionally HMAC-keyed) `audit.jsonl` per run with no prompt text, a
+`compliance.json` AI register modelled on DIFC Regulation 10, and an optional human approval gate that
+withholds the deck until a named reviewer approves.
+**Why.** Tamper evidence and an AI register are what a GCC buyer's DPO asks for; hashes keep the log free
+of personal data so it can outlive the artefacts. See docs/compliance.md.
