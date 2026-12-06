@@ -15,6 +15,7 @@ the router so every attempt is visible in the routing decision and the audit log
 
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -185,10 +186,12 @@ class GeminiProvider:
             raise ProviderError(f"gemini connection error: {e}", transient=True) from e
         if r.status_code != 200:
             ra = r.headers.get("retry-after")
+            retry_after = float(ra) if ra and ra.replace(".", "", 1).isdigit() else None
+            quota, delay = _gemini_quota_info(r.text)
             raise ProviderError(
-                f"gemini {r.status_code}: {r.text[:300]}",
+                f"gemini {r.status_code}{f' [{quota}]' if quota else ''}: {r.text[:300]}",
                 status=r.status_code,
-                retry_after=float(ra) if ra and ra.replace(".", "", 1).isdigit() else None,
+                retry_after=retry_after if retry_after is not None else delay,
             )
         d = r.json()
         parts = d.get("candidates", [{}])[0].get("content", {}).get("parts", [])
@@ -208,3 +211,24 @@ class GeminiProvider:
 def default_providers() -> dict[str, Provider]:
     compat = OpenAICompatProvider()
     return {"deepseek": DeepSeekProvider(), "gemini": GeminiProvider(), "openai_compat": compat, "gateway": compat}
+
+
+def _gemini_quota_info(body: str) -> tuple[str, float | None]:
+    """Pull the violated quota ids and the RetryInfo delay out of a Gemini error body.
+
+    A 429 says "You exceeded your current quota" for both per-minute and per-day limits; only the details
+    tell them apart (e.g. `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `retryDelay: "31s"`)."""
+    try:
+        details = json.loads(body).get("error", {}).get("details", []) or []
+    except (ValueError, AttributeError):
+        return "", None
+    quotas: list[str] = []
+    delay = None
+    for d in details:
+        for v in d.get("violations", []) or []:
+            if v.get("quotaId"):
+                quotas.append(str(v["quotaId"]))
+        rd = d.get("retryDelay")
+        if isinstance(rd, str) and rd.endswith("s"):
+            delay = float(rd[:-1]) if rd[:-1].replace(".", "", 1).isdigit() else delay
+    return ",".join(dict.fromkeys(quotas)), delay

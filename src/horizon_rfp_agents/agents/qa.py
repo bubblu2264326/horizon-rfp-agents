@@ -21,7 +21,7 @@ from typing import Any
 from ..config import SETTINGS, ModelSpec
 from ..evidence import EvidencePack
 from ..facts import render_text
-from ..llm import LLM, spotlight
+from ..llm import LLM, LLMError, spotlight
 from ..quality import claim_strength, critics, judges, support
 from ..state import (
     RFP,
@@ -77,11 +77,22 @@ class QAAgent:
 
     # ------------------------------------------------------------------ plumbing
     def _ask(self, spec: ModelSpec, purpose: str, system: str, user: str, schema):
-        # a judge falls back across providers (profile.judge_fallback) so one provider's quota cannot stop a run
-        fallback = self.p.judge_fallback or self.p.fallback
-        return self.llm.structured(
-            agent=AGENT, purpose=purpose, spec=spec, system=system, user=user, schema=schema, fallback=fallback
-        )
+        """One judge call with a fallback chain: the requested judge, then another cross-family judge from the
+        panel, then `profile.judge_fallback` (another provider) so one provider's quota cannot stop a run.
+        Every fallback is recorded in the ledger and the audit log."""
+        others = [s for s in (*self.p.panel, *self.p.verifiers) if s != spec and s.family != self.p.strategy.family]
+        last_resort = self.p.judge_fallback or self.p.fallback
+        fallback = others[0] if others else last_resort
+        try:
+            return self.llm.structured(
+                agent=AGENT, purpose=purpose, spec=spec, system=system, user=user, schema=schema, fallback=fallback
+            )
+        except LLMError:
+            if last_resort in (spec, fallback):
+                raise
+            return self.llm.structured(
+                agent=AGENT, purpose=purpose, spec=last_resort, system=system, user=user, schema=schema
+            )
 
     @property
     def panel(self) -> list[ModelSpec]:

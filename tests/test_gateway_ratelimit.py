@@ -68,3 +68,52 @@ def test_budget_judges_fall_back_across_providers():
     p = PROFILES["budget"]
     assert p.judge_fallback is not None
     assert all(j.provider != p.judge_fallback.provider for j in p.panel)
+
+
+def test_gemini_daily_quota_is_recognised_from_the_error_body():
+    import json
+
+    from horizon_rfp_agents.gateway.providers import _gemini_quota_info
+    from horizon_rfp_agents.gateway.resilience import is_daily_quota
+
+    body = json.dumps(
+        {
+            "error": {
+                "code": 429,
+                "message": "You exceeded your current quota, please check your plan and billing details.",
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                        "violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}],
+                    },
+                    {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "41s"},
+                ],
+            }
+        }
+    )
+    quota, delay = _gemini_quota_info(body)
+    assert "PerDay" in quota and delay == 41.0
+    err = ProviderError(f"gemini 429 [{quota}]: {body[:300]}", status=429, retry_after=delay)
+    assert is_daily_quota(err, 60.0)
+
+
+def test_gemini_per_minute_quota_is_waited_out():
+    import json
+
+    from horizon_rfp_agents.gateway.providers import _gemini_quota_info
+    from horizon_rfp_agents.gateway.resilience import is_daily_quota
+
+    body = json.dumps(
+        {
+            "error": {
+                "code": 429,
+                "details": [
+                    {"violations": [{"quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}]},
+                    {"retryDelay": "12s"},
+                ],
+            }
+        }
+    )
+    quota, delay = _gemini_quota_info(body)
+    err = ProviderError(f"gemini 429 [{quota}]", status=429, retry_after=delay)
+    assert not is_daily_quota(err, 60.0) and delay == 12.0
