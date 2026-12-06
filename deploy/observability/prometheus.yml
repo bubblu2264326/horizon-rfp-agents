@@ -1,0 +1,24 @@
+# Prometheus for the compose observability profile. In Kubernetes use ServiceMonitors / the
+# prometheus.io annotations on the pods instead.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: horizon-api
+    dns_sd_configs:
+      - names: [api]
+        type: A
+        port: 8000
+    metrics_path: /metrics
+
+  - job_name: horizon-worker
+    dns_sd_configs:
+      - names: [worker]
+        type: A
+        port: 9100
+    metrics_path: /metrics
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

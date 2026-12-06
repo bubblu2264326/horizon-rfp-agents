@@ -1,0 +1,108 @@
+# LiteLLM gateway: HORIZON_RESIDENCY=global (default).
+# Docs: https://docs.litellm.ai/docs/proxy/configs , /proxy/reliability , /proxy/provider_budget_routing
+#
+# The app never names a provider model. It asks the gateway for a *role alias*:
+#   research   Research agent (writer family)
+#   strategy   Strategy agent (writer family)
+#   judge      Partner/CEO critique, G11 - must be a different family from the writer (decision #4)
+#   verifier   claim/evidence entailment, G8 - cheap
+#   embedding  knowledge-base embeddings (pgvector)
+# Swapping a provider is a config change here; the same aliases exist in config.gcc.yaml.
+# Model keys live only in the gateway container (DEEPSEEK_API_KEY, GEMINI_API_KEY).
+
+model_list:
+  # ---------------------------------------------------------------- writer family: DeepSeek
+  - model_name: research
+    litellm_params:
+      model: deepseek/deepseek-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+      timeout: 120
+      max_budget: 20          # USD per budget_duration for this deployment
+      budget_duration: 1d
+    model_info: {family: deepseek, residency: global}
+  - model_name: strategy
+    litellm_params:
+      model: deepseek/deepseek-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+      timeout: 120
+      max_budget: 20
+      budget_duration: 1d
+    model_info: {family: deepseek, residency: global}
+
+  # ---------------------------------------------------------------- judge family: Gemini
+  - model_name: judge
+    litellm_params:
+      model: gemini/gemini-4-hydrogen
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 120
+      max_budget: 10
+      budget_duration: 1d
+    model_info: {family: gemini, residency: global}
+  - model_name: verifier
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 60
+      max_budget: 5
+      budget_duration: 1d
+    model_info: {family: gemini, residency: global}
+  - model_name: embedding
+    litellm_params:
+      model: gemini/gemini-embedding-001
+      api_key: os.environ/GEMINI_API_KEY
+    model_info: {mode: embedding, family: gemini, residency: global}
+
+  # ---------------------------------------------------------------- fallbacks (cross-family)
+  - model_name: writer-fallback
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 120
+    model_info: {family: gemini, residency: global}
+  - model_name: judge-fallback
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 120
+    model_info: {family: gemini, residency: global}
+
+litellm_settings:
+  # Fallback order per alias. The judge falls back within its own family, never to the writer's,
+  # so a provider outage cannot silently turn the critique into self-review.
+  fallbacks:
+    - research: [writer-fallback]
+    - strategy: [writer-fallback]
+    - judge: [judge-fallback]
+    - verifier: [judge-fallback]
+  num_retries: 2
+  request_timeout: 150
+  drop_params: true
+  # Client RFP content must not land in gateway logs or callbacks; spend/latency metadata only.
+  turn_off_message_logging: true
+  # Hard ceiling for the whole gateway, on top of the per-run budget enforced in the app.
+  max_budget: 300
+  budget_duration: 30d
+
+router_settings:
+  routing_strategy: simple-shuffle
+  allowed_fails: 3           # cool a deployment down after 3 failures...
+  cooldown_time: 30          # ...for 30 s, then retry it
+  enable_pre_call_checks: true
+  # Spend, cooldowns and budgets shared across gateway replicas.
+  redis_host: os.environ/REDIS_HOST
+  redis_port: os.environ/REDIS_PORT
+  redis_password: os.environ/REDIS_PASSWORD
+  provider_budget_config:
+    deepseek:
+      budget_limit: 40
+      time_period: 1d
+    gemini:
+      budget_limit: 20
+      time_period: 1d
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  store_prompts_in_spend_logs: false
+  disable_master_key_return: true
+  # /health/liveliness and /health/readiness are used by compose and Kubernetes probes.

@@ -1,0 +1,62 @@
+# Developer overrides, merged automatically by `docker compose up`.
+# - Builds images locally, plain localhost TLS (Caddy internal CA), one API replica, one worker.
+# - Replay mode by default: the whole pipeline runs from recorded model responses for $0.
+# - Backing services are published on 127.0.0.1 only, for psql/redis-cli/aws-cli from the host.
+# Do not use this file on a server: `docker compose -f compose.yaml up -d`.
+
+services:
+  api:
+    image: horizon-api:dev
+    environment:
+      HORIZON_LLM_MODE: ${HORIZON_LLM_MODE:-replay}
+    deploy:
+      replicas: 1
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [frontend, backend, devhost]
+
+  worker:
+    image: horizon-api:dev
+    environment:
+      HORIZON_LLM_MODE: ${HORIZON_LLM_MODE:-replay}
+    deploy:
+      replicas: 1
+
+  migrate:
+    image: horizon-api:dev
+
+  web:
+    image: horizon-web:dev
+
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks: [backend, devhost]
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"
+    networks: [backend, devhost]
+
+  objectstore:
+    ports:
+      - "127.0.0.1:8333:8333"
+    networks: [backend, devhost]
+
+  gateway:
+    ports:
+      - "127.0.0.1:4000:4000"
+
+  grafana:
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks: [frontend, backend, devhost]
+
+  prometheus:
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [backend, devhost]
+
+networks:
+  # Published ports need a non-internal network; this one is for host access in development only.
+  devhost: {}
