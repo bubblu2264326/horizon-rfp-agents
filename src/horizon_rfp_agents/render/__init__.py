@@ -8,14 +8,26 @@ CLI:  uv run python -m horizon_rfp_agents.render runs/<id> [--out DIR] [--screen
 
 from __future__ import annotations
 
+import contextlib
 import json
+import os
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
 from .extras import DeckExtras, load_extras
 from .spec import DeckSpec, build_spec
 
-__all__ = ["DeckExtras", "DeckSpec", "build_spec", "load_extras", "load_run_spec", "render_outputs", "render_run"]
+__all__ = [
+    "DeckExtras",
+    "DeckSpec",
+    "build_spec",
+    "load_extras",
+    "load_run_spec",
+    "refresh_deck",
+    "render_outputs",
+    "render_run",
+]
 
 
 def load_run_spec(run_dir: Path) -> DeckSpec:
@@ -30,6 +42,12 @@ def load_run_spec(run_dir: Path) -> DeckSpec:
     facts = {k: Fact.model_validate(v) for k, v in json.loads((run_dir / "facts.json").read_text()).items()}
     bc = json.loads((run_dir / "business_case.json").read_text())
     extras = load_extras(run_dir, facts=facts)
+    man = run_dir / "manifest.json"
+    if extras.seasonality and not extras.seasonality.programme_start and man.exists():
+        created = json.loads(man.read_text()).get("created_utc", "")[:10]
+        with contextlib.suppress(ValueError):  # programme starts the month after the run
+            d = date.fromisoformat(created)
+            extras.seasonality.programme_start = (d.replace(day=1) + timedelta(days=32)).replace(day=1)
     return build_spec(slides, rfp, facts, bc, assess(rfp), EvidencePack(), extras)
 
 
@@ -48,6 +66,22 @@ def render_outputs(
     report = run_qa(spec, pptx, html, png_dir=(out_dir / "deck_png") if screenshots else None)
     (out_dir / "deck_qa.json").write_text(json.dumps(report, indent=1))
     return report
+
+
+def refresh_deck(run_dir: Path) -> bool:
+    """Best-effort re-render of a finished run's deck from its folder (e.g. once compliance.json exists).
+
+    Never raises: the run's artefacts already exist; this only adds the appendix / updated review status."""
+    try:
+        run_dir = Path(run_dir)
+        if not (run_dir / "slides.json").exists():
+            return False
+        shots = os.environ.get("HORIZON_DECK_SCREENSHOTS", "0").lower() in ("1", "true", "yes", "on")
+        render_run(run_dir, screenshots=shots)
+        return True
+    except Exception as e:
+        print(f"[deck] refresh skipped: {e}")
+        return False
 
 
 def render_run(run_dir: Path, out_dir: Path | None = None, builds: bool | None = None, screenshots: bool = False):

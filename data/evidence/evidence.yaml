@@ -994,3 +994,495 @@
   topics:
   - market
   notes: 'Table row: 10-month total 2026 ($M), % change vs same period 2025. ''marts_current.pdf'' is overwritten monthly; cached copy is the October 2026 release. BLS 12-month CPI for Oct 2026 unavailable (2025 data gap), so real growth cannot be cleanly separated. Extraction: pdftotext -layout.'
+- id: GCC-01
+  claim: GCC food and grocery retail sales grew from $110.7bn (2020) to $140.5bn (2024) and are projected at $170bn by 2028 (Ardent Advisory, Nov 2025).
+  metric: gcc_food_grocery_retail_sales
+  value: 140.5
+  unit: usd_billion
+  low: null
+  high: null
+  year: 2024
+  geography: GCC
+  publisher: Ardent Advisory
+  title: GCC Food & Beverage Sector report (Nov 2025)
+  url: https://ardentadvisory.com/wp-content/uploads/2025/11/GCC-Food-Sector_20112025_NEW3.pdf
+  source_type: analyst
+  reliability: B
+  quote: The GCC food and grocery retail sector experienced significant growth, expanding from $110.7 billion in 2020 to $140.5 billion in 2024 and is expected to reach $170 billion by 2028.
+  source_file: sources/GCC-01.txt
+  topics:
+  - market
+  notes: Saudi Arabia and UAE together >75% of 2024 sales (same report). Estimates, not statistical-office data. Single secondary advisory report (IMF/USDA/FAO/Oliver Wyman inputs); cached text is an excerpt of the PDF.
+- id: GCC-02
+  claim: 'Saudi Arabia is the largest GCC food and grocery retail market: 46.1% of 2024 sales, $64.7bn, 4.3% CAGR 2020-2028 (Ardent Advisory).'
+  metric: saudi_share_of_gcc_grocery_retail
+  value: 46.1
+  unit: pct
+  low: null
+  high: null
+  year: 2024
+  geography: Saudi Arabia
+  publisher: Ardent Advisory
+  title: GCC Food & Beverage Sector report (Nov 2025)
+  url: https://ardentadvisory.com/wp-content/uploads/2025/11/GCC-Food-Sector_20112025_NEW3.pdf
+  source_type: analyst
+  reliability: B
+  quote: Saudi Arabia is the largest Food and Grocery retail market in the GCC, accounting for 46.1% of the total sales in 2024. Valued at $64.7 billion in 2024
+  source_file: sources/GCC-02.txt
+  topics:
+  - market
+  notes: USDA (GCC-15) puts Saudi food retail at ~$57bn for 2025; definitions differ, do not mix the two. Single secondary advisory report (IMF/USDA/FAO/Oliver Wyman inputs); cached text is an excerpt of the PDF.
+- id: GCC-03
+  claim: About 62% of GCC food consumption is imported (29.2 million tonnes), because of water scarcity, limited arable land and climate extremes (Ardent Advisory).
+  metric: gcc_food_import_share
+  value: 62
+  unit: pct
+  low: null
+  high: null
+  year: 2024
+  geography: GCC
+  publisher: Ardent Advisory
+  title: GCC Food & Beverage Sector report (Nov 2025)
+  url: https://ardentadvisory.com/wp-content/uploads/2025/11/GCC-Food-Sector_20112025_NEW3.pdf
+  source_type: analyst
+  reliability: B
+  quote: In response to the region's heavy reliance on food imports-about 62% of the total consumption (29.2 million MT)-and challenges such as water scarcity, limited arable land, and climate extremes
+  source_file: sources/GCC-03.txt
+  topics:
+  - supplier
+  - replenishment
+  notes: USDA says Saudi 'depends on imports to meet 80 percent of its food demands' (GCC-16); the two differ by scope (GCC average vs Saudi) and method. Use 62% as the GCC average, label 80% as USDA/Saudi. Single secondary advisory report (IMF/USDA/FAO/Oliver Wyman inputs); cached text is an excerpt of the PDF.
+- id: GCC-04
+  claim: Lulu, the largest full-line retailer in the GCC (250+ stores, 600,000+ daily shoppers), announced a partnership with RELEX for AI-driven forecasting and replenishment across stores and distribution (22 Apr 2025).
+  metric: gcc_grocer_ai_forecasting_adoption
+  value: 250
+  unit: stores
+  low: null
+  high: null
+  year: 2025
+  geography: GCC (UAE-HQ, pan-GCC)
+  publisher: RELEX Solutions (press release)
+  title: LuLu Retail Holdings to Boost Supply Chain Efficiency with RELEX
+  url: https://www.relexsolutions.com/news/lulu-retail-holdings-to-boost-supply-chain-efficiency-with-relex/
+  source_type: vendor
+  reliability: B
+  quote: LuLu Retail Holdings, the No.1 full-line retailer in the Gulf Cooperation Council (GCC) region with over 250 stores and more than 600,000 daily shoppers, has announced its strategic partnership with RELEX Solutions
+  source_file: sources/GCC-04.txt
+  topics:
+  - data_ai
+  - forecasting
+  notes: 'Vendor press release: primary for the fact of the deal, promotional on benefits. Full page text cached (HTML to text, stdlib HTMLParser).'
+- id: GCC-05
+  claim: Lulu partnered with RELEX in April 2025 for AI forecasting and replenishment across 250+ stores and 10 distribution centres (Ardent Advisory).
+  metric: gcc_grocer_ai_forecasting_adoption
+  value: 250
+  unit: stores
+  low: null
+  high: null
+  year: 2025
+  geography: GCC (UAE-HQ, pan-GCC)
+  publisher: Ardent Advisory
+  title: GCC Food & Beverage Sector report (Nov 2025)
+  url: https://ardentadvisory.com/wp-content/uploads/2025/11/GCC-Food-Sector_20112025_NEW3.pdf
+  source_type: analyst
+  reliability: B
+  quote: In April 2025, LuLu partnered with RELEX Solutions to enhance supply chain efficiency through AI-driven forecasting and replenishment, improving inventory management and amplifying planning accuracy across 250+ stores and 10 distribution centres.
+  source_file: sources/GCC-05.txt
+  topics:
+  - data_ai
+  - forecasting
+  - replenishment
+  notes: No outcome metrics published. RELEX's own press release (GCC-04) confirms the deal but states 250 stores as Lulu's total estate, not a rollout scope. Single secondary advisory report (IMF/USDA/FAO/Oliver Wyman inputs); cached text is an excerpt of the PDF.
+- id: GCC-06
+  claim: Panda Retail implemented Revionics AI-driven pricing across 200 hypermarkets and supermarkets in January 2024 (Ardent Advisory).
+  metric: gcc_grocer_ai_pricing_adoption
+  value: 200
+  unit: stores
+  low: null
+  high: null
+  year: 2024
+  geography: Saudi Arabia
+  publisher: Ardent Advisory
+  title: GCC Food & Beverage Sector report (Nov 2025)
+  url: https://ardentadvisory.com/wp-content/uploads/2025/11/GCC-Food-Sector_20112025_NEW3.pdf
+  source_type: analyst
+  reliability: B
+  quote: In January 2024, Panda Retail implemented Revionics' AI-driven pricing platform to adopt a data-led, customer-focused pricing model across 200 hypermarkets and supermarkets.
+  source_file: sources/GCC-06.txt
+  topics:
+  - data_ai
+  - pricing_promo
+  notes: No outcome metrics published. Single secondary advisory report (IMF/USDA/FAO/Oliver Wyman inputs); cached text is an excerpt of the PDF.
+- id: GCC-07
+  claim: 'BinDawood Holding FY2025 revenue was SAR 6,347,958,607 and gross profit SAR 2,165,748,298 (about 34.1% gross margin, computed); FY2024: SAR 5,677,685,762 and SAR 1,893,784,751.'
+  metric: bindawood_gross_margin
+  value: 34.1
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2025
+  geography: Saudi Arabia (KSA, BinDawood/Danube)
+  publisher: BinDawood Holding
+  title: BinDawood Holding Financial Statement 2025 (Annual Report 2025, p.104)
+  url: https://www.bindawoodholding.com/wp-content/themes/bindawood/assets/images/pdf/2025/BinDawood-Holding-Financial-Statement-2025.pdf
+  source_type: company_report
+  reliability: A
+  quote: Revenue Cost of sales 6,347,958,607 (4,182,210,309) 5,677,685,762 (3,783,901,011) Gross profit 2,165,748,298 1,893,784,751
+  source_file: sources/GCC-07.txt
+  topics:
+  - margin
+  - market
+  notes: Quote is the income-statement rows in pdftotext reading order; the 34.1% margin is computed (2,165.7/6,348.0), not printed. Gross margin 34.1% in 2025 vs 33.4% in 2024 (computed).
+- id: GCC-08
+  claim: BinDawood Holding net profit attributable to shareholders was SAR 269.93m in FY2025, down 0.82% from SAR 272.15m, on revenue above SAR 6.3bn (net margin about 4.3%, computed).
+  metric: bindawood_net_margin
+  value: 4.3
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2025
+  geography: Saudi Arabia (KSA, BinDawood/Danube)
+  publisher: Decypha / Mubasher
+  title: BinDawood Holding's revenues cross SAR 6.3bn in 2025; profits down
+  url: https://www.decypha.com/en/news/details/BinDawood-Holding-s-revenues-cross-SAR-6-3bn-in-2025--profits-down/21538445?L=EN
+  source_type: media
+  reliability: B
+  quote: The net profits attributable to the shareholders of BinDawood Holding Company went down by 0.82% year-on-year (YoY) to SAR 269.93 million in 2025 from SAR 272.15 million.
+  source_file: sources/GCC-08.txt
+  topics:
+  - margin
+  notes: Net margin 4.3% is computed from this and GCC-07 revenue (269.9/6,348). Statement of profit or loss in GCC-07 reports profit for the year of SAR 270.04m incl. minorities.
+- id: GCC-09
+  claim: Lulu FY2025 gross profit rose 3.3% to $1,823m while gross margin fell 0.18 pts, mostly from promotional activity (about 23% of $7.9bn revenue, computed).
+  metric: lulu_gross_margin
+  value: 23.0
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2025
+  geography: GCC (Lulu, 267 stores in UAE/KSA/Qatar/Oman/Kuwait/Bahrain)
+  publisher: Lulu Retail Holdings (ADX results announcement)
+  title: Lulu Retail FY2025 preliminary results announcement
+  url: https://apigateway.adx.ae/adx/cdn/1.0/content/download/4701692
+  source_type: company_report
+  reliability: A
+  quote: Gross profit increased 3.3% in FY 2025 to $1,823 million. Although gross profit increased, margin was 0.18% lower, mostly on account of promotional activity.
+  source_file: sources/GCC-09.txt
+  topics:
+  - margin
+  - pricing_promo
+  notes: Preliminary, unaudited results. The ~23% margin is computed ($1,823m / $7.9bn revenue); no gross margin % is printed. Promotions compress margin, relevant to forecast-driven promo planning.
+- id: GCC-10
+  claim: 'Lulu FY2025: EBITDA $782m, net profit $205m; profitability was hit by higher rent and staff costs from new stores and by aggregator commissions.'
+  metric: lulu_ebitda
+  value: 782
+  unit: usd_million
+  low: null
+  high: null
+  year: 2025
+  geography: GCC (Lulu)
+  publisher: Lulu Retail Holdings (ADX results announcement)
+  title: Lulu Retail FY2025 preliminary results announcement
+  url: https://apigateway.adx.ae/adx/cdn/1.0/content/download/4701692
+  source_type: company_report
+  reliability: A
+  quote: Profitability was impacted by higher rent and staff costs associated with new store openings and increased commission payments to aggregators.
+  source_file: sources/GCC-10.txt
+  topics:
+  - cost
+  - margin
+  notes: Same announcement as GCC-09. EBITDA is IFRS-16 (before lease costs) so not comparable with US grocer EBITDA. EBITDA margin 9.9% and net profit $205m are stated in the same document (cached).
+- id: GCC-11
+  claim: Spinneys FY2025 gross margin was 42.0% (41.4% in 2024) with Fresh at 64.2% and private label at 45.4% of sales; revenue AED 3.6bn (+13.1%), 13 new stores in UAE and KSA.
+  metric: spinneys_gross_margin
+  value: 42.0
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2025
+  geography: UAE and Saudi Arabia (Spinneys)
+  publisher: Spinneys 1961 Holding (Q4/FY2025 press release via Zawya)
+  title: Spinneys Delivers Its Largest Annual Store Network Growth To Date
+  url: https://www.zawya.com/en/press-release/companies-news/spinneys-delivers-its-largest-annual-store-network-growth-to-date-g5xxpxv8
+  source_type: company_report
+  reliability: A
+  quote: with a stable gross profit margin of 42.0% compared to 41.4% in 2024, achieved through supply chain and sourcing efficiencies as well as the continued success of the fresh assortment and Spinneys private label ranges.
+  source_file: sources/GCC-11.txt
+  topics:
+  - margin
+  - assortment
+  notes: Premium, fresh- and private-label-heavy mix, so a ceiling rather than a peer target for a 25% gross-margin chain. Official PDF at investors.spinneys.com dropped ligatures in extraction ('pro it'), so the Zawya copy of the same release is cached.
+- id: GCC-12
+  claim: Panda (Saudi Arabia's largest grocer) H1 2026 revenue rose 0.9% to SAR 5.9bn on a broadly stable 23.2% gross margin; EBITDA SAR 524m; segment net profit SAR 33m.
+  metric: panda_gross_margin
+  value: 23.2
+  unit: pct_of_sales
+  low: null
+  high: null
+  year: 2026
+  geography: Saudi Arabia (Panda Retail / Savola)
+  publisher: Savola Group (H1 2026 results press release via Zawya)
+  title: Savola Group reports 36% increase in first-half net profit
+  url: https://www.zawya.com/en/press-release/companies-news/savola-group-reports-36-increase-in-first-half-net-profit-423153
+  source_type: company_report
+  reliability: A
+  quote: Panda's revenue rose 0.9% to SAR 5.9 billion in a highly competitive, value-focused Saudi grocery market, while EBITDA grew approximately 4.5% to SAR 524 million on a broadly stable 23.2% gross margin.
+  source_file: sources/GCC-12.txt
+  topics:
+  - margin
+  - market
+  notes: H1 period, not full year. Closest published gross-margin peer to the client's 25%. Page also cites higher freight, insurance and logistics costs. Cached text is an excerpt of the page.
+- id: GCC-13
+  claim: Al Othaim (Saudi, 400+ stores) reports 22% Kingdom-wide market share; new branches take three to five years to break even; 9M-2025 profit fell to SAR 135m from SAR 225.5m.
+  metric: othaim_market_share_ksa
+  value: 22
+  unit: pct
+  low: null
+  high: null
+  year: 2025
+  geography: Saudi Arabia (Al Othaim)
+  publisher: Argaam
+  title: 'Al Othaim holds 22% market share, seeks to scale back expansion: CEO'
+  url: https://www.argaam.com/en/article/articledetail/id/1857212
+  source_type: media
+  reliability: B
+  quote: As many as 115 new stores were opened from 2023-2025, bringing the total to more than 400. While this has temporarily raised costs, it represented long-term investments, with new branches taking three to five years to break even
+  source_file: sources/GCC-13.txt
+  topics:
+  - market
+  - cost
+  notes: CEO interview as reported; the 22% share is management's claim. Profit figures are Argaam data in the same article.
+- id: GCC-14
+  claim: 'USDA FAS: Saudi food retail was about $57bn in 2025 (+~14%), and the top six chains hold more than 80% of retail revenue; hypermarkets and supermarkets are gaining share from traditional outlets.'
+  metric: saudi_food_retail_sales
+  value: 57
+  unit: usd_billion
+  low: null
+  high: null
+  year: 2025
+  geography: Saudi Arabia
+  publisher: USDA Foreign Agricultural Service (GAIN SA2026-0013)
+  title: 'Saudi Arabia: Retail Foods Annual (SA2026-0013, 31 Aug 2026)'
+  url: https://www.fas.usda.gov/data/saudi-arabia-retail-foods-annual
+  source_type: government
+  reliability: A
+  quote: In 2024, the food retail market was valued at more than $50 billion and is estimated to have grown by approximately 14 percent in 2025 to approximately $57 billion.
+  source_file: sources/GCC-14.txt
+  topics:
+  - market
+  notes: fas.usda.gov returned 403 to curl; text cached from a mirror of the same GAIN PDF (chilealimentos.com). Estimates by FAS Riyadh; the report says reliable retailer sales data are not readily available.
+- id: GCC-15
+  claim: 'USDA FAS: Saudi Arabia depends on imports to meet 80 percent of its food demand, and 2025 consumer-oriented agricultural imports were about $17.4bn (+6%).'
+  metric: saudi_food_import_dependence
+  value: 80
+  unit: pct
+  low: null
+  high: null
+  year: 2025
+  geography: Saudi Arabia
+  publisher: USDA Foreign Agricultural Service (GAIN SA2026-0013)
+  title: 'Saudi Arabia: Retail Foods Annual (SA2026-0013, 31 Aug 2026)'
+  url: https://www.fas.usda.gov/data/saudi-arabia-retail-foods-annual
+  source_type: government
+  reliability: A
+  quote: Saudi Arabia is currently the largest exporter of petroleum in the world and depends on imports to meet 80 percent of its food demands.
+  source_file: sources/GCC-15.txt
+  topics:
+  - supplier
+  - replenishment
+  notes: Not reconcilable with the 62% GCC-average import share in GCC-03 (different scope/method); keep both, labelled. Mirror copy, see GCC-14. Report also flags rising shipping and insurance costs from the regional situation.
+- id: GCC-16
+  claim: 'Saudi national baseline (2019 data): food loss and waste 33.1% of food, of which loss 14.2% and waste 18.9% (Alshabanat et al., Sustainability 2021).'
+  metric: saudi_flw_rate_baseline
+  value: 33.1
+  unit: pct
+  low: null
+  high: null
+  year: 2019
+  geography: Saudi Arabia
+  publisher: Sustainability (MDPI), Alshabanat et al.
+  title: Quantifying Food Loss and Waste in Saudi Arabia
+  url: https://doi.org/10.3390/su13169444
+  source_type: academic
+  reliability: A
+  quote: Results show that the overall FLW rate is 33.1%, where the food loss rate is 14.2%, and the food waste rate is 18.9%.
+  source_file: sources/GCC-16.txt
+  topics:
+  - waste
+  notes: mdpi.com returned 403; abstract text cached from the IDEAS/RePEc record of the same paper (ideas.repec.org). National, whole-food-chain rate (wheat, rice, dates, poultry, vegetables, fruit, fish, meat), not a retail-only rate.
+- id: GCC-17
+  claim: 'Saudi GFSA second measurement: national food loss and waste index fell from 33.1% to 27.9% in 2025 (loss 12.1%, waste 15.8%).'
+  metric: saudi_flw_rate_2025
+  value: 27.9
+  unit: pct
+  low: null
+  high: null
+  year: 2025
+  geography: Saudi Arabia
+  publisher: Argaam (reporting GFSA / Saudi Press Agency)
+  title: Saudi food waste index down 16%
+  url: https://www.argaam.com/en/article/articledetail/id/1846487
+  source_type: media
+  reliability: B
+  quote: The index fell from 33.1% to 27.9%, marking a 16% decrease compared with the 2019 baseline, Saudi Press Agency (SPA) reported. Food loss fell to 12.1% from 14.2%, while food waste dropped to 15.8% from 18.8%.
+  source_file: sources/GCC-17.txt
+  topics:
+  - waste
+  notes: Secondary report of an official GFSA/Li Tadum announcement; Saudi Gazette (Jan 2026) gives the 2019 waste rate as 18.9% and about 155 kg per capita (67.2 loss, 87.8 waste). Primary GFSA release not retrieved.
+- id: GCC-18
+  claim: 'UAE: nearly 40% of food is wasted at a cost of AED 6bn a year; ne''ma''s mission is to halve food waste by 2030.'
+  metric: uae_food_waste_cost
+  value: 6
+  unit: aed_billion_per_year
+  low: null
+  high: null
+  year: 2024
+  geography: UAE
+  publisher: ne'ma (UAE national food loss and waste initiative)
+  title: ne'ma - How the UAE Eats (household food-waste survey report)
+  url: https://www.nema.ae/Content/publications/ne'ma%20-%20How%20the%20UAE%20Eats.pdf
+  source_type: government
+  reliability: B
+  quote: Food waste is a problem for the UAE, with nearly 40% of food wasted at a cost of 6 billion AED every year. ne'ma has a mission to halve food waste in the UAE by 2030
+  source_file: sources/GCC-18.txt
+  topics:
+  - waste
+  notes: Official body but the headline figure is a framing statement in the executive summary, not a measured retail rate; basis of 'nearly 40%' not given. Report covers households. Cached text is an excerpt of the PDF (pdftotext reading order).
+- id: GCC-19
+  claim: 'UNEP Food Waste Index 2024: hotter countries appear to generate more household food waste per capita, possibly due to fresh-food consumption and a lack of robust cold chains.'
+  metric: heat_household_food_waste
+  value: null
+  unit: ''
+  low: null
+  high: null
+  year: 2024
+  geography: Global (applies to GCC)
+  publisher: UNEP
+  title: 'Food Waste Index Report 2024 (press release: World squanders over 1 billion meals a day)'
+  url: https://www.unep.org/index.php/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report
+  source_type: government
+  reliability: A
+  quote: hotter countries appear to generate more food waste per capita in households, potentially due to higher consumption of fresh foods with substantial inedible parts and a lack of robust cold chains.
+  source_file: sources/GCC-19.txt
+  topics:
+  - waste
+  - cold_chain
+  notes: Global statement, qualitative; GCC per-capita country values are in the report annex and were not retrieved. Household level, not retail.
+- id: GCC-20
+  claim: Ramadan lifts top-selling SKUs (dates, beverages, confectionery, staples) to typically 1.5-3x normal volumes over the four weeks; planning starts about 8 weeks ahead.
+  metric: ramadan_top_sku_uplift
+  value: null
+  unit: multiple_of_normal_volume
+  low: 1.5
+  high: 3
+  year: 2026
+  geography: GCC and South Asia export markets
+  publisher: HublerX (vendor workflow page)
+  title: Ramadan demand planning
+  url: https://www.hublerx.ai/workflows/ramadan-demand-planning
+  source_type: vendor
+  reliability: D
+  quote: Ramadan creates a predictable, concentrated demand spike for biscuits, confectionery, dates, beverages, and food staples across GCC and South Asian markets - typically 1.5-3x normal volumes for the top-selling SKUs in the 4-week Ramadan period.
+  source_file: sources/GCC-20.txt
+  topics:
+  - seasonality
+  - forecasting
+  notes: 'Vendor claim, no method or sample; written from a manufacturer/exporter viewpoint. Treat as indicative top-SKU uplift, not grocery-total uplift. Same page: planning starts 8 weeks before Ramadan, factories 3 weeks before.'
+- id: GCC-21
+  claim: UAE grocery and beauty spending climbs by more than 20% during Ramadan (Redseer-based figures as reported by Khaleej Times, Mar 2026).
+  metric: uae_ramadan_grocery_spend_uplift
+  value: 20
+  unit: pct_increase
+  low: null
+  high: null
+  year: 2025
+  geography: UAE
+  publisher: Khaleej Times
+  title: How Ramadan reshapes spending habits across the UAE
+  url: https://www.khaleejtimes.com/ramadan/how-ramadan-reshapes-spending-habits-across-the-uae
+  source_type: media
+  reliability: C
+  quote: The grocery and beauty categories are seeing some of the sharpest upticks during the Holy Month, with spending in both categories climbing by more than 20 per cent.
+  source_file: sources/GCC-21.txt
+  topics:
+  - seasonality
+  notes: Spend (value) not volume; baseline and period unspecified; attribution to Redseer research is in the preceding sentence of the article. Treat as a floor-level indicator.
+- id: GCC-22
+  claim: Ramadan 2027 is expected to start around early February, deeper into the UAE winter, illustrating the annual lunar drift (Khaleej Times, 2026 retailer commentary).
+  metric: ramadan_2027_start
+  value: null
+  unit: ''
+  low: null
+  high: null
+  year: 2027
+  geography: UAE
+  publisher: Khaleej Times
+  title: 'UAE Ramadan 2026: retail shifts to multiple shopping windows as average spend climbs 10%'
+  url: https://www.khaleejtimes.com/business/uae-ramadan-2026-retail-shifts-to-multiple-shopping-windows-as-average-spend-climbs-10
+  source_type: media
+  reliability: C
+  quote: Ramadan 2027 is expected to start around early February, which pushes the season deeper into the UAE's winter months.
+  source_file: sources/GCC-22.txt
+  topics:
+  - seasonality
+  notes: 'Consistent with the computed Umm al-Qura date (seasonality.py: about 8 Feb 2027). One vendor playbook (Actowiz) states 18 Feb 2027, which conflicts and was not used. Same article: M&S food sales in the UAE up over 20% in Ramadan 2026 (single-retailer claim).'
+- id: GCC-23
+  claim: UAE F&B distributors begin peak-season (Ramadan) preparation 8-12 weeks ahead, forecasting from origin lead times, port congestion and customs timelines; retailers stock up weeks in advance.
+  metric: ramadan_prep_lead_weeks
+  value: null
+  unit: weeks
+  low: 8
+  high: 12
+  year: 2026
+  geography: UAE
+  publisher: Clarion Shipping (logistics vendor blog)
+  title: Scaling F&B distribution during Ramadan and peak demand seasons
+  url: https://www.clarionshipping.com/blog/scaling-fb-distribution-during-ramadan-and-peak-demand-seasons/
+  source_type: vendor
+  reliability: D
+  quote: 'Peak season preparation begins 8-12 weeks in advance. Demand forecasting must consider: Historical Ramadan sales trends Retailer promotional campaigns Lead times from origin countries Port congestion forecasts'
+  source_file: sources/GCC-23.txt
+  topics:
+  - seasonality
+  - replenishment
+  notes: 'Freight-forwarder marketing content; no data. Used only for planning-horizon guidance. Same page: customs processing times can fluctuate with volume spikes.'
+- id: GCC-24
+  claim: A Sultan Qaboos University study reports estimates that 30-50% of fresh produce in the GCC is lost between harvest and consumption, in a hot, humid, import-reliant region.
+  metric: gcc_fresh_produce_loss
+  value: null
+  unit: pct
+  low: 30
+  high: 50
+  year: 2026
+  geography: GCC
+  publisher: Oman Observer (reporting Sultan Qaboos University study)
+  title: SQU study highlights six technologies to reduce post-harvest losses
+  url: https://www.omanobserver.om/article/1193863/oman/squ-study-highlights-six-technologies-to-reduce-post-harvest-losses
+  source_type: media
+  reliability: C
+  quote: Estimates suggest that between 30 and 50 per cent of fresh produce is lost between harvest and consumption, resulting in substantial economic losses
+  source_file: sources/GCC-24.txt
+  topics:
+  - waste
+  - cold_chain
+  notes: News report of an academic review; covers farm-to-consumption losses (mostly pre-retail), so it overstates retail-level loss. Study itself not retrieved.
+- id: GCC-25
+  claim: 'Kuwait: market commentary says the summer travel season led to a sharp decline in sales of food, perfumes and electrical appliances, as residents spend on travel.'
+  metric: kuwait_summer_grocery_effect
+  value: null
+  unit: ''
+  low: null
+  high: null
+  year: 2024
+  geography: Kuwait
+  publisher: Arab Times
+  title: Supermarkets in Kuwait experience sales slump amid rising competition
+  url: https://www.arabtimesonline.com/news/supermarkets-in-kuwait-experience-sales-slump-amid-rising-competition
+  source_type: media
+  reliability: C
+  quote: the summer travel season has led to a sharp decline in sales of food, perfumes, and electrical appliances.
+  source_file: sources/GCC-25.txt
+  topics:
+  - seasonality
+  - labour
+  notes: Qualitative, one commentator quoted; no magnitude (article dated 29 Jul 2024). Supports modelling a summer expatriate/travel dip but not its size. Qatar press coverage of the same effect is contradictory.

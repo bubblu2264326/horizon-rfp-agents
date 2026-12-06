@@ -447,7 +447,7 @@ class PptxRenderer:
             x = b.x + i * (w + gap)
             _rect(shapes, x, b.y, w, b.h, T.GREY_100)
             _rect(shapes, x, b.y, w, 0.05, T.ACCENT if t.get("hot") else T.GREY_300)
-            vs = 24 if len(t["value"]) <= 8 else 18
+            vs = T.tile_value_size(t["value"], w)
             _text(
                 shapes,
                 x + 0.1,
@@ -529,7 +529,14 @@ class PptxRenderer:
         _, axis_h, bar_pitch, mark_pitch, mx, _ = self._gantt_geom(e)
         rows_h = len(d["rows"]) * bar_pitch + len(d.get("marks", [])) * mark_pitch
         for w in d.get("windows", []):
-            _rect(shapes, mx(w["start"]), b.y + axis_h, max(mx(w["end"]) - mx(w["start"]), 0.03), rows_h, T.ACCENT_SOFT)
+            _rect(
+                shapes,
+                mx(w["start"]),
+                b.y + axis_h,
+                max(mx(w["end"]) - mx(w["start"]), 0.03),
+                rows_h,
+                T.GREY_100 if w.get("kind") == "prep" else T.ACCENT_SOFT,
+            )
         # axis
         labels = d.get("tick_labels") or [f"M{t}" for t in d["ticks"]]
         for t, lab in zip(d["ticks"], labels, strict=False):

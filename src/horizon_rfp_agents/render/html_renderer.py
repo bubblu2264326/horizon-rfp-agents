@@ -424,7 +424,7 @@ def r_gantt(e: Element) -> str:
     for w in d.get("windows", []):
         out.append(
             f'<rect class="win" x="{mx(w["start"]):.1f}" y="{axis_h:.1f}" width="{max(mx(w["end"]) - mx(w["start"]), 3):.1f}" '
-            f'height="{rows_h:.1f}" fill="{_c(T.ACCENT_SOFT)}"/>'
+            f'height="{rows_h:.1f}" fill="{_c(T.GREY_100 if w.get("kind") == "prep" else T.ACCENT_SOFT)}"/>'
         )
     labels = d.get("tick_labels") or [f"M{t}" for t in d["ticks"]]
     for t, lab in zip(d["ticks"], labels, strict=False):
@@ -492,11 +492,13 @@ def r_tiles(e: Element) -> str:
         st = f"font-size:{fs(10.5)};color:{_c(d.get('color', T.WHITE))}"
         return f'<ul class="el kpi-list" {_attrs(e)} style="{_box_style(e, st)}">{items}</ul>'
     tiles = []
+    n = max(len(d["tiles"]), 1)
+    tile_w = (e.box.w - 0.15 * (n - 1)) / n
     for i, t in enumerate(d["tiles"]):
         v = t["value"]
         m = _NUM.search(v)
         num = f' data-num="{esc(m.group(0))}"' if m else ""
-        vs = 24 if len(v) <= 8 else 18
+        vs = T.tile_value_size(v, tile_w)
         tiles.append(
             f'<div class="tile{" hot" if t.get("hot") else ""}" style="--i:{i}"><div class="v" style="font-size:{fs(vs)}"{num}>{esc(v)}</div>'
             f'<div class="l" style="font-size:{fs(9)}">{esc(t["label"])}</div></div>'

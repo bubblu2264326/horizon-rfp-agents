@@ -58,6 +58,10 @@ class RFP(BaseModel):
     constraints: list[Constraint]
     deck: dict[str, Any] = {"min_slides": 10, "max_slides": 15, "columns": 2}
     revision_note: str | None = None
+    # Optional region focus (e.g. "GCC"). None = no regional preference (original behaviour).
+    region: str | None = None
+    currency: str = "USD"  # display currency; local-currency notes go in currency_notes
+    currency_notes: str | None = None
 
 
 # --------------------------------------------------------------------------- Evidence
@@ -206,6 +210,7 @@ class KPIAssessment(BaseModel):
     evidence_ids: list[str]
     rationale: str = ""
     measurement_note: str = ""
+    range_geography: str = "Global"  # geography of the benchmark range used ("GCC" or "Global")
 
 
 # --------------------------------------------------------------------------- Deck

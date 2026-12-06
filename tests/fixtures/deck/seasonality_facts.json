@@ -1,0 +1,132 @@
+{
+ "season.ramadan_2027.start": {
+  "key": "season.ramadan_2027.start",
+  "value": "2027-02-08",
+  "display": "8 Feb 2027",
+  "description": "Ramadan 2027 (1448 AH) is expected to start about 8 Feb 2027 and end 8 Mar 2027 (29 days). Dates follow the Umm al-Qura calendar; the actual start is fixed by moon sighting and may be one day later or differ between GCC states.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2027.prep_start": {
+  "key": "season.ramadan_2027.prep_start",
+  "value": "2026-12-14",
+  "display": "14 Dec 2026",
+  "description": "Plan Ramadan 2027 stock from about 14 Dec 2026 (8 weeks before); customer stock-up starts about 18 Jan 2027 (3 weeks before).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_fitr_2027": {
+  "key": "season.eid_fitr_2027",
+  "value": "2027-03-09",
+  "display": "9 Mar 2027 to 11 Mar 2027",
+  "description": "Eid al-Fitr 2027 is expected 9 Mar 2027 to 11 Mar 2027.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_adha_2027": {
+  "key": "season.eid_adha_2027",
+  "value": "2027-05-16",
+  "display": "16 May 2027 to 19 May 2027",
+  "description": "Eid al-Adha is expected 16 May 2027 to 19 May 2027 (Hajj season).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2028.start": {
+  "key": "season.ramadan_2028.start",
+  "value": "2028-01-28",
+  "display": "28 Jan 2028",
+  "description": "Ramadan 2028 (1449 AH) is expected to start about 28 Jan 2028 and end 25 Feb 2028 (29 days). Dates follow the Umm al-Qura calendar; the actual start is fixed by moon sighting and may be one day later or differ between GCC states.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2028.prep_start": {
+  "key": "season.ramadan_2028.prep_start",
+  "value": "2027-12-03",
+  "display": "3 Dec 2027",
+  "description": "Plan Ramadan 2028 stock from about 3 Dec 2027 (8 weeks before); customer stock-up starts about 7 Jan 2028 (3 weeks before).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_fitr_2028": {
+  "key": "season.eid_fitr_2028",
+  "value": "2028-02-26",
+  "display": "26 Feb 2028 to 28 Feb 2028",
+  "description": "Eid al-Fitr 2028 is expected 26 Feb 2028 to 28 Feb 2028.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_adha_2028": {
+  "key": "season.eid_adha_2028",
+  "value": "2028-05-05",
+  "display": "5 May 2028 to 8 May 2028",
+  "description": "Eid al-Adha is expected 5 May 2028 to 8 May 2028 (Hajj season).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2029.start": {
+  "key": "season.ramadan_2029.start",
+  "value": "2029-01-16",
+  "display": "16 Jan 2029",
+  "description": "Ramadan 2029 (1450 AH) is expected to start about 16 Jan 2029 and end 13 Feb 2029 (29 days). Dates follow the Umm al-Qura calendar; the actual start is fixed by moon sighting and may be one day later or differ between GCC states.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2029.prep_start": {
+  "key": "season.ramadan_2029.prep_start",
+  "value": "2028-11-21",
+  "display": "21 Nov 2028",
+  "description": "Plan Ramadan 2029 stock from about 21 Nov 2028 (8 weeks before); customer stock-up starts about 26 Dec 2028 (3 weeks before).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_fitr_2029": {
+  "key": "season.eid_fitr_2029",
+  "value": "2029-02-14",
+  "display": "14 Feb 2029 to 16 Feb 2029",
+  "description": "Eid al-Fitr 2029 is expected 14 Feb 2029 to 16 Feb 2029.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_adha_2029": {
+  "key": "season.eid_adha_2029",
+  "value": "2029-04-24",
+  "display": "24 Apr 2029 to 27 Apr 2029",
+  "description": "Eid al-Adha is expected 24 Apr 2029 to 27 Apr 2029 (Hajj season).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_drift_days": {
+  "key": "season.ramadan_drift_days",
+  "value": 11,
+  "display": "about 11 days",
+  "description": "Ramadan falls about 11 days earlier on the Gregorian calendar each year (354/355-day Hijri year vs 365/366), so year-over-year Gregorian seasonal models misplace it.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ }
+}

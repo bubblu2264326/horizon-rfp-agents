@@ -11,6 +11,10 @@
     GET  /api/runs/{id}                 status + summary
     GET  /api/runs/{id}/events          Server-Sent Events; resumable with Last-Event-ID
     GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, deck.html, trace.html, *.json)
+    GET  /api/runs/{id}/compliance      AI register + compliance report (compliance.json)
+    GET  /api/runs/{id}/audit/verify    verify the run's hash-chained audit log
+    POST /api/runs/{id}/approve         human release gate: approve  {reviewer, note}
+    POST /api/runs/{id}/reject          human release gate: reject   {reviewer, note}
 
 Run with:  uv run horizon serve   (or: uvicorn horizon_rfp_agents.api:app)
 """
@@ -28,6 +32,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
+from .compliance.approval import GATED_ARTEFACTS, ApprovalError, decide, is_released
+from .compliance.audit import verify_run
 from .config import RUNS, SETTINGS
 from .rfp import load_rfp
 from .service import RunService
@@ -55,8 +61,12 @@ ARTEFACTS = {
             "change_report",
             "requirement_diff",
             "status",
+            "compliance",
+            "approval",
         )
     },
+    "compliance.md": "text/markdown",
+    "audit.jsonl": "application/x-ndjson",
 }
 
 app = FastAPI(title="Horizon RFP agents", version="1.0.0")
@@ -71,6 +81,13 @@ service = RunService(workers=2)
 
 class StartRun(BaseModel):
     mode: Literal["live", "replay", "refresh"] = "live"
+    tenant: str | None = None  # residency / audit context; see docs/compliance.md
+    require_approval: bool | None = None  # None: HORIZON_REQUIRE_APPROVAL
+
+
+class ReviewDecision(BaseModel):
+    reviewer: str
+    note: str = ""
 
 
 class PreviewRevision(BaseModel):
@@ -150,7 +167,9 @@ def list_runs() -> list[dict[str, Any]]:
 
 @app.post("/api/runs", status_code=202)
 def start_run(body: StartRun) -> dict[str, Any]:
-    return service.submit(load_rfp(), "base", body.mode).to_json()
+    return service.submit(
+        load_rfp(), "base", body.mode, tenant=body.tenant, require_approval=body.require_approval
+    ).to_json()
 
 
 @app.get("/api/runs/{rid}")
@@ -184,9 +203,44 @@ def run_file(rid: str, name: str) -> FileResponse:
     if name not in ARTEFACTS:
         raise HTTPException(404, f"unknown artefact {name}")
     f = _run_dir(rid) / name
+    if name in GATED_ARTEFACTS and not is_released(f.parent):
+        raise HTTPException(409, f"{name} is withheld until a reviewer approves run {rid}")
     if not f.exists():
         raise HTTPException(404, f"{name} not produced by run {rid}")
     return FileResponse(f, media_type=ARTEFACTS[name], filename=name if name.endswith((".pptx", ".pdf")) else None)
+
+
+# ---------------------------------------------------------------------- compliance
+@app.get("/api/runs/{rid}/compliance")
+def run_compliance(rid: str) -> dict[str, Any]:
+    f = _run_dir(rid) / "compliance.json"
+    if not f.exists():
+        raise HTTPException(404, f"no compliance report for run {rid}")
+    return json.loads(f.read_text())
+
+
+@app.get("/api/runs/{rid}/audit/verify")
+def run_audit_verify(rid: str) -> dict[str, Any]:
+    return verify_run(_run_dir(rid)).to_json()
+
+
+def _review(rid: str, decision: Literal["approve", "reject"], body: ReviewDecision) -> dict[str, Any]:
+    try:
+        st = decide(_run_dir(rid), decision, body.reviewer, body.note)
+    except ApprovalError as e:
+        raise HTTPException(e.code, str(e)) from e
+    service.set_status(rid, "succeeded" if decision == "approve" else "rejected")
+    return {"run": service.get(rid), "approval": st}
+
+
+@app.post("/api/runs/{rid}/approve")
+def approve_run(rid: str, body: ReviewDecision) -> dict[str, Any]:
+    return _review(rid, "approve", body)
+
+
+@app.post("/api/runs/{rid}/reject")
+def reject_run(rid: str, body: ReviewDecision) -> dict[str, Any]:
+    return _review(rid, "reject", body)
 
 
 # ---------------------------------------------------------------------- live events

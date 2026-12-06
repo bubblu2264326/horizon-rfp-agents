@@ -164,3 +164,11 @@ def fmt_val(v: float, d: dict) -> str:
     dec = d.get("decimals", 1)
     sign = "\u2212" if v < 0 else ""
     return f"{sign}{d.get('value_prefix', '')}{abs(v):,.{dec}f}{d.get('value_suffix', '')}"
+
+
+def tile_value_size(value: str, tile_w_in: float) -> float:
+    """Largest of 24/18/15/13 pt at which a tile's headline value fits on one line."""
+    for size in (24.0, 18.0, 15.0, 13.0):
+        if text_width_in(value, size, True) <= tile_w_in - 0.3:
+            return size
+    return 13.0
