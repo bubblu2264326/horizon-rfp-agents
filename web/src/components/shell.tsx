@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleAlert, FilePlus2, GitBranch, Globe2, LoaderCircle, Menu, Play, Server, Sparkles, X, Zap } from "lucide-react";
+import { BookOpenText, CircleAlert, FilePlus2, GitBranch, Globe2, LoaderCircle, Menu, Play, Server, Sparkles, X, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { api, type Run } from "@/lib/api";
 import { useConfig, useHealth } from "@/lib/use-api";
@@ -256,6 +256,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           )}
         >
           <GitBranch className="size-4" /> Client change
+        </Link>
+        <Link
+          onClick={onNavigate}
+          href="/knowledge"
+          className={cn(
+            "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition",
+            path === "/knowledge" ? "bg-white/[0.06] text-fg" : "text-muted hover:bg-white/[0.03] hover:text-fg",
+          )}
+        >
+          <BookOpenText className="size-4" /> Knowledge
         </Link>
       </div>
       <p className="px-6 pb-2 text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">Proposals</p>

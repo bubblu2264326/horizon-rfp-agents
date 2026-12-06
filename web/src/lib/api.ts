@@ -549,3 +549,132 @@ export const api = {
   },
   eventsUrl: (id: string) => `${API}/api/runs/${id}/events`,
 };
+
+/* ------------------------------------------------------------------ knowledge layer (/api/kb, knowledge/api.py) */
+
+export interface KbHit {
+  chunk_id: string;
+  doc_id: string;
+  text: string;
+  /** Offsets of `text` within its document; quote_spans use the same frame. */
+  start: number;
+  end: number;
+  section: string;
+  collection: string;
+  meta: {
+    title: string;
+    publisher?: string;
+    year?: number | null;
+    geography?: string;
+    source_type?: string;
+    reliability?: "A" | "B" | "C" | "D" | (string & {});
+    url?: string;
+    topics?: string[];
+    evidence_ids?: string[];
+  };
+  score: number;
+  quote_spans: { evidence_id: string; start: number; end: number }[];
+  citation: string;
+}
+
+export interface KbSearchParams {
+  q: string;
+  k?: number;
+  geography?: string;
+  min_reliability?: string;
+  source_type?: string;
+  topic?: string;
+  year_min?: number;
+  year_max?: number;
+}
+
+export interface KgNode {
+  id: string;
+  type: string;
+  label: string;
+  props: Record<string, unknown>;
+}
+
+export interface KgEdge {
+  id: string;
+  source: string;
+  target: string;
+  type: string;
+  props: Record<string, unknown>;
+}
+
+export interface KnowledgeGraph {
+  nodes: KgNode[];
+  edges: KgEdge[];
+  node_types: Record<string, string>;
+  edge_types: Record<string, string>;
+  stats: { nodes: number; edges: number; node_types: Record<string, number>; edge_types: Record<string, number> };
+}
+
+export interface KgImpact {
+  node: KgNode;
+  affected_count: number;
+  by_type: Record<string, string[]>;
+  slides_to_revise: string[];
+}
+
+export interface KgEvidence {
+  node: string;
+  evidence: (KgNode & { depth: number; via: string[] })[];
+}
+
+export interface KbRule {
+  id: string;
+  rule: string;
+  check: "code" | "llm" | "human";
+  applies_to: string;
+  verified: boolean;
+  evidence_ids: string[];
+  method_id: string;
+}
+
+export interface KbMethod {
+  id: string;
+  name: string;
+  category: string;
+  authors: string[];
+  summary: string;
+  sources: { cite: string; url: string | null; verified: boolean }[];
+  rules: KbRule[];
+}
+
+export interface KbCase {
+  id: string;
+  retailer: string;
+  geography: string;
+  year: number | null;
+  situation: string;
+  intervention: string;
+  result: string;
+  reliability: string;
+  caveats: string;
+  evidence_ids: string[];
+}
+
+export interface KbStats {
+  backend: string;
+  documents: Record<string, number>;
+  chunks: number;
+  embed_model: string;
+  embed_dim?: number;
+}
+
+const qs = (p: object) => {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(p)) if (v !== undefined && v !== null && v !== "") u.set(k, String(v));
+  return u.toString();
+};
+
+export const kb = {
+  search: (p: KbSearchParams) => j<{ query: string; hits: KbHit[] }>(`/api/kb/search?${qs(p)}`),
+  graph: (run = "latest") => j<KnowledgeGraph>(`/api/kb/graph?${qs({ run })}`),
+  impact: (node: string, run = "latest") => j<KgImpact>(`/api/kb/graph/impact?${qs({ node, run })}`),
+  evidence: (node: string, run = "latest") => j<KgEvidence>(`/api/kb/graph/evidence?${qs({ node, run })}`),
+  methods: () => j<{ methods: KbMethod[]; cases: KbCase[] }>("/api/kb/methods"),
+  stats: () => j<KbStats>("/api/kb/stats"),
+};
