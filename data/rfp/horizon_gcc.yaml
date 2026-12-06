@@ -1,0 +1,86 @@
+# GCC variant: the same fictional client and KPIs, based in the GCC (KSA + UAE). Selects regional evidence and benchmarks.
+# Structured transcription of the client RFP (candidate brief, page 2).
+# Every requirement / constraint gets a stable ID used for traceability: R-xx -> claim -> DB-xx -> slide.
+version: v1
+client: Horizon Retail Group
+region: GCC
+currency: USD
+currency_notes: "Figures shown in USD. SAR and AED are pegged to the dollar (SAR 3.75 = USD 1; AED 3.6725 = USD 1), so SAR/AED equivalents are exact conversions, not estimates."
+profile:
+  sector: Grocery retail
+  markets: [Saudi Arabia, UAE]
+  revenue_usd_m: 500
+  stores: 150
+  distribution_centres: 4
+  skus: 25000
+  suppliers: 450
+context: >
+  Grocery retailer. Weak forecasts, stockouts and waste are eroding profit. The client asks for a
+  proposal covering diagnosis, growth, supply and demand, waste and margin, data and AI, and a business
+  case, delivered as an executive deck.
+
+kpis:
+  - {id: K-REV,  name: Annual revenue,            unit: "$M",  today: 500,  target: 575,   better: higher}
+  - {id: K-GM,   name: Gross margin,              unit: "%",   today: 25,   target: 30,    better: higher}
+  - {id: K-WASTE, name: Product wastage,          unit: "$M",  today: 15,   target: 7.5,   better: lower}
+  - {id: K-LOST, name: Lost sales (stockouts),    unit: "$M",  today: 30,   target: 12,    better: lower}
+  - {id: K-INV,  name: Average inventory,         unit: "$M",  today: 65,   target: 48.75, better: lower}
+  - {id: K-FA,   name: Forecast accuracy,         unit: "%",   today: 65,   target: 85,    better: higher}
+  - {id: K-OSA,  name: On-shelf availability,     unit: "%",   today: 88,   target: 97,    better: higher}
+  - {id: K-OTD,  name: Supplier on-time delivery, unit: "%",   today: 78,   target: 95,    better: higher}
+
+requirements:
+  # Statement of work
+  - {id: R-01, category: scope, text: "Diagnostic: identify root causes of weak forecasts, stockouts and waste"}
+  - {id: R-02, category: scope, text: "Diagnostic: verified benchmarks for each KPI (GCC where published, otherwise global, labelled)"}
+  - {id: R-03, category: scope, text: "Sales growth: availability, assortment, pricing and promotions"}
+  - {id: R-04, category: scope, text: "Supply and demand: forecasting, replenishment and suppliers"}
+  - {id: R-05, category: scope, text: "Waste and margin: expiry, spoilage, overstock and shrinkage"}
+  - {id: R-06, category: scope, text: "Data and AI: models, optimisation, integration and governance"}
+  - {id: R-07, category: scope, text: "Business case: benefits, costs, ROI, risks and roadmap"}
+  # Output requirements
+  - {id: R-08, category: output, text: "10-15 slide executive deck, 16:9, two columns per slide"}
+  - {id: R-09, category: output, text: "Evidence-backed: every claim traceable to a source"}
+  - {id: R-10, category: output, text: "Assumptions and data gaps explicitly flagged"}
+  - {id: R-11, category: output, text: "Honest view of which 3-year targets are realistic"}
+  # KPI targets (each must receive a verdict)
+  - {id: R-12, category: kpi, text: "Revenue $500M -> $575M (+15%) in 3 years"}
+  - {id: R-13, category: kpi, text: "Gross margin 25% -> 30% (+5 pts)"}
+  - {id: R-14, category: kpi, text: "Product wastage $15M -> $7.5M (-50%)"}
+  - {id: R-15, category: kpi, text: "Lost sales from stockouts $30M -> $12M (-60%)"}
+  - {id: R-16, category: kpi, text: "Average inventory $65M -> $48.75M (-25%)"}
+  - {id: R-17, category: kpi, text: "Forecast accuracy 65% -> 85%+ (+20 pts)"}
+  - {id: R-18, category: kpi, text: "On-shelf availability 88% -> 97% (+9 pts)"}
+  - {id: R-19, category: kpi, text: "Supplier on-time delivery 78% -> 95% (+17 pts)"}
+
+constraints:
+  - id: C-01
+    kind: budget_cap
+    text: "Total investment of at most $8M over three years"
+    params: {cap_usd_m: 8.0, horizon_years: 3}
+  - id: C-02
+    kind: time_to_value
+    text: "Measurable benefits within six months"
+    params: {months: 6}
+  - id: C-03
+    kind: exclusion
+    text: "No ERP or POS replacement"
+    params:
+      forbidden_patterns:
+        - "replac\\w*\\s+(the\\s+|its\\s+|their\\s+)?(ERP|POS)"
+        - "(new|re-?platform\\w*|migrat\\w*\\s+(to|off))\\s+(an?\\s+)?(ERP|POS)"
+        - "(ERP|POS)\\s+(replacement|re-?implementation|migration|upgrade programme)"
+  - id: C-04
+    kind: data_maturity
+    text: "Uneven data and supplier maturity"
+    params: {}
+  - id: C-05
+    kind: no_harm
+    text: "No harm to availability, food safety or service"
+    params: {}
+  - id: C-06
+    kind: no_double_count
+    text: "No double-counting of financial benefits"
+    params: {}
+
+deck: {min_slides: 10, max_slides: 15, columns: 2, aspect: "16:9"}
