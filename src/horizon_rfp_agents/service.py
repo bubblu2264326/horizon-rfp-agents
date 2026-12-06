@@ -27,7 +27,8 @@ from .events import EventBus
 from .rfp import apply_diff, save_rfp
 from .state import RFP, RequirementDiff
 
-Status = Literal["queued", "running", "succeeded", "failed"]
+# awaiting_approval / rejected: human release gate (compliance.approval)
+Status = Literal["queued", "running", "succeeded", "failed", "awaiting_approval", "rejected"]
 
 
 @dataclass
@@ -43,6 +44,8 @@ class Run:
     finished: float | None = None
     error: str | None = None
     summary: dict[str, Any] = field(default_factory=dict)
+    tenant: str | None = None  # residency / audit context (compliance layer)
+    require_approval: bool | None = None  # None: HORIZON_REQUIRE_APPROVAL
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -97,6 +100,7 @@ def summarize(manifest: dict[str, Any], run_dir: Path | None = None) -> dict[str
 
 def execute(run: Run, rfp: RFP) -> dict[str, Any]:
     """Run the pipeline synchronously and write all artefacts. Returns the manifest."""
+    from .compliance.runtime import begin_run, finish_failed_run, finish_run
     from .graph import Pipeline
     from .llm import LLM
     from .report import write_outputs
@@ -113,18 +117,25 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
         baseline=run.baseline,
         rfp_version=rfp.version,
     )
+    sess = llm = None
     try:
-        pipe = Pipeline(llm=LLM(mode=run.mode), bus=run.bus)
+        sess = begin_run(run.id, run.dir, tenant=run.tenant, require_approval=run.require_approval)
+        llm = LLM(mode=run.mode, compliance=sess)
+        pipe = Pipeline(llm=llm, bus=run.bus)
         st = pipe.run(rfp)
         baseline_dir = RUNS / run.baseline if run.baseline else None
         manifest = write_outputs(st, pipe, run.dir, baseline_dir, t0)
         run.summary = summarize(manifest, run.dir)
-        run.status = "succeeded"
-        run.bus.emit("run_end", None, "run complete", status="succeeded", summary=run.summary)
+        comp = finish_run(sess, llm, run.dir, "succeeded")
+        run.summary["compliance"] = {k: comp["slide"][k] for k in ("residency", "human_review", "policy_refusals")}
+        run.bus.emit("compliance", None, "compliance report written", **run.summary["compliance"])
+        run.status = "awaiting_approval" if comp["human_review"]["status"] == "awaiting_approval" else "succeeded"
+        run.bus.emit("run_end", None, "run complete", status=run.status, summary=run.summary)
         (RUNS / "LATEST").write_text(run.id)
         return manifest
     except Exception as e:
         run.status, run.error = "failed", f"{type(e).__name__}: {e}"
+        finish_failed_run(sess, llm, run.dir)
         run.bus.emit(
             "run_end",
             None,
@@ -149,13 +160,27 @@ class RunService:
 
     # ------------------------------------------------------------------ start
     def submit(
-        self, rfp: RFP, kind: Literal["base", "revised"] = "base", mode: str = "live", baseline: str | None = None
+        self,
+        rfp: RFP,
+        kind: Literal["base", "revised"] = "base",
+        mode: str = "live",
+        baseline: str | None = None,
+        *,
+        tenant: str | None = None,
+        require_approval: bool | None = None,
     ) -> Run:
         rid = new_run_id(kind)
         d = RUNS / rid
         d.mkdir(parents=True)
         run = Run(
-            id=rid, dir=d, kind=kind, mode=mode, baseline=baseline, bus=EventBus(sink=d / "events.jsonl", echo=False)
+            id=rid,
+            dir=d,
+            kind=kind,
+            mode=mode,
+            baseline=baseline,
+            bus=EventBus(sink=d / "events.jsonl", echo=False),
+            tenant=tenant,
+            require_approval=require_approval,
         )
         run.save()
         with self._lock:
@@ -208,6 +233,13 @@ class RunService:
                 "summary": summarize(man, RUNS / rid),
             }
         return None
+
+    def set_status(self, rid: str, status: Status) -> None:
+        """Update an in-memory run's status (human approval decisions; status.json is written by the caller)."""
+        with self._lock:
+            run = self._active.get(rid)
+            if run is not None:
+                run.status = status
 
     def bus(self, rid: str) -> EventBus | None:
         with self._lock:
