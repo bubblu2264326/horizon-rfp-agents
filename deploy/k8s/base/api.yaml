@@ -26,8 +26,8 @@ spec:
     spec:
       serviceAccountName: horizon-api
       automountServiceAccountToken: false
-      # SSE clients reconnect with Last-Event-ID, so a draining pod only needs to finish short requests.
-      terminationGracePeriodSeconds: 30
+      # preStop 5 s + uvicorn --graceful-timeout 30 s. SSE clients reconnect with Last-Event-ID.
+      terminationGracePeriodSeconds: 45
       securityContext: &podsec
         runAsNonRoot: true
         runAsUser: 10001
@@ -67,7 +67,7 @@ spec:
       containers:
         - name: api
           image: horizon-api
-          args: ["api", "--host", "0.0.0.0", "--port", "8000"]
+          args: ["api", "--host", "0.0.0.0", "--port", "8000", "--graceful-timeout", "30"]
           ports:
             - {name: http, containerPort: 8000}
           envFrom:
@@ -92,8 +92,8 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
           readinessProbe:
-            # /readyz checks DB, Redis and object store; a failing dependency takes the pod out of
-            # the Service without restarting it.
+            # /readyz: DB schema at head, queue, object store and event fan-out (503 otherwise); a failing
+            # dependency takes the pod out of the Service without restarting it.
             httpGet: {path: /readyz, port: http}
             periodSeconds: 5
             timeoutSeconds: 3

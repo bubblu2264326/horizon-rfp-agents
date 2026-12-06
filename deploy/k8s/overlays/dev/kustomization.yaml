@@ -27,12 +27,12 @@ images:
 secretGenerator:
   - name: horizon-app
     literals:
-      - DATABASE_URL=postgresql+psycopg://horizon:dev-only-horizon@postgres:5432/horizon
+      - DATABASE_URL=postgresql://horizon:dev-only-horizon@postgres:5432/horizon?sslmode=disable
       - REDIS_URL=redis://:dev-only-redis@redis:6379/0
-      - REDIS_PASSWORD=dev-only-redis
       - AWS_ACCESS_KEY_ID=dev-only-s3
       - AWS_SECRET_ACCESS_KEY=dev-only-s3-secret
-      - HORIZON_API_KEYS=dev-only-api-key
+      # sha256 of the dev-only key below (as `horizon apikey` prints it)
+      - HORIZON_API_KEYS=default:4cdb3ae0f7b1ff212723814ddd80d15038f1f719514f63fd941432686b6a0cc5
       - LLM_GATEWAY_KEY=sk-dev-only-master
       - HORIZON_AUDIT_KEY=dev-only-audit
   - name: horizon-gateway
@@ -47,6 +47,7 @@ secretGenerator:
     literals:
       - ACCESS_USER=horizon
       - ACCESS_PASSWORD=dev-only-console
+      - HORIZON_API_KEY=hzn_dev-only-console-key
   - name: postgres-superuser
     literals:
       - POSTGRES_PASSWORD=dev-only-superuser

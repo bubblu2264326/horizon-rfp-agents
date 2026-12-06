@@ -225,6 +225,8 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 
 **Expected break.** Every prompt change (GCC evidence, quality gates) means the recorded answers no longer match, so replay misses. One paid live run re-records them; that is the final step before the demo.
 
+**Decision (user, 6 Dec).** The GCC brief (`data/rfp/horizon_gcc.yaml`) is now the default; `HORIZON_RFP=horizon` brings back the original. Consequence the user signed off: on GCC benchmarks the revenue KPI (K-REV) moves from Stretch to Realistic. Model calls still go to DeepSeek and Gemini (the residency profile stays `global`), because we have no in-region model keys. The compliance slide states that processing happened outside the GCC rather than hiding it; `HORIZON_RESIDENCY=gcc` would refuse those calls.
+
 ---
 
 ## Open threads

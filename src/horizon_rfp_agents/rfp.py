@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import os
 from pathlib import Path
 
 import yaml
@@ -10,9 +11,20 @@ import yaml
 from .config import DATA
 from .state import RFP, RequirementDiff
 
+DEFAULT_RFP = "horizon_gcc"  # the assessor targets the GCC; `HORIZON_RFP=horizon` selects the original brief
+
+
+def default_rfp_path() -> Path:
+    """The brief used when none is given: HORIZON_RFP (a name under data/rfp/ or a path), else the GCC brief."""
+    ref = os.environ.get("HORIZON_RFP", DEFAULT_RFP)
+    p = Path(ref)
+    if p.suffix in (".yaml", ".yml") and p.exists():
+        return p
+    return DATA / "rfp" / f"{ref.removesuffix('.yaml')}.yaml"
+
 
 def load_rfp(path: Path | None = None) -> RFP:
-    return RFP.model_validate(yaml.safe_load((path or DATA / "rfp" / "horizon.yaml").read_text()))
+    return RFP.model_validate(yaml.safe_load((path or default_rfp_path()).read_text()))
 
 
 def apply_diff(rfp: RFP, diff: RequirementDiff, version: str) -> RFP:

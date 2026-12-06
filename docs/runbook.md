@@ -57,7 +57,8 @@ Post-deploy checks (all must pass before announcing):
 
 - [ ] `$K get pods` all Ready; no restarts in the last 10 minutes.
 - [ ] `curl -fsS https://api.<domain>/api/health` and the console loads behind its login.
-- [ ] Replay smoke against prod: `k6 run -e BASE_URL=https://api.<domain> -e API_KEY=… -e PROFILE=smoke loadtest/k6/runs.js` ($0).
+- [ ] Readiness from inside the cluster: `$K exec deploy/api -- env HEALTHCHECK_PATH=/readyz healthcheck` exits 0 (store, queue, object_store and events all `ok`).
+- [ ] Replay smoke against prod with a dedicated `loadtest` tenant key (`horizon apikey --tenant loadtest`): `k6 run -e BASE_URL=https://api.<domain> -e API_KEY=hzn_… -e PROFILE=smoke loadtest/k6/runs.js` ($0).
 - [ ] Grafana: error rate, queue depth and latency normal; `kubectl get scaledobject worker` shows `READY=True`.
 - [ ] Compliance: a replay run's `compliance.json` shows the expected residency profile and gateway region.
 
@@ -89,10 +90,10 @@ file and re-apply; `$K rollout undo deploy/gateway` restores the previous Config
 
 | Need | Action |
 |---|---|
-| More run throughput | KEDA does it on queue lag. Raise the ceiling: `maxReplicaCount` in the ScaledObject (prod-gcc patch). Check provider rate limits and gateway budgets first: workers beyond provider capacity only queue at the gateway. |
-| Per-worker concurrency | `HORIZON_WORKER_CONCURRENCY` in `horizon-config` and keep the KEDA `lagCount` equal to it. |
+| More run throughput | KEDA does it on `jobs` depth (queued + running ÷ concurrency). Raise the ceiling: `maxReplicaCount` in the ScaledObject (prod-gcc patch). Check provider rate limits and gateway budgets first: workers beyond provider capacity only queue at the gateway. |
+| Per-worker concurrency | `HORIZON_WORKER_CONCURRENCY` in `horizon-config`; keep the KEDA `targetQueryValue` (worker.yaml) equal to it. |
 | API | HPA min/max in `patches/scale.yaml`; watch open SSE streams per pod. |
-| Emergency stop of new runs | `$K scale deploy/worker --replicas=0` after pausing KEDA: `$K annotate scaledobject worker autoscaling.keda.sh/paused-replicas=0 --overwrite`. Queued runs wait in Redis. Resume: remove the annotation. |
+| Emergency stop of new runs | `$K scale deploy/worker --replicas=0` after pausing KEDA: `$K annotate scaledobject worker autoscaling.keda.sh/paused-replicas=0 --overwrite`. Queued runs wait in the Postgres `jobs` table; in-flight runs drain for `HORIZON_WORKER_DRAIN_S` first. Resume: remove the annotation. |
 | Compose | `docker compose -f compose.yaml up -d --scale worker=4 --scale api=3` (or `WORKER_REPLICAS`/`API_REPLICAS` in `.env`). |
 | Database | vertical first; add PgBouncer, then read replicas (ARCHITECTURE §9). |
 
@@ -108,10 +109,11 @@ hourly; force it with `$K annotate externalsecret <name> force-sync=$(date +%s) 
 | `LLM_GATEWAY_KEY` (virtual key used by api/worker) | `horizon-app` | generate a new virtual key in LiteLLM (`/key/generate`, same budget) → update vault → force-sync → restart api, worker → `/key/delete` the old one. |
 | `LITELLM_MASTER_KEY` | `horizon-gateway` | update vault → restart gateway. Virtual keys remain valid. |
 | `LITELLM_SALT_KEY` | `horizon-gateway` | **do not rotate casually**: it encrypts provider credentials stored in the LiteLLM DB. Only with LiteLLM's documented re-encryption procedure. |
-| `HORIZON_API_KEYS` | `horizon-app` | set `old,new` → restart api → move clients to `new` → set `new` → restart api. |
+| `HORIZON_API_KEYS` (per-tenant, `<tenant>:<sha256>`) | `horizon-app` | `uv run horizon apikey --tenant T` → append the new entry (`old,new`) → restart api → hand the raw key to the client (sent as `X-API-Key`) → remove the old entry → restart api. |
+| `HORIZON_API_KEY` (console's own key) | `horizon-web` | mint a key for the console's tenant, add its entry to `HORIZON_API_KEYS` first, then update `horizon-web` and restart web, then remove the old entry. |
 | `HORIZON_AUDIT_KEY` | `horizon-app` | rotating starts a new HMAC chain; record the rotation as an audit event and keep the old key in the vault (disabled, not deleted) so past chains stay verifiable. |
-| Database passwords (`DATABASE_URL`) | `horizon-app`, `horizon-gateway` | managed PG dual-password or new role: create → update URL → restart api/worker/migrate (gateway for its DB) → drop the old credential. |
-| Redis password | `horizon-app` (`REDIS_URL`, `REDIS_PASSWORD`), `horizon-gateway` | managed cache supports two AUTH tokens: add → update → restart api, worker, gateway (KEDA reads it through the TriggerAuthentication) → remove the old token. |
+| Database passwords (`DATABASE_URL`) | `horizon-app`, `horizon-gateway` | managed PG dual-password or new role: create → update URL → restart api/worker (gateway for its DB); KEDA's TriggerAuthentication reads the same secret → drop the old credential. |
+| Redis password | `horizon-app` (`REDIS_URL`), `horizon-gateway` (`REDIS_PASSWORD`) | managed cache supports two AUTH tokens: add → update → restart api, worker, gateway → remove the old token. |
 | S3 keys | `horizon-app` | prefer workload identity; otherwise create new customer secret key → update → restart api/worker → delete old. |
 | Console password | `horizon-web` | update → restart web. |
 | Compose | `.env` | edit → `docker compose -f compose.yaml up -d` (recreates changed services). Postgres role passwords set at initdb must also be changed with `ALTER ROLE`. |
@@ -164,8 +166,10 @@ the PR why.
       the gateway falls back per alias; if all in-region routes are down, runs fail closed — do **not**
       switch a `gcc` tenant to the global config to restore service.
 - [ ] Runaway cost: pause workers (§3), check gateway spend (`/spend/logs`, budgets).
-- [ ] Queue backlog: `kubectl get scaledobject worker`, `XINFO GROUPS horizon:runs` (lag, pending);
-      stuck pending entries are reclaimed by workers; restart workers if consumers are wedged.
+- [ ] Queue backlog: `kubectl get scaledobject worker`, Grafana `horizon_queue_depth`, and in SQL
+      `SELECT status, count(*), min(run_after), max(attempts) FROM jobs WHERE status IN ('queued','running') GROUP BY 1;`
+      Running jobs whose `lease_until` is in the past are re-claimed automatically; if they are not,
+      workers are down or cannot reach Postgres (check `/healthz` on 9100 and `/readyz` on the API).
 - [ ] Database: connections and locks; failover status in the cloud console; `/readyz` failures.
 - [ ] SSE complaints: check edge/Gateway timeouts and that nothing buffers `text/event-stream`.
 

@@ -5,15 +5,20 @@ metadata:
   name: horizon-config
 data:
   LOG_FORMAT: json
+  # Postgres (DATABASE_URL) is the run queue: jobs table claimed with FOR UPDATE SKIP LOCKED.
+  HORIZON_QUEUE: db
   OBJECT_STORE: s3
   S3_BUCKET: horizon-runs
+  S3_PREFIX: runs/
   AWS_REGION: us-east-1
   HORIZON_RESIDENCY: global                 # global | gcc | gcc-sa (docs/compliance.md)
   HORIZON_TENANT: ""                        # empty = no per-tenant override
   HORIZON_REQUIRE_APPROVAL: "1"             # deck withheld until a reviewer approves
   HORIZON_LLM_MODE: live
   HORIZON_PROFILE: budget
-  HORIZON_WORKER_CONCURRENCY: "2"
+  HORIZON_WORKER_CONCURRENCY: "2"          # keep equal to the KEDA targetQueryValue (worker.yaml)
+  HORIZON_WORKER_DRAIN_S: "540"             # < worker terminationGracePeriodSeconds (600)
+  HORIZON_JOB_LEASE_S: "60"
   # The app reaches models only through the in-namespace gateway (NetworkPolicy). The three
   # declarations below must describe what the gateway config's aliases resolve to.
   LLM_GATEWAY_URL: http://gateway:4000/v1
@@ -22,11 +27,6 @@ data:
   LLM_GATEWAY_MAX_CLASS: confidential
   OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc:4318
   OTEL_SERVICE_NAMESPACE: horizon
-  # host:port only, for the KEDA scaler (addressFromEnv). Must match the host in REDIS_URL.
-  REDIS_ADDRESS: redis:6379
-  # Queue names the worker consumes (assumed runtime contract, see docs/ARCHITECTURE.md §9).
-  HORIZON_QUEUE_STREAM: "horizon:runs"
-  HORIZON_QUEUE_GROUP: horizon-workers
 ---
 apiVersion: v1
 kind: ConfigMap

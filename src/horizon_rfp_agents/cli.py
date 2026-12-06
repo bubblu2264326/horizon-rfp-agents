@@ -1,6 +1,6 @@
 """Command line.
 
-  horizon run                         full pipeline on data/rfp/horizon.yaml
+  horizon run                         full pipeline on the default brief (GCC; HORIZON_RFP=horizon for the original)
   horizon revise "cut budget to $6M"  NL revised requirement -> typed diff -> confirm -> re-run + change report
   horizon revise --file data/rfp/revisions/budget_6m.yaml   apply a prepared revision
   horizon graph                       print the orchestration graph (Mermaid)

@@ -108,7 +108,7 @@ spec:
           env:
             - name: REDIS_PASSWORD
               valueFrom:
-                secretKeyRef: {name: horizon-app, key: REDIS_PASSWORD}
+                secretKeyRef: {name: horizon-gateway, key: REDIS_PASSWORD}
           ports:
             - {name: redis, containerPort: 6379}
           securityContext:
@@ -258,7 +258,7 @@ spec:
         - name: tmp
           emptyDir: {}
 ---
-# Data services accept connections only from the workloads that need them (and KEDA for the queue).
+# Data services accept connections only from the workloads that need them (and KEDA, which reads queue depth from Postgres).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -272,11 +272,12 @@ spec:
         - podSelector:
             matchExpressions:
               - {key: app.kubernetes.io/name, operator: In, values: [api, worker, gateway, migrate, bucket-init]}
+    # KEDA's postgresql scaler reads queue depth from the jobs table.
     - from:
         - namespaceSelector:
             matchLabels: {kubernetes.io/metadata.name: keda}
       ports:
-        - {protocol: TCP, port: 6379}
+        - {protocol: TCP, port: 5432}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

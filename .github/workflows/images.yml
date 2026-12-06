@@ -134,8 +134,7 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.image }}
 
   # End-to-end smoke of the compose stack in replay mode: builds both images, starts the stack,
-  # then runs the k6 smoke profile against the API. Needs the runtime contract (horizon api/worker/
-  # migrate, /healthz) from feat/runtime.
+  # then runs the k6 smoke profile against the API.
   compose-smoke:
     name: compose smoke (replay + k6)
     runs-on: ubuntu-24.04
@@ -148,11 +147,15 @@ jobs:
         run: |
           cp .env.example .env
           for k in POSTGRES_SUPERUSER_PASSWORD POSTGRES_PASSWORD LITELLM_DB_PASSWORD REDIS_PASSWORD \
-                   S3_ACCESS_KEY S3_SECRET_KEY HORIZON_API_KEYS ACCESS_PASSWORD GRAFANA_ADMIN_PASSWORD \
+                   S3_ACCESS_KEY S3_SECRET_KEY ACCESS_PASSWORD GRAFANA_ADMIN_PASSWORD \
                    LITELLM_SALT_KEY HORIZON_AUDIT_KEY; do
             sed -i "s|^$k=.*|$k=$(openssl rand -hex 16)|" .env
           done
           sed -i "s|^LITELLM_MASTER_KEY=.*|LITELLM_MASTER_KEY=sk-$(openssl rand -hex 16)|" .env
+          # API key: raw key for clients and the console, sha256 entry for the API (as `horizon apikey`).
+          key="hzn_$(openssl rand -hex 24)"
+          hash="$(printf %s "$key" | sha256sum | cut -d' ' -f1)"
+          sed -i "s|^HORIZON_API_KEYS=.*|HORIZON_API_KEYS=default:$hash|; s|^HORIZON_API_KEY=.*|HORIZON_API_KEY=$key|" .env
           echo "HORIZON_LLM_MODE=replay" >> .env
       - name: Start stack
         run: docker compose up -d --build --wait --wait-timeout 300
@@ -163,7 +166,7 @@ jobs:
       - name: k6 smoke
         run: |
           set -a; . ./.env; set +a
-          k6 run -e BASE_URL=http://localhost:8000 -e API_KEY="${HORIZON_API_KEYS%%,*}" -e PROFILE=smoke \
+          k6 run -e BASE_URL=http://localhost:8000 -e API_KEY="$HORIZON_API_KEY" -e PROFILE=smoke \
             loadtest/k6/runs.js
       - name: Logs on failure
         if: failure()

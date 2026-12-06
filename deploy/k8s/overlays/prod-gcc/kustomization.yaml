@@ -61,7 +61,6 @@ patches:
     patch: |-
       - {op: replace, path: /spec/minReplicaCount, value: 2}
       - {op: replace, path: /spec/maxReplicaCount, value: 30}
-      - {op: replace, path: /spec/triggers/0/metadata/enableTLS, value: "true"}
   # Gateway egress: in-region model endpoints only (replaces the base "internet on 443" rule).
   - target: {kind: NetworkPolicy, name: gateway}
     patch: |-

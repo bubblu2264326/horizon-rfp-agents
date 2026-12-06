@@ -26,9 +26,9 @@ spec:
     spec:
       serviceAccountName: horizon-worker
       automountServiceAccountToken: false
-      # A live run takes ~2 minutes (p95 well under 10). On SIGTERM the worker stops claiming new
-      # runs and finishes the ones in flight; anything still unacknowledged after the grace period is
-      # reclaimed by another worker (Redis Streams pending-entries list).
+      # A live run takes ~2 minutes. On SIGTERM the worker stops claiming jobs and gives in-flight runs
+      # HORIZON_WORKER_DRAIN_S (540) to finish; a job whose lease (HORIZON_JOB_LEASE_S) lapses is
+      # re-claimed by another worker and resumes from its LangGraph checkpoint.
       terminationGracePeriodSeconds: 600
       securityContext:
         runAsNonRoot: true
@@ -61,7 +61,7 @@ spec:
       containers:
         - name: worker
           image: horizon-api
-          args: ["worker", "--concurrency", "$(HORIZON_WORKER_CONCURRENCY)"]
+          args: ["worker", "--concurrency", "$(HORIZON_WORKER_CONCURRENCY)", "--metrics-port", "9100"]
           ports:
             - {name: metrics, containerPort: 9100}
           envFrom:
@@ -121,15 +121,18 @@ spec:
 apiVersion: keda.sh/v1alpha1
 kind: TriggerAuthentication
 metadata:
-  name: horizon-redis
+  name: horizon-postgres
 spec:
   secretTargetRef:
-    - parameter: password
+    # Same postgresql:// URL the app uses (secret horizon-app). Prefer a read-only role in prod.
+    - parameter: connection
       name: horizon-app
-      key: REDIS_PASSWORD
+      key: DATABASE_URL
 ---
-# Scale workers on queue lag: runs enqueued but not yet claimed by any worker.
-# https://keda.sh/docs/latest/scalers/redis-streams/  (lagCount needs Redis/Valkey >= 7)
+# Scale workers on queue depth. The queue is the Postgres `jobs` table (FOR UPDATE SKIP LOCKED).
+# Desired replicas = ceil(rows / targetQueryValue). Counting running jobs as well as ready queued ones
+# keeps busy workers from being scaled away while their runs are in flight.
+# https://keda.sh/docs/latest/scalers/postgresql/
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
@@ -149,22 +152,22 @@ spec:
           policies:
             - {type: Pods, value: 4, periodSeconds: 30}
         scaleDown:
-          # Scale down slowly: removing a worker interrupts at most its in-flight runs.
+          # Scale down slowly: a removed worker drains its in-flight runs first.
           stabilizationWindowSeconds: 600
           policies:
             - {type: Pods, value: 1, periodSeconds: 120}
   triggers:
-    - type: redis-streams
+    - type: postgresql
       metadata:
-        addressFromEnv: REDIS_ADDRESS
-        stream: "horizon:runs"
-        consumerGroup: horizon-workers
-        # Target waiting runs per replica = worker concurrency (HORIZON_WORKER_CONCURRENCY).
-        lagCount: "2"
-        activationLagCount: "0"
-        enableTLS: "false"
+        query: >-
+          SELECT count(*) FROM jobs
+          WHERE (status = 'queued' AND run_after <= extract(epoch from now()))
+             OR status = 'running'
+        # = HORIZON_WORKER_CONCURRENCY: runs one worker replica handles at once.
+        targetQueryValue: "2"
+        activationTargetQueryValue: "0"
       authenticationRef:
-        name: horizon-redis
+        name: horizon-postgres
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
