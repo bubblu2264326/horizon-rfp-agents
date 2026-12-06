@@ -1,0 +1,322 @@
+# Method & fundamentals library for the Horizon RFP agents.
+#
+# Each method names its sources; each rule is phrased so a gate, a critic or a person can CHECK it
+# (pass / fail), not as advice. Rules carry:
+#   check     code  - a deterministic check is possible on the typed artefacts
+#             llm   - needs judgement; run as a checklist item by a critic model
+#             human - needs client data or a person (e.g. pre-wiring stakeholders)
+#   applies_to  deck | storyline | slide | chart | issue_tree | hypothesis | strategy | kpi | business_case |
+#               diagnostic | proposal
+#   verified  true  - confirmed against a source fetched during the project research
+#                     (research_notes/.../consulting_method_personas.md items marked [web-verified], the
+#                     evidence pack, or a page fetched while building this library)
+#             false - taken from the named book but NOT re-checked against its text in this project;
+#                     treat as a reasonable paraphrase, soften before quoting to a client
+# Paraphrases only - no long quotations from the books (copyright). Critics are named after methods,
+# never presented as the authors themselves.
+version: 1
+methods:
+  # --------------------------------------------------------------------------------------- storyline
+  - id: pyramid
+    name: Pyramid Principle and SCQA
+    category: storyline
+    authors: [Barbara Minto]
+    summary: >-
+      Governing thought on top; each level summarises the ideas grouped below it (vertical logic, "so
+      what?" going up, "why/how?" going down); siblings are the same kind of idea, do not overlap and are
+      logically ordered (horizontal logic). The introduction follows Situation - Complication - Question -
+      Answer.
+    sources:
+      - cite: "Minto, B. The Pyramid Principle: Logic in Writing and Thinking. Pearson."
+        verified: false
+      - cite: "Think Insights - Pyramid Principle (vertical logic: so-what / why-how)"
+        url: https://thinkinsights.net/strategy/pyramid-principle
+        verified: true
+      - cite: "Hacking the Case Interview - Pyramid Principle (horizontal logic)"
+        url: https://www.hackingthecaseinterview.com/pages/pyramid-principle
+        verified: true
+      - cite: "FourWeekMBA - Minto Pyramid Principle (SCQA; governing thought)"
+        url: https://fourweekmba.com/minto-pyramid-principle
+        verified: true
+    rules:
+      - {id: PYR-01, rule: "Slide 1 or 2 states the governing thought (the recommendation) in one sentence.", check: code, applies_to: deck, verified: true}
+      - {id: PYR-02, rule: "Read in order, the action titles of the body slides each answer 'why?' or 'how?' about the governing thought; no title is orphaned.", check: llm, applies_to: storyline, verified: true}
+      - {id: PYR-03, rule: "Every idea at a level summarises the ideas grouped directly below it.", check: llm, applies_to: storyline, verified: false}
+      - {id: PYR-04, rule: "Each group has 2-5 siblings of the same kind (all reasons, or all steps, or all options).", check: llm, applies_to: storyline, verified: false}
+      - {id: PYR-05, rule: "Each group's order is explicit: time, structure, or degree of importance.", check: llm, applies_to: storyline, verified: false}
+      - {id: PYR-06, rule: "The Situation contains only facts the client already accepts; new findings appear after the Complication.", check: llm, applies_to: storyline, verified: false}
+      - {id: PYR-07, rule: "The opening follows Situation -> Complication -> (implicit) Question -> Answer, and the Answer is the governing thought.", check: llm, applies_to: storyline, verified: true}
+
+  - id: storyboard_tests
+    name: Ghost deck and storyboard tests
+    category: storyline
+    authors: [Stratrix, Umbrex]
+    summary: >-
+      Draft every slide as a full-sentence action title before analysis is complete (the ghost deck),
+      then test the title list on its own: it must read as a memo, follow the decision it supports and
+      put the recommendation first.
+    sources:
+      - cite: "Stratrix - Storyboard a deck (paragraph, swap, scale, proportion and fear tests)"
+        url: https://www.stratrix.com/craft/storyboard-a-deck
+        verified: true
+      - cite: "Umbrex - Storylining and deck structure"
+        url: https://umbrex.com/resources/the-consulting-career-guide/storylining-and-deck-structure/
+        verified: true
+    rules:
+      - {id: SB-01, rule: "Every slide title is a full-sentence claim that could be wrong; topic labels ('Market', 'Options') fail.", check: code, applies_to: slide, verified: true}
+      - {id: SB-02, rule: "Paragraph test: the titles read aloud in order form a coherent memo.", check: llm, applies_to: storyline, verified: true}
+      - {id: SB-03, rule: "Swap test: no two adjacent slides can be swapped without the argument suffering.", check: llm, applies_to: storyline, verified: true}
+      - {id: SB-04, rule: "Scale test: no title claims more than the evidence on its slide supports.", check: llm, applies_to: slide, verified: true}
+      - {id: SB-05, rule: "Proportion test: background slides are at most about a quarter of the body.", check: code, applies_to: deck, verified: true}
+      - {id: SB-06, rule: "Fear test: the decider's most dreaded question is named and a slide answers it.", check: llm, applies_to: deck, verified: true}
+      - {id: SB-07, rule: "The recommendation is on slide 1 or 2, rejected options and the biggest risk have their own titles, and the deck ends with an explicit ask.", check: code, applies_to: deck, verified: true}
+      - {id: SB-08, rule: "The storyline is ordered by the decision it supports, not by the order the analysis was done.", check: llm, applies_to: storyline, verified: true}
+      - {id: SB-09, rule: "One slide answers one question; slides without a clear purpose move to the appendix.", check: llm, applies_to: slide, verified: true}
+      - {id: SB-10, rule: "The executive summary stands alone and states so-what, now-what, key assumptions and risks.", check: llm, applies_to: deck, verified: true}
+
+  - id: duarte
+    name: Duarte - what is vs what could be
+    category: storyline
+    authors: [Nancy Duarte]
+    summary: >-
+      Open with the audience's current reality, open the gap to what could be, and move back and forth
+      between the two more than once before a call to action. The client, not the firm, is the hero.
+    sources:
+      - cite: "Duarte - The ultimate guide to contrast"
+        url: https://www.duarte.com/blog/ultimate-guide-to-contrast/
+        verified: true
+      - cite: "Duarte, N. Resonate (Wiley, 2010) - excerpt"
+        url: https://catalogimages.wiley.com/images/db/pdf/9780470632017.excerpt.pdf
+        verified: true
+      - cite: "Duarte, N. slide:ology (O'Reilly, 2008) - glance test"
+        verified: false
+    rules:
+      - {id: DUA-01, rule: "The deck opens with the client's current reality ('what is') in the client's own numbers.", check: llm, applies_to: deck, verified: true}
+      - {id: DUA-02, rule: "The deck contrasts 'what is' with 'what could be' at least twice, not only once at the end.", check: llm, applies_to: storyline, verified: true}
+      - {id: DUA-03, rule: "The client is the hero of the story; firm credentials do not lead the deck.", check: llm, applies_to: deck, verified: false}
+      - {id: DUA-04, rule: "The deck ends with a call to action followed by the better future it unlocks.", check: llm, applies_to: deck, verified: false}
+      - {id: DUA-05, rule: "Glance test: the main message of each slide can be grasped in about three seconds.", check: llm, applies_to: slide, verified: false}
+
+  # --------------------------------------------------------------------------------------- problem solving
+  - id: mece_issue_tree
+    name: MECE issue trees
+    category: problem_solving
+    authors: [Ethan Rasiel, Charles Conn, Robert McLean, Victor Cheng]
+    summary: >-
+      Break the governing question into branches that are mutually exclusive and collectively
+      exhaustive; each branch can be tested, and each leaf names the analysis that would prove or
+      disprove it.
+    sources:
+      - cite: "Rasiel, E. The McKinsey Way (McGraw-Hill, 1999)"
+        verified: false
+      - cite: "Conn, C. & McLean, R. Bulletproof Problem Solving (Wiley, 2018) - excerpt on logic trees"
+        url: https://catalogimages.wiley.com/images/db/pdf/9781119553021.excerpt.pdf
+        verified: true
+      - cite: "Cheng, V. Case Interview Secrets (2012)"
+        verified: false
+    rules:
+      - {id: MECE-01, rule: "Every in-scope and KPI requirement of the RFP maps to at least one issue-tree branch (collectively exhaustive).", check: code, applies_to: issue_tree, verified: true}
+      - {id: MECE-02, rule: "No two sibling branches ask the same question or would be answered by the same analysis (mutually exclusive).", check: llm, applies_to: issue_tree, verified: false}
+      - {id: MECE-03, rule: "Each node has 2-7 children, all at the same level of abstraction.", check: code, applies_to: issue_tree, verified: false}
+      - {id: MECE-04, rule: "Each leaf names a diagnostic test on client data that could disprove it.", check: code, applies_to: issue_tree, verified: false}
+      - {id: MECE-05, rule: "The tree states which branches were pruned and why (80/20: the few branches that drive most of the value).", check: llm, applies_to: issue_tree, verified: false}
+
+  - id: day1_hypothesis
+    name: Hypothesis-driven Day-1 answer
+    category: problem_solving
+    authors: [Charles Conn, Robert McLean, Ethan Rasiel]
+    summary: >-
+      Keep a running one-day answer - the best current summary of the problem and the solution path -
+      and show data-backed Day-1 perspectives in the proposal; being roughly 70-80% right is enough to
+      show judgement and invite the client's feedback.
+    sources:
+      - cite: "Conn, C. & McLean, R. Bulletproof Problem Solving (Wiley, 2018) - excerpt ('one-day answer')"
+        url: https://catalogimages.wiley.com/images/db/pdf/9781119553021.excerpt.pdf
+        verified: true
+      - cite: "Slideworks - Picking apart a McKinsey consulting proposal (Boston Public Schools, 2014)"
+        url: https://slideworks.io/resources/picking-apart-a-mckinsey-consulting-proposal
+        verified: true
+    rules:
+      - {id: HYP-01, rule: "The proposal states a one-sentence Day-1 answer before any analysis section.", check: code, applies_to: proposal, verified: true}
+      - {id: HYP-02, rule: "Each Day-1 hypothesis is backed by at least one cited data point and is labelled as a hypothesis, not a finding.", check: code, applies_to: hypothesis, verified: true}
+      - {id: HYP-03, rule: "Each hypothesis names the diagnostic that would confirm or kill it in the first weeks.", check: code, applies_to: hypothesis, verified: false}
+      - {id: HYP-04, rule: "Incomplete findings are hedged ('the strongest current hypothesis is ...'), never stated as certain.", check: llm, applies_to: slide, verified: true}
+
+  - id: conn_mclean_7_steps
+    name: Bulletproof problem solving - seven steps
+    category: problem_solving
+    authors: [Charles Conn, Robert McLean]
+    summary: >-
+      Define the problem, disaggregate it, prioritise, build a workplan, analyse, synthesise, and
+      communicate - iterating the one-day answer throughout.
+    sources:
+      - cite: "Readingraphics - Bulletproof Problem Solving summary (seven steps)"
+        url: https://readingraphics.com/library/bulletproof-problem-solving/
+        verified: true
+      - cite: "Conn, C. & McLean, R. Bulletproof Problem Solving (Wiley, 2018)"
+        verified: false
+    steps: [Define, Disaggregate, Prioritize, Workplan, Analyze, Synthesize, Communicate]
+    rules:
+      - {id: BPS-01, rule: "The problem statement is specific and measurable (baseline, target, time frame).", check: code, applies_to: proposal, verified: true}
+      - {id: BPS-02, rule: "The problem statement names the decision-maker and the decision to be taken.", check: llm, applies_to: proposal, verified: false}
+      - {id: BPS-03, rule: "The problem statement lists the boundaries (constraints, exclusions) and the criteria for success.", check: code, applies_to: proposal, verified: false}
+      - {id: BPS-04, rule: "The workplan maps every prioritised branch to an analysis, an owner and a date.", check: llm, applies_to: proposal, verified: false}
+      - {id: BPS-05, rule: "The synthesis answers the governing question rather than summarising the analyses performed.", check: llm, applies_to: storyline, verified: false}
+
+  # --------------------------------------------------------------------------------------- strategy
+  - id: rumelt_kernel
+    name: Rumelt - kernel of good strategy and signs of bad strategy
+    category: strategy
+    authors: [Richard Rumelt]
+    summary: >-
+      Good strategy has a kernel: a diagnosis of what is going on, a guiding policy for dealing with it,
+      and coherent actions that reinforce each other. Bad strategy shows fluff, fails to face the
+      challenge, mistakes goals for strategy, and sets bad strategic objectives.
+    sources:
+      - cite: "NASA APPEL - Good Strategy / Bad Strategy (kernel; hallmarks of bad strategy)"
+        url: https://appel.nasa.gov/2012/01/23/5-1_good_bad_strategy-html/
+        verified: true
+      - cite: "Farnam Street - A primer on strategy"
+        url: https://fs.blog/a-primer-on-strategy/
+        verified: true
+      - cite: "Rumelt, R. Good Strategy / Bad Strategy (Crown, 2011)"
+        verified: false
+    rules:
+      - {id: RUM-01, rule: "The deck contains an explicit diagnosis that names the critical obstacle, backed by evidence.", check: llm, applies_to: strategy, verified: true}
+      - {id: RUM-02, rule: "A guiding policy states the overall approach and, by implication, what Horizon will NOT do.", check: llm, applies_to: strategy, verified: true}
+      - {id: RUM-03, rule: "The proposed actions are coordinated and reinforce each other; each maps to the diagnosis.", check: llm, applies_to: strategy, verified: true}
+      - {id: RUM-04, rule: "Bad-strategy sign - fluff: buzzwords ('transform', 'leverage', 'synergy') with no mechanism fail.", check: code, applies_to: slide, verified: true}
+      - {id: RUM-05, rule: "Bad-strategy sign - goals mistaken for strategy: restating the RFP targets is not a plan.", check: llm, applies_to: strategy, verified: true}
+      - {id: RUM-06, rule: "Bad-strategy sign - failure to face the challenge: an unrealistic target is called out, not ignored.", check: code, applies_to: kpi, verified: true}
+      - {id: RUM-07, rule: "Bad-strategy sign - bad objectives: a long list of aspirations without priorities or resources fails.", check: llm, applies_to: strategy, verified: true}
+
+  # --------------------------------------------------------------------------------------- visual
+  - id: zelazny_charts
+    name: Zelazny chart chooser
+    category: visual
+    authors: [Gene Zelazny]
+    summary: >-
+      Start from the message, identify which of five comparisons it makes, then pick the chart form
+      that shows that comparison; the chart title states the message.
+    sources:
+      - cite: "Zelazny, G. Say It With Charts - chapter 1 (five kinds of comparison)"
+        url: https://www.oreilly.com/library/view/the-say-it/9780071474702/ch01.html
+        verified: true
+      - cite: "Antoine Buteau - Lessons from Gene Zelazny"
+        url: https://www.antoinebuteau.com/lessons-from-gene-zelazny/
+        verified: true
+    chart_chooser:  # comparison -> default chart forms (book knowledge, verified: false)
+      component: [100% stacked bar, pie with at most 5 slices]
+      item: [horizontal bar]
+      time_series: [column, line]
+      frequency_distribution: [histogram, column]
+      correlation: [scatter, paired bar]
+    rules:
+      - {id: ZEL-01, rule: "Each chart has one message, stated as its title.", check: code, applies_to: chart, verified: true}
+      - {id: ZEL-02, rule: "The chart's comparison type (component, item, time series, frequency distribution, correlation) is identified and matches the message.", check: llm, applies_to: chart, verified: true}
+      - {id: ZEL-03, rule: "The chart form is the default for its comparison type (see chart_chooser) or the deviation is justified.", check: code, applies_to: chart, verified: false}
+      - {id: ZEL-04, rule: "No 3-D charts; no pie with more than five slices.", check: code, applies_to: chart, verified: false}
+
+  - id: knaflic
+    name: Storytelling with Data
+    category: visual
+    authors: [Cole Nussbaumer Knaflic]
+    summary: >-
+      Six lessons - understand the context, choose an appropriate visual, eliminate clutter, focus
+      attention, think like a designer, tell a story. Explanatory, not exploratory: start grey and colour
+      only what matters.
+    sources:
+      - cite: "Knaflic, C. N. Storytelling with Data (Wiley, 2015) - O'Reilly listing"
+        url: https://oreilly.com/library/view/storytelling-with-data/9781119002253
+        verified: true
+      - cite: "Kellogg Insight - Do people understand your data visualizations?"
+        url: https://insight.kellogg.northwestern.edu/article/do-people-understand-your-data-visualizations
+        verified: true
+    rules:
+      - {id: SWD-01, rule: "Each data slide states who the audience is and what they should do after seeing it (context first).", check: llm, applies_to: slide, verified: true}
+      - {id: SWD-02, rule: "Clutter removed: no chart borders, heavy gridlines, tick marks or redundant labels.", check: code, applies_to: chart, verified: true}
+      - {id: SWD-03, rule: "One accent colour highlights the point of the chart; everything else is grey.", check: code, applies_to: chart, verified: true}
+      - {id: SWD-04, rule: "Charts are explanatory (they show the answer), not exploratory dumps of all the data.", check: llm, applies_to: chart, verified: true}
+      - {id: SWD-05, rule: "Series are labelled directly instead of through a separate legend.", check: code, applies_to: chart, verified: false}
+      - {id: SWD-06, rule: "The Big Idea - the point of view and what is at stake - fits in one sentence.", check: llm, applies_to: deck, verified: false}
+      - {id: SWD-07, rule: "No dual axes, 3-D effects or pie charts where a bar chart would do.", check: code, applies_to: chart, verified: false}
+
+  # --------------------------------------------------------------------------------------- supply chain
+  - id: bullwhip
+    name: Bullwhip effect - causes and remedies
+    category: supply_chain
+    authors: [Hau Lee, V. Padmanabhan, Seungjin Whang]
+    summary: >-
+      Order variability amplifies upstream. Four causes: demand-forecast updating, order batching,
+      price fluctuation (promotions, forward buying) and rationing / shortage gaming. Remedies: share
+      point-of-sale demand upstream, order smaller and more often, stabilise prices (EDLP over deep
+      promotions), allocate scarce supply on past sales rather than current orders.
+    sources:
+      - cite: "Lee, H., Padmanabhan, V. & Whang, S. (1997) Information distortion in a supply chain: the bullwhip effect. Management Science 43(4)."
+        url: https://courses.ie.bilkent.edu.tr/ie102/wp-content/uploads/sites/12/2019/02/Lee-Padmanabhan-Whang-1997-MS.pdf
+        verified: true
+      - cite: "Stanford GSB - Whang & Lee: eliminating the bullwhip effect"
+        url: https://www.gsb.stanford.edu/index%2ephp/insights/whang-lee-eliminating-bullwhip-effect-supply-chains
+        verified: true
+    causes:
+      demand_forecast_updating: "Each tier forecasts from the orders it receives, not end demand; remedy: share POS / sell-through data, VMI, single forecast."
+      order_batching: "Periodic or full-truck ordering creates lumpy orders; remedy: smaller, more frequent orders, mixed-load deliveries."
+      price_fluctuation: "Promotions trigger forward buying; remedy: EDLP or fewer deep promotions, promotion-aware forecasts."
+      rationing_shortage_gaming: "Buyers inflate orders when supply is rationed; remedy: allocate on past sales, share capacity information."
+    rules:
+      - {id: BW-01, rule: "The diagnosis says which of the four bullwhip causes apply to the client (with evidence or a diagnostic test), instead of promising generic 'AI forecasting'.", check: llm, applies_to: diagnostic, verified: true}
+      - {id: BW-02, rule: "Each proposed supply lever names the bullwhip cause it removes.", check: llm, applies_to: strategy, verified: true}
+      - {id: BW-03, rule: "Supplier-facing levers include sharing store-level demand (POS) data with suppliers.", check: llm, applies_to: strategy, verified: true}
+      - {id: BW-04, rule: "Promotion-driven volatility is handled (promotion-aware forecasting or fewer deep promotions) before promising forecast-accuracy gains on promoted lines.", check: llm, applies_to: strategy, verified: true}
+      - {id: BW-05, rule: "Incentives are aligned across buyers, stores and suppliers (Lee's alignment in the Triple-A supply chain).", check: llm, applies_to: strategy, verified: false}
+
+  # --------------------------------------------------------------------------------------- retail fundamentals
+  - id: grocery_fundamentals
+    name: Grocery retail fundamentals - availability, shrink, waste, forecasting, replenishment, suppliers
+    category: retail_fundamentals
+    authors: []
+    summary: >-
+      Definitions and measurement rules that keep KPI claims honest. Where a rule rests on an item of
+      the evidence pack it cites that item (verified by gate G1's string match); the rest are standard
+      practice, marked unverified.
+    sources:
+      - cite: "Horizon evidence pack (data/evidence/evidence.yaml), quotes string-matched to cached sources"
+        verified: true
+      - cite: "Hyndman, R. J. & Athanasopoulos, G. Forecasting: Principles and Practice, 3rd ed., section 5.8"
+        url: https://otexts.com/fpp3/accuracy.html
+        verified: true
+      - cite: "ECR Retail Loss - On-shelf availability leadership (2026)"
+        url: https://ecrloss.com/research-paper/out-of-stock-rate-shelf-leadership
+        verified: true
+    rules:
+      # on-shelf availability
+      - {id: OSA-01, rule: "OSA is defined with its measurement method (shelf audit, POS gap detection or inventory-record signal) before any target is set.", check: code, applies_to: kpi, verified: true, evidence_ids: [DB-75]}
+      - {id: OSA-02, rule: "An OSA figure computed from inventory records is labelled as likely to overstate availability.", check: code, applies_to: kpi, verified: true, evidence_ids: [DB-75, DB-31, DB-33]}
+      - {id: OSA-03, rule: "Out-of-stock root causes are split into store ordering/forecasting, in-store-not-on-shelf and upstream before levers are chosen.", check: llm, applies_to: diagnostic, verified: true, evidence_ids: [DB-20]}
+      - {id: OSA-04, rule: "Lost sales from stockouts are valued net of substitution and store switching, not at full price of the missing item.", check: llm, applies_to: business_case, verified: true, evidence_ids: [DB-21, DB-21b]}
+      - {id: OSA-05, rule: "Backroom stock that is not on the shelf is measured before buying more inventory to fix availability.", check: llm, applies_to: diagnostic, verified: true, evidence_ids: [DB-25]}
+      # inventory accuracy and replenishment
+      - {id: INV-01, rule: "Automated replenishment is not proposed without a plan to fix perpetual-inventory accuracy (cycle counts, record audits).", check: llm, applies_to: strategy, verified: true, evidence_ids: [DB-31, DB-32, DB-34]}
+      - {id: INV-02, rule: "Shelf space and case-pack sizes are reviewed as an inventory lever, not only forecasting.", check: llm, applies_to: strategy, verified: true, evidence_ids: [DB-81]}
+      - {id: INV-03, rule: "Inventory reduction is reported as a one-off cash release, separate from recurring holding-cost savings.", check: code, applies_to: business_case, verified: false}
+      - {id: REP-01, rule: "Manual store ordering is identified as a stockout driver to test, with automatic replenishment as the counterfactual.", check: llm, applies_to: diagnostic, verified: true, evidence_ids: [DB-55]}
+      # forecasting metrics
+      - {id: FC-01, rule: "Forecast accuracy is stated with its aggregation level (e.g. SKU x store x day vs product group x week), horizon/lag and metric; a number without these is undefined.", check: code, applies_to: kpi, verified: true, evidence_ids: [DB-36]}
+      - {id: FC-02, rule: "MAPE is not used where actuals can be zero or near zero (slow movers, fresh items at store level).", check: code, applies_to: kpi, verified: true}
+      - {id: FC-03, rule: "Scale-dependent errors (MAE, RMSE) are not compared across series in different units.", check: code, applies_to: kpi, verified: true}
+      - {id: FC-04, rule: "Volume-weighted error (WAPE = sum of absolute errors / sum of actuals) is the headline accuracy metric across many SKUs.", check: code, applies_to: kpi, verified: false}
+      - {id: FC-05, rule: "Forecast bias (sum of forecast minus actual over sum of actuals) is reported alongside accuracy; persistent over-forecasting drives waste, under-forecasting drives stockouts.", check: code, applies_to: kpi, verified: false}
+      - {id: FC-06, rule: "Stockout days are excluded from (or flagged in) the accuracy baseline, because sales during stockouts understate demand.", check: llm, applies_to: kpi, verified: false}
+      - {id: FC-07, rule: "Machine-learning forecasting gains are quoted against the best statistical benchmark, not against the client's current manual process.", check: llm, applies_to: slide, verified: true, evidence_ids: [DB-74]}
+      # waste and shrink
+      - {id: WST-01, rule: "Food waste is reported with its basis (tonnes vs value, share of food handled vs share of sales) and baseline year.", check: code, applies_to: kpi, verified: true, evidence_ids: [DB-14, DB-14b, DB-18]}
+      - {id: WST-02, rule: "Waste levers are matched to waste causes (date labels / expiry, spoilage, handling errors), not applied uniformly.", check: llm, applies_to: strategy, verified: true, evidence_ids: [DB-12]}
+      - {id: WST-03, rule: "Shrink (all inventory loss incl. theft, damage, admin error) and food waste are not added together where they overlap (no double counting).", check: llm, applies_to: business_case, verified: false}
+      - {id: WST-04, rule: "Waste-reduction targets are benchmarked against independent multi-retailer pilots before vendor-reported results.", check: llm, applies_to: kpi, verified: true, evidence_ids: [DB-45, DB-46]}
+      # suppliers
+      - {id: SUP-01, rule: "OTIF / on-time delivery is defined (on-time window, in-full at case or line level, measured at DC receipt) before a target is set.", check: code, applies_to: kpi, verified: true, evidence_ids: [DB-77]}
+      - {id: SUP-02, rule: "On-time and in-full are tracked as separate components, as major retailers set separate thresholds.", check: code, applies_to: kpi, verified: true, evidence_ids: [DB-61]}
+      - {id: SUP-03, rule: "Supplier improvement plans segment suppliers (top volume vs long tail) rather than one target for all.", check: llm, applies_to: strategy, verified: false}
+      # evidence hygiene
+      - {id: EVI-01, rule: "Vendor-reported results (reliability C) are presented as a ceiling, never as the base case.", check: code, applies_to: business_case, verified: true}
+      - {id: EVI-02, rule: "Benchmarks are labelled with geography and year; non-GCC benchmarks are flagged as such for a GCC client.", check: code, applies_to: slide, verified: false}

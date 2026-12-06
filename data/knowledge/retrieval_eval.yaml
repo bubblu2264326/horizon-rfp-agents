@@ -1,0 +1,31 @@
+# Retrieval evaluation set: natural-language questions an analyst would ask, paraphrased (NOT copied from
+# the evidence claims), each with the evidence item(s) whose cached source answers it.
+# `expected` lists acceptable items (any one counts as a hit). Used by `horizon kb eval` and guarded by
+# tests/test_knowledge_eval.py. Add a case whenever retrieval misses something in practice.
+version: 1
+cases:
+  - {id: Q01, query: "What share of out-of-stocks is caused by store ordering and forecasting rather than by suppliers?", expected: [DB-20]}
+  - {id: Q02, query: "What do shoppers do when the product they came for is missing from the shelf?", expected: [DB-21]}
+  - {id: Q03, query: "How much of its sales does a typical retailer lose because of empty shelves?", expected: [DB-22, DB-21b]}
+  - {id: Q04, query: "Average self-reported shelf availability in the 2026 survey of major retailers", expected: [DB-23, DB-23b]}
+  - {id: Q05, query: "How far apart are the leading and lagging retailers on on-shelf availability?", expected: [DB-23b]}
+  - {id: Q06, query: "How inaccurate are store perpetual inventory records?", expected: [DB-31, DB-32]}
+  - {id: Q07, query: "Does targeted cycle counting improve inventory record accuracy in stores?", expected: [DB-34]}
+  - {id: Q08, query: "Field experiment comparing automatic replenishment with manual store ordering on stockouts", expected: [DB-55]}
+  - {id: Q09, query: "Why does a forecast accuracy figure change with the aggregation level, such as day versus week?", expected: [DB-36]}
+  - {id: Q10, query: "Did machine learning beat statistical methods in the M5 forecasting competition on Walmart data?", expected: [DB-74]}
+  - {id: Q11, query: "How much did Tesco cut food waste, and did it reach its goal of halving it?", expected: [DB-18, DB-76]}
+  - {id: Q12, query: "Results of AI fresh-ordering pilots at large US grocery chains on food waste", expected: [DB-45]}
+  - {id: Q13, query: "Main causes of unsold surplus food in US retail, such as date labels and spoilage", expected: [DB-12, DB-11]}
+  - {id: Q14, query: "What share of global food waste comes from retail compared with households and food service?", expected: [DB-71]}
+  - {id: Q15, query: "Is there a common definition of on-time in-full between retailers and manufacturers?", expected: [DB-77]}
+  - {id: Q16, query: "How did Walmart change the OTIF thresholds it sets for suppliers?", expected: [DB-61]}
+  - {id: Q17, query: "How often do suppliers deliver on time to US retailers?", expected: [DB-60]}
+  - {id: Q18, query: "Annual contract value of RELEX forecasting and replenishment for a regional grocer with about 150 stores", expected: [DB-67b, DB-67]}
+  - {id: Q19, query: "Kroger gross margin as a percentage of sales in fiscal 2024", expected: [DB-03]}
+  - {id: Q20, query: "How fast are US grocery store sales growing in 2026?", expected: [DB-79, DB-66]}
+  - {id: Q21, query: "How much inventory sits in the backroom instead of on the shop floor?", expected: [DB-25]}
+  - {id: Q22, query: "Shelf gaps at Morrisons after replenishment optimisation", expected: [DB-52]}
+  # Arabic queries over the English corpus (cross-lingual; GCC users). Reported separately.
+  - {id: Q23, lang: ar, query: "ما نسبة نفاد المخزون الناتجة عن طلبات المتاجر والتنبؤ بالطلب؟", expected: [DB-20]}
+  - {id: Q24, lang: ar, query: "كم خفضت تيسكو هدر الطعام؟", expected: [DB-18, DB-76]}

@@ -1,0 +1,205 @@
+# Case library: real retailer outcomes drawn ONLY from the verified evidence pack (data/evidence/).
+# Every case cites evidence ids whose quotes are string-matched to cached sources (gate G1), so a case
+# can be quoted on a slide through its evidence id. Reliability is the evidence item's grade
+# (A strongest ... D weakest; C = vendor-reported, treat as a ceiling).
+# Schema: id, retailer, sector, geography, year, situation, intervention, result, metrics[], levers[],
+#         evidence_ids[], source, reliability, caveats
+version: 1
+cases:
+  - id: CASE-TESCO-WASTE
+    retailer: Tesco Group
+    sector: grocery
+    geography: UK/ROI + Central Europe
+    year: 2025
+    situation: Large multi-country grocer with a public target to halve food waste against a 2016/17 baseline.
+    intervention: Group-wide food-waste reduction programme against a public halving target (programme detail not in the cached source).
+    result: Food waste as a share of food handled fell by 24% versus baseline by December 2025 - the halving target was missed.
+    metrics:
+      - {metric: food_waste_share_of_food_handled, change_pct: -24, period: "2016/17 to Dec 2025"}
+    levers: [waste]
+    evidence_ids: [DB-18, DB-76]
+    source: Tesco plc annual reporting
+    reliability: A
+    caveats: Best-in-class grocer over about nine years; a ceiling on pace for a three-year programme.
+
+  - id: CASE-AI-ORDERING-PILOTS
+    retailer: Two large US grocery chains (anonymised, >1,300 stores)
+    sector: grocery
+    geography: US
+    year: 2022
+    situation: Fresh departments (produce, plus deli at one chain) with high waste from manual ordering.
+    intervention: AI-driven store ordering (Shelf Engine, Afresh) in NGO-convened pilots, 2020-22.
+    result: Food waste per store fell by 14.8% on average.
+    metrics:
+      - {metric: food_waste_per_store, change_pct: -14.8}
+    levers: [waste, replenishment, forecasting]
+    evidence_ids: [DB-45]
+    source: NGO-convened pilot report (not published by the vendors)
+    reliability: B
+    caveats: Independent multi-retailer evidence - the preferred base case for waste levers.
+
+  - id: CASE-CUB-AFRESH
+    retailer: CUB (Cub Foods)
+    sector: grocery
+    geography: US (Minnesota)
+    year: 2022
+    situation: Produce department of a regional US grocer.
+    intervention: Afresh AI produce ordering, three-month pilot.
+    result: Vendor reports 18% lower produce shrink, 2.5% higher sales and 6.7% faster inventory turns.
+    metrics:
+      - {metric: produce_shrink, change_pct: -18}
+      - {metric: sales, change_pct: 2.5}
+      - {metric: inventory_turns, change_pct: 6.7}
+    levers: [waste, replenishment]
+    evidence_ids: [DB-46]
+    source: Afresh (vendor)
+    reliability: C
+    caveats: Vendor-reported, short pilot; treat as a ceiling.
+
+  - id: CASE-ECR-OSA-PROGRAMME
+    retailer: Unnamed retailer in the ECR OSA Working Group
+    sector: grocery / FMCG retail
+    geography: Europe / North America
+    year: 2026
+    situation: Retailer already at a relatively high on-shelf availability.
+    intervention: Deliberate two-year on-shelf availability programme.
+    result: On-shelf availability rose from 93.2% to 94.7% (+1.5 pp) over two years.
+    metrics:
+      - {metric: on_shelf_availability, before: 93.2, after: 94.7, unit: pct, period: two years}
+    levers: [osa]
+    evidence_ids: [DB-24]
+    source: ECR Retail Loss (2026)
+    reliability: B
+    caveats: One retailer; self-reported. Shows the realistic pace of chain-wide OSA gains.
+
+  - id: CASE-CYCLE-COUNTING
+    retailer: One US retailer (20 test stores)
+    sector: retail
+    geography: US
+    year: 2008
+    situation: Perpetual-inventory records frequently wrong, feeding bad replenishment decisions.
+    intervention: Targeted cycle counting over a five-month test in 20 stores.
+    result: Exact-match record accuracy rose from 45% to 53%, and within-one-unit accuracy from 64% to 74%.
+    metrics:
+      - {metric: pi_exact_match_accuracy, before: 45, after: 53, unit: pct}
+      - {metric: pi_within_one_unit_accuracy, before: 64, after: 74, unit: pct}
+    levers: [inventory, data_ai]
+    evidence_ids: [DB-34]
+    source: Gruen & Corsten (GMA / FMI / NACDS, 2008)
+    reliability: B
+    caveats: Old study; the mechanism (record accuracy before automation) still applies.
+
+  - id: CASE-AUTO-REPLENISHMENT
+    retailer: Field experiment, 10 stores, 100 SKUs
+    sector: grocery / FMCG retail
+    geography: Europe
+    year: 2008
+    situation: Mix of manually ordered and automatically replenished categories.
+    intervention: Automatic replenishment versus manual store ordering (two-week field study).
+    result: Order-related out-of-stocks were 11.7% under manual ordering versus 3.1% with automatic replenishment - more than 70% lower.
+    metrics:
+      - {metric: order_related_oos, before: 11.7, after: 3.1, unit: pct}
+    levers: [replenishment, osa]
+    evidence_ids: [DB-55]
+    source: Gruen & Corsten (GMA / FMI / NACDS, 2008)
+    reliability: B
+    caveats: Short, small study; comparison across categories, not a before/after on the same items.
+
+  - id: CASE-ONE-STOP-RELEX
+    retailer: One Stop (UK convenience, 900+ stores)
+    sector: convenience grocery
+    geography: UK
+    year: 2024
+    situation: Convenience estate moving to AI forecasting.
+    intervention: RELEX AI forecasting.
+    result: Vendor reports +3.2 pp forecast accuracy at product-week level and +1.8 pp at product-store-week level within four months.
+    metrics:
+      - {metric: forecast_accuracy_product_week, change_pp: 3.2}
+      - {metric: forecast_accuracy_product_store_week, change_pp: 1.8}
+    levers: [forecasting]
+    evidence_ids: [DB-42]
+    source: RELEX (vendor)
+    reliability: C
+    caveats: Vendor-reported; note the smaller gain at the more granular level.
+
+  - id: CASE-ICA-RELEX
+    retailer: ICA Sverige
+    sector: grocery
+    geography: Sweden
+    year: 2024
+    situation: Large grocery group improving forecasting.
+    intervention: Recent forecast-improvement initiatives (RELEX customer).
+    result: Vendor reports forecast accuracy up 6.69 pp.
+    metrics:
+      - {metric: forecast_accuracy, change_pp: 6.69}
+    levers: [forecasting]
+    evidence_ids: [DB-43]
+    source: RELEX (vendor)
+    reliability: C
+    caveats: No baseline, level or period given.
+
+  - id: CASE-SPSA-BLUEYONDER
+    retailer: Supermercados Peruanos (~600 stores)
+    sector: grocery
+    geography: Peru
+    year: 2023
+    situation: Fresh and ultra-fresh categories with low forecast accuracy.
+    intervention: Blue Yonder forecasting.
+    result: Vendor testimonial reports forecast accuracy from 65-70% to 90-95% for some products.
+    metrics:
+      - {metric: forecast_accuracy, before: "65-70", after: "90-95", unit: pct, scope: some fresh products}
+    levers: [forecasting]
+    evidence_ids: [DB-44]
+    source: Blue Yonder (vendor)
+    reliability: C
+    caveats: Vendor testimonial for selected products only; not a chain-wide figure.
+
+  - id: CASE-MORRISONS-BLUEYONDER
+    retailer: Morrisons (491 stores)
+    sector: grocery
+    geography: UK
+    year: 2017
+    situation: Shelf gaps from store replenishment.
+    intervention: Blue Yonder replenishment optimisation.
+    result: Shelf gaps reduced by 30%.
+    metrics:
+      - {metric: shelf_gaps, change_pct: -30}
+    levers: [replenishment, osa]
+    evidence_ids: [DB-52]
+    source: Trade media (2017)
+    reliability: C
+    caveats: Reported in media; method and baseline not disclosed.
+
+  - id: CASE-SPS-SUPPLIER-SCORECARDS
+    retailer: US grocer (~500 stores)
+    sector: grocery
+    geography: US
+    year: 2024
+    situation: Poor supplier on-time and in-full performance.
+    intervention: Supplier performance portal and scorecards (SPS Commerce).
+    result: Vendor reports on-time performance up 4-8%, in-full up 2-6% within a year, late-ship violations down 52%.
+    metrics:
+      - {metric: supplier_on_time, change_pct: "4-8"}
+      - {metric: supplier_in_full, change_pct: "2-6"}
+      - {metric: late_ship_violations, change_pct: -52}
+    levers: [supplier]
+    evidence_ids: [DB-63]
+    source: SPS Commerce (vendor)
+    reliability: C
+    caveats: Vendor-reported; improvement concentrated where suppliers adopt the portal.
+
+  - id: CASE-WRAP-UK-RETAIL
+    retailer: UK retailers with comparable data (WRAP Roadmap)
+    sector: grocery
+    geography: UK
+    year: 2021
+    situation: Industry voluntary agreement to measure and cut food waste.
+    intervention: Target-measure-act reporting under the Food Waste Reduction Roadmap.
+    result: Food waste cut by over 19,000 tonnes (8%) between 2018 and 2021, worth almost GBP 62 million.
+    metrics:
+      - {metric: retail_food_waste_tonnes, change_pct: -8, period: "2018-2021"}
+    levers: [waste]
+    evidence_ids: [DB-15]
+    source: WRAP Roadmap Progress Report 2022
+    reliability: B
+    caveats: Aggregate across retailers, not a single programme.
