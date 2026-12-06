@@ -95,7 +95,7 @@ class QAAgent:
         """Run a critic's LLM items on every panel judge (or the chair) and aggregate with pointer checks."""
         system, user = critics.critic_prompt(critic, ctx, extra)
         specs = self.panel if use_panel else [self.chair]
-        with ThreadPoolExecutor(max_workers=max(len(specs), 1)) as ex:
+        with ThreadPoolExecutor(max_workers=max(1, min(len(specs), SETTINGS.judge_parallel))) as ex:
             futs = [
                 (_name(s), ex.submit(self._ask, s, f"{purpose}:{_name(s)}" if i else purpose, system, user, Checklist))
                 for i, s in enumerate(specs)
@@ -347,7 +347,7 @@ class QAAgent:
                 res.llm, _ = self._panel_checklist(c, ctx, f"critic:{cid}:r{round_}", use_panel=False)
             return res
 
-        with ThreadPoolExecutor(max_workers=SETTINGS.max_parallel) as ex:
+        with ThreadPoolExecutor(max_workers=max(1, SETTINGS.judge_parallel)) as ex:
             return list(ex.map(one, critics.METHOD_CRITICS))
 
 

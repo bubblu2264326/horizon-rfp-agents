@@ -443,11 +443,7 @@ class Pipeline:
     def qa_node(self, st: S) -> S:
         rnd = st["round"] + 1
         slides = st["slides"]
-        levels = self.qa.certainty_levels(slides, st["facts"], rnd) if SETTINGS.claim_strength_llm else None
-        gates = run_code_gates(
-            st["rfp"], st["bc_engine"], st["bc"], st["claims"], slides, st["facts"], st["kpis"], self.ev, levels
-        )
-        # G8 support; a claim two independent verifiers reject is deleted from the slide before review.
+        # G8 support first: a claim two independent verifiers reject is deleted before anything else looks.
         sup = self.qa.entailment(slides, st["facts"], rnd, st["claims"])
         removed = []
         if sup.killed:
@@ -457,6 +453,10 @@ class Pipeline:
                 if (i["slide_id"], i["where"]) in done:
                     i["action"] = "removed"
             removed = actions
+        levels = self.qa.certainty_levels(slides, st["facts"], rnd) if SETTINGS.claim_strength_llm else None
+        gates = run_code_gates(
+            st["rfp"], st["bc_engine"], st["bc"], st["claims"], slides, st["facts"], st["kpis"], self.ev, levels
+        )
         gates.append(sup.gate)
         gt = st["ghost"].governing_thought
         partner, ceo, votes = self.qa.critics(st["rfp"], slides, st["facts"], gates, rnd, st["kpis"])

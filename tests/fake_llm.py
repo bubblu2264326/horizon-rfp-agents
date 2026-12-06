@@ -356,7 +356,7 @@ class FakeLLM:
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------------ public API (same as LLM.structured)
-    def structured(self, *, agent, purpose, spec, system, user, schema, fallback=None, max_repairs=2):
+    def structured(self, *, agent, purpose, spec, system, user, schema, fallback=None, max_repairs=2, **_kw):
         with self._lock:
             self.calls.append(
                 {

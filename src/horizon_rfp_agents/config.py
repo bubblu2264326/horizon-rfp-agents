@@ -134,7 +134,9 @@ class Settings:
     headline_polish: bool = True  # LLM polish of the computed headline, rejected if it drops a key fact
     max_parallel: int = 6
     timeout_s: float = 120.0
-    run_budget_usd: float = 1.50  # hard stop per run
+    # Hard stop per run (paid spend). Raised from $1.50: best-of-N, debate and up to 5 QA rounds add writer calls.
+    run_budget_usd: float = field(default_factory=lambda: float(os.getenv("HORIZON_RUN_BUDGET_USD", "5.0")))
+    judge_parallel: int = 3  # concurrent judge/critic calls (free-tier judge APIs rate-limit bursts)
     temperature: float = 0.2
 
     @property

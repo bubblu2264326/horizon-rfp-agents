@@ -189,3 +189,11 @@ def test_ghost_candidate_count_is_configurable(world, monkeypatch, n):
     monkeypatch.setattr(SETTINGS, "ghost_candidates", n)
     _, _st, llm = run(world)
     assert len([p for p in llm.purposes("ghost_deck") if not p.startswith("ghost_deck_rev")]) == n
+
+
+def test_optional_llm_certainty_classifier_runs(world, monkeypatch):
+    monkeypatch.setattr(SETTINGS, "claim_strength_llm", True)
+    _, st, llm = run(world)
+    assert llm.purposes("certainty_r1")
+    g13 = next(g for g in st["gates_history"][0] if g.gate == "G13")
+    assert "LLM classifier" in g13.details and g13.passed

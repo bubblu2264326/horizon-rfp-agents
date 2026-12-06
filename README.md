@@ -187,11 +187,17 @@ claims, ghost deck, slides, gate history and critiques. Each field has one owner
 | G5 | Scope: regex for ERP/POS replacement, with negation handling | code | slide rewritten |
 | G6 | Number provenance: no typed digits; every placeholder resolves | code | slide rewritten |
 | G7 | Realism labels on slides match the computed verdicts | code | slide rewritten |
-| G8 | Claim–evidence entailment, one batched call | cheap LLM (Gemini Flash-Lite) | warning → rewrite |
+| G8 | Support: atomic claims checked against the verbatim quotes by two verifiers; both "unsupported" removes the bullet | 2 cheap LLMs (Gemini Flash-Lite + Hydrogen) | remove / rewrite |
 | G9 | 10–15 slides, word and bullet budgets | code | rewrite |
 | G10 | Must cover: realism, value, investment, roadmap, risks, assumptions, root causes, benchmarks | code | re-plan |
 | G12 | Client language: no internal system vocabulary ("registry", "placeholder", "pipeline") on slides | code | route to Strategy |
-| G11 | Partner and CEO checklists (10 and 8 boolean items) | strong LLM, **different family** (Gemini 4 Hydrogen) | route to Strategy or Research |
+| G11 | Partner and CEO checklists (10 and 8 binary items, each fail must quote the slide) | judge panel, **different family** (Gemini Hydrogen + Flash-Lite), majority vote | route to Strategy or Research |
+| G13 | Claim strength: outcome wording no stronger than the evidence grade / realism verdict allows | code | rewrite |
+| G14-* | Seven method critics (Pyramid, Storyboard, Strategy kernel, Chart craft, Story, Domain, Procurement), YAML checklists | code + LLM | route |
+| G15 | Sceptic: every registry number re-derived independently; displays and speaker-note numbers checked | code | block |
+
+Details, research basis, refinement loop (best-of-N storylines, bull/bear debate, QA until clean/plateau/5
+rounds) and stability (`horizon stability --runs N`): [docs/quality.md](docs/quality.md).
 
 **Hallucination defences, in layers:**
 - a curated pack of 50 verified sources, with three items found wrong in our own research removed;
