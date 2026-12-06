@@ -1,0 +1,166 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels: &labels
+    app.kubernetes.io/name: api
+    app.kubernetes.io/component: api
+spec:
+  replicas: 2                       # HPA owns this after the first apply
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 25%
+  template:
+    metadata:
+      labels: *labels
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      serviceAccountName: horizon-api
+      automountServiceAccountToken: false
+      # SSE clients reconnect with Last-Event-ID, so a draining pod only needs to finish short requests.
+      terminationGracePeriodSeconds: 30
+      securityContext: &podsec
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints: &spread
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: api
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: api
+      initContainers:
+        # The root filesystem is read-only; copy the recorded LLM responses (replay mode) into a
+        # writable volume so SQLite can open them.
+        - name: seed-llm-cache
+          image: horizon-api
+          command: ["/bin/sh", "-c", "cp -a /app/.cache/. /seed/"]
+          securityContext: &ctrsec
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 64Mi}
+          volumeMounts:
+            - {name: llm-cache, mountPath: /seed}
+      containers:
+        - name: api
+          image: horizon-api
+          args: ["api", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: horizon-config}
+            - secretRef: {name: horizon-app}
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: horizon-api
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: deployment.environment=$(HORIZON_RESIDENCY)
+          securityContext: *ctrsec
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            # /readyz checks DB, Redis and object store; a failing dependency takes the pod out of
+            # the Service without restarting it.
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          lifecycle:
+            preStop:
+              sleep: {seconds: 5}     # let endpoints update before the process stops accepting
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: runs, mountPath: /app/runs}
+            - {name: llm-cache, mountPath: /app/.cache}
+      volumes:
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 64Mi}
+        - name: runs
+          emptyDir: {sizeLimit: 1Gi}
+        - name: llm-cache
+          emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  # Name is load-bearing: the web image rewrites /api/* to http://api:8000 (build-time API_ORIGIN).
+  name: api
+  labels:
+    app.kubernetes.io/name: api
+spec:
+  selector:
+    app.kubernetes.io/name: api
+  ports:
+    - {name: http, port: 8000, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    # The API is I/O-bound (enqueue, status reads, SSE fan-out); CPU is a reasonable first signal.
+    # Add a requests-per-second or open-SSE-streams metric via KEDA's prometheus scaler at 10x.
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 65}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - {type: Percent, value: 100, periodSeconds: 30}
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - {type: Pods, value: 1, periodSeconds: 60}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+spec:
+  maxUnavailable: 1
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: api

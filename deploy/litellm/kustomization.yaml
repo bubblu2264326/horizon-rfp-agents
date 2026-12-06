@@ -1,0 +1,9 @@
+# Generates the "litellm-config" ConfigMap for Kubernetes from the same files compose mounts, so the
+# gateway config has one source of truth. Referenced by deploy/k8s/base.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+configMapGenerator:
+  - name: litellm-config
+    files:
+      - config.global.yaml
+      - config.gcc.yaml

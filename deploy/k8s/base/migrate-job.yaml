@@ -1,0 +1,53 @@
+# Schema migrations, run once per release *before* the new api/worker pods roll out.
+# - Argo CD: the hook annotations below make it a PreSync hook (replaced on every sync).
+# - Plain kubectl/kustomize: Jobs are immutable, so the runbook deletes the old Job first
+#   (kubectl delete job migrate --ignore-not-found) and waits for completion before rollout.
+# `horizon migrate` must be idempotent and backward compatible (expand -> migrate -> contract).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  labels:
+    app.kubernetes.io/name: migrate
+    app.kubernetes.io/component: migrate
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 900
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: migrate
+    spec:
+      restartPolicy: Never
+      serviceAccountName: horizon-migrate
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: horizon-api
+          args: ["migrate"]
+          envFrom:
+            - configMapRef: {name: horizon-config}
+            - secretRef: {name: horizon-app}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 64Mi}

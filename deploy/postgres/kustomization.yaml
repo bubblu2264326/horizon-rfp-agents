@@ -1,0 +1,9 @@
+# ConfigMap with the init script, for the in-cluster Postgres of the dev overlay (same file compose uses).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: postgres-initdb
+    files:
+      - initdb/10-horizon.sh

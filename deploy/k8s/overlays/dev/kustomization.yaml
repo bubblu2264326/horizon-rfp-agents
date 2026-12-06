@@ -1,0 +1,87 @@
+# Dev overlay: one namespace with in-cluster Postgres (pgvector), Valkey and SeaweedFS, replay mode
+# by default, no ExternalSecrets operator needed. For kind/minikube/k3d or a shared dev cluster.
+#   kustomize build deploy/k8s/overlays/dev | kubectl apply -f -
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: horizon-dev
+
+resources:
+  - ../../base
+  - backing-services.yaml
+  - ../../../postgres
+
+labels:
+  - pairs:
+      horizon.io/environment: dev
+    includeSelectors: false
+
+images:
+  - name: ghcr.io/horizon/horizon-api
+    newTag: dev
+  - name: ghcr.io/horizon/horizon-web
+    newTag: dev
+
+# Dev-only credentials for the in-cluster services above. They protect nothing outside this
+# namespace; real environments use ExternalSecrets (see base/external-secrets.yaml).
+secretGenerator:
+  - name: horizon-app
+    literals:
+      - DATABASE_URL=postgresql+psycopg://horizon:dev-only-horizon@postgres:5432/horizon
+      - REDIS_URL=redis://:dev-only-redis@redis:6379/0
+      - REDIS_PASSWORD=dev-only-redis
+      - AWS_ACCESS_KEY_ID=dev-only-s3
+      - AWS_SECRET_ACCESS_KEY=dev-only-s3-secret
+      - HORIZON_API_KEYS=dev-only-api-key
+      - LLM_GATEWAY_KEY=sk-dev-only-master
+  - name: horizon-gateway
+    literals:
+      - LITELLM_MASTER_KEY=sk-dev-only-master
+      - LITELLM_SALT_KEY=dev-only-salt
+      - DATABASE_URL=postgresql://litellm:dev-only-litellm@postgres:5432/litellm
+      - REDIS_PASSWORD=dev-only-redis
+      - DEEPSEEK_API_KEY=
+      - GEMINI_API_KEY=
+  - name: horizon-web
+    literals:
+      - ACCESS_USER=horizon
+      - ACCESS_PASSWORD=dev-only-console
+  - name: postgres-superuser
+    literals:
+      - POSTGRES_PASSWORD=dev-only-superuser
+      - HORIZON_DB_PASSWORD=dev-only-horizon
+      - LITELLM_DB_PASSWORD=dev-only-litellm
+generatorOptions:
+  disableNameSuffixHash: true
+
+patches:
+  # No External Secrets Operator in dev.
+  - target: {kind: ExternalSecret}
+    patch: |-
+      $patch: delete
+      apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      metadata:
+        name: unused
+  - target: {kind: ConfigMap, name: horizon-config}
+    patch: |-
+      - {op: replace, path: /data/HORIZON_LLM_MODE, value: replay}
+      - {op: add, path: /data/S3_ENDPOINT_URL, value: "http://objectstore:8333"}
+      - {op: replace, path: /data/HORIZON_RESIDENCY, value: global}
+  - target: {kind: Deployment, name: "api|web|gateway"}
+    patch: |-
+      - {op: replace, path: /spec/replicas, value: 1}
+  - target: {kind: HorizontalPodAutoscaler, name: api}
+    patch: |-
+      - {op: replace, path: /spec/minReplicas, value: 1}
+      - {op: replace, path: /spec/maxReplicas, value: 3}
+  - target: {kind: ScaledObject, name: worker}
+    patch: |-
+      - {op: replace, path: /spec/minReplicaCount, value: 0}
+      - {op: replace, path: /spec/maxReplicaCount, value: 3}
+  - target: {kind: Ingress, name: horizon}
+    patch: |-
+      - {op: remove, path: /metadata/annotations/cert-manager.io~1cluster-issuer}
+      - {op: remove, path: /spec/tls}
+      - {op: replace, path: /spec/rules/0/host, value: horizon.localhost}
+      - {op: replace, path: /spec/rules/1/host, value: api.horizon.localhost}

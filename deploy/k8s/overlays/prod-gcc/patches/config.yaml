@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: horizon-config
+data:
+  HORIZON_RESIDENCY: gcc
+  HORIZON_LLM_MODE: live
+  AWS_REGION: me-central-1                       # REGION
+  S3_BUCKET: horizon-runs-prod-mec1              # S3 bucket in me-central-1 (SSE-KMS, versioned)
+  REDIS_ADDRESS: master.horizon-prod.xxxxxx.mec1.cache.amazonaws.com:6379   # ENDPOINT
+  HORIZON_WORKER_CONCURRENCY: "2"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+data:
+  REDIS_HOST: master.horizon-prod.xxxxxx.mec1.cache.amazonaws.com           # ENDPOINT
+  REDIS_PORT: "6379"

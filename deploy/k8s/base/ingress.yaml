@@ -1,0 +1,34 @@
+# Generic Ingress (no controller-specific annotations). ingress-nginx was retired in March 2026
+# (https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/); pick a maintained controller
+# and set ingressClassName in the overlay. prod-gcc replaces this with Gateway API (HTTPRoute).
+#
+# Requirements on the controller: no response buffering for text/event-stream and an idle timeout
+# of at least 5 minutes, or SSE streams are cut (clients resume with Last-Event-ID, but it is noisy).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: horizon
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [horizon.example.com, api.horizon.example.com]
+      secretName: horizon-tls
+  rules:
+    # People: the web console (proxies /api/* to the API behind Basic auth).
+    - host: horizon.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: web, port: {name: http}}
+    # Machine clients: the API directly, authenticated by HORIZON_API_KEYS.
+    - host: api.horizon.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: api, port: {name: http}}

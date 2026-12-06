@@ -1,0 +1,178 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: &labels
+    app.kubernetes.io/name: worker
+    app.kubernetes.io/component: worker
+spec:
+  # No "replicas": KEDA owns the replica count (ScaledObject below).
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: worker
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels: *labels
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9100"
+        prometheus.io/path: /metrics
+    spec:
+      serviceAccountName: horizon-worker
+      automountServiceAccountToken: false
+      # A live run takes ~2 minutes (p95 well under 10). On SIGTERM the worker stops claiming new
+      # runs and finishes the ones in flight; anything still unacknowledged after the grace period is
+      # reclaimed by another worker (Redis Streams pending-entries list).
+      terminationGracePeriodSeconds: 600
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: worker
+      initContainers:
+        - name: seed-llm-cache
+          image: horizon-api
+          command: ["/bin/sh", "-c", "cp -a /app/.cache/. /seed/"]
+          securityContext: &ctrsec
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {memory: 64Mi}
+          volumeMounts:
+            - {name: llm-cache, mountPath: /seed}
+      containers:
+        - name: worker
+          image: horizon-api
+          args: ["worker", "--concurrency", "$(HORIZON_WORKER_CONCURRENCY)"]
+          ports:
+            - {name: metrics, containerPort: 9100}
+          envFrom:
+            - configMapRef: {name: horizon-config}
+            - secretRef: {name: horizon-app}
+          env:
+            - name: HEALTHCHECK_PORT
+              value: "9100"
+            - name: OTEL_SERVICE_NAME
+              value: horizon-worker
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: deployment.environment=$(HORIZON_RESIDENCY)
+          securityContext: *ctrsec
+          resources:
+            # Runs are LLM-latency bound; memory holds the evidence pack, graph state and the deck.
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: "2", memory: 2Gi}
+          startupProbe:
+            httpGet: {path: /healthz, port: metrics}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: metrics}
+            periodSeconds: 15
+            timeoutSeconds: 3
+            failureThreshold: 4
+          readinessProbe:
+            httpGet: {path: /healthz, port: metrics}
+            periodSeconds: 10
+            timeoutSeconds: 3
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: runs, mountPath: /app/runs}
+            - {name: llm-cache, mountPath: /app/.cache}
+      volumes:
+        - name: tmp
+          emptyDir: {medium: Memory, sizeLimit: 128Mi}
+        - name: runs
+          emptyDir: {sizeLimit: 2Gi}
+        - name: llm-cache
+          emptyDir: {sizeLimit: 256Mi}
+---
+# Headless Service: lets Prometheus / ServiceMonitors discover worker metrics endpoints.
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-metrics
+  labels:
+    app.kubernetes.io/name: worker
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: worker
+  ports:
+    - {name: metrics, port: 9100, targetPort: metrics}
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: horizon-redis
+spec:
+  secretTargetRef:
+    - parameter: password
+      name: horizon-app
+      key: REDIS_PASSWORD
+---
+# Scale workers on queue lag: runs enqueued but not yet claimed by any worker.
+# https://keda.sh/docs/latest/scalers/redis-streams/  (lagCount needs Redis/Valkey >= 7)
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 1                 # keep one warm worker; set 0 in dev to scale to zero
+  maxReplicaCount: 20                # cap = provider rate limits / per-run concurrency, not CPU
+  pollingInterval: 10
+  cooldownPeriod: 300
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies:
+            - {type: Pods, value: 4, periodSeconds: 30}
+        scaleDown:
+          # Scale down slowly: removing a worker interrupts at most its in-flight runs.
+          stabilizationWindowSeconds: 600
+          policies:
+            - {type: Pods, value: 1, periodSeconds: 120}
+  triggers:
+    - type: redis-streams
+      metadata:
+        addressFromEnv: REDIS_ADDRESS
+        stream: "horizon:runs"
+        consumerGroup: horizon-workers
+        # Target waiting runs per replica = worker concurrency (HORIZON_WORKER_CONCURRENCY).
+        lagCount: "2"
+        activationLagCount: "0"
+        enableTLS: "false"
+      authenticationRef:
+        name: horizon-redis
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: worker
+spec:
+  maxUnavailable: 1
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: worker
