@@ -80,3 +80,13 @@ working because clean text is returned unchanged.
 withholds the deck until a named reviewer approves.
 **Why.** Tamper evidence and an AI register are what a GCC buyer's DPO asks for; hashes keep the log free
 of personal data so it can outlive the artefacts. See docs/compliance.md.
+
+## 13. Knowledge layer: local hybrid search, deterministic graph, retrieval behind a flag
+**Decision.** Evidence and client documents are indexed locally (fastembed `multilingual-e5-small` on CPU,
+BM25 + vectors fused with RRF; SQLite for dev, Postgres + pgvector HNSW for production). The knowledge
+graph is built deterministically from the typed artefacts, not by LLM entity extraction. The Research
+agent uses retrieval only with `HORIZON_RETRIEVAL=on`.
+**Why.** No client text leaves the machine (GCC residency); hybrid + contextual headers is the strongest
+cheap retrieval recipe; our graph questions (coverage, support, impact of a change) are over entities we
+already hold in typed form. Off by default keeps prompts byte-identical, so replay caches stay valid.
+**Cost.** First index takes minutes on CPU; no GraphRAG-style global summaries. See docs/knowledge.md.

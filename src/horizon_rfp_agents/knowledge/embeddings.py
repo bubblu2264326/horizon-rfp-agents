@@ -70,7 +70,7 @@ _MODELS: dict[str, object] = {}
 
 
 class FastEmbedder:
-    def __init__(self, model: str, cache_dir: str | None = None, batch_size: int = 32, threads: int | None = None):
+    def __init__(self, model: str, cache_dir: str | None = None, batch_size: int = 16, threads: int | None = None):
         from fastembed import TextEmbedding
 
         self.name = model

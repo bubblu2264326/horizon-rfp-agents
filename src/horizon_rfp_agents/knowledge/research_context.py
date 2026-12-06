@@ -39,7 +39,10 @@ def evidence_block(
     k: int = 15,
     excerpts: int = 6,
     knowledge=None,
+    region: str | None = None,
 ) -> str:
+    """Evidence text for a Research prompt. ``region`` (e.g. "GCC") re-orders the retrieved top-k with
+    the pack's own region preference (in-region, then global, then other), as ``by_topics`` does."""
     if not retrieval_enabled():
         return ev.catalogue(items)
     try:
@@ -52,6 +55,8 @@ def evidence_block(
         log.warning("retrieval failed (%s: %s); using the full evidence catalogue", type(e).__name__, e)
         return ev.catalogue(items)
     selected = [ev.get(h.evidence_id) for h in hits if ev.get(h.evidence_id)]
+    if region and hasattr(ev, "prefer_region"):
+        selected = ev.prefer_region(selected, region)
     if not selected:
         return ev.catalogue(items)
     out = [ev.catalogue(selected)]

@@ -379,6 +379,8 @@ postgres = [
 [package.dev-dependencies]
 dev = [
     { name = "pgserver" },
+    { name = "pgvector" },
+    { name = "psycopg", extra = ["binary"] },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -411,6 +413,8 @@ provides-extras = ["postgres"]
 [package.metadata.requires-dev]
 dev = [
     { name = "pgserver", specifier = ">=0.1.4" },
+    { name = "pgvector", specifier = ">=0.5.1" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.6" },
 ]

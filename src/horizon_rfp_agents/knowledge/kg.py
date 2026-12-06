@@ -172,8 +172,33 @@ class KnowledgeGraph:
                 continue
             self.add_edge(nid, src, "quoted_from")
 
-    def add_benchmarks(self, ranges: dict[str, Any]) -> None:
+    def add_benchmarks(self, ranges: dict[str, Any], region: str | None = None) -> None:
+        """Global ranges (``kpi_ranges.yaml``) or a regional overlay (e.g. ``kpi_ranges_gcc.yaml``).
+
+        Regional entries become ``bench:<KPI>@<REGION>``; an entry without its own low/high only adds
+        regional context evidence to the global benchmark node.
+        """
         for kid, r in ranges.items():
+            if not isinstance(r, dict):
+                continue
+            if region:
+                if r.get("low") is None or r.get("high") is None:
+                    for eid in r.get("evidence_ids", []):
+                        self.add_edge(f"bench:{kid}", f"ev:{eid}", "derived_from", region=region)
+                    continue
+                nid = self.add_node(
+                    f"bench:{kid}@{region}",
+                    "benchmark",
+                    f"{kid} {region} {r['low']}-{r['high']}",
+                    low=r["low"],
+                    high=r["high"],
+                    region=region,
+                    basis=r.get("basis"),
+                )
+                self.add_edge(f"kpi:{kid}", nid, "assessed_against", region=region)
+                for eid in r.get("evidence_ids", []):
+                    self.add_edge(nid, f"ev:{eid}", "derived_from")
+                continue
             nid = self.add_node(
                 f"bench:{kid}",
                 "benchmark",
@@ -515,6 +540,8 @@ def build_graph(
     bench = data_dir / "benchmarks" / "kpi_ranges.yaml"
     if bench.exists():
         kg.add_benchmarks(yaml.safe_load(bench.read_text()) or {})
+    for overlay in sorted((data_dir / "benchmarks").glob("kpi_ranges_*.yaml")):  # e.g. kpi_ranges_gcc.yaml
+        kg.add_benchmarks(yaml.safe_load(overlay.read_text()) or {}, region=overlay.stem.split("_")[-1].upper())
     bc = data_dir / "assumptions" / "business_case.yaml"
     if bc.exists():
         kg.add_business_case(yaml.safe_load(bc.read_text()) or {})
