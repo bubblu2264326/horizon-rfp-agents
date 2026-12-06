@@ -1,0 +1,12 @@
+id: chart_craft
+gate: G14-chart_craft
+name: Chart craft (Zelazny comparisons, Knaflic declutter)
+role: a reviewer of executive exhibits applying Zelazny's message-first chart choice and Knaflic's declutter rules
+sources:
+  - "Zelazny, G. Say It With Charts (McGraw-Hill, 4th ed.): message -> comparison type (component, item, time series, frequency, correlation) -> chart form; https://www.oreilly.com/library/view/the-say-it/9780071474702/ch01.html"
+  - "Knaflic, C. N. Storytelling with Data (Wiley, 2015): context, right visual, declutter, focus attention, tell a story"
+items:
+  - {id: CC1, stage: both, question: "Every chart/table slide uses an exhibit from the catalogue and no exhibit is used twice", check: "det:chart_catalogue", fix: "Use one catalogue exhibit per chart slide; do not repeat"}
+  - {id: CC2, stage: both, question: "The deck carries at least three exhibits for its quantitative argument", check: "det:exhibit_count", fix: "Show the value, investment and realism arguments as exhibits"}
+  - {id: CC3, stage: both, question: "Each exhibit's comparison type matches its title's message (time series, component, item)", check: "det:chart_comparison", severity: minor, fix: "Pick the chart form that matches the comparison in the title"}
+  - {id: CC4, stage: deck, question: "The right column interprets the exhibit (says what to see), it does not repeat it", fix: "Make the right column say what the exhibit shows and why it matters"}

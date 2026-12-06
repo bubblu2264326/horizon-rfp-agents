@@ -275,11 +275,26 @@ class CritiqueIssue(BaseModel):
     owner: Literal["research", "strategy"]
 
 
+class ChecklistItem(BaseModel):
+    """One binary checklist verdict with an evidence pointer (TICK-style decomposed evaluation)."""
+
+    id: str = Field(description="The checklist item id exactly as given, e.g. P3")
+    passed: bool
+    slide_ids: list[str] = Field(
+        default_factory=list, description="Slides that show the verdict (required when passed=false); 'DECK' if absent"
+    )
+    quote: str = Field("", description="Short verbatim span from one of those slides that shows the problem")
+    note: str = ""
+
+
 class Checklist(BaseModel):
-    persona: Literal["partner", "ceo"]
+    persona: str = Field(description="partner | ceo (or the critic id)")
     reasoning: str = Field(description="Think first: walk through the checklist before deciding")
-    checks: list[dict[str, Any]] = Field(description="[{check, passed: bool, note}] for EVERY checklist item")
-    issues: list[CritiqueIssue]
+    items: list[ChecklistItem] = Field(default_factory=list, description="One entry for EVERY checklist item id")
+    checks: list[dict[str, Any]] = Field(
+        default_factory=list, description="Leave empty; derived from items by code ({check, passed, note})"
+    )
+    issues: list[CritiqueIssue] = Field(default_factory=list)
     verdict: Literal["PASS", "REVISE"]
 
 
@@ -291,6 +306,66 @@ class EntailmentItem(BaseModel):
 
 class EntailmentResult(BaseModel):
     items: list[EntailmentItem]
+
+
+class SupportItem(BaseModel):
+    claim_id: str
+    verdict: Literal["supported", "partial", "unsupported", "not_factual"]
+    evidence_id: str | None = Field(None, description="The evidence item whose quote you relied on")
+    quote: str = Field("", description="The exact span of that quote that supports (or contradicts) the claim")
+    reason: str = ""
+
+
+class SupportResult(BaseModel):
+    items: list[SupportItem]
+
+
+class CertaintyItem(BaseModel):
+    sentence_id: str
+    level: Literal["hedged", "moderate", "firm", "absolute"]
+
+
+class CertaintyResult(BaseModel):
+    items: list[CertaintyItem]
+
+
+class DebatePoint(BaseModel):
+    slide_id: str = Field(description="S01.. or DECK")
+    point: str
+    severity: Literal["blocker", "major", "minor"] = "major"
+
+
+class DebateArgument(BaseModel):
+    stance: Literal["bull", "bear"]
+    summary: str
+    points: list[DebatePoint]
+
+
+class PairwiseVerdict(BaseModel):
+    reasoning: str
+    better: Literal["first", "second", "tie"]
+
+
+class HeadlinePolish(BaseModel):
+    headline: str
+
+
+class LockedLever(BaseModel):
+    id: str
+    name: str
+    category: str  # business-case lever family (waste | lost_sales | inventory | labour | enabler)
+    pillar: str = ""
+    time_to_value: str = ""
+
+
+class Locks(BaseModel):
+    """Decisions frozen once they pass review, so later rounds and revisions reuse them (stability)."""
+
+    levers: list[LockedLever] = []
+    headline_template: str = ""
+    governing_thought: str = ""
+    verdicts: dict[str, str] = {}
+    source: str = "this run"  # or the baseline run id a revision inherited them from
 
 
 class RequirementDiff(BaseModel):

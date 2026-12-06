@@ -1,12 +1,18 @@
 """LangGraph orchestration: a fixed, code-controlled graph (not free-form agent chat).
 
-intake -> research -> storyboard <-> skeleton_review -> write_slides -> qa --(pass or cap)--> finalize
+intake -> research -> storyboard <-> skeleton_review -> write_slides -> qa --(clean, plateau or cap)--> finalize
                                                             ^                |
                                                             +-- revise <-----+ (strategy-owned issues)
                                                             +-- research_address <- (research-owned issues)
 
-Loop limits: skeleton review 1 revision; critique loop SETTINGS.max_critique_rounds rounds. Anything still
-unresolved is disclosed (risks slide notes + trace), never looped forever.
+storyboard: best-of-N candidate storylines (SETTINGS.ghost_candidates), scored title-only by the critic panel,
+  ties broken by a both-order pairwise comparison; the governing thought is computed from the verdicts.
+skeleton_review: bull/bear debate on the chosen storyline, then the Partner (judge panel) approves or sends it
+  back; on approval the lever set and governing thought are LOCKED for every later round and revision.
+qa: code gates (incl. G13 claim strength, G15 sceptic), G8 support with the two-verifier removal rule, G11
+  panel sign-off, G14 method critics. The loop stops when every gate passes, when the deck score has not
+  improved for SETTINGS.plateau_patience rounds, or at SETTINGS.max_critique_rounds. Every round is logged;
+  the best-scoring round ships and anything still open is disclosed, never looped forever.
 """
 
 from __future__ import annotations
@@ -14,13 +20,15 @@ from __future__ import annotations
 import functools
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from typing import Any, TypedDict
 
 from langgraph.graph import END, StateGraph
 
 from .agents.qa import QAAgent, as_gate, issues_from_gates
 from .agents.research import ResearchAgent, extract_claims
-from .agents.strategy import StrategyAgent
+from .agents.strategy import MANDATES, StrategyAgent
 from .agents.strategy import digest as make_digest
 from .business_case import BusinessCase
 from .config import SETTINGS
@@ -29,8 +37,11 @@ from .evidence import EvidencePack
 from .facts import build_facts, render_text
 from .gates import g0_rfp, run_code_gates
 from .llm import LLM
+from .quality import critics as qcritics
+from .quality.stability_inputs import choose_levers, headline_ok, headline_template, lever_block, load_locks
+from .quality.support import remove_killed
 from .realism import assess
-from .state import RFP, Claim, CritiqueIssue, GateResult, Slide
+from .state import RFP, Claim, CritiqueIssue, GateResult, Locks, Slide
 
 
 class S(TypedDict, total=False):
@@ -55,13 +66,33 @@ class S(TypedDict, total=False):
     addenda: list
     best: dict[str, Any]  # best-scoring deck so far: {"round", "score", "slides", "pending"}
     kept_round: int
+    # quality layer (additive)
+    lever_set: list  # proposed LockedLever list (deterministic), frozen into `locks` on storyline approval
+    locks: Locks | None
+    headline: dict[str, Any]  # {"template", "text", "polished", "reason"}
+    ghost_candidates: list[dict[str, Any]]
+    debates: list[dict[str, Any]]
+    score_history: list[list[int]]
+    stop_reason: str
+    panel_votes: list[dict[str, Any]]
+    support_log: list[dict[str, Any]]
+    method_critics: list[dict[str, Any]]
 
 
-def deck_score(gates: list[GateResult], issues: list[CritiqueIssue]) -> tuple[int, int, int]:
-    """Lower is better: blocking gate failures first, then serious critique issues, then any failure."""
+def deck_score(gates: list[GateResult], issues: list[CritiqueIssue]) -> tuple[int, int, int, int]:
+    """Lower is better: blocking gate failures, then serious issues, then failed gates, then all findings."""
     blocking = sum(1 for g in gates if g.blocking and not g.passed)
     serious = sum(1 for i in issues if i.severity in ("blocker", "major"))
-    return blocking, serious, sum(1 for g in gates if not g.passed)
+    findings = sum(len(g.issues) for g in gates if not g.passed)
+    return blocking, serious, sum(1 for g in gates if not g.passed), findings
+
+
+def plateaued(history: list[list[int]] | list[tuple], patience: int) -> bool:
+    """True when the best score has not improved for `patience` consecutive rounds."""
+    if patience <= 0 or len(history) <= patience:
+        return False
+    best_round = min(range(len(history)), key=lambda i: (tuple(history[i]), i))
+    return len(history) - 1 - best_round >= patience
 
 
 # Which agent owns each node (drives the UI's swim-lanes and the cost split).
@@ -106,7 +137,15 @@ BRANCHES = {
 
 
 class Pipeline:
-    def __init__(self, llm: LLM | None = None, ev: EvidencePack | None = None, bus: EventBus | None = None):
+    def __init__(
+        self,
+        llm: LLM | None = None,
+        ev: EvidencePack | None = None,
+        bus: EventBus | None = None,
+        baseline_dir: Path | None = None,
+    ):
+        self.baseline_locks = load_locks(baseline_dir)
+        self.baseline_name = baseline_dir.name if baseline_dir else None
         self.llm = llm or LLM()
         self.ev = ev or EvidencePack()
         self.bus = bus or EventBus()
@@ -186,6 +225,14 @@ class Pipeline:
             "unresolved": [],
             "addenda": [],
             "skeleton_reviews": [],
+            "locks": None,
+            "ghost_candidates": [],
+            "debates": [],
+            "score_history": [],
+            "stop_reason": "",
+            "panel_votes": [],
+            "support_log": [],
+            "method_critics": [],
         }
 
     def research_node(self, st: S) -> S:
@@ -215,11 +262,19 @@ class Pipeline:
             claims_verified=ver,
             claims_total=tot,
         )
-        return {
-            "research": res,
-            "claims": claims,
-            "digest": make_digest(res, [c for c in claims if c.verified or c.kind != "evidence"], st["kpis"]),
-        }
+        bl = self.baseline_locks
+        if bl and bl.levers:
+            levers, src = bl.levers, f"locked in baseline run {self.baseline_name}"
+        else:
+            levers, src = choose_levers(res, st["bc"]), "chosen by rule: business-case value, then time to value"
+        self._log(
+            st,
+            "research",
+            f"lever set ({src}): " + ", ".join(f"{lv.name} [{lv.category}]" for lv in levers),
+            levers=[lv.model_dump() for lv in levers],
+        )
+        dig = make_digest(res, [c for c in claims if c.verified or c.kind != "evidence"], st["kpis"])
+        return {"research": res, "claims": claims, "digest": dig + lever_block(levers, src), "lever_set": levers}
 
     @staticmethod
     def _display(st: S):
@@ -227,21 +282,131 @@ class Pipeline:
         facts = st["facts"]
         return lambda text: render_text(text or "", facts)[0]
 
+    def _headline(self, st: S) -> dict[str, Any]:
+        """Governing thought from computed verdicts; reused from the baseline when the verdicts are unchanged."""
+        verdicts = {k.kpi_id: k.verdict for k in st["kpis"]}
+        bl = self.baseline_locks
+        if bl and bl.governing_thought and bl.verdicts == verdicts:
+            return {
+                "template": bl.headline_template,
+                "text": bl.governing_thought,
+                "polished": False,
+                "reason": f"reused from baseline {self.baseline_name} (verdicts unchanged)",
+            }
+        template, must = headline_template(st["kpis"], st["facts"])
+        out = {"template": template, "text": template, "polished": False, "reason": "template"}
+        if SETTINGS.headline_polish:
+            try:
+                cand = self.strategy.polish_headline(template, must)
+            except Exception as e:  # polish is optional; the template is always valid
+                out["reason"] = f"polish failed ({type(e).__name__}); template kept"
+                return out
+            ok, why = headline_ok(cand, template, must)
+            out.update(
+                {"text": cand, "polished": True, "reason": "polish kept every key fact"}
+                if ok
+                else {"reason": f"polish rejected: {why}; template kept", "rejected": cand}
+            )
+        return out
+
     def storyboard(self, st: S) -> S:
         fb = st["skeleton_reviews"][-1].issues if st.get("skeleton_reviews") else None
-        ghost = self.strategy.ghost_deck(st["rfp"], st["digest"], st["facts"], fb, st.get("ghost"))
         r = self._display(st)
+        head = st.get("headline") or self._headline(st)
+        gt = head["text"]
+        out: S = {"headline": head}
+        if fb:  # Partner sent it back: revise the chosen storyline, keep the governing thought
+            ghost = self.strategy.ghost_deck(
+                st["rfp"], st["digest"], st["facts"], fb, st.get("ghost"), governing_thought=gt
+            )
+        else:
+            n = max(1, SETTINGS.ghost_candidates)
+            mandates = [MANDATES[i % len(MANDATES)] for i in range(n)]
+            mandates = [(m if i < len(MANDATES) else (f"{m[0]}-{i}", m[1])) for i, m in enumerate(mandates)]
+            with ThreadPoolExecutor(max_workers=min(n, SETTINGS.max_parallel)) as ex:
+                ghosts = list(
+                    ex.map(
+                        lambda m: self.strategy.ghost_deck(
+                            st["rfp"], st["digest"], st["facts"], mandate=m if n > 1 else None, governing_thought=gt
+                        ),
+                        mandates,
+                    )
+                )
+            for g in ghosts:
+                g.governing_thought = gt
+            cands = []
+            if n > 1:
+                for (tag, _), g in zip(mandates, ghosts, strict=True):
+                    sc = self.qa.score_ghost(st["rfp"], g, st["facts"], st["kpis"], tag)
+                    cands.append(
+                        {"mandate": tag, "score": list(sc["score"]), "failed": sc["failed"], "slides": len(g.slides)}
+                    )
+                order = sorted(range(n), key=lambda i: (tuple(cands[i]["score"]), i))
+                pick, tie = order[0], None
+                if (
+                    SETTINGS.pairwise_tiebreak
+                    and len(order) > 1
+                    and cands[order[0]]["score"] == cands[order[1]]["score"]
+                ):
+                    a, b = order[0], order[1]
+                    res = self.qa.pairwise_ghosts(
+                        ghosts[a], ghosts[b], st["facts"], f"{mandates[a][0]}~{mandates[b][0]}"
+                    )
+                    tie = {
+                        "between": [mandates[a][0], mandates[b][0]],
+                        "winner": res.winner,
+                        "consistent": res.consistent,
+                        "inconsistent": res.inconsistent,
+                        "votes": res.votes,
+                    }
+                    pick = b if res.winner == "B" else a
+                for i, c in enumerate(cands):
+                    c["chosen"] = i == pick
+                ghost = ghosts[pick]
+                self._log(
+                    st,
+                    "storyboard",
+                    f"{n} candidate storylines scored by the critic panel; chose '{mandates[pick][0]}' "
+                    f"(score {cands[pick]['score']})" + (f"; pairwise tie-break: {tie['winner']}" if tie else ""),
+                    candidates=cands,
+                    tiebreak=tie,
+                )
+                out["ghost_candidates"] = cands + ([{"tiebreak": tie}] if tie else [])
+            else:
+                ghost = ghosts[0]
+        ghost.governing_thought = gt
         self._log(
             st,
             "storyboard",
             f"Outline of {len(ghost.slides)} slides. The answer: {r(ghost.governing_thought)[:110]}",
             governing_thought=r(ghost.governing_thought),
+            headline=head,
             slides=[{"id": p.id, "title": r(p.title), "layout": p.layout, "chart": p.chart} for p in ghost.slides],
         )
-        return {"ghost": ghost}
+        out["ghost"] = ghost
+        return out
 
     def skeleton_review(self, st: S) -> S:
-        cl = self.qa.review_skeleton(st["rfp"], st["ghost"], st["kpis"])
+        rnd = st["skeleton_rounds"] + 1
+        debate = self.qa.debate(
+            st["rfp"], st["ghost"], st["kpis"], st["digest"], st["facts"], SETTINGS.debate_rounds, f"s{rnd}"
+        )
+        cl = self.qa.review_skeleton(st["rfp"], st["ghost"], st["kpis"], st["facts"], debate, f":s{rnd}")
+        major = [i for i in cl.issues if i.severity in ("blocker", "major")]
+        out: S = {
+            "skeleton_reviews": st["skeleton_reviews"] + [cl],
+            "skeleton_rounds": rnd,
+            "debates": [*st.get("debates", []), {"round": rnd, "arguments": [a.model_dump() for a in debate]}],
+        }
+        approved = not major or rnd >= SETTINGS.max_skeleton_rounds
+        if approved:  # freeze the decisions that passed review: later rounds and revisions reuse them
+            out["locks"] = Locks(
+                levers=st.get("lever_set", []),
+                headline_template=st.get("headline", {}).get("template", ""),
+                governing_thought=st["ghost"].governing_thought,
+                verdicts={k.kpi_id: k.verdict for k in st["kpis"]},
+                source=f"baseline {self.baseline_name}" if self.baseline_locks else "this run",
+            )
         self._log(
             st,
             "skeleton_review",
@@ -249,16 +414,19 @@ class Pipeline:
                 "Partner approved the storyline"
                 if cl.verdict == "PASS"
                 else f"Partner sent the storyline back with {len(cl.issues)} point(s) to fix"
-            ),
+            )
+            + (f" after a {len(debate)}-turn bull/bear debate" if debate else "")
+            + ("; lever set and governing thought locked" if approved else ""),
             verdict=cl.verdict,
             issues=[i.model_dump() for i in cl.issues],
+            debate=[{"stance": a.stance, "summary": a.summary, "points": len(a.points)} for a in debate],
         )
-        return {"skeleton_reviews": st["skeleton_reviews"] + [cl], "skeleton_rounds": st["skeleton_rounds"] + 1}
+        return out
 
     def route_skeleton(self, st: S) -> str:
         last = st["skeleton_reviews"][-1]
         major = [i for i in last.issues if i.severity in ("blocker", "major")]
-        return "storyboard" if major and st["skeleton_rounds"] < 2 else "write_slides"
+        return "storyboard" if major and st["skeleton_rounds"] < SETTINGS.max_skeleton_rounds else "write_slides"
 
     def write_slides(self, st: S) -> S:
         contents = self.strategy.write_all(st["rfp"], st["ghost"], st["digest"], st["facts"])
@@ -274,46 +442,93 @@ class Pipeline:
 
     def qa_node(self, st: S) -> S:
         rnd = st["round"] + 1
+        slides = st["slides"]
+        levels = self.qa.certainty_levels(slides, st["facts"], rnd) if SETTINGS.claim_strength_llm else None
         gates = run_code_gates(
-            st["rfp"], st["bc_engine"], st["bc"], st["claims"], st["slides"], st["facts"], st["kpis"], self.ev
+            st["rfp"], st["bc_engine"], st["bc"], st["claims"], slides, st["facts"], st["kpis"], self.ev, levels
         )
-        gates.append(self.qa.entailment(st["slides"], st["facts"], rnd))
-        partner, ceo = self.qa.critics(st["rfp"], st["slides"], st["facts"], gates, rnd)
+        # G8 support; a claim two independent verifiers reject is deleted from the slide before review.
+        sup = self.qa.entailment(slides, st["facts"], rnd, st["claims"])
+        removed = []
+        if sup.killed:
+            slides, actions = remove_killed(slides, sup.killed)
+            done = {(a["slide_id"], a["where"]) for a in actions if a["action"] == "removed"}
+            for i in sup.gate.issues:
+                if (i["slide_id"], i["where"]) in done:
+                    i["action"] = "removed"
+            removed = actions
+        gates.append(sup.gate)
+        gt = st["ghost"].governing_thought
+        partner, ceo, votes = self.qa.critics(st["rfp"], slides, st["facts"], gates, rnd, st["kpis"])
         gates += [as_gate(partner, rnd), as_gate(ceo, rnd)]
+        mres = self.qa.method_critics(st["rfp"], slides, st["facts"], st["kpis"], gt, rnd)
+        gates += [qcritics.as_gate(m, rnd) for m in mres]
         issues = issues_from_gates(gates)
         for cl in (partner, ceo):
             issues += [i for i in cl.issues if i.severity in ("blocker", "major")]
         failed = [g.gate for g in gates if not g.passed]
+        score = deck_score(gates, issues)
+        history = [*st.get("score_history", []), list(score)]
+        best = st.get("best")
+        if best is None or score < best["score"]:
+            best = {"round": rnd, "score": score, "slides": slides, "pending": issues}
+        blocking_fail = [g for g in gates if g.blocking and not g.passed]
+        if not blocking_fail and not issues:
+            stop = "clean"
+        elif rnd >= SETTINGS.max_critique_rounds:
+            stop = "cap"
+        elif plateaued(history, SETTINGS.plateau_patience):
+            stop = "plateau"
+        else:
+            stop = ""
         self._log(
             st,
             "qa",
             f"round {rnd}: {sum(g.passed for g in gates)}/{len(gates)} gates passed; failed "
-            f"{failed or 'none'}; {len(issues)} issues routed",
+            f"{failed or 'none'}; {len(issues)} issues routed; score {list(score)}"
+            + (
+                f"; {sum(1 for a in removed if a['action'] == 'removed')} unsupported claim(s) removed"
+                if removed
+                else ""
+            )
+            + (f"; stopping ({stop})" if stop else ""),
             round=rnd,
+            score=list(score),
+            best_round=best["round"],
+            stop_reason=stop or None,
             gates=[
                 {"gate": g.gate, "name": g.name, "passed": g.passed, "blocking": g.blocking, "details": g.details}
                 for g in gates
             ],
             issues=[i.model_dump() for i in issues],
         )
-        score = deck_score(gates, issues)
-        best = st.get("best")
-        if best is None or score < best["score"]:
-            best = {"round": rnd, "score": score, "slides": st["slides"], "pending": issues}
         return {
             "round": rnd,
+            "slides": slides,
             "gates_history": st["gates_history"] + [gates],
-            "critiques": st["critiques"] + [{"round": rnd, "partner": partner, "ceo": ceo}],
+            "critiques": st["critiques"] + [{"round": rnd, "partner": partner, "ceo": ceo, "panel": votes}],
             "pending": issues,
             "best": best,
+            "score_history": history,
+            "stop_reason": stop,
+            "support_log": [
+                *st.get("support_log", []),
+                {"round": rnd, "votes": sup.votes, "removed": removed, "details": sup.gate.details},
+            ],
+            "method_critics": st.get("method_critics", [])
+            + [
+                {
+                    "round": rnd,
+                    "critic": m.critic.id,
+                    "failed": m.failed_items,
+                    "llm": m.llm.model_dump() if m.llm else None,
+                }
+                for m in mres
+            ],
         }
 
     def route_qa(self, st: S) -> str:
-        gates = st["gates_history"][-1]
-        blocking_fail = [g for g in gates if g.blocking and not g.passed]
-        if not blocking_fail and not st["pending"]:
-            return "finalize"
-        if st["round"] >= SETTINGS.max_critique_rounds:
+        if st.get("stop_reason"):
             return "finalize"
         if any(i.owner == "research" for i in st["pending"]):
             return "research_address"
@@ -378,7 +593,12 @@ class Pipeline:
         ghost = st["ghost"]
         slides = {s.id: s for s in st["slides"]}
         if deck_level:
-            ghost = self.strategy.ghost_deck(st["rfp"], st["digest"], st["facts"], deck_level, ghost)
+            locks = st.get("locks")
+            gt = locks.governing_thought if locks and locks.governing_thought else ghost.governing_thought
+            ghost = self.strategy.ghost_deck(
+                st["rfp"], st["digest"], st["facts"], deck_level, ghost, governing_thought=gt
+            )
+            ghost.governing_thought = gt
             old_plans = {s.id: s.plan.model_dump_json() for s in st["slides"]}
             new_ids = [p.id for p in ghost.slides]
             todo = {p.id: (None, None) for p in ghost.slides if old_plans.get(p.id) != p.model_dump_json()}
@@ -421,13 +641,22 @@ class Pipeline:
         out["unresolved"] = list(pending)
         out["kept_round"] = kept
         note = f"; kept the round-{kept} deck (the final revision scored worse)" if kept != st["round"] else ""
+        note += f"; stopped: {st.get('stop_reason') or 'cap'}"
         self._log(
             st,
             "finalize",
             f"done after {st['round']} QA round(s); {len(pending)} issues disclosed as open{note}",
             kept_round=kept,
             unresolved=[i.model_dump() for i in pending],
+            score_history=st.get("score_history", []),
+            stop_reason=st.get("stop_reason"),
         )
+        if not st.get("locks"):
+            out["locks"] = Locks(
+                levers=st.get("lever_set", []),
+                governing_thought=st["ghost"].governing_thought,
+                verdicts={k.kpi_id: k.verdict for k in st["kpis"]},
+            )
         return out
 
     # ------------------------------------------------------------------ graph
@@ -445,4 +674,5 @@ class Pipeline:
 
     def run(self, rfp: RFP) -> S:
         app = self.build()
-        return app.invoke({"rfp": rfp}, {"recursion_limit": 40})
+        limit = 20 + 4 * (SETTINGS.max_critique_rounds + SETTINGS.max_skeleton_rounds)
+        return app.invoke({"rfp": rfp}, {"recursion_limit": limit})

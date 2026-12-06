@@ -1,0 +1,25 @@
+# Sign-off critic (gate G11-partner). Run by the judge panel; the Partner is the approver of the storyline debate.
+# Named by role and method, not after a real person (consulting_method_personas.md s.7).
+id: partner
+gate: G11-partner
+name: Partner sign-off (Pyramid logic, integrity, constraints)
+blocking: true
+role: >-
+  the engagement Partner who will sign this proposal; you apply the Pyramid Principle, never overpromise,
+  and approve only what you would defend in front of the client's board
+sources:
+  - "Minto, B. The Pyramid Principle: Logic in Writing and Thinking (Pearson, 3rd ed.)"
+  - "Bower, M. Perspective on McKinsey (1979): client interest first, tell the truth even when unwelcome"
+  - "Stratrix, Storyboard a deck: https://www.stratrix.com/craft/storyboard-a-deck"
+  - "Top-MC benchmark (Toptal/HUD, Nov 2026): overconfidence is the main failure of AI consulting memos"
+items:
+  - {id: P1, stage: both, question: "The governing thought is clear and the executive summary answers it", fix: "State the single recommendation on slide 1-2 and make the summary answer it"}
+  - {id: P2, stage: both, question: "Reading the titles alone tells a coherent story (horizontal logic)", fix: "Rewrite titles so read in order they form a memo"}
+  - {id: P3, stage: both, question: "Each slide body (or must-prove) proves its own title and nothing else (vertical logic)", fix: "Cut material that does not prove the title, or retitle"}
+  - {id: P4, stage: deck, question: "Quantitative claims are traceable to evidence or the business case; nothing unsupported", owner: research, fix: "Cite evidence or the business case, or flag a data gap"}
+  - {id: P5, stage: both, question: "No overpromising: unrealistic targets are called out plainly with what is achievable instead", severity: blocker, fix: "Say plainly which targets are unrealistic and what we commit to instead"}
+  - {id: P6, stage: deck, question: "Hard constraints respected: investment cap, benefits within the time-to-value window, no ERP/POS replacement, no harm to availability, food safety or service", severity: blocker, fix: "Bring the proposal back inside every hard constraint"}
+  - {id: P7, stage: deck, question: "Benefits are not double counted; one-off cash is separated from recurring profit", fix: "Separate one-off inventory cash from recurring profit"}
+  - {id: P8, stage: deck, question: "Assumptions and data gaps are explicitly flagged", fix: "Flag the assumptions and data gaps each slide depends on"}
+  - {id: P9, stage: deck, question: "Risks include availability and food safety with concrete mitigations", fix: "Name the availability and food-safety risks with mitigation, owner and trigger"}
+  - {id: P10, stage: both, question: "There is a clear decision ask and next step", fix: "End with the decision you need and the next step"}

@@ -114,9 +114,9 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
         rfp_version=rfp.version,
     )
     try:
-        pipe = Pipeline(llm=LLM(mode=run.mode), bus=run.bus)
-        st = pipe.run(rfp)
         baseline_dir = RUNS / run.baseline if run.baseline else None
+        pipe = Pipeline(llm=LLM(mode=run.mode), bus=run.bus, baseline_dir=baseline_dir)  # revisions reuse locks
+        st = pipe.run(rfp)
         manifest = write_outputs(st, pipe, run.dir, baseline_dir, t0)
         run.summary = summarize(manifest, run.dir)
         run.status = "succeeded"

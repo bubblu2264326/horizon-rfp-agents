@@ -56,6 +56,29 @@ class Profile:
     verifier: ModelSpec  # claim-evidence entailment (G8) - cheap
     fallback: ModelSpec  # used when the primary provider fails
     notes: str = ""
+    # Judge panel for the Partner/CEO sign-off (G11). The first entry chairs: it breaks ties. Empty -> (judge,).
+    # Members that share the writer's family are dropped while a cross-family member remains (self-preference).
+    judge_panel: tuple[ModelSpec, ...] = ()
+    # Independent support verifiers (G8). A claim is removed only when two of them flag it. Empty -> (verifier,).
+    support_verifiers: tuple[ModelSpec, ...] = ()
+
+    @property
+    def panel(self) -> tuple[ModelSpec, ...]:
+        return cross_family(self.judge_panel or (self.judge,), self.strategy)
+
+    @property
+    def verifiers(self) -> tuple[ModelSpec, ...]:
+        return cross_family(self.support_verifiers or (self.verifier,), self.strategy)
+
+
+def cross_family(specs: tuple[ModelSpec, ...], writer: ModelSpec) -> tuple[ModelSpec, ...]:
+    """Prefer judges from a different family than the writer; degrade to whatever is configured."""
+    seen: list[ModelSpec] = []
+    for s in specs:
+        if s not in seen:
+            seen.append(s)
+    other = [s for s in seen if s.family != writer.family]
+    return tuple(other or seen)
 
 
 PROFILES: dict[str, Profile] = {
@@ -68,6 +91,8 @@ PROFILES: dict[str, Profile] = {
         verifier=GEMINI_FLASH_LITE,
         fallback=GEMINI_FLASH_LITE,
         notes="DeepSeek V4.1 Flash writes; Gemini (different family) judges.",
+        judge_panel=(GEMINI_HYDROGEN, GEMINI_FLASH_LITE),
+        support_verifiers=(GEMINI_FLASH_LITE, GEMINI_HYDROGEN),
     ),
     # Single-provider mode: works with one API key only.
     "deepseek-only": Profile(
@@ -78,8 +103,17 @@ PROFILES: dict[str, Profile] = {
         verifier=DEEPSEEK_FLASH_LOW,
         fallback=DEEPSEEK_FLASH_LOW,
         notes="One key. Judge shares the writer's family, so self-preference risk is higher.",
+        judge_panel=(DEEPSEEK_FLASH,),
+        support_verifiers=(DEEPSEEK_FLASH_LOW, DEEPSEEK_FLASH),
     ),
 }
+
+
+def _int(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, default))
+    except ValueError:
+        return default
 
 
 @dataclass
@@ -87,7 +121,17 @@ class Settings:
     profile: Profile = field(default_factory=lambda: PROFILES[os.getenv("HORIZON_PROFILE", "budget")])
     # live: call APIs, read+write cache | replay: cache only, fail on miss | refresh: call APIs, overwrite cache
     llm_mode: str = field(default_factory=lambda: os.getenv("HORIZON_LLM_MODE", "live"))
-    max_critique_rounds: int = 2
+    # QA refinement loop: iterate until every gate passes, the score plateaus, or this cap is reached.
+    max_critique_rounds: int = field(default_factory=lambda: _int("HORIZON_MAX_ROUNDS", 5))
+    plateau_patience: int = field(default_factory=lambda: _int("HORIZON_PLATEAU_PATIENCE", 2))
+    # Best-of-N storylines scored by the critic panel before the Partner sees the winner.
+    ghost_candidates: int = field(default_factory=lambda: _int("HORIZON_GHOST_CANDIDATES", 3))
+    debate_rounds: int = field(default_factory=lambda: _int("HORIZON_DEBATE_ROUNDS", 1))
+    max_skeleton_rounds: int = 2
+    pairwise_tiebreak: bool = True  # both-order pairwise comparison when candidates tie on checklist score
+    method_critics_llm: bool = True  # run the LLM items of the method critics (deterministic items always run)
+    claim_strength_llm: bool = field(default_factory=lambda: os.getenv("HORIZON_CLAIM_STRENGTH_LLM", "0") == "1")
+    headline_polish: bool = True  # LLM polish of the computed headline, rejected if it drops a key fact
     max_parallel: int = 6
     timeout_s: float = 120.0
     run_budget_usd: float = 1.50  # hard stop per run

@@ -29,6 +29,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from .config import RUNS, SETTINGS
+from .gates import GATE_CATALOGUE
 from .rfp import load_rfp
 from .service import RunService
 from .state import RequirementDiff
@@ -53,6 +54,8 @@ ARTEFACTS = {
             "change_report",
             "requirement_diff",
             "status",
+            "quality",
+            "locks",
         )
     },
 }
@@ -117,6 +120,9 @@ def config() -> dict[str, Any]:
         "llm_mode": SETTINGS.llm_mode,
         "budget_usd": SETTINGS.run_budget_usd,
         "max_critique_rounds": SETTINGS.max_critique_rounds,
+        "gates": GATE_CATALOGUE,
+        "judge_panel": [role(s) for s in p.panel],
+        "support_verifiers": [role(s) for s in p.verifiers],
         "models": {
             "research": role(p.research),
             "strategy": role(p.strategy),

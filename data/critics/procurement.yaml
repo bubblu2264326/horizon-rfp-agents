@@ -1,0 +1,14 @@
+id: procurement
+gate: G14-procurement
+name: Procurement evaluator (compliance matrix)
+role: a procurement evaluator scoring the response against the RFP's stated requirements and constraints, blind to style
+sources:
+  - "NZ Government Procurement, evaluation methodology: https://procurement.govt.nz/guides/guide-to-procurement/plan-your-procurement/evaluation-methodology"
+  - "Canada TBS, evaluation criteria: https://www.canada.ca/en/treasury-board-secretariat/corporate/organization/professional-audit-support-services/evaluation-criteria.html"
+  - "consulting_method_personas.md s.5: compliance matrix mapping every RFP requirement to a page"
+items:
+  - {id: PR1, stage: both, question: "Every RFP requirement maps to at least one slide", check: "det:requirements_mapped", severity: blocker, fix: "Map every requirement to a slide"}
+  - {id: PR2, stage: both, question: "A traceability appendix maps requirements to slides and evidence", check: "det:traceability", fix: "Add the traceability appendix"}
+  - {id: PR3, stage: both, question: "The deck format complies (slide count within the RFP's range)", check: "det:slide_count", severity: blocker, fix: "Fit the deck to the required slide count"}
+  - {id: PR4, stage: deck, question: "Every hard constraint is visibly addressed (cap, time to value, exclusions, data maturity, no harm, no double counting)", check: "det:constraints_addressed", fix: "Address each hard constraint on a slide"}
+  - {id: PR5, stage: deck, question: "Each scope requirement is answered with substance, not just mentioned", fix: "Answer the requirement with the approach, not a mention"}

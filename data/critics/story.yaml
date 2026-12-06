@@ -1,0 +1,11 @@
+id: story
+gate: G14-story
+name: Story arc (Duarte what-is / what-could-be)
+role: a reviewer applying Duarte's presentation form - contrast between what is and what could be, the client as the hero
+sources:
+  - "Duarte, N. Resonate (Wiley, 2010); https://www.duarte.com/blog/ultimate-guide-to-contrast/"
+  - "Knaflic, C. N. Storytelling with Data (Wiley, 2015): 'Big Idea' and 3-minute story"
+items:
+  - {id: ST1, stage: both, question: "The storyline crosses between 'what is' and 'what could be' at least twice", check: "det:story_contrast", fix: "Alternate the diagnosis (what is) with the opportunity (what could be)"}
+  - {id: ST2, stage: both, question: "The client is the hero: titles are about the client's outcomes, not the firm", check: "det:client_hero", severity: minor, fix: "Retitle firm-centred slides around the client's outcome"}
+  - {id: ST3, stage: deck, question: "The ending is a call to action followed by the future state ('new bliss')", fix: "Close with the ask and the future it unlocks"}
