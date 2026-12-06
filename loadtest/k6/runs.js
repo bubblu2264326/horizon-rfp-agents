@@ -16,12 +16,14 @@ import { Counter, Rate, Trend } from 'k6/metrics';
 const BASE_URL = (__ENV.BASE_URL || 'http://localhost:8000').replace(/\/$/, '');
 const PROFILE = __ENV.PROFILE || 'smoke';
 const API_KEY = __ENV.API_KEY || '';
-const AUTH_HEADER = __ENV.AUTH_HEADER || 'Authorization'; // or X-API-Key, per the runtime contract
-const AUTH_SCHEME = __ENV.AUTH_SCHEME === undefined ? 'Bearer ' : __ENV.AUTH_SCHEME;
+// The API takes the raw key in X-API-Key (mint one with `horizon apikey --tenant loadtest`).
+const AUTH_HEADER = __ENV.AUTH_HEADER || 'X-API-Key';
+const AUTH_SCHEME = __ENV.AUTH_SCHEME || '';
 const HEALTH_PATH = __ENV.HEALTH_PATH || '/healthz';
 const RUN_TIMEOUT_S = Number(__ENV.RUN_TIMEOUT_S || 120);
 
 const DONE_OK = ['succeeded', 'awaiting_approval'];
+const TERMINAL_BAD = ['failed', 'cancelled', 'rejected'];
 
 const runCompletion = new Trend('run_completion_seconds', false);
 const sseTimeToFirstEvent = new Trend('sse_time_to_first_event_ms', true);
@@ -168,7 +170,7 @@ function pollRun(id) {
     });
     check(r, { 'status 200': (x) => x.status === 200 });
     const s = r.status === 200 ? r.json('status') : null;
-    if (DONE_OK.includes(s) || s === 'failed' || s === 'rejected') return;
+    if (DONE_OK.includes(s) || TERMINAL_BAD.includes(s)) return;
     sleep(1);
   }
 }

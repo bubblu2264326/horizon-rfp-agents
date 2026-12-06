@@ -37,8 +37,8 @@ flowchart LR
     migrate[[migrate Job<br/>horizon migrate]]
   end
   subgraph data[Data tier - private]
-    pg[(PostgreSQL + pgvector<br/>runs, tenants, knowledge base)]
-    redis[(Redis / Valkey<br/>run queue, event pub/sub)]
+    pg[(PostgreSQL + pgvector<br/>runs, tenants, jobs queue,<br/>checkpoints, knowledge base)]
+    redis[(Redis / Valkey<br/>live event fan-out)]
     s3[(S3-compatible object store<br/>decks, traces, events)]
   end
   subgraph llm[Model egress - the only path out]
@@ -50,8 +50,8 @@ flowchart LR
   web -->|/api/* rewrite| api
   api --> pg & redis & s3
   worker --> pg & redis & s3
-  api -.enqueue run.-> redis
-  redis -.claim run.-> worker
+  api -.enqueue job.-> pg
+  pg -.claim job: SKIP LOCKED.-> worker
   worker -->|horizon-role alias| gw
   api -->|revision preview| gw
   gw --> providers
@@ -64,12 +64,12 @@ flowchart LR
 |---|---|---|---|
 | Reverse proxy | Caddy 2.11 (compose) / Gateway API (k8s) | connections | certificates only |
 | `web` | `horizon-web` (Next.js 16 standalone, Node 24 alpine, uid 1000) | replicas behind LB | none |
-| `api` | `horizon-api` → `horizon api` | HPA on CPU (2→10/12) | none (stateless) |
-| `worker` | `horizon-api` → `horizon worker --concurrency N` | KEDA on queue lag (1→20/30) | in-flight runs only |
-| `migrate` | `horizon-api` → `horizon migrate` | one Job per release | — |
+| `api` | `horizon-api` → `horizon api --graceful-timeout 30` | HPA on CPU (2→10/12) | none (stateless) |
+| `worker` | `horizon-api` → `horizon worker --concurrency N --metrics-port 9100` | KEDA `postgresql` scaler on the `jobs` table (1→20/30) | in-flight runs only (checkpointed in Postgres) |
+| `migrate` | `horizon-api` → `horizon migrate` (Alembic + LangGraph checkpoint tables, idempotent) | one Job per release | — |
 | `gateway` | LiteLLM LTS, `litellm-non_root` pinned by digest | replicas (3 in prod) | spend in Postgres, cooldowns in Redis |
-| Postgres | pgvector 0.8 on PG 18 (dev) / managed PG with `vector` (prod) | vertical, then read replicas | system of record |
-| Redis | Valkey 8 (BSD) / managed Valkey | vertical, then cluster | queue + pub/sub (re-creatable) |
+| Postgres | pgvector 0.8 on PG 18 (dev) / managed PG with `vector` (prod) | vertical, then read replicas | system of record, run queue, graph checkpoints |
+| Redis | Valkey 8 (BSD) / managed Valkey | vertical | live event fan-out only (re-creatable) |
 | Object store | SeaweedFS (dev) / S3, OCI Object Storage S3 API (prod) | managed | artefacts |
 
 One Python image serves three roles so that api, worker and migrate always run the same code and
@@ -83,30 +83,28 @@ sequenceDiagram
   participant B as Browser (web console)
   participant W as web (Next.js)
   participant A as api
-  participant Q as Redis (stream horizon:runs)
+  participant P as Postgres (runs, jobs, checkpoints)
   participant K as worker
   participant G as LLM gateway
-  participant P as Postgres
+  participant R as Redis (event fan-out)
   participant S as Object store
-  B->>W: POST /api/runs {mode}
-  W->>A: rewrite to http://api:8000/api/runs
-  A->>P: insert run (queued, tenant, residency)
-  A->>Q: XADD horizon:runs {run_id}
+  B->>W: POST /api/runs {mode} (+ Basic auth)
+  W->>A: /api/* rewrite, X-API-Key added by the console proxy
+  A->>P: insert run + job (status queued, run_after now) in one transaction
   A-->>B: 202 {id, status: queued}
   B->>W: GET /api/runs/{id}/events (SSE)
   W->>A: proxied, unbuffered
-  K->>Q: XREADGROUP horizon-workers (claim)
-  K->>P: status running
+  K->>P: claim: SELECT ... FOR UPDATE SKIP LOCKED, set running + lease_until
   loop each graph node (research, strategy, QA rounds)
     K->>G: chat completion, alias horizon-<role>
     G-->>K: response (fallback / cooldown inside the gateway)
-    K->>Q: PUBLISH run events (seq n)
-    Q-->>A: subscriber receives event
+    K->>P: LangGraph checkpoint, renew lease
+    K->>R: publish run event (seq n)
+    R-->>A: subscriber receives event
     A-->>B: id: n / event / data
   end
   K->>S: deck.pptx, trace.html, events.jsonl, *.json
-  K->>P: status succeeded / awaiting_approval, summary, cost
-  K->>Q: XACK
+  K->>P: job done; run succeeded / awaiting_approval / failed / cancelled
   A-->>B: event: eof
   Note over B,A: reconnect resumes with Last-Event-ID from any api replica
 ```
@@ -116,12 +114,20 @@ Properties the deployment relies on:
 - **Runs are jobs.** The API answers `202` at once; work happens on workers, so a slow model never
   holds an HTTP request and API latency is independent of run load. The local load test in §7 shows
   why: with the pipeline inside the API process, read latency degrades as runs execute.
-- **At-least-once execution.** A run stays in the stream's pending-entries list until the worker
-  acknowledges it. If a worker dies, another one reclaims it (`XAUTOCLAIM` after an idle timeout),
-  and the replay cache makes the re-execution cheap for every call that already completed
-  ([Redis Streams][redis-streams]).
-- **Any API replica can serve any stream.** Events are published to Redis and persisted; a client
+- **A Postgres table is the queue.** Jobs live in the `jobs` table next to the runs they belong to, so
+  enqueueing is transactional with run creation and there is no second system to keep consistent.
+  Workers claim with `SELECT … FOR UPDATE SKIP LOCKED`, the standard pattern for concurrent queue
+  consumers on Postgres ([PostgreSQL SELECT, locking clause][pg-skip-locked]). `HORIZON_QUEUE=db` is the
+  default whenever `DATABASE_URL` is set (`inline` runs in the API process for local development).
+- **At-least-once execution with resume.** A claimed job carries `lease_until`
+  (`HORIZON_JOB_LEASE_S`, renewed while running). If a worker dies, the lease lapses and another
+  worker claims the job; it resumes from the last LangGraph checkpoint in Postgres rather than
+  starting over. Failed attempts are retried with backoff up to `HORIZON_JOB_MAX_ATTEMPTS`.
+- **Graceful drain.** On SIGTERM a worker stops claiming and gives in-flight runs
+  `HORIZON_WORKER_DRAIN_S` to finish (the pod grace period is longer), then releases them.
+- **Any API replica can serve any stream.** Events fan out through Redis and are persisted; a client
   that reconnects to a different replica resumes from `Last-Event-ID`. No sticky sessions.
+- **Cancellation** is cooperative: the run stops at the next graph node and ends `cancelled`.
 - **Human approval** (`HORIZON_REQUIRE_APPROVAL=1`, default in compose and prod) ends client runs in
   `awaiting_approval`; the deck is not downloadable until a named reviewer approves
   ([compliance.md §7](compliance.md)).
@@ -164,8 +170,8 @@ flowchart TB
 
 | Boundary | What crosses | Controls |
 |---|---|---|
-| 1 Internet → edge | HTTPS requests | TLS (ACME), only named hosts served (no catch-all: `proxy.ts` trusts `Host: localhost`), body ≤ 20 MB, security headers, `/metrics` not routed |
-| 2 Edge → app | authenticated requests | console: HTTP Basic (`ACCESS_PASSWORD`); API host: `HORIZON_API_KEYS`; NetworkPolicy allows only edge → web/api and web → api |
+| 1 Internet → edge | HTTPS requests | TLS (ACME), only named hosts served, body ≤ 20 MB, security headers, `/metrics` not routed |
+| 2 Edge → app | authenticated requests | console: HTTP Basic (`ACCESS_PASSWORD`), its proxy adds the console's own `X-API-Key`; API host: `X-API-Key` checked against `HORIZON_API_KEYS` (`<tenant>:<sha256>` entries, hashes only), which also sets the tenant; NetworkPolicy allows only edge → web/api and web → api |
 | 2 Content | RFP text and revision wording are **data**, possibly hostile | typed `RequirementDiff` confirmed by a person; models never edit the RFP; output schemas validated; numbers only from code (decision #2); quotes string-matched (decision #3) — the OWASP LLM01/LLM05 controls ([OWASP LLM Top 10][owasp-llm]) |
 | 3 App → data | SQL, queue, artefacts | per-workload credentials, private endpoints only, TLS to managed services, encryption at rest with customer-managed keys in prod |
 | 4 App → models | prompts after classification and redaction | the app has **no internet route**; only the gateway can egress, and in `prod-gcc` only to in-region provider ranges; residency policy enforced in code before the call ([compliance.md §3](compliance.md)); `turn_off_message_logging` in the gateway |
@@ -185,7 +191,7 @@ automatically, so servers run `docker compose -f compose.yaml up -d`.
   dependency ordering on health (`migrate` and `bucket-init` complete before api/worker start).
 - **Data.** Postgres 18 + pgvector; `initdb/10-horizon.sh` creates separate `horizon` and `litellm`
   roles and databases and the `vector` extension as superuser (pgvector is not a trusted extension, so
-  the app role cannot create it). Valkey with AOF and `noeviction` (queue data must not be evicted).
+  the app role cannot create it). Valkey (AOF, `noeviction`) carries live event fan-out and gateway state; the queue is in Postgres.
 - **Object store.** SeaweedFS (Apache-2.0) instead of MinIO: MinIO stopped publishing community
   images in October 2025 and archived the repository in 2026 ([Docker on MinIO EOL][minio-eol]).
   The app only speaks S3, so production uses the cloud's in-region object storage.
@@ -207,7 +213,7 @@ Kustomize base + two overlays. Rendered and validated with `make k8s-render lint
 |---|---|---|
 | Deployments | api, worker, web, gateway; `maxUnavailable: 0` rollouts, `preStop` sleep, topology spread across zones | zero-downtime rollouts; endpoints drain before SIGTERM ([lifecycle hooks][k8s-hooks]) |
 | HPA (api) | CPU 65%, fast scale-up, 5-min scale-down stabilisation | API is stateless and I/O-bound ([HPA][k8s-hpa]) |
-| KEDA ScaledObject (worker) | `redis-streams` scaler on consumer-group **lag**, target = worker concurrency, slow scale-down | scale on work waiting, not CPU; LLM-bound workers sit at low CPU while busy ([KEDA redis-streams][keda-rs]) |
+| KEDA ScaledObject (worker) | `postgresql` scaler: `count(*)` of ready queued plus running jobs, `targetQueryValue` = worker concurrency, auth from the DB secret via TriggerAuthentication, slow scale-down | scale on work, not CPU (LLM-bound workers idle on CPU while busy); counting running jobs keeps busy workers from being scaled away ([KEDA postgresql scaler][keda-pg]) |
 | PDBs | `maxUnavailable: 1` + `unhealthyPodEvictionPolicy: AlwaysAllow` | node drains never take a whole tier down, and stuck pods do not block drains ([PDB][k8s-pdb]) |
 | NetworkPolicies | default deny ingress+egress, DNS allowed, then one policy per workload for exactly the flows in §3 | zero-trust pod networking ([NetworkPolicy][k8s-np]) |
 | Pod security | namespace enforces PSS `restricted`; `runAsNonRoot`, numeric UIDs, `seccompProfile: RuntimeDefault`, `readOnlyRootFilesystem`, drop ALL capabilities, no SA token | [Pod Security Standards][k8s-pss]; checked by `scripts/ci/check_k8s_policy.py` |
@@ -230,8 +236,10 @@ a chart with a values schema is the right artefact, generated from the same base
 ## 6. Security model
 
 - **Identity and access.** People: console Basic auth today; production should move to the client's
-  IdP (OIDC at the edge or in Next.js) — tracked in §11. Machines: API keys (`HORIZON_API_KEYS`),
-  rotated via the secret store. Workloads: one ServiceAccount each, no token mounted, cloud access
+  IdP (OIDC at the edge or in Next.js). Machines: per-tenant API keys sent as `X-API-Key`; only their
+  SHA-256 is configured (`HORIZON_API_KEYS`), minted with `horizon apikey --tenant T`, rotated via the
+  secret store. Per-tenant admission control: `HORIZON_TENANT_MAX_CONCURRENT_RUNS` and
+  `HORIZON_TENANT_DAILY_BUDGET_USD` (429 when exceeded). Workloads: one ServiceAccount each, no token mounted, cloud access
   by workload identity (OKE/EKS/AKS) rather than static keys where the service supports it.
   The app reaches the gateway with a LiteLLM **virtual key** that has its own budget; the master key
   stays in the gateway.
@@ -363,8 +371,8 @@ region is not used in `prod-gcc`.
 |---|---|---|---|
 | Topology | compose on one VM, or `dev`-sized cluster | one in-region cluster per country, managed PG/Redis/S3 | one cluster per country/region (cell), tenants pinned to a cell by residency |
 | API | 2 replicas | HPA 3–12 | HPA plus KEDA on open SSE streams / RPS; SSE fan-out from Redis pub/sub |
-| Workers | 2 × concurrency 2 | KEDA 2–30 on queue lag | per-tenant queues or priority lanes to stop one tenant starving others; admission control on provider TPM |
-| Queue | Redis Streams | Redis Streams, consumer groups, `XAUTOCLAIM` | **Temporal** for durable execution once runs become long-running, multi-step and human-in-the-loop across days (approvals, revisions): retries, timers and resumable state per node instead of re-running from the replay cache ([Temporal docs][temporal]). Kafka only if we need a durable event log shared by many independent consumers (analytics, billing, search indexing) at high throughput; a per-run event stream of a few hundred events does not justify it ([Kafka docs][kafka]) |
+| Workers | 2 × concurrency 2 | KEDA 2–30 on `jobs` depth | per-tenant fairness in the claim query (or priority lanes) on top of the existing per-tenant concurrency cap; admission control on provider TPM |
+| Queue | Postgres `jobs` table, `SKIP LOCKED` | same; the partial index `ix_jobs_ready` keeps claims proportional to the backlog; prune finished jobs | a Postgres queue comfortably handles thousands of claims per second, far above 2,000 runs/day, so the queue technology does not change for throughput. **Temporal** for durable execution once runs become long-running, multi-step and human-in-the-loop across days (approvals, revisions): retries, timers and resumable state per node instead of re-running from the replay cache ([Temporal docs][temporal]). Kafka only if we need a durable event log shared by many independent consumers (analytics, billing, search indexing) at high throughput; a per-run event stream of a few hundred events does not justify it ([Kafka docs][kafka]) |
 | Postgres | single instance | HA primary + standby, PgBouncer transaction pooling ([PgBouncer][pgbouncer]) | read replicas for run history and console reads ([hot standby][pg-hot-standby]); time-based partitioning of events/audit tables ([partitioning][pg-partitioning]); pgvector HNSW indexes per tenant; tenants sharded by cell |
 | Object store | single bucket | lifecycle rules, versioning | per-tenant prefixes/buckets with per-tenant keys |
 | LLM capacity | pay-as-you-go | gateway budgets and per-provider limits, multiple deployments per alias | provisioned throughput / dedicated capacity with in-region providers; 2,000 runs/day × ~300k tokens ≈ 600M tokens/day, peaks of tens of millions of tokens/minute exceed default rate limits, so capacity contracts and load shedding ([Google SRE: handling overload][sre-overload]) come before more workers |
@@ -377,9 +385,10 @@ region is not used in `prod-gcc`.
 |---|---|---|
 | Model provider outage or 429s | run stalls | gateway cooldown + fallback per alias (judge stays in its family), Horizon retries with circuit breaker, per-run budget, run fails cleanly and is retryable |
 | Out-of-region fallback | residency breach | `config.gcc.yaml` contains no out-of-region deployment; router enforces policy in code; gateway egress NetworkPolicy blocks other destinations |
-| Worker crash / node drain mid-run | run interrupted | stream entry not acked → reclaimed by another worker; replay cache makes completed calls free; 600 s grace period; PDB; slow KEDA scale-down |
+| Worker crash / node drain mid-run | run interrupted | lease lapses → another worker claims the job and resumes from the last Postgres checkpoint; drain on SIGTERM (540 s) inside a 600 s grace period; PDB; slow KEDA scale-down |
 | API pod restart | SSE streams drop | clients reconnect with `Last-Event-ID` to any replica; `preStop` drain; PDB |
-| Redis loss | queued runs and live events lost | AOF / managed HA; run state of record is Postgres, so a reconciler re-enqueues `queued` runs with no stream entry; events are also persisted to the object store |
+| Redis loss | live SSE fan-out stops | queue and run state are in Postgres, so no run is lost; `/readyz` reports `events` failing; events are persisted, so clients catch up from `Last-Event-ID` once Redis is back; managed HA |
+| Queue backlog / stuck jobs | slow starts | KEDA scales on depth; expired leases are re-claimed; `max(horizon_queue_depth)` alert; jobs past `HORIZON_JOB_MAX_ATTEMPTS` end `failed` |
 | Postgres failover | brief write errors | managed HA, `/readyz` takes pods out of rotation without restarts, idempotent run creation |
 | Bad release | errors / quality regression | replay eval gate in CI, image scan, rolling update with `maxUnavailable: 0`, `kubectl rollout undo` (runbook), migrations backward compatible |
 | Quality regression from prompt/model change | worse decks | replay eval fails the PR; baseline only lowered by reviewed change. Note: a prompt change also invalidates the recorded cache; the recording must be refreshed (`horizon` refresh mode) in the same PR |
@@ -388,25 +397,32 @@ region is not used in `prod-gcc`.
 | Prompt injection in an RFP | manipulated output | content treated as data, typed diffs confirmed by people, schema validation, code-owned numbers, quote matching, human approval before release |
 | Supply-chain compromise (images, actions, LiteLLM) | malicious code | digest/SHA pinning, checksum-verified tools, scans, SBOMs, provenance, cosign verification before gateway upgrades |
 
-## 11. Assumptions about the runtime contract (to confirm with `feat/runtime`)
+## 11. Runtime contract the deployment is built against
 
-- Commands `horizon api --host --port`, `horizon worker --concurrency N`, `horizon migrate` exist;
-  `migrate` is idempotent and creates tables but not extensions (initdb / the DBA create `vector`).
-- API: `/healthz` (liveness, no dependencies), `/readyz` (checks DB, Redis, object store), `/metrics`
-  on 8000; worker `/healthz` and `/metrics` on 9100. The image healthcheck uses `HEALTHCHECK_PORT`.
-- Queue: Redis **Streams**, stream `horizon:runs`, consumer group `horizon-workers` (also exposed as
-  `HORIZON_QUEUE_STREAM` / `HORIZON_QUEUE_GROUP`). If the runtime uses a Redis list instead, switch the
-  KEDA trigger to the `redis` scaler with `listName`.
-- Workers handle SIGTERM by finishing in-flight runs and not claiming new ones.
-- `OBJECT_STORE=s3` with `S3_ENDPOINT_URL` unset means the provider's native endpoint for `AWS_REGION`.
-- `HORIZON_API_KEYS` is enforced by the API on `/api/*` (header name not yet fixed; the load test
-  accepts `AUTH_HEADER`/`AUTH_SCHEME`).
-- Because `config.py` resolves `data/`, `runs/` and `.cache/` from the source tree, the image installs
-  the project editable at `/app/src`; `runs/` and `.cache/` are writable volumes.
-- Metric names on the starter dashboard (`horizon_runs_total`, `horizon_queue_depth`,
-  `horizon_llm_calls_total`, ...) are proposals; panels stay empty until they exist.
+From `src/horizon_rfp_agents/runtime/` (merged `feat/runtime`):
+
+| Area | Contract |
+|---|---|
+| Commands | `horizon api --host 0.0.0.0 --port 8000 --graceful-timeout 30`; `horizon worker --concurrency N --metrics-port 9100`; `horizon migrate` (idempotent; Alembic schema and LangGraph checkpoint tables); `horizon apikey --tenant T` |
+| Probes | api: `/healthz` (no dependencies), `/readyz` (DB schema at head, queue, object store, event fan-out; 503 on failure), `/metrics` on 8000. worker: `/healthz`, `/metrics` on 9100. Image healthcheck port via `HEALTHCHECK_PORT` |
+| Queue | `HORIZON_QUEUE=inline\|db` (default `db` when `DATABASE_URL` is set); Postgres `jobs` table (`status`, `run_after` epoch, `lease_until`), claims with `FOR UPDATE SKIP LOCKED`; `HORIZON_JOB_LEASE_S`, `HORIZON_JOB_MAX_ATTEMPTS`, `HORIZON_JOB_BACKOFF_S` |
+| Worker | `HORIZON_WORKER_CONCURRENCY`, `HORIZON_WORKER_DRAIN_S`, `HORIZON_WORKER_METRICS_PORT` |
+| Data | `DATABASE_URL` as a plain `postgresql://` URL (the app pins psycopg 3; KEDA reads the same URL); `REDIS_URL` for event fan-out only; `OBJECT_STORE=local\|s3`, `S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_PREFIX`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` |
+| Auth | `X-API-Key: <raw key>`; `HORIZON_API_KEYS=<tenant>:<sha256hex>,…`; the web proxy forwards `HORIZON_API_KEY`; `/`, `/healthz`, `/readyz`, `/metrics`, `/api/health` are open (so `/metrics` is blocked at the edge and by NetworkPolicy) |
+| Run status | `queued`, `running`, `succeeded`, `failed`, `cancelled`, `awaiting_approval`, `rejected` |
+| Metrics | `horizon_runs{status}`, `horizon_queue_depth{state}` (scrape-time gauges from the DB: identical on every replica, aggregate with `max`), `horizon_runs_finished_total`, `horizon_run_duration_seconds`, `horizon_run_retries_total`, `horizon_llm_calls_total`, `horizon_llm_tokens_total`, `horizon_llm_cost_usd_total`, `horizon_llm_list_cost_usd_total`, `horizon_gate_results_total`, `horizon_graph_node_duration_seconds` — all on the starter dashboard |
+| Observability | `LOG_FORMAT=json`, `OTEL_EXPORTER_OTLP_ENDPOINT` |
+
+Deployment-side choices that follow from it:
+
+- `config.py` resolves `data/` and `.cache/` from the source tree, so the image installs the project
+  editable at `/app/src`; `runs/` and `.cache/` are writable volumes.
 - The web image bakes `API_ORIGIN=http://api:8000` at build time (Next.js resolves rewrites during
   `next build`), which matches both the compose service and the Kubernetes Service named `api`.
+- The web probes use `/favicon.ico`, which the console's auth proxy does not match, so probes need no
+  credentials.
+- Load tests use one key per tenant or a raised `HORIZON_TENANT_MAX_CONCURRENT_RUNS`; otherwise the
+  per-tenant cap (default 4) answers 429 by design.
 
 ## 12. What was validated here, and what was not run
 
@@ -423,9 +439,9 @@ Validated on this machine (no Docker daemon, no Kubernetes):
 | Kubernetes schemas incl. CRDs (KEDA, ESO, Gateway API) | kubeconform 0.8.0 `-strict`, k8s 1.34 + CRDs catalog | all valid |
 | Pod hardening policy | `scripts/ci/check_k8s_policy.py` | all workloads pass |
 | Workflows | actionlint 1.7.12 | clean |
-| Web standalone build | `next build` with `output: "standalone"`; `node server.js` smoke: `Host: localhost` 200, other host 401 (probe design confirmed); rewrite baked to `http://api:8000` | ok |
+| Web standalone build | `next build` with `output: "standalone"`, `node server.js` smoke, rewrite baked to `http://api:8000` | ok |
 | Replay eval gate | `check_quality_gates.py` on a fresh replay (pass) and on a tampered run (fails, exit 1) | ok (before merging main, see below) |
-| Load test | k6 2.4.0 smoke profile against a local replay API | all thresholds met (§7) |
+| Load test | k6 2.4.0 smoke profile against a local replay API (pre-runtime single process) | all thresholds met (§7) |
 | Dependency audit | pip-audit on the lockfile, npm audit (prod deps) | no known vulnerabilities |
 
 All tool binaries were downloaded from official GitHub releases and verified against the projects'
@@ -435,21 +451,23 @@ checksum files.
 any Kubernetes apply (no cluster, KEDA, ESO or Gateway API controller), the LiteLLM configs inside
 LiteLLM (not installed locally on purpose, given the 2026 LiteLLM supply-chain incidents), the
 gateway with a read-only root filesystem, SeaweedFS's env-based S3 credentials and `/healthz`
-endpoint, and the CI workflows on GitHub. The `compose-smoke` job in `images.yml` covers the first
-three once `feat/runtime` is merged.
+endpoint, the KEDA `postgresql` query against a live database, and the CI workflows on GitHub. The
+`compose-smoke` job in `images.yml` covers the first three.
 
-**Found while validating:** after merging `main` (gateway, compliance and GCC data), `horizon replay`
-fails with `ReplayMiss: research/issue_tree` and `tests/test_compliance.py::test_recorded_run_replays_fully_through_the_compliance_layer`
-fails: the recorded responses no longer match the changed prompts/evidence. The replay eval job will
-fail until the recording is refreshed — which is the job doing its work.
+**Found while validating (main at e969731):** `horizon replay` fails with
+`ReplayMiss: research/issue_tree`, and 8 tests that replay the recorded run fail
+(`test_compliance` recorded-run test and 7 in `test_runtime_runs.py` / `test_runtime_postgres.py`):
+the recorded responses no longer match the changed prompts/evidence. The replay eval job fails until
+the recording is refreshed (runbook §6) — the gate doing its work. mypy reports 74 errors; the CI
+budget is set to that number so it can only go down.
 
 ## Sources
 
 - [uv: Using uv in Docker](https://docs.astral.sh/uv/guides/integration/docker/)
 - [Caddy: reverse_proxy directive](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 - [Docker: MinIO end of life](https://www.docker.com/blog/minio-end-of-life-how-to-stay-patched-and-audit-ready-with-docker-els/)
-- [Redis: Streams](https://redis.io/docs/latest/develop/data-types/streams/)
-- [KEDA: Redis Streams scaler](https://keda.sh/docs/latest/scalers/redis-streams/)
+- [PostgreSQL: SELECT, the locking clause (SKIP LOCKED)](https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE)
+- [KEDA: PostgreSQL scaler](https://keda.sh/docs/latest/scalers/postgresql/)
 - [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
 - [Kubernetes: PodDisruptionBudget](https://kubernetes.io/docs/tasks/run-application/configure-pdb/)
 - [Kubernetes: Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
@@ -484,8 +502,8 @@ fail until the recording is refreshed — which is the job doing its work.
 [uv-docker]: https://docs.astral.sh/uv/guides/integration/docker/
 [caddy-rp]: https://caddyserver.com/docs/caddyfile/directives/reverse_proxy
 [minio-eol]: https://www.docker.com/blog/minio-end-of-life-how-to-stay-patched-and-audit-ready-with-docker-els/
-[redis-streams]: https://redis.io/docs/latest/develop/data-types/streams/
-[keda-rs]: https://keda.sh/docs/latest/scalers/redis-streams/
+[pg-skip-locked]: https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE
+[keda-pg]: https://keda.sh/docs/latest/scalers/postgresql/
 [k8s-hpa]: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
 [k8s-pdb]: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
 [k8s-np]: https://kubernetes.io/docs/concepts/services-networking/network-policies/

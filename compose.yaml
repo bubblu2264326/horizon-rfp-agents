@@ -17,15 +17,20 @@
 name: horizon
 
 x-app-env: &app-env
-  DATABASE_URL: postgresql+psycopg://horizon:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/horizon
+  # Postgres is the system of record *and* the run queue (jobs table, FOR UPDATE SKIP LOCKED).
+  DATABASE_URL: postgresql://horizon:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/horizon
+  HORIZON_QUEUE: db
+  # Redis/Valkey: live event fan-out to SSE subscribers only.
   REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379/0
   OBJECT_STORE: s3
+  S3_PREFIX: runs/
   S3_ENDPOINT_URL: http://objectstore:8333
   S3_BUCKET: ${S3_BUCKET:-horizon-runs}
   AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY}
   AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY}
   AWS_REGION: ${S3_REGION:-us-east-1}
-  HORIZON_API_KEYS: ${HORIZON_API_KEYS:?set HORIZON_API_KEYS}
+  HORIZON_API_KEYS: ${HORIZON_API_KEYS:?set HORIZON_API_KEYS (tenant:sha256 entries from horizon apikey)}
+  HORIZON_JOB_LEASE_S: "60"
   HORIZON_RESIDENCY: ${HORIZON_RESIDENCY:-global}         # global | gcc | gcc-sa (docs/compliance.md)
   HORIZON_TENANT: ${HORIZON_TENANT:-}
   HORIZON_REQUIRE_APPROVAL: ${HORIZON_REQUIRE_APPROVAL:-1}  # client work: deck withheld until approved
@@ -108,6 +113,8 @@ services:
     environment:
       ACCESS_USER: ${ACCESS_USER:-horizon}
       ACCESS_PASSWORD: ${ACCESS_PASSWORD:?set ACCESS_PASSWORD (the console is reachable from outside)}
+      # Raw key the console's proxy sends as X-API-Key; its hash must be in HORIZON_API_KEYS.
+      HORIZON_API_KEY: ${HORIZON_API_KEY:?set HORIZON_API_KEY}
     tmpfs:
       - /tmp
       - /app/.next/cache:mode=1777
@@ -121,7 +128,7 @@ services:
 
   api:
     <<: [*horizon-image, *hardening]
-    command: ["api", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["api", "--host", "0.0.0.0", "--port", "8000", "--graceful-timeout", "30"]
     environment:
       <<: *app-env
       HEALTHCHECK_PORT: "8000"
@@ -146,10 +153,12 @@ services:
 
   worker:
     <<: [*horizon-image, *hardening]
-    command: ["worker", "--concurrency", "${HORIZON_WORKER_CONCURRENCY:-2}"]
+    command: ["worker", "--concurrency", "${HORIZON_WORKER_CONCURRENCY:-2}", "--metrics-port", "9100"]
     environment:
       <<: *app-env
       HORIZON_WORKER_CONCURRENCY: ${HORIZON_WORKER_CONCURRENCY:-2}
+      # On SIGTERM: stop claiming, give in-flight runs this long, then release their leases.
+      HORIZON_WORKER_DRAIN_S: "150"
       HEALTHCHECK_PORT: "9100"
     tmpfs:
       - /tmp
@@ -170,7 +179,7 @@ services:
       replicas: ${WORKER_REPLICAS:-2}
       resources:
         limits: {cpus: "2.0", memory: 2G}
-    # A live run takes ~2 min; let in-flight runs finish (or be re-queued) on shutdown.
+    # Longer than HORIZON_WORKER_DRAIN_S so the drain completes before SIGKILL.
     stop_grace_period: 180s
 
   migrate:
@@ -282,7 +291,7 @@ services:
       - --appendonly
       - "yes"
       - --maxmemory-policy
-      - noeviction        # queue data must never be evicted
+      - noeviction        # fail loudly rather than drop events or gateway state
     volumes:
       - redisdata:/data
     networks: [backend]

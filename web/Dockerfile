@@ -56,9 +56,9 @@ RUN mkdir -p /app/.next/cache && chown 1000:1000 /app/.next/cache
 USER 1000:1000
 EXPOSE 3000
 
-# Host "localhost" on purpose: web/src/proxy.ts trusts requests addressed to localhost, so the
-# probe works when ACCESS_PASSWORD is set.
+# /favicon.ico is outside the auth proxy's matcher (web/src/proxy.ts), so the probe needs no
+# credentials whatever the console's auth settings are.
 HEALTHCHECK --interval=15s --timeout=4s --start-period=20s --retries=3 \
-  CMD ["wget", "-q", "-O", "/dev/null", "http://localhost:3000/"]
+  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/favicon.ico"]
 
 CMD ["node", "server.js"]
