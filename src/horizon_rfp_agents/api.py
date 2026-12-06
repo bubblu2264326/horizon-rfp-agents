@@ -12,6 +12,7 @@
     POST /api/runs/{id}/cancel          cancel a queued or running run          -> 202 {run}
     GET  /api/runs/{id}/events          Server-Sent Events; resumable with Last-Event-ID
     GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, deck.html, trace.html, *.json)
+    GET  /api/kb/search|graph|methods   knowledge layer (see knowledge/api.py)
     GET  /api/runs/{id}/compliance      AI register + compliance report (compliance.json)
     GET  /api/runs/{id}/audit/verify    verify the run's hash-chained audit log
     POST /api/runs/{id}/approve         human release gate: approve  {reviewer, note}
@@ -45,6 +46,7 @@ from .compliance.approval import GATED_ARTEFACTS, ApprovalError, decide, is_rele
 from .compliance.audit import verify_run
 from .config import RUNS, SETTINGS  # noqa: F401  (RUNS kept for callers/tests that patch it)
 from .gates import GATE_CATALOGUE
+from .knowledge.api import router as kb_router
 from .rfp import load_rfp
 from .runtime import DEFAULT_TENANT, RuntimeSettings
 from .runtime.auth import ApiKeyMiddleware, parse_keys
@@ -107,6 +109,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 service = RunService()
+app.include_router(kb_router)
 
 
 def tenant(request: Request) -> str:
