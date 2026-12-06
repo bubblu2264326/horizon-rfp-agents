@@ -3,10 +3,21 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Scale, ShieldCheck, Sparkles, X } from "lucide-react";
-import type { Gate, Issue } from "@/lib/api";
+import type { Gate, GateInfo, Issue } from "@/lib/api";
 import { cn } from "@/lib/ui";
 
-export function GateBoard({ rounds }: { rounds: { round: number; gates: Gate[]; issues: Issue[] }[] }) {
+/** The catalogue entry for a gate id; "G14-pyramid" matches "G14-*". */
+export function gateInfo(catalogue: GateInfo[] | undefined, gate: string) {
+  return catalogue?.find((c) => c.gate === gate || (c.gate.endsWith("*") && gate.startsWith(c.gate.slice(0, -1))));
+}
+
+export function GateBoard({
+  rounds,
+  catalogue,
+}: {
+  rounds: { round: number; gates: Gate[]; issues: Issue[] }[];
+  catalogue?: GateInfo[];
+}) {
   const [sel, setSel] = useState<string | null>(null);
   if (!rounds.length)
     return (
@@ -14,6 +25,7 @@ export function GateBoard({ rounds }: { rounds: { round: number; gates: Gate[]; 
     );
   const names = rounds[0].gates.map((g) => g.gate);
   const selected = sel ? rounds[rounds.length - 1].gates.find((g) => g.gate === sel) : null;
+  const selectedInfo = selected ? gateInfo(catalogue, selected.gate) : undefined;
   return (
     <div>
       <div className="overflow-x-auto">
@@ -39,7 +51,7 @@ export function GateBoard({ rounds }: { rounds: { round: number; gates: Gate[]; 
                 >
                   <td className="rounded-l-md px-2 py-1.5">
                     <span className="flex items-center gap-2">
-                      {g0.kind === "llm" || name.startsWith("G11") || name === "G8" ? (
+                      {(gateInfo(catalogue, name)?.kind ?? g0.kind) !== "code" || name.startsWith("G11") || name === "G8" ? (
                         <Sparkles className="size-3.5 text-strategy" />
                       ) : (
                         <ShieldCheck className="size-3.5 text-research" />
@@ -72,6 +84,7 @@ export function GateBoard({ rounds }: { rounds: { round: number; gates: Gate[]; 
             exit={{ opacity: 0 }}
             className="mt-3 rounded-lg border border-line bg-black/20 p-3 text-[12px]"
           >
+            {selectedInfo && <p className="mb-1.5 text-fg/85">Checks: {selectedInfo.checks}</p>}
             <p className="text-muted">{selected.details || "No details."}</p>
             {!!selected.issues?.length && (
               <ul className="mt-2 space-y-1">

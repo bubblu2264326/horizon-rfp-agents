@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, LoaderCircle, Sparkles } from "lucide-react";
+import { Check, ChevronDown, LoaderCircle, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { STEP_COPY, type StreamState } from "@/lib/run-stream";
 import { AGENT_COLOR, agentOf, cn, secs } from "@/lib/ui";
 import { PipelineGraph } from "./pipeline-graph";
@@ -106,6 +106,18 @@ export function BuildProgress({ s, elapsed }: { s: StreamState; elapsed: number 
             );
           })}
         </ol>
+        {s.recoveries.length > 0 && (
+          <p className="mt-4 flex items-start gap-2 border-t border-line pt-3 text-[12px] text-muted">
+            <RotateCcw className="mt-0.5 size-3.5 shrink-0 text-research" />
+            <RecoveryNote n={s.recoveries.filter((r) => r.kind === "retry").length} />
+          </p>
+        )}
+        {s.compliance && (
+          <p className="mt-3 flex items-center gap-2 text-[12px] text-pass">
+            <ShieldCheck className="size-3.5" /> Compliance report written
+            {s.compliance.human_review === "awaiting_approval" && <span className="text-warn">· waiting for a named reviewer</span>}
+          </p>
+        )}
       </section>
 
       <div className="space-y-6">
@@ -171,5 +183,14 @@ export function BuildProgress({ s, elapsed }: { s: StreamState; elapsed: number 
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function RecoveryNote({ n }: { n: number }) {
+  return (
+    <span>
+      {n ? `${n} ${n === 1 ? "retry" : "retries"} so far.` : "Picked up again after a restart."} The engine restarts failed attempts on
+      its own and keeps the steps already finished.
+    </span>
   );
 }

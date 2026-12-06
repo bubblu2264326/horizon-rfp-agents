@@ -43,7 +43,7 @@ function Packet({ path, color, dur, begin, r = 3.5 }: { path: string; color: str
 const AGENTS = [
   { key: "research" as const, icon: Microscope, name: "Research", sub: "issue tree · evidence" },
   { key: "strategy" as const, icon: PenTool, name: "Strategy", sub: "storyline · slides" },
-  { key: "qa" as const, icon: ShieldCheck, name: "Engagement Lead", sub: "14 gates · critique" },
+  { key: "qa" as const, icon: ShieldCheck, name: "Engagement Lead", sub: "quality gates · critique" },
 ];
 
 const CONTRACTS = [
@@ -52,9 +52,10 @@ const CONTRACTS = [
   { x: 92, y: 268, text: "Issues → owning agent", color: AGENT_COLOR.qa },
 ];
 
-export function HeroOrbit() {
-  const gates = Array.from({ length: 14 }, (_, i) => {
-    const a = (i / 14) * Math.PI * 2 - Math.PI / 2;
+/** `gates`: size of the gate catalogue from the API; one dot per gate around the core. */
+export function HeroOrbit({ gates: count = 14 }: { gates?: number }) {
+  const gates = Array.from({ length: count }, (_, i) => {
+    const a = (i / count) * Math.PI * 2 - Math.PI / 2;
     return { x: P.core.x + Math.cos(a) * 92, y: P.core.y + Math.sin(a) * 92 };
   });
 
@@ -105,7 +106,7 @@ export function HeroOrbit() {
           />
         ))}
 
-        {/* Core: glow, orbit and the 14 gates lighting up in turn */}
+        {/* Core: glow, orbit and the quality gates lighting up in turn */}
         <circle cx={P.core.x} cy={P.core.y} r={130} fill="url(#core-glow)" />
         <g style={{ transformOrigin: `${P.core.x}px ${P.core.y}px` }} className="animate-spin-slow">
           <circle cx={P.core.x} cy={P.core.y} r={72} fill="none" stroke="white" strokeOpacity={0.08} strokeDasharray="2 8" />

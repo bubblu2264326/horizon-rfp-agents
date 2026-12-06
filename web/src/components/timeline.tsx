@@ -2,12 +2,20 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronRight, Cpu, LoaderCircle } from "lucide-react";
+import { ChevronRight, Cpu, LoaderCircle, RotateCcw, ShieldCheck, TriangleAlert } from "lucide-react";
 import type { RunEvent } from "@/lib/api";
 import { NODE_LABEL } from "@/lib/run-stream";
 import { AGENT_COLOR, agentOf, cn, secs } from "@/lib/ui";
 
+/** A run-level event between steps: a retry, a resume after a restart, or the compliance report. */
+interface Marker {
+  key: number;
+  marker: true;
+  ev: RunEvent;
+}
+
 interface Step {
+  marker?: false;
   key: number;
   node: string;
   start: number;
@@ -17,11 +25,20 @@ interface Step {
   calls: RunEvent[];
 }
 
-function toSteps(events: RunEvent[]): Step[] {
-  const steps: Step[] = [];
+const MARKERS = new Set<RunEvent["type"]>(["run_resumed", "run_retry", "compliance"]);
+
+function toSteps(events: RunEvent[]): (Step | Marker)[] {
+  const steps: (Step | Marker)[] = [];
   let open: Step | null = null;
   for (const ev of events) {
-    if (ev.type === "node_start") {
+    if (MARKERS.has(ev.type)) {
+      if (ev.type !== "compliance" && open) {
+        open.end ??= ev.ts; // the attempt that was running this step ended with it
+        open.error ??= ev.type === "run_retry" ? "interrupted" : undefined;
+        open = null;
+      }
+      steps.push({ key: ev.seq, marker: true, ev });
+    } else if (ev.type === "node_start") {
       open = { key: ev.seq, node: ev.node!, start: ev.ts, logs: [], calls: [] };
       steps.push(open);
     } else if (ev.type === "node_end" && open) {
@@ -45,11 +62,51 @@ export function Timeline({ events }: { events: RunEvent[] }) {
     <ol className="relative space-y-1.5">
       <span className="absolute bottom-3 left-[15px] top-3 w-px bg-gradient-to-b from-line-strong via-line to-transparent" />
       <AnimatePresence initial={false}>
-        {steps.map((s) => (
-          <StepRow key={s.key} step={s} />
-        ))}
+        {steps.map((s) => (s.marker ? <MarkerRow key={s.key} ev={s.ev} /> : <StepRow key={s.key} step={s} />))}
       </AnimatePresence>
     </ol>
+  );
+}
+
+function MarkerRow({ ev }: { ev: RunEvent }) {
+  const d = ev.data;
+  const [Icon, color, title, body] =
+    ev.type === "run_retry"
+      ? [TriangleAlert, "text-warn", `Attempt ${d.attempt ?? 1} failed; retrying`, d.error ?? ev.msg]
+      : ev.type === "run_resumed"
+        ? [
+            RotateCcw,
+            "text-research",
+            `Resumed on attempt ${d.attempt ?? 2}`,
+            d.after_node ? `Carrying on after ${NODE_LABEL[d.after_node] ?? d.after_node}; finished steps are kept.` : "Starting again from the beginning.",
+          ]
+        : [
+            ShieldCheck,
+            "text-pass",
+            "Compliance report written",
+            [
+              d.residency && `residency ${d.residency}`,
+              d.human_review && `review ${String(d.human_review).replace(/_/g, " ")}`,
+              d.policy_refusals != null && `${d.policy_refusals} refused call${d.policy_refusals === 1 ? "" : "s"}`,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          ];
+  return (
+    <motion.li
+      layout
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="relative pl-9"
+    >
+      <span className="absolute left-[8px] top-3 grid size-[15px] place-items-center rounded-full bg-ink">
+        <Icon className={cn("size-3.5", color)} />
+      </span>
+      <div className="rounded-lg px-3 py-2">
+        <p className={cn("text-[13px] font-medium", color)}>{title}</p>
+        {body && <p className="mt-0.5 line-clamp-2 text-[12px] text-muted">{body}</p>}
+      </div>
+    </motion.li>
   );
 }
 

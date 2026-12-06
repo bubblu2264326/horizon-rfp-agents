@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpenCheck,
   Building2,
+  Globe2,
   CheckCircle2,
   FileText,
   Gauge,
@@ -21,8 +22,9 @@ import {
 import { AppShell, GenerateButton, proposalTitle, useRuns, useStartProposal } from "@/components/shell";
 import { HeroOrbit } from "@/components/hero-orbit";
 import { Aurora, CountUp, SectionHead, SpotlightCard } from "@/components/fx";
-import { api, type RfpDoc, type Run } from "@/lib/api";
-import { AGENT_COLOR, ago, cn, kpiValue } from "@/lib/ui";
+import type { RfpDoc, Run } from "@/lib/api";
+import { useConfig, useRfp } from "@/lib/use-api";
+import { AGENT_COLOR, ago, cn, hasDeck, kpiValue, residencyLabel, shortMarket, STATUS } from "@/lib/ui";
 
 const AGENTS = [
   {
@@ -44,7 +46,7 @@ const AGENTS = [
     icon: ShieldCheck,
     step: "03",
     name: "Engagement Lead & QA",
-    does: "Runs 14 quality checks, then reviews the deck as a tough Partner and as the client's CEO. Problems go back to the agent that owns them.",
+    does: "Runs the quality gates, fact-checks every claim twice, then reviews the deck as a tough Partner and as the client's CEO. Problems go back to the agent that owns them.",
   },
 ];
 
@@ -57,11 +59,9 @@ const GUARDS = [
 
 export default function Home() {
   const { runs } = useRuns();
-  const [rfp, setRfp] = useState<RfpDoc | null>(null);
-  useEffect(() => {
-    api.rfp().then(setRfp).catch(() => {});
-  }, []);
-  const done = (runs ?? []).filter((r) => r.status === "succeeded");
+  const rfp = useRfp();
+  const gates = useConfig()?.gates;
+  const done = (runs ?? []).filter((r) => r.status === "succeeded" || r.status === "awaiting_approval");
   const latest = done.find((r) => r.kind === "base");
 
   return (
@@ -115,7 +115,7 @@ export default function Home() {
             )}
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, duration: 0.9 }}>
-            <HeroOrbit />
+            <HeroOrbit gates={gates?.length} />
           </motion.div>
         </div>
       </section>
@@ -167,6 +167,12 @@ export default function Home() {
                   </div>
                   <p className="mt-5 text-[16px] font-medium">{a.name}</p>
                   <p className="mt-2 text-[13px] leading-relaxed text-muted">{a.does}</p>
+                  {a.key === "qa" && gates && (
+                    <p className="mt-3 text-[11.5px] text-faint">
+                      {gates.length} gates: {gates.filter((g) => g.kind === "code").length} decided by code,{" "}
+                      {gates.filter((g) => g.kind !== "code").length} by AI judges.
+                    </p>
+                  )}
                 </SpotlightCard>
               </motion.div>
             ))}
@@ -230,7 +236,10 @@ function ClientBrief({ rfp }: { rfp: RfpDoc | null }) {
             ))}
           </div>
         </div>
-        <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-faint">RFP {rfp.version}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <RegionChip rfp={rfp} />
+          <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-faint">RFP {rfp.version}</span>
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-[1.3fr_1fr]">
@@ -283,7 +292,43 @@ function ClientBrief({ rfp }: { rfp: RfpDoc | null }) {
   );
 }
 
+/**
+ * "Region: GCC (KSA + UAE)" from the brief, plus where this engine processes data by default. The two differ: a GCC brief
+ * can still run on the global profile (models outside the GCC), and the chip says so rather than implying residency.
+ */
+function RegionChip({ rfp }: { rfp: RfpDoc }) {
+  const res = useConfig()?.residency;
+  if (!rfp.region && !res) return null;
+  const r = res ? residencyLabel(res.profile, res.home_region) : null;
+  const markets = rfp.profile?.markets?.map(shortMarket).join(" + ");
+  return (
+    <span
+      title={res?.description}
+      className="inline-flex flex-wrap items-center gap-x-1.5 rounded-full border border-research/25 bg-research/[0.06] px-2.5 py-1 text-[11px] text-research"
+    >
+      <Globe2 className="size-3" />
+      {rfp.region && `Region: ${rfp.region}${markets ? ` (${markets})` : ""}`}
+      {r && (
+        <span className={rfp.region ? "text-research/70" : undefined}>
+          {rfp.region ? "· " : ""}AI processing: {r.name}
+          {r.where ? `, ${r.where}` : ""}
+        </span>
+      )}
+    </span>
+  );
+}
+
+type Filter = "all" | "ready" | "review" | "active" | "stopped";
+const FILTERS: { key: Filter; label: string; match: (r: Run) => boolean }[] = [
+  { key: "all", label: "All", match: () => true },
+  { key: "ready", label: "Ready", match: (r) => r.status === "succeeded" },
+  { key: "review", label: "Awaiting review", match: (r) => r.status === "awaiting_approval" },
+  { key: "active", label: "In progress", match: (r) => r.status === "running" || r.status === "queued" },
+  { key: "stopped", label: "Failed or stopped", match: (r) => ["failed", "cancelled", "rejected"].includes(r.status) },
+];
+
 function ProposalList({ runs }: { runs: Run[] | null }) {
+  const [filter, setFilter] = useState<Filter>("all");
   if (runs == null)
     return (
       <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -292,8 +337,25 @@ function ProposalList({ runs }: { runs: Run[] | null }) {
         ))}
       </div>
     );
-  const shown = runs.slice(0, 6);
-  if (!shown.length)
+  const counts = Object.fromEntries(FILTERS.map((f) => [f.key, runs.filter(f.match).length])) as Record<Filter, number>;
+  const shown = runs.filter(FILTERS.find((f) => f.key === filter)!.match).slice(0, 6);
+  const chips = runs.length > 0 && (
+    <div className="mt-6 flex flex-wrap gap-1.5">
+      {FILTERS.filter((f) => f.key === "all" || counts[f.key] > 0).map((f) => (
+        <button
+          key={f.key}
+          onClick={() => setFilter(f.key)}
+          className={cn(
+            "rounded-full border px-2.5 py-1 text-[11.5px] transition",
+            filter === f.key ? "border-line-strong bg-white/[0.07] text-fg" : "border-line text-muted hover:text-fg",
+          )}
+        >
+          {f.label} <span className="font-mono text-faint">{counts[f.key]}</span>
+        </button>
+      ))}
+    </div>
+  );
+  if (!runs.length)
     return (
       <div className="card mt-8 flex flex-col items-center gap-3 p-10 text-center">
         <FileText className="size-6 text-faint" />
@@ -302,7 +364,9 @@ function ProposalList({ runs }: { runs: Run[] | null }) {
       </div>
     );
   return (
-    <div className="mt-8 grid gap-4 md:grid-cols-2">
+    <>
+    {chips}
+    <div className="mt-4 grid gap-4 md:grid-cols-2">
       {shown.map((r, i) => {
         const s = r.summary ?? {};
         const ok = s.gates_total && s.gates_passed === s.gates_total;
@@ -322,18 +386,18 @@ function ProposalList({ runs }: { runs: Run[] | null }) {
                     <span className="rounded-full bg-strategy/10 px-2 py-0.5 text-strategy">client change</span>
                   )}
                   {r.mode === "replay" && <span className="rounded-full bg-white/5 px-2 py-0.5 text-muted">demo</span>}
-                  {r.status === "running" && (
-                    <span className="flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-brand">
-                      <span className="size-1.5 animate-pulse rounded-full bg-brand" /> in progress
+                  {r.status !== "succeeded" && STATUS[r.status] && (
+                    <span className={cn("flex items-center gap-1 rounded-full px-2 py-0.5", STATUS[r.status].pill)}>
+                      {r.status === "running" && <span className="size-1.5 animate-pulse rounded-full bg-brand" />}
+                      {STATUS[r.status].label}
                     </span>
                   )}
-                  {r.status === "failed" && <span className="rounded-full bg-fail/10 px-2 py-0.5 text-fail">failed</span>}
                   <ArrowUpRight className="ml-auto size-4 text-faint transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
                 </div>
                 <p className="mt-3 text-[15px] font-medium leading-snug">{proposalTitle(r)}</p>
                 {s.revision_note && <p className="mt-1.5 text-[12px] text-strategy">Change: {s.revision_note}</p>}
                 {s.ask && <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-muted">{s.ask}</p>}
-                {r.status === "succeeded" && (
+                {hasDeck(r.status) && (
                   <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-[11.5px] text-muted">
                     <span className={cn(ok ? "text-pass" : "text-warn")}>
                       {ok ? "✓ All quality checks passed" : `${s.gates_passed}/${s.gates_total} checks passed`}
@@ -346,6 +410,8 @@ function ProposalList({ runs }: { runs: Run[] | null }) {
           </motion.div>
         );
       })}
+      {!shown.length && <p className="text-[13px] text-faint">No proposals in this view.</p>}
     </div>
+    </>
   );
 }
