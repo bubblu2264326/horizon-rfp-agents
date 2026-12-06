@@ -6,12 +6,12 @@ import json
 
 import pytest
 from fastapi.testclient import TestClient
-from kb_helpers import make_kb
 
 from horizon_rfp_agents import knowledge
 from horizon_rfp_agents.evidence import EvidencePack
 from horizon_rfp_agents.knowledge.evaluation import load_eval, run_eval
 from horizon_rfp_agents.knowledge.research_context import evidence_block
+from kb_helpers import make_kb
 
 
 @pytest.fixture(scope="module")
@@ -45,6 +45,7 @@ def test_retrieval_on_gives_top_k_with_quotable_excerpts(ev, kb, monkeypatch):
     assert 0 < len(ids) <= 8 and len(block) < len(ev.catalogue()) / 2
     assert "SOURCE EXCERPTS" in block
     # each excerpt is a verbatim slice of its item's cached source, so quoting from it passes gate G1
+    prev = ""
     for line in block.split("SOURCE EXCERPTS")[1].splitlines():
         if line.startswith("    "):
             text = line.strip().strip(".").strip()
@@ -142,7 +143,7 @@ def test_offline_retrieval_quality_floor(kb):
 
 def test_model_retrieval_quality():
     """Real-model guard: runs only when `horizon kb ingest` has built the default e5 index locally."""
-    from horizon_rfp_agents.knowledge import Knowledge, KBSettings
+    from horizon_rfp_agents.knowledge import KBSettings, Knowledge
 
     s = KBSettings()
     if s.backend != "sqlite" or not s.sqlite_path.exists() or not s.model_cache.exists():

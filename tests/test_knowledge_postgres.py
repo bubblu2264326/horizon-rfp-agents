@@ -10,12 +10,12 @@ import os
 
 import pytest
 import yaml
-from kb_helpers import EVIDENCE_YAML
 
 from horizon_rfp_agents.knowledge.embeddings import HashEmbedder
 from horizon_rfp_agents.knowledge.ingest import Ingestor
 from horizon_rfp_agents.knowledge.models import Filters
 from horizon_rfp_agents.knowledge.retrieval import HybridRetriever
+from kb_helpers import EVIDENCE_YAML
 
 
 @pytest.fixture(scope="module")

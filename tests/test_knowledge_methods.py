@@ -16,7 +16,7 @@ TARGETS = {"deck", "storyline", "slide", "chart", "issue_tree", "hypothesis", "s
 
 
 def test_required_methods_present_with_sources():
-    assert REQUIRED <= {m.id for m in LIB.methods}
+    assert {m.id for m in LIB.methods} >= REQUIRED
     for m in LIB.methods:
         assert m.sources and m.rules and m.summary, m.id
         assert all(s.cite for s in m.sources)
