@@ -223,15 +223,15 @@ def test_reingest_is_incremental_and_prunes(tmp_path):
 
     # a new evidence item with a new source (as the GCC-evidence branch will add) is picked up generically
     raw = yaml.safe_load(yml.read_text())
-    (ev_dir / "sources" / "GCC-01.txt").write_text(
+    (ev_dir / "sources" / "NEW-01.txt").write_text(
         "SOURCE-URL: https://example.org\n" + "=" * 30 + "\nKSA grocery waste fell 7% in Riyadh pilot stores."
     )
     raw.append(
         {
-            "id": "GCC-01",
+            "id": "NEW-01",
             "claim": "KSA waste fell",
             "quote": "KSA grocery waste fell 7% in Riyadh pilot stores.",
-            "source_file": "sources/GCC-01.txt",
+            "source_file": "sources/NEW-01.txt",
             "reliability": "B",
             "geography": "Saudi Arabia",
             "year": 2026,
@@ -246,12 +246,13 @@ def test_reingest_is_incremental_and_prunes(tmp_path):
     assert len(rep.added) == 1 and len(rep.updated) == 1
     assert len(rep.unchanged) == n_docs - 1
     hit = kb.search("Riyadh waste pilot", k=1, geography="saudi")[0]
-    assert hit.evidence_ids == ["GCC-01"] and hit.meta.url == "https://example.org"
+    assert hit.evidence_ids == ["NEW-01"] and hit.meta.url == "https://example.org"
 
     # removing the item prunes its document
     yml.write_text(yaml.safe_dump(raw[:-1], sort_keys=False, allow_unicode=True))
     rep = kb.ingest(evidence=True)[0]
-    assert len(rep.removed) == 1 and not kb.search("Riyadh", k=3, geography="saudi")
+    assert len(rep.removed) == 1
+    assert all("NEW-01" not in h.evidence_ids for h in kb.search("Riyadh waste pilot", k=20))
 
 
 def test_missing_source_file_is_indexed_from_claim_and_reported(tmp_path):

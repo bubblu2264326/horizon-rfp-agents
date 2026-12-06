@@ -127,7 +127,7 @@ class ResearchAgent:
         return self._call("issue_tree", user, IssueTree)
 
     def workstream(self, rfp: RFP, pillar: str, req_ids: list[str], topics: list[str]) -> Workstream:
-        items = self.ev.by_topics(topics) or list(self.ev.items.values())
+        items = self.ev.by_topics(topics, region=rfp.region) or list(self.ev.items.values())
         user = (
             f"{_rfp_block(rfp)}\n\nRELEVANT EVIDENCE:\n"
             f"{spotlight('EVIDENCE', self._evidence(pillar + ' ' + ' '.join(topics), items))}\n\n"

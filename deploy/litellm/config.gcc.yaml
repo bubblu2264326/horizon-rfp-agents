@@ -1,0 +1,58 @@
+# LiteLLM proxy config for the `gcc` residency (example; endpoints are placeholders).
+#
+#   docker run -p 4000:4000 -v $PWD/deploy/litellm:/app -e HUMAIN_BASE_URL=... -e CORE42_BASE_URL=... \
+#     ghcr.io/berriai/litellm:main-stable --config /app/config.gcc.yaml
+#   export LLM_GATEWAY_URL=http://<gateway-host>:4000/v1 LLM_GATEWAY_KEY=<virtual key>
+#   export LLM_GATEWAY_REGION=SA LLM_GATEWAY_TRAINING=false LLM_GATEWAY_MAX_CLASS=personal   # declare what the aliases resolve to
+#
+# Horizon addresses one alias per role (`horizon-<role>`). Every deployment behind an alias MUST be in the
+# region declared by LLM_GATEWAY_REGION: Horizon's router trusts that declaration for residency decisions,
+# so a fallback to an out-of-region deployment here would silently break the policy. Keep the gateway in
+# the same country as the tenant (e.g. on OCI Riyadh/Jeddah or a HUMAIN tenancy for KSA tenants).
+#
+# Reliability settings follow https://docs.litellm.ai/docs/proxy/reliability (num_retries, fallbacks,
+# allowed_fails / cooldown_time). Horizon also retries and circuit-breaks on its side; keep gateway retries
+# low (1) so the two layers do not multiply.
+
+model_list:
+  - model_name: horizon-research
+    litellm_params: &humain
+      model: openai/openai/gpt-oss-120b
+      api_base: os.environ/HUMAIN_BASE_URL
+      api_key: os.environ/HUMAIN_API_KEY
+      timeout: 120
+    model_info: {region: SA}
+  - model_name: horizon-strategy
+    litellm_params: *humain
+    model_info: {region: SA}
+  - model_name: horizon-verifier
+    litellm_params: *humain
+    model_info: {region: SA}
+  - model_name: horizon-fallback
+    litellm_params: *humain
+    model_info: {region: SA}
+  # judge on a different model family from the writer (self-preference bias); Arabic-capable
+  - model_name: horizon-judge
+    litellm_params: &falcon
+      model: openai/tiiuae/Falcon-H1-34B-Arabic-Instruct
+      api_base: os.environ/FALCON_BASE_URL
+      api_key: os.environ/FALCON_API_KEY
+      timeout: 120
+    model_info: {region: SA}
+  - model_name: horizon-arabic
+    litellm_params: *falcon
+    model_info: {region: SA}
+
+litellm_settings:
+  num_retries: 1
+  request_timeout: 120
+  drop_params: true            # e.g. reasoning_effort on models that do not take it
+  fallbacks:
+    - {"horizon-judge": ["horizon-fallback"]}
+    - {"horizon-research": ["horizon-fallback"]}
+  # Do not log prompt/response bodies in the gateway: Horizon's audit log keeps hashes only.
+  turn_off_message_logging: true
+
+router_settings:
+  allowed_fails: 3
+  cooldown_time: 30

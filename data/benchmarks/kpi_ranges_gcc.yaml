@@ -1,0 +1,67 @@
+# GCC overlay for kpi_ranges.yaml. Used by realism.load_ranges(region="GCC") / assess(rfp) when rfp.region == "GCC".
+# Rules:
+#   * A KPI with low/high here gets those numbers, tagged geography: GCC (regional evidence supports a different range).
+#   * A KPI without low/high keeps the GLOBAL range from kpi_ranges.yaml, tagged geography: Global, and the GCC
+#     context evidence below is appended to its evidence_ids with a "no GCC-specific range" note.
+# No GCC grocer publishes OSA, forecast-accuracy, shrink or supplier-OTD benchmarks (see data/evidence/README.md),
+# so those KPIs deliberately fall back to global ranges.
+K-REV:
+  geography: GCC
+  low: 546.5     # 2%/yr market growth x3, then +3% programme (same construction as the global row)
+  high: 582.1    # 3.5%/yr market growth x3, then +5% programme
+  evidence_ids: [GCC-01, GCC-02, GCC-14, GCC-09, GCC-12, GCC-13]
+  basis: >
+    GCC market growth is faster than the US/global 1-2.5%: Ardent projects GCC grocery $140.5bn (2024) to $170bn
+    (2028), about 4.9%/yr nominal, and USDA expects Saudi food retail to grow about 4% in 2026. Chain-level
+    evidence is lower: Panda H1 2026 revenue +0.9%, Othaim 2025 +3.0%, Lulu FY2025 +4.1% (including 20 new
+    stores). The band therefore uses 2% to 3.5% a year of market growth (deadweight, not programme credit)
+    plus the same +3% to +5% programme effect as the global row. Regional risk (higher freight and insurance
+    costs, value-seeking shoppers) argues against the top of Ardent's range.
+K-GM:
+  geography: Global
+  evidence_ids: [GCC-07, GCC-09, GCC-11, GCC-12]
+  basis_gcc: >
+    GCC listed grocers report gross margins of about 23% (Lulu FY2025, computed; Panda H1 2026: 23.2%), 34.1%
+    (BinDawood FY2025, computed) and 42.0% (Spinneys FY2025, fresh and private-label heavy). The client's 25% sits
+    inside that spread, so 30% is not outside observed GCC levels, but those gaps are format and mix effects. The
+    programme-attributable gain (waste and shrink) is unchanged, so the global range stays. Lulu's margin fell
+    0.18 pts on promotions in FY2025.
+K-WASTE:
+  geography: Global
+  evidence_ids: [GCC-16, GCC-17, GCC-19, GCC-24]
+  basis_gcc: >
+    No GCC grocer publishes waste rates. Saudi national food loss and waste fell from 33.1% to 27.9% in six years
+    (-16%, whole food chain), consistent with the lower end of the global range. Heat and long import chains
+    (UNEP; 30-50% fresh-produce loss estimates) raise the baseline for fresh categories, so a GCC chain starts
+    from more addressable waste but faces more cold-chain execution risk.
+K-LOST:
+  geography: Global
+  evidence_ids: [GCC-03, GCC-15, GCC-20, GCC-23]
+  basis_gcc: >
+    Import dependence (62% GCC average, 80% for Saudi per USDA) and Ramadan peaks (top SKUs 1.5-3x, vendor claim)
+    lengthen lead times and make stockouts costlier, but no GCC stockout cost was found. Global range retained.
+K-INV:
+  geography: Global
+  evidence_ids: [GCC-03, GCC-23]
+  basis_gcc: >
+    Long sea-freight lead times and a pre-Ramadan stock build (8-12 weeks of preparation) push cover up
+    structurally. No GCC inventory-turn benchmark was found. Global range retained.
+K-FA:
+  geography: Global
+  evidence_ids: [GCC-05, GCC-20, GCC-22]
+  basis_gcc: >
+    Lulu adopted RELEX forecasting in April 2025 (no accuracy results published). Ramadan moves about 11 days
+    earlier each year, so models need Hijri-aware event features (see seasonality.py). No GCC accuracy benchmark
+    exists in the pack; global range retained.
+K-OSA:
+  geography: Global
+  evidence_ids: [GCC-20, GCC-25]
+  basis_gcc: >
+    Ramadan demand spikes and summer expatriate travel dips are the GCC availability stressors. No GCC OSA
+    benchmark was found. Global range retained.
+K-OTD:
+  geography: Global
+  evidence_ids: [GCC-03, GCC-23]
+  basis_gcc: >
+    Customs and port congestion peak before Ramadan, so supplier on-time delivery is harder in the weeks that
+    matter most. No GCC supplier OTD benchmark was found. Global range retained.

@@ -7,7 +7,12 @@
   horizon replay                      re-run from recorded LLM responses only (no API keys, $0)
   horizon serve                       HTTP API + live event stream for the web console (port 8000)
   horizon kb ingest|search|graph|methods|sql|eval   knowledge layer (docs/knowledge.md)
-Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh   HORIZON_RETRIEVAL=off|on
+  horizon audit verify <run>          check the run's hash-chained audit log (exit 1 if tampered)
+  horizon compliance <run>            print the run's AI register / compliance report
+  horizon approve|reject <run> --reviewer NAME [--note ...]   human release gate
+Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh
+     HORIZON_RESIDENCY=global|gcc|gcc-sa  HORIZON_TENANT  HORIZON_REQUIRE_APPROVAL=1  (docs/compliance.md)
+     HORIZON_RETRIEVAL=off|on  HORIZON_KB_BACKEND=sqlite|postgres  (docs/knowledge.md)
 """
 
 from __future__ import annotations
@@ -48,6 +53,13 @@ def _run(rfp, kind: str, baseline: Path | None = None, mode: str | None = None) 
         f"cost        : ${c['usd_paid']:.4f} paid   (${c['usd_list_price']:.4f} at list prices)   "
         f"wall clock {c['wall_clock_s']}s"
     )
+    if (out / "compliance.json").exists():
+        comp = json.loads((out / "compliance.json").read_text())
+        sl = comp["slide"]
+        print(
+            f"compliance  : residency {sl['residency']}, regions {sl['processing_regions']}, "
+            f"{sl['redactions_total']} redactions, {sl['policy_refusals']} refusals, review {sl['human_review']}"
+        )
     if (out / "change_report.json").exists():
         ch = json.loads((out / "change_report.json").read_text())
         print(
@@ -108,6 +120,43 @@ def cmd_replay(a):
     _run(load_rfp(Path(a.rfp) if a.rfp else None), "base", mode="replay")
 
 
+def _run_path(ref: str) -> Path:
+    from .config import RUNS
+
+    p = Path(ref)
+    if p.is_dir():
+        return p
+    if ref == "latest" and _latest():
+        return _latest()  # type: ignore[return-value]
+    return RUNS / ref
+
+
+def cmd_audit(a):
+    from .compliance.audit import verify_run
+
+    res = verify_run(_run_path(a.run))
+    print(json.dumps(res.to_json(), indent=1))
+    if not res.ok:
+        sys.exit(1)
+
+
+def cmd_compliance(a):
+    f = _run_path(a.run) / ("compliance.json" if a.json else "compliance.md")
+    if not f.exists():
+        sys.exit(f"no compliance report in {f.parent}")
+    print(f.read_text())
+
+
+def cmd_review(a):
+    from .compliance.approval import ApprovalError, decide
+
+    try:
+        st = decide(_run_path(a.run), a.decision, a.reviewer, a.note or "")
+    except ApprovalError as e:
+        sys.exit(str(e))
+    print(json.dumps(st, indent=1))
+
+
 def cmd_serve(a):
     import uvicorn
 
@@ -138,6 +187,21 @@ def main(argv=None):
     from .knowledge.cli import add_kb_parser
 
     add_kb_parser(sub)
+    au = sub.add_parser("audit", help="audit log tools")
+    au_sub = au.add_subparsers(dest="audit_cmd", required=True)
+    av = au_sub.add_parser("verify", help="verify a run's hash-chained audit log")
+    av.add_argument("run", help="run id, run folder, or 'latest'")
+    av.set_defaults(fn=cmd_audit)
+    co = sub.add_parser("compliance", help="print a run's compliance report")
+    co.add_argument("run")
+    co.add_argument("--json", action="store_true")
+    co.set_defaults(fn=cmd_compliance)
+    for name in ("approve", "reject"):
+        rv = sub.add_parser(name, help=f"{name} a run awaiting human approval")
+        rv.add_argument("run")
+        rv.add_argument("--reviewer", required=True)
+        rv.add_argument("--note", default="")
+        rv.set_defaults(fn=cmd_review, decision=name)
     a = p.parse_args(argv)
     a.fn(a)
 

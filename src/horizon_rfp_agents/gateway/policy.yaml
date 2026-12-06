@@ -1,0 +1,163 @@
+# Residency-aware routing policy.
+#
+# Endpoints declare FACTS about where a model runs (processing region, operator, whether the provider may
+# train on prompts, the highest data class the contract clears it for). Residency profiles declare RULES
+# (which regions are allowed, where personal data may go, whether training-on-data providers are tolerated)
+# and the ordered ROUTES per role (model alias). The router enforces both in code and refuses with a
+# PolicyViolation when no route is allowed; see docs/compliance.md.
+#
+# Values support ${ENV} and ${ENV:-default}. An endpoint whose base_url resolves to nothing is
+# "not configured" and skipped (logged), so placeholders are safe to ship.
+#
+# Region codes: ISO 3166-1 alpha-2 for in-country processing (SA, AE, QA, BH, OM, KW), CN, US, EU,
+# GLOBAL = the provider may process anywhere (global endpoints, cross-region inference).
+# training_on_data: true | false | unknown  (unknown is enforced as true: fail closed)
+version: 1
+
+defaults:
+  timeout_s: 120
+  retry: {max_attempts: 3, base_s: 1.0, cap_s: 20.0}
+  breaker: {failure_threshold: 3, cooldown_s: 30}
+
+endpoints:
+  # ---------------------------------------------------------------- direct developer providers ("@spec")
+  deepseek:
+    provider: deepseek
+    operator: DeepSeek API (Hangzhou DeepSeek AI)
+    region: CN
+    training_on_data: unknown   # provider terms not reviewed for a no-training commitment: fail closed
+    max_data_class: confidential
+    notes: >-
+      Development provider. Personal data must never go here: a transfer to China needs a PDPL legal
+      basis (SCCs + risk assessment) and is a reputational red flag for GCC buyers (research notes B1, B4).
+  gemini:
+    provider: gemini
+    operator: Google Gemini API (AI Studio, free tier)
+    region: GLOBAL
+    training_on_data: true      # free-tier prompts may be used to improve Google products (Gemini API terms)
+    max_data_class: confidential
+    notes: >-
+      Judge in the development profile. Acceptable for the synthetic take-home brief only; never for real
+      client data. A paid Vertex AI endpoint pinned to Doha/Dammam would replace it (regional
+      availability unverified).
+
+  # ---------------------------------------------------------------- LLM gateway (LiteLLM / Cloudflare)
+  gateway:
+    provider: openai_compat
+    operator: ${LLM_GATEWAY_OPERATOR:-LLM gateway (LiteLLM proxy)}
+    base_url: ${LLM_GATEWAY_URL}
+    api_key_env: LLM_GATEWAY_KEY
+    model: "${LLM_GATEWAY_ALIAS_PREFIX:-horizon-}{role}"   # model alias per role, resolved by the gateway
+    # The region the gateway's aliases resolve to. It is a declaration: keep it in sync with the gateway's
+    # own config (deploy/litellm/config.gcc.yaml). GLOBAL until declared otherwise.
+    region: ${LLM_GATEWAY_REGION:-GLOBAL}
+    training_on_data: ${LLM_GATEWAY_TRAINING:-unknown}
+    max_data_class: ${LLM_GATEWAY_MAX_CLASS:-confidential}
+
+  # ---------------------------------------------------------------- in-region GCC endpoints (placeholders)
+  humain-gpt-oss:
+    provider: openai_compat
+    operator: HUMAIN / Groq (Dammam, KSA)
+    base_url: ${HUMAIN_BASE_URL}
+    api_key_env: HUMAIN_API_KEY
+    model: ${HUMAIN_MODEL:-openai/gpt-oss-120b}
+    effort: ${HUMAIN_EFFORT:-medium}
+    family: gpt-oss
+    region: SA
+    training_on_data: false
+    max_data_class: personal    # requires a DPA with the operator; see docs/compliance.md
+    price: {in: 0.15, cached: 0.075, out: 0.60}   # indicative USD/1M tokens, unverified: set from your contract
+  core42-gpt-oss:
+    provider: openai_compat
+    operator: Core42 Compass (UAE)
+    base_url: ${CORE42_BASE_URL}
+    api_key_env: CORE42_API_KEY
+    model: ${CORE42_MODEL:-gpt-oss-120b}
+    family: gpt-oss
+    region: AE
+    training_on_data: false
+    max_data_class: personal
+    price: {in: 0.15, cached: 0.075, out: 0.60}
+  oci-abudhabi-gpt-oss:
+    provider: openai_compat
+    operator: Oracle OCI Generative AI (Abu Dhabi, dedicated cluster)
+    base_url: ${OCI_GENAI_BASE_URL}
+    api_key_env: OCI_GENAI_API_KEY
+    model: ${OCI_GENAI_MODEL:-openai.gpt-oss-120b}
+    family: gpt-oss
+    region: AE
+    training_on_data: false
+    max_data_class: personal
+    price: {in: 0.15, cached: 0.075, out: 0.60}
+  falcon-arabic:
+    provider: openai_compat
+    operator: Self-hosted vLLM, Falcon-H1 Arabic (UAE tenancy)
+    base_url: ${FALCON_BASE_URL}
+    api_key_env: FALCON_API_KEY
+    model: ${FALCON_MODEL:-tiiuae/Falcon-H1-34B-Arabic-Instruct}
+    family: falcon
+    region: ${FALCON_REGION:-AE}
+    training_on_data: false
+    max_data_class: personal
+    arabic: true
+  jais-arabic:
+    provider: openai_compat
+    operator: Self-hosted vLLM, Jais 2 (UAE tenancy)
+    base_url: ${JAIS_BASE_URL}
+    api_key_env: JAIS_API_KEY
+    model: ${JAIS_MODEL:-inceptionai/jais-2-70b-chat}
+    family: jais
+    region: ${JAIS_REGION:-AE}
+    training_on_data: false
+    max_data_class: personal
+    arabic: true
+
+residency:
+  global:
+    description: >-
+      Development and synthetic data. Any processing region. Training-on-data providers are tolerated up to
+      `confidential` (and flagged in the compliance report); personal data is refused by every endpoint
+      that is not cleared for it.
+    allowed_regions: ["*"]
+    personal_regions: ["*"]
+    allow_training_up_to: confidential
+    routes:
+      research: [gateway, "@spec"]
+      strategy: [gateway, "@spec"]
+      judge: [gateway, "@spec"]
+      verifier: [gateway, "@spec"]
+      fallback: ["@fallback"]
+      arabic: [gateway, "@spec"]
+  gcc:
+    description: >-
+      Client data from GCC enterprises. Processing only inside GCC states, personal data only in the
+      tenant's home country (PDPL cross-border rules; Saudi Arabia and Oman are the strictest), and never
+      at a provider that may train on prompts.
+    allowed_regions: [SA, AE, QA, BH, OM, KW]
+    personal_regions: [home]
+    allow_training_up_to: none
+    routes:
+      research: [gateway, humain-gpt-oss, core42-gpt-oss, oci-abudhabi-gpt-oss]
+      strategy: [gateway, humain-gpt-oss, core42-gpt-oss, oci-abudhabi-gpt-oss]
+      # different model family from the writer, to limit self-preference bias (docs/decisions.md #4)
+      judge: [gateway, falcon-arabic, jais-arabic, core42-gpt-oss]
+      verifier: [gateway, core42-gpt-oss, humain-gpt-oss, oci-abudhabi-gpt-oss]
+      fallback: [oci-abudhabi-gpt-oss, core42-gpt-oss, humain-gpt-oss]
+      arabic: [falcon-arabic, jais-arabic]
+  gcc-sa:
+    description: Saudi tenant with all processing inside the Kingdom (strictest; e.g. once the 2026 SDAIA draft is final).
+    allowed_regions: [SA]
+    personal_regions: [SA]
+    allow_training_up_to: none
+    routes:
+      research: [gateway, humain-gpt-oss]
+      strategy: [gateway, humain-gpt-oss]
+      judge: [gateway, humain-gpt-oss]
+      verifier: [gateway, humain-gpt-oss]
+      fallback: [humain-gpt-oss]
+      arabic: [humain-gpt-oss]
+
+# Per-tenant overrides (also settable in code via gateway.policy.set_tenant_resolver).
+tenants:
+  demo-ksa-grocer: {residency: gcc, home_region: SA}
+  demo-uae-grocer: {residency: gcc, home_region: AE}
