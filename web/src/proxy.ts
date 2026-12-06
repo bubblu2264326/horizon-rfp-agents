@@ -23,12 +23,25 @@ function isLocal(request: NextRequest) {
   return host === "localhost" || host === "127.0.0.1" || host === "[::1]";
 }
 
+/**
+ * When the Python API requires keys (HORIZON_API_KEYS there), set HORIZON_API_KEY here: it is added to
+ * proxied /api/* requests on the server side and never reaches the browser.
+ */
+const API_KEY = process.env.HORIZON_API_KEY;
+
+function pass(request: NextRequest) {
+  if (!API_KEY || !request.nextUrl.pathname.startsWith("/api/")) return NextResponse.next();
+  const headers = new Headers(request.headers);
+  headers.set("x-api-key", API_KEY);
+  return NextResponse.next({ request: { headers } });
+}
+
 export function proxy(request: NextRequest) {
-  if (!PASSWORD || isLocal(request)) return NextResponse.next();
+  if (!PASSWORD || isLocal(request)) return pass(request);
   const header = request.headers.get("authorization") ?? "";
   if (header.startsWith("Basic ")) {
     const [user, ...rest] = atob(header.slice(6)).split(":");
-    if (safeEqual(user, USER) && safeEqual(rest.join(":"), PASSWORD)) return NextResponse.next();
+    if (safeEqual(user, USER) && safeEqual(rest.join(":"), PASSWORD)) return pass(request);
   }
   return new NextResponse("Authentication required", {
     status: 401,
