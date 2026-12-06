@@ -234,7 +234,7 @@ class Pipeline:
         self._log(
             st,
             "storyboard",
-            f"ghost deck: {len(ghost.slides)} slides; governing thought: {r(ghost.governing_thought)[:110]}",
+            f"Outline of {len(ghost.slides)} slides. The answer: {r(ghost.governing_thought)[:110]}",
             governing_thought=r(ghost.governing_thought),
             slides=[{"id": p.id, "title": r(p.title), "layout": p.layout, "chart": p.chart} for p in ghost.slides],
         )
@@ -245,7 +245,11 @@ class Pipeline:
         self._log(
             st,
             "skeleton_review",
-            f"Partner verdict on storyline: {cl.verdict} ({len(cl.issues)} issues)",
+            (
+                "Partner approved the storyline"
+                if cl.verdict == "PASS"
+                else f"Partner sent the storyline back with {len(cl.issues)} point(s) to fix"
+            ),
             verdict=cl.verdict,
             issues=[i.model_dump() for i in cl.issues],
         )

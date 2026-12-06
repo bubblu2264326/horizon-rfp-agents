@@ -48,13 +48,13 @@ export function Logo() {
 /** Starts a proposal and opens it. "demo" replays the recorded run: instant and free. */
 export function useStartProposal() {
   const router = useRouter();
-  const [busy, setBusy] = useState<"live" | "replay" | null>(null);
-  const start = async (mode: "live" | "replay") => {
+  const [busy, setBusy] = useState<"live" | "replay" | "refresh" | null>(null);
+  const start = async (mode: "live" | "replay" | "refresh") => {
     setBusy(mode);
     try {
       const run = await api.start(mode);
       toast.success(mode === "replay" ? "Demo started" : "Proposal started", {
-        description: mode === "replay" ? "Replaying a recorded run. Ready in a few seconds." : "Usually ready in 2 to 5 minutes.",
+        description: mode === "replay" ? "Replaying a recorded run. Ready in a few seconds." : mode === "refresh" ? "Every step is redone. Usually 2 to 5 minutes." : "Seconds if the brief is unchanged, otherwise 2 to 5 minutes.",
       });
       router.push(`/runs/${run.id}`);
     } catch (e) {
@@ -68,6 +68,7 @@ export function useStartProposal() {
 /** Primary action with a confirmation step, because a real run spends AI credit. */
 export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg"; className?: string }) {
   const [open, setOpen] = useState(false);
+  const [fresh, setFresh] = useState(false);
   const { start, busy } = useStartProposal();
   return (
     <>
@@ -97,7 +98,22 @@ export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg";
             <dd className="mt-0.5 font-medium">about $0.15 to $0.40</dd>
           </div>
         </dl>
-        <p className="mt-3 text-[12px] text-faint">Answers already worked out are reused, so repeating the same brief costs nothing.</p>
+        <p className="mt-3 text-[12px] leading-relaxed text-faint">
+          If the brief hasn&apos;t changed since the last proposal, answers already worked out are reused: it&apos;s ready in
+          seconds and costs nothing.
+        </p>
+        <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-lg border border-line p-3 text-[12.5px] transition hover:bg-white/[0.03]">
+          <input
+            type="checkbox"
+            checked={fresh}
+            onChange={(e) => setFresh(e.target.checked)}
+            className="mt-0.5 size-3.5 accent-[#f0663a]"
+          />
+          <span>
+            <span className="font-medium">Redo every step from scratch</span>
+            <span className="block text-faint">For a second take on the same brief. Always takes the full time and cost.</span>
+          </span>
+        </label>
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button
             onClick={() => start("replay")}
@@ -108,11 +124,11 @@ export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg";
             Instant demo (free)
           </button>
           <button
-            onClick={() => start("live")}
+            onClick={() => start(fresh ? "refresh" : "live")}
             disabled={busy != null}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-fg px-4 py-2 text-[13px] font-medium text-ink transition hover:bg-white disabled:opacity-50"
           >
-            {busy === "live" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Play className="size-3.5 fill-current" />}
+            {busy === "live" || busy === "refresh" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Play className="size-3.5 fill-current" />}
             Generate
           </button>
         </div>

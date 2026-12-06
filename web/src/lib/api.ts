@@ -26,7 +26,7 @@ export interface RunSummary {
 export interface Run {
   id: string;
   kind: "base" | "revised";
-  mode: "live" | "replay";
+  mode: "live" | "replay" | "refresh";
   status: RunStatus;
   baseline: string | null;
   created: number;
@@ -228,7 +228,7 @@ export const api = {
   rfp: () => j<RfpDoc>("/api/rfp"),
   runs: () => j<Run[]>("/api/runs"),
   run: (id: string) => j<Run>(`/api/runs/${id}`),
-  start: (mode: "live" | "replay") => j<Run>("/api/runs", { method: "POST", body: JSON.stringify({ mode }) }),
+  start: (mode: "live" | "replay" | "refresh") => j<Run>("/api/runs", { method: "POST", body: JSON.stringify({ mode }) }),
   previewRevision: (text: string, baseline?: string | null) =>
     j<{ baseline: string | null; diff: RequirementDiff }>("/api/revisions/preview", {
       method: "POST",

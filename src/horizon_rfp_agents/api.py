@@ -68,7 +68,7 @@ service = RunService(workers=2)
 
 
 class StartRun(BaseModel):
-    mode: Literal["live", "replay"] = "live"
+    mode: Literal["live", "replay", "refresh"] = "live"
 
 
 class PreviewRevision(BaseModel):
