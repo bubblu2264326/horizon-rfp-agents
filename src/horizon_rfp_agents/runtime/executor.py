@@ -127,6 +127,7 @@ def _execute(rt: Runtime, job: Job, rec: dict[str, Any], cancel: threading.Event
     from ..compliance.runtime import begin_run, finish_failed_run, finish_run
     from ..graph import Pipeline
     from ..llm import LLM
+    from ..render import refresh_deck
     from ..report import write_outputs
     from ..service import summarize
     from ..state import RFP
@@ -193,6 +194,7 @@ def _execute(rt: Runtime, job: Job, rec: dict[str, Any], cancel: threading.Event
             manifest = write_outputs(st, pipe, workdir, baseline_dir, started)
             summary = summarize(manifest, workdir)
             comp = finish_run(sess, pipe.llm, workdir, "succeeded")
+            refresh_deck(workdir)  # adds the compliance appendix now that compliance.json exists
             summary["compliance"] = {k: comp["slide"][k] for k in ("residency", "human_review", "policy_refusals")}
             status = "awaiting_approval" if comp["human_review"]["status"] == "awaiting_approval" else "succeeded"
             rt.publish_artifacts(run_id, workdir)

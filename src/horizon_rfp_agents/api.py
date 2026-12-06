@@ -11,7 +11,7 @@
     GET  /api/runs/{id}                 status + summary
     POST /api/runs/{id}/cancel          cancel a queued or running run          -> 202 {run}
     GET  /api/runs/{id}/events          Server-Sent Events; resumable with Last-Event-ID
-    GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, trace.html, *.json)
+    GET  /api/runs/{id}/files/{name}    run artefacts (deck.pptx, deck.html, trace.html, *.json)
     GET  /api/runs/{id}/compliance      AI register + compliance report (compliance.json)
     GET  /api/runs/{id}/audit/verify    verify the run's hash-chained audit log
     POST /api/runs/{id}/approve         human release gate: approve  {reviewer, note}
@@ -56,6 +56,8 @@ ARTEFACTS = {
     "deck.pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     "deck.pdf": "application/pdf",
     "trace.html": "text/html",
+    "deck.html": "text/html",
+    "deck_qa.json": "application/json",
     **{
         f"{n}.json": "application/json"
         for n in (

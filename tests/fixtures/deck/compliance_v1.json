@@ -1,0 +1,25 @@
+{
+ "schema": "horizon.compliance/v1",
+ "run_id": "20261206-172114-base",
+ "slide": {
+  "title": "How AI was used to prepare this proposal",
+  "residency": "gcc_preferred",
+  "processing_regions": ["me-central-1 (UAE)", "eu-west-1"],
+  "all_processing_in_gcc": false,
+  "models": ["deepseek-flash via DeepSeek (cn)", "gemini-3.5-flash-lite via Google (eu-west-1)"],
+  "highest_data_class": "confidential",
+  "personal_data_sent_to_models": false,
+  "redactions_total": 7,
+  "policy_refusals": 0,
+  "human_review": "awaiting_approval",
+  "reviewer": null,
+  "audit_head": "9f2c4e1a7b3d5f60",
+  "bullets": [
+   "Models: deepseek-flash, gemini-3.5-flash-lite; processed in me-central-1 (UAE), eu-west-1.",
+   "Highest data class sent: confidential; personal data sent to models: no.",
+   "7 personal-data / secret item(s) masked before any model call.",
+   "Human review: awaiting approval.",
+   "Every model call is in a tamper-evident audit log (head 9f2c4e1a7b3d…)."
+  ]
+ }
+}

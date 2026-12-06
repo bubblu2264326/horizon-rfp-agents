@@ -23,7 +23,7 @@ from .audit import AuditLog, FileAuditStore
 
 APPROVAL_FILE = "approval.json"
 # artefacts withheld until approval: the client-facing deliverables
-GATED_ARTEFACTS = frozenset({"deck.pptx", "deck.pdf"})
+GATED_ARTEFACTS = frozenset({"deck.pptx", "deck.pdf", "deck.html"})
 
 _lock = threading.Lock()
 
@@ -102,4 +102,7 @@ def decide(
             r["slide"] = slide_facts(r, r.get("slide", {}).get("processing_regions", []))
             cf.write_text(json.dumps(r, indent=1, ensure_ascii=False, default=str))
             (run_dir / "compliance.md").write_text(render_markdown(r), encoding="utf-8")
+            from ..render import refresh_deck
+
+            refresh_deck(run_dir)  # the deck's compliance appendix shows the recorded decision
         return st

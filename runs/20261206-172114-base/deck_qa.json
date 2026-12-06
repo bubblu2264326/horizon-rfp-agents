@@ -1,0 +1,131 @@
+{
+ "passed": true,
+ "errors": 0,
+ "warnings": 1,
+ "slides": [
+  {
+   "id": "S01",
+   "shapes": 25,
+   "charts": 0,
+   "words": 132,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S02",
+   "shapes": 36,
+   "charts": 0,
+   "words": 278,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S03",
+   "shapes": 20,
+   "charts": 0,
+   "words": 200,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S04",
+   "shapes": 41,
+   "charts": 0,
+   "words": 310,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S05",
+   "shapes": 20,
+   "charts": 1,
+   "words": 190,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S06",
+   "shapes": 37,
+   "charts": 0,
+   "words": 273,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S07",
+   "shapes": 37,
+   "charts": 0,
+   "words": 255,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S08",
+   "shapes": 33,
+   "charts": 0,
+   "words": 271,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S09",
+   "shapes": 21,
+   "charts": 1,
+   "words": 180,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S10",
+   "shapes": 34,
+   "charts": 1,
+   "words": 173,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S11",
+   "shapes": 47,
+   "charts": 0,
+   "words": 231,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S12",
+   "shapes": 37,
+   "charts": 0,
+   "words": 333,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S13",
+   "shapes": 37,
+   "charts": 0,
+   "words": 272,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S14",
+   "shapes": 19,
+   "charts": 0,
+   "words": 138,
+   "builds": 3,
+   "min_font_pt": 8.0
+  }
+ ],
+ "issues": [
+  {
+   "slide": "S12",
+   "severity": "warning",
+   "check": "density",
+   "element": "",
+   "detail": "333 words"
+  }
+ ],
+ "browser_checks": false,
+ "screenshots": [],
+ "vision": []
+}

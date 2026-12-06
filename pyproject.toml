@@ -43,6 +43,7 @@ dev = [
     "fakeredis>=2.41.0",
     "moto[s3]>=5.2.6",
     "pgserver>=0.1.4",
+    "playwright>=1.65.3",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -67,6 +68,9 @@ ignore = [
 "src/horizon_rfp_agents/agents/*.py" = ["E501"]
 # Lexicons, regexes and checklist prompts in the quality layer read better unwrapped.
 "src/horizon_rfp_agents/quality/*.py" = ["E501"]
+# The HTML deck is markup, CSS and JS in Python strings; wrapping SVG/HTML f-strings mid-attribute hurts more than it helps.
+"src/horizon_rfp_agents/render/html_renderer.py" = ["E501"]
+"src/horizon_rfp_agents/render/browser.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
