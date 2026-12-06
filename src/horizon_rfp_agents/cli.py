@@ -6,7 +6,12 @@
   horizon graph                       print the orchestration graph (Mermaid)
   horizon replay                      re-run from recorded LLM responses only (no API keys, $0)
   horizon serve                       HTTP API + live event stream for the web console (port 8000)
+  horizon api [--host --port]         production API entrypoint (same app; binds 0.0.0.0 by default)
+  horizon worker [--concurrency N]    consume the run queue (needs DATABASE_URL); /healthz + /metrics on :9100
+  horizon migrate                     apply database migrations (DATABASE_URL)
+  horizon apikey [--tenant T]         mint an API key and print its HORIZON_API_KEYS entry
 Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh
+     runtime backends (DATABASE_URL, REDIS_URL, OBJECT_STORE, ...): see docs/runtime.md
 """
 
 from __future__ import annotations
@@ -113,6 +118,70 @@ def cmd_serve(a):
     uvicorn.run("horizon_rfp_agents.api:app", host=a.host, port=a.port, log_level="info")
 
 
+def cmd_api(a):
+    import uvicorn
+
+    from .runtime import RuntimeSettings
+    from .runtime.logs import setup_logging
+
+    rs = RuntimeSettings.from_env()
+    setup_logging(rs.log_format, rs.log_level)
+    uvicorn.run(
+        "horizon_rfp_agents.api:app",
+        host=a.host,
+        port=a.port,
+        log_config=None,  # keep our (JSON) logging
+        proxy_headers=True,
+        timeout_graceful_shutdown=a.graceful_timeout,
+    )
+
+
+def cmd_worker(a):
+    from .runtime import RuntimeSettings, build_runtime, metrics
+    from .runtime.logs import setup_logging
+    from .runtime.tracing import setup_tracing
+    from .runtime.worker import Worker
+
+    rs = RuntimeSettings.from_env()
+    setup_logging(rs.log_format, rs.log_level)
+    setup_tracing("horizon-worker", rs.otel_endpoint)
+    rt = build_runtime(rs)
+    metrics.bind_runtime(rt)
+    w = Worker(rt, a.concurrency)
+    port = w.serve_http(a.metrics_port)
+    print(f"worker {w.id}: concurrency {w.concurrency}, /healthz and /metrics on :{port}", flush=True)
+    try:
+        w.run()
+    finally:
+        rt.close()
+
+
+def cmd_migrate(a):
+    from .runtime import RuntimeSettings, build_runtime, db
+
+    rs = RuntimeSettings.from_env()
+    if not rs.database_url:
+        sys.exit("DATABASE_URL is not set: the filesystem store needs no migrations")
+    rt = build_runtime(rs)
+    try:
+        db.migrate(rt.engine, a.revision)
+        with rt.checkpointer() as cp:  # creates the LangGraph checkpoint tables
+            if cp is not None and hasattr(cp, "setup"):
+                cp.setup()
+        cur, head = db.schema_status(rt.engine)
+        print(f"database schema at {cur} (head {head}); checkpoint tables ready")
+    finally:
+        rt.close()
+
+
+def cmd_apikey(a):
+    from .runtime.auth import new_key
+
+    key, entry = new_key(a.tenant)
+    print(f"API key (give to the client, shown once): {key}")
+    print(f"HORIZON_API_KEYS entry (comma-separate several): {entry}")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="horizon", description="Multi-agent RFP response system")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -134,6 +203,21 @@ def main(argv=None):
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
     sv.set_defaults(fn=cmd_serve)
+    ap = sub.add_parser("api", help="production HTTP API (FastAPI under uvicorn)")
+    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--graceful-timeout", type=int, default=30, help="seconds to finish open requests on SIGTERM")
+    ap.set_defaults(fn=cmd_api)
+    wk = sub.add_parser("worker", help="run queue consumer")
+    wk.add_argument("--concurrency", type=int, default=None, help="parallel runs (default HORIZON_WORKER_CONCURRENCY)")
+    wk.add_argument("--metrics-port", type=int, default=None, help="default HORIZON_WORKER_METRICS_PORT or 9100")
+    wk.set_defaults(fn=cmd_worker)
+    mg = sub.add_parser("migrate", help="apply database migrations")
+    mg.add_argument("--revision", default="head")
+    mg.set_defaults(fn=cmd_migrate)
+    ak = sub.add_parser("apikey", help="mint an API key")
+    ak.add_argument("--tenant", default="default")
+    ak.set_defaults(fn=cmd_apikey)
     a = p.parse_args(argv)
     a.fn(a)
 
