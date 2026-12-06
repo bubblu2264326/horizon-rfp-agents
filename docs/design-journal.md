@@ -227,6 +227,24 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 
 **Decision (user, 6 Dec).** The GCC brief (`data/rfp/horizon_gcc.yaml`) is now the default; `HORIZON_RFP=horizon` brings back the original. Consequence the user signed off: on GCC benchmarks the revenue KPI (K-REV) moves from Stretch to Realistic. Model calls still go to DeepSeek and Gemini (the residency profile stays `global`), because we have no in-region model keys. The compliance slide states that processing happened outside the GCC rather than hiding it; `HORIZON_RESIDENCY=gcc` would refuse those calls.
 
+## Entry 10 · The knowledge funnel and the deck that builds itself (6 Dec 2026)
+
+**Knowledge funnel (Entry 3, now built).**
+- All evidence, plus any client document (PDF, Word, Excel, CSV, web page), is cut into passages. Each passage is an exact slice of the source, so a quote copied from it still passes the quote check.
+- Search combines keyword matching with meaning-based matching. The meaning-based model reads Arabic, which matters for the GCC. On 22 paraphrased test questions the right source ranks first 86% of the time and is in the top five 95% of the time. Keyword search alone scored 73% and 86%.
+- A reranker made results slightly worse, so it stays off. We measured that rather than assumed it.
+- The knowledge graph links requirements, evidence, benchmarks, costs, numbers and slides. It is built by code, not by a model, so it can answer "what changes if the budget cap moves?" exactly: on the current run, 8 costs, 55 numbers and 12 of 14 slides.
+- The consulting method library has 11 methods and 84 rules, each a pass/fail check. 55 rules were checked against a fetched source; 29 come from the books and are labelled as unchecked.
+- Client tables are queried by SQL through five safety guards: read-only, one SELECT only, no file or network access, and row and time limits.
+- **Retrieval stays off by default for the Research agent.** With it off, prompts are byte-identical and the recorded answers replay; turning it on needs the index built on every machine (6 minutes, about 2 GB of memory). It is a stage-B feature (reading a client's own documents), switched on with `HORIZON_RETRIEVAL=on`.
+
+**Deck.**
+- One slide spec drives both PowerPoint and an animated HTML deck, so the two cannot drift apart.
+- Charts are native and editable (KPI ranges, benefit waterfall, investment against the cap, scenarios, tornado). The roadmap shades the Ramadan windows, and a supply-chain flow diagram uses the client's own numbers.
+- Slides build click by click in both formats.
+- A visual check measures overflow, overlap, font size, contrast and density on every slide. It never fails a run, only reports.
+- Not verified: PowerPoint itself was not available, so the click builds follow the structure PowerPoint saves but have not been opened in PowerPoint.
+
 ---
 
 ## Open threads
