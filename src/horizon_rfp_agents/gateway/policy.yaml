@@ -16,8 +16,13 @@ version: 1
 
 defaults:
   timeout_s: 120
-  retry: {max_attempts: 3, base_s: 1.0, cap_s: 20.0}
+  # 429s are waited out (Retry-After, up to rate_limit_cap_s) and never trip the breaker; longer waits
+  # (daily caps) skip that model for the rest of the window so the caller's fallback takes over.
+  retry: {max_attempts: 3, base_s: 1.0, cap_s: 20.0, rate_limit_attempts: 6, rate_limit_cap_s: 60.0}
   breaker: {failure_threshold: 3, cooldown_s: 30}
+  # Client-side cap on in-flight calls per provider (HORIZON_CONCURRENCY_<PROVIDER> overrides).
+  # The Gemini free tier throttles bursts; DeepSeek has no per-minute cap worth enforcing here.
+  concurrency: {gemini: 2}
 
 endpoints:
   # ---------------------------------------------------------------- direct developer providers ("@spec")

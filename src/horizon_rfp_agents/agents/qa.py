@@ -77,8 +77,10 @@ class QAAgent:
 
     # ------------------------------------------------------------------ plumbing
     def _ask(self, spec: ModelSpec, purpose: str, system: str, user: str, schema):
+        # a judge falls back across providers (profile.judge_fallback) so one provider's quota cannot stop a run
+        fallback = self.p.judge_fallback or self.p.fallback
         return self.llm.structured(
-            agent=AGENT, purpose=purpose, spec=spec, system=system, user=user, schema=schema, fallback=self.p.fallback
+            agent=AGENT, purpose=purpose, spec=spec, system=system, user=user, schema=schema, fallback=fallback
         )
 
     @property
