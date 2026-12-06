@@ -2,7 +2,7 @@
   "uid": "horizon-overview",
   "title": "Horizon - service overview",
   "schemaVersion": 41,
-  "version": 1,
+  "version": 2,
   "editable": false,
   "time": {
     "from": "now-6h",
@@ -16,7 +16,7 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "Queue depth (runs waiting)",
+      "title": "Runs waiting (queue)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -36,7 +36,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(horizon_queue_depth)"
+          "expr": "max(horizon_queue_depth{state=\"queued\"})"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(horizon_runs_in_progress)"
+          "expr": "max(horizon_queue_depth{state=\"running\"})"
         }
       ]
     },
@@ -90,14 +90,14 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(increase(horizon_runs_total{status=\"succeeded\"}[1h])) / clamp_min(sum(increase(horizon_runs_total[1h])), 1)"
+          "expr": "sum(increase(horizon_runs_finished_total{status=~\"succeeded|awaiting_approval\"}[1h])) / clamp_min(sum(increase(horizon_runs_finished_total[1h])), 1)"
         }
       ]
     },
     {
       "id": 4,
       "type": "stat",
-      "title": "LLM spend today (USD)",
+      "title": "LLM spend, 24h (USD paid)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -124,7 +124,7 @@
     {
       "id": 5,
       "type": "timeseries",
-      "title": "API request rate by status",
+      "title": "Queue depth",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -137,22 +137,22 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "reqps"
+          "unit": "short"
         },
         "overrides": []
       },
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (status) (rate(http_requests_total{job=\"horizon-api\"}[5m]))",
-          "legendFormat": "{{status}}"
+          "expr": "max by (state) (horizon_queue_depth)",
+          "legendFormat": "{{state}}"
         }
       ]
     },
     {
       "id": 6,
       "type": "timeseries",
-      "title": "API latency p50 / p95 / p99",
+      "title": "Runs by status (all tenants)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -165,25 +165,15 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "s"
+          "unit": "short"
         },
         "overrides": []
       },
       "targets": [
         {
           "refId": "A",
-          "expr": "histogram_quantile(0.5, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"horizon-api\"}[5m])))",
-          "legendFormat": "p50"
-        },
-        {
-          "refId": "B",
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"horizon-api\"}[5m])))",
-          "legendFormat": "p95"
-        },
-        {
-          "refId": "C",
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"horizon-api\"}[5m])))",
-          "legendFormat": "p99"
+          "expr": "max by (status) (horizon_runs)",
+          "legendFormat": "{{status}}"
         }
       ]
     },
@@ -223,7 +213,7 @@
     {
       "id": 8,
       "type": "timeseries",
-      "title": "Runs finished by status",
+      "title": "Runs finished by status / retries",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -243,15 +233,20 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (status) (rate(horizon_runs_total[5m]))",
+          "expr": "sum by (status) (rate(horizon_runs_finished_total[5m]))",
           "legendFormat": "{{status}}"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(horizon_run_retries_total[5m]))",
+          "legendFormat": "retries"
         }
       ]
     },
     {
       "id": 9,
       "type": "timeseries",
-      "title": "LLM calls by role and outcome",
+      "title": "LLM calls by agent (cache hit / ok)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -271,15 +266,15 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (role, outcome) (rate(horizon_llm_calls_total[5m]))",
-          "legendFormat": "{{role}} {{outcome}}"
+          "expr": "sum by (agent, cache_hit, ok) (rate(horizon_llm_calls_total[5m]))",
+          "legendFormat": "{{agent}} hit={{cache_hit}} ok={{ok}}"
         }
       ]
     },
     {
       "id": 10,
       "type": "timeseries",
-      "title": "Quality gates failed (by gate)",
+      "title": "LLM tokens (live calls)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -299,15 +294,15 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (gate) (increase(horizon_gate_failures_total[1h]))",
-          "legendFormat": "{{gate}}"
+          "expr": "sum by (model, direction) (rate(horizon_llm_tokens_total[5m]))",
+          "legendFormat": "{{model}} {{direction}}"
         }
       ]
     },
     {
       "id": 11,
       "type": "timeseries",
-      "title": "Open SSE streams",
+      "title": "Quality gates failed (by gate)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -327,15 +322,15 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(horizon_sse_connections)",
-          "legendFormat": "streams"
+          "expr": "sum by (gate) (increase(horizon_gate_results_total{result=\"failed\"}[1h]))",
+          "legendFormat": "{{gate}}"
         }
       ]
     },
     {
       "id": 12,
       "type": "timeseries",
-      "title": "Worker process memory",
+      "title": "Graph node duration p95",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -348,6 +343,67 @@
       },
       "fieldConfig": {
         "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, node) (rate(horizon_graph_node_duration_seconds_bucket[15m])))",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "LLM spend by agent (paid vs list)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (agent) (rate(horizon_llm_cost_usd_total[1h])) * 3600",
+          "legendFormat": "{{agent}} paid/h"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(horizon_llm_list_cost_usd_total[1h])) * 3600",
+          "legendFormat": "list price/h"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Process memory",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
           "unit": "bytes"
         },
         "overrides": []
@@ -355,8 +411,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "process_resident_memory_bytes{job=\"horizon-worker\"}",
-          "legendFormat": "{{instance}}"
+          "expr": "process_resident_memory_bytes{job=~\"horizon-.*\"}",
+          "legendFormat": "{{job}} {{instance}}"
         }
       ]
     }

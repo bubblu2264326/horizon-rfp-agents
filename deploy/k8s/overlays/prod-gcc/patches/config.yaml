@@ -14,7 +14,6 @@ data:
   # ENDPOINT: Object Storage S3 Compatibility API in the same region (customer-secret keys).
   S3_ENDPOINT_URL: https://tenancy-namespace.compat.objectstorage.me-riyadh-1.oraclecloud.com
   S3_BUCKET: horizon-runs-prod-ruh               # private bucket, customer-managed key in OCI Vault
-  REDIS_ADDRESS: horizon-prod.redis.me-riyadh-1.oci.oraclecloud.com:6379   # ENDPOINT: OCI Cache
   HORIZON_WORKER_CONCURRENCY: "2"
 ---
 apiVersion: v1

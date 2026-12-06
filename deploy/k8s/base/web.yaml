@@ -56,14 +56,12 @@ spec:
           resources:
             requests: {cpu: 100m, memory: 192Mi}
             limits: {cpu: "1", memory: 512Mi}
-          # Host "localhost": web/src/proxy.ts lets localhost requests through the Basic-auth gate,
-          # so kubelet probes are not answered with 401 when ACCESS_PASSWORD is set.
+          # /favicon.ico is excluded from the auth proxy's matcher (web/src/proxy.ts), so probes need
+          # no credentials.
           startupProbe:
             httpGet: &probe
-              path: /
+              path: /favicon.ico
               port: http
-              httpHeaders:
-                - {name: Host, value: localhost}
             periodSeconds: 2
             failureThreshold: 30
           livenessProbe:
