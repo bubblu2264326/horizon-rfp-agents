@@ -181,7 +181,9 @@ def _execute(rt: Runtime, job: Job, rec: dict[str, Any], cancel: threading.Event
         baseline_dir = rt.materialize_baseline(rec.get("baseline"), tmp or workdir.parent)
         # compliance: residency policy, redaction and the hash-chained audit log (compliance.runtime)
         sess = begin_run(run_id, workdir, tenant=tenant, require_approval=inputs.get("require_approval"))
-        pipe = Pipeline(llm=LLM(mode=rec["mode"], compliance=sess), bus=bus)
+        pipe = Pipeline(
+            llm=LLM(mode=rec["mode"], compliance=sess), bus=bus, baseline_dir=baseline_dir
+        )  # revisions reuse locks
         restore_ledger(pipe.llm.ledger, prior)
         with rt.checkpointer() as cp:
             st, how = run_graph(pipe, rfp, run_id, cp)

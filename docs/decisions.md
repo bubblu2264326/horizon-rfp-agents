@@ -80,3 +80,58 @@ working because clean text is returned unchanged.
 withholds the deck until a named reviewer approves.
 **Why.** Tamper evidence and an AI register are what a GCC buyer's DPO asks for; hashes keep the log free
 of personal data so it can outlive the artefacts. See docs/compliance.md.
+
+## 13. Claim strength must not exceed evidence strength (G13)
+**Decision.** Code classifies the certainty of every outcome sentence (hedged / moderate / firm /
+absolute) and caps it by the weakest anchor: evidence grade (A/B firm, C moderate, D hedged), business-case
+projection (moderate), realism verdict (Realistic firm, Stretch moderate, Unrealistic hedged). Absolutes
+are never allowed. An optional LLM classifier can only make the gate stricter.
+**Why.** Overconfidence is the most common failure of AI consulting memos (Top-MC, 2026). See
+`docs/quality.md`.
+
+## 14. Support is checked by entailment, and two verifiers can remove a claim (G8 v2)
+**Decision.** Cited statements are split into atomic claims; two verifiers from a family other than the
+writer's judge each claim against the verbatim quotes only. A "supported" verdict must copy a span of the
+quote. When both say unsupported, code deletes the bullet; one flag routes a fix.
+**Why.** A quote that exists may still not support the sentence (FActScore, MiniCheck, factored CoVe).
+**Supersedes** the "advisory" part of #3.
+
+## 15. Judges answer binary items with evidence pointers, as a panel, in both orders
+**Decision.** Partner and CEO sign-off are checklists of yes/no items; a fail must name the slide and quote
+it, or it is discarded. Items are decided by panel majority (chair breaks ties). Candidate comparisons
+run A-vs-B and B-vs-A; only consistent verdicts count. Items code can decide are decided by code.
+**Why.** Checklists agree with humans better than scores (TICK); judges favour their own family and
+flip on order (Pombal 2026; Awuni 2026); diverse panels beat one judge (PoLL).
+
+## 16. Method critics are YAML checklists with citations; code decides what it can (G14)
+**Decision.** Seven critics named by method (Pyramid, Storyboard, Strategy kernel, Chart craft, Story,
+Domain, Procurement) live in `data/critics/*.yaml`. Items tagged `det:` run in code; the rest go to the
+chair in one call per critic. Major findings route; they do not block.
+**Why.** Personas do not raise accuracy; distinct, grounded checklists do. YAML keeps them reviewable by
+non-engineers.
+
+## 17. A sceptic re-derives every number (G15)
+**Decision.** Independent code recomputes the registry (NPV, payback, ROI, realism) from the RFP, the
+evidence pack and the raw lever flows, checks every display string, and flags unmatched numbers in the
+speaker notes. Any mismatch blocks.
+**Why.** G6 proves a number came from the registry; only an independent recomputation proves the
+registry is right.
+
+## 18. Best-of-N storylines and a bull/bear debate before Partner approval
+**Decision.** Three ghost decks with different opening mandates are scored by the critics (pairwise tie
+break); the winner is argued for and against on different model families, and the Partner panel approves.
+**Why.** Selecting among plans with a verifier beats revising one plan (Snell 2024); debate helps a judge
+find weaknesses (Khan 2024; TradingAgents).
+
+## 19. Iterate until clean, plateau or cap (5)
+**Decision.** QA repeats until every gate passes, the best score has not improved for two rounds, or five
+rounds. Every round is logged; the best round ships.
+**Why.** The client prioritises accuracy over cost; the plateau stop prevents over-fitting the judge.
+**Supersedes** #6 (two rounds).
+
+## 20. Stability by construction, then measured
+**Decision.** The governing thought is a template filled from computed verdicts (the writer may only
+polish it, under validation); the lever set is chosen by rule and locked when the Partner approves, and
+revisions reuse the locks. `horizon stability --runs N` scores agreement on levers, verdicts, numbers and
+headline and writes it into each manifest.
+**Why.** Hosted models are not deterministic; decisions that matter must not depend on sampling.

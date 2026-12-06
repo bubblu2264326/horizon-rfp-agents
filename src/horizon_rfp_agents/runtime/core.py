@@ -176,7 +176,7 @@ class Runtime:
             d = self.objects.run_dir(baseline)
             return d if d.is_dir() else None
         d = scratch / baseline
-        got = [self.objects.download(key_for(baseline, n), d / n) for n in ("slides.json", "rfp.json")]
+        got = [self.objects.download(key_for(baseline, n), d / n) for n in ("slides.json", "rfp.json", "locks.json")]
         return d if any(got) else None
 
     def publish_artifacts(self, run_id: str, workdir: Path) -> None:

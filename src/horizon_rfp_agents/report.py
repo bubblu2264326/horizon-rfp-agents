@@ -137,12 +137,22 @@ def write_outputs(st, pipeline, out: Path, baseline: Path | None = None, started
     (out / "critiques.json").write_text(
         json.dumps(
             [
-                {"round": c["round"], "partner": c["partner"].model_dump(), "ceo": c["ceo"].model_dump()}
+                {
+                    "round": c["round"],
+                    "partner": c["partner"].model_dump(),
+                    "ceo": c["ceo"].model_dump(),
+                    "panel": c.get("panel"),
+                }
                 for c in st["critiques"]
             ],
             indent=1,
+            default=str,
         )
     )
+    quality = quality_summary(st)
+    (out / "quality.json").write_text(json.dumps(quality, indent=1, default=str))
+    if st.get("locks"):
+        (out / "locks.json").write_text(st["locks"].model_dump_json(indent=1))
     (out / "rfp.json").write_text(st["rfp"].model_dump_json(indent=1))
     (out / "events.json").write_text(json.dumps(pipeline.events, indent=1))
     chg = change_report(sl, baseline)
@@ -173,11 +183,46 @@ def write_outputs(st, pipeline, out: Path, baseline: Path | None = None, started
         "unresolved_issues": len(st.get("unresolved", [])),
         "final_gates": {g.gate: g.passed for g in st["gates_history"][st.get("kept_round", st["round"]) - 1]},
         "kept_round": st.get("kept_round", st["round"]),
+        "quality": {
+            k: quality[k]
+            for k in ("stop_reason", "score_history", "judge_panel", "support_verifiers", "settings", "headline")
+        },
         "cost": ledger,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, default=str))
     write_trace(st, out, sl, gates, manifest, chg, ev)
     return manifest
+
+
+def quality_summary(st) -> dict[str, Any]:
+    """Everything the quality layer decided, per round: for audit and for the stability score."""
+    p = SETTINGS.profile
+    locks = st.get("locks")
+    return {
+        "stop_reason": st.get("stop_reason") or "cap",
+        "score_history": st.get("score_history", []),
+        "kept_round": st.get("kept_round", st["round"]),
+        "judge_panel": [s.model for s in p.panel],
+        "support_verifiers": [s.model for s in p.verifiers],
+        "settings": {
+            "max_critique_rounds": SETTINGS.max_critique_rounds,
+            "plateau_patience": SETTINGS.plateau_patience,
+            "ghost_candidates": SETTINGS.ghost_candidates,
+            "debate_rounds": SETTINGS.debate_rounds,
+            "pairwise_tiebreak": SETTINGS.pairwise_tiebreak,
+            "method_critics_llm": SETTINGS.method_critics_llm,
+            "claim_strength_llm": SETTINGS.claim_strength_llm,
+            "headline_polish": SETTINGS.headline_polish,
+        },
+        "headline": st.get("headline"),
+        "governing_thought": st["ghost"].governing_thought,
+        "verdicts": {k.kpi_id: k.verdict for k in st["kpis"]},
+        "locks": locks.model_dump() if locks else None,
+        "ghost_candidates": st.get("ghost_candidates", []),
+        "debates": st.get("debates", []),
+        "support": st.get("support_log", []),
+        "method_critics": st.get("method_critics", []),
+    }
 
 
 TRACE = Template(r"""<!doctype html><html><head><meta charset="utf-8"><title>Trace - {{ m.run_id }}</title>

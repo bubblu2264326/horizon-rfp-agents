@@ -1,0 +1,17 @@
+# Title-only ghost-deck tests. Cheap, run on every candidate storyline before any slide is written.
+id: storyboard
+gate: G14-storyboard
+name: Storyboard tests (Paragraph, Swap, Scale, Proportion, Fear)
+role: a storyboard reviewer who reads ONLY the slide titles in order, as a busy executive would
+sources:
+  - "Stratrix, Storyboard a deck (Paragraph, Swap, Scale, Proportion and Fear tests): https://www.stratrix.com/craft/storyboard-a-deck"
+  - "Umbrex, Storylining and deck structure (one slide, one conclusion; ~1 sentence per slide): https://umbrex.com/resources/the-consulting-career-guide/storylining-and-deck-structure/"
+items:
+  - {id: SB1, stage: both, question: "Paragraph test: read aloud, the titles form one coherent memo of about one sentence per slide", fix: "Rewrite titles until they read as a memo"}
+  - {id: SB2, stage: both, question: "Swap test: no two slides could swap places unnoticed (the sequence does work)", check: "det:swap_duplicates", fix: "Merge near-duplicate slides; order slides so each builds on the last"}
+  - {id: SB3, stage: both, question: "Scale test: no title claims more than its evidence or must-prove can show", fix: "Scale the title down to what the slide proves"}
+  - {id: SB4, stage: both, question: "Proportion test: background is at most a quarter of the body", check: "det:proportion", fix: "Move background to the appendix or fold it into the diagnosis"}
+  - {id: SB5, stage: both, question: "Fear test: the decider's most dreaded question is named and a slide answers it", fix: "Add or retitle a slide that answers the CEO's most dreaded question"}
+  - {id: SB6, stage: both, question: "The deck ends with an ask", check: "det:ends_with_ask", fix: "End with a decision/ask slide"}
+  - {id: SB7, stage: both, question: "Rejected options get a slide (what we will not do, and why)", check: "det:rejected_options", fix: "Add a slide on the options considered and rejected"}
+  - {id: SB8, stage: both, question: "The biggest risk gets its own slide", check: "det:risk_slide", fix: "Give the biggest risk its own slide with mitigation"}

@@ -3,7 +3,8 @@
 G0 RFP parsed            G1 claims grounded        G2 requirement coverage
 G3 business-case rules   G4 cap + time-to-value    G5 scope (no ERP/POS replacement)
 G6 number provenance     G7 realism labels         G9 format budgets         G10 must-cover sections
-(G8 entailment and G11 Partner/CEO critique are LLM gates in agents/qa.py)
+G12 client language      G13 claim strength        G15 sceptic recomputation
+(G8 support, G11 Partner/CEO panel and G14 method critics use LLMs: agents/qa.py, quality/)
 """
 
 from __future__ import annotations
@@ -14,6 +15,9 @@ from typing import Any
 from .business_case import check_invariants
 from .evidence import EvidencePack
 from .facts import PLACEHOLDER, render_text
+from .quality.claim_strength import g13_claim_strength
+from .quality.sceptic import g15_sceptic
+from .quality.text import slide_texts as _texts
 from .state import RFP, Claim, Fact, GateResult, KPIAssessment, Slide
 
 ALLOWED_TOKENS = re.compile(
@@ -26,21 +30,6 @@ NEGATION = re.compile(
     r"preserv\w*|leav\w*|on top of|alongside|around|wrap\w*|integrat\w* with)\b",
     re.I,
 )
-
-
-def _texts(slide: Slide) -> list[tuple[str, str]]:
-    c = slide.content
-    if not c:
-        return []
-    out = [("title", c.title), ("takeaway", c.takeaway)]
-    for side in ("left", "right"):
-        b = getattr(c, side)
-        if b:
-            out.append((f"{side}.heading", b.heading))
-            out += [(f"{side}.bullet{i + 1}", t) for i, t in enumerate(b.bullets)]
-    # Flags print in the slide footer, so they obey the same number, scope and language rules.
-    out += [(f"flag{i + 1}", t) for i, t in enumerate(c.assumption_flags)]
-    return out
 
 
 def g0_rfp(rfp: RFP) -> GateResult:
@@ -367,7 +356,7 @@ def g12_client_language(slides: list[Slide]) -> GateResult:
     )
 
 
-def run_code_gates(rfp, bc_engine, bc_out, claims, slides, facts, kpis, ev) -> list[GateResult]:
+def run_code_gates(rfp, bc_engine, bc_out, claims, slides, facts, kpis, ev, llm_levels=None) -> list[GateResult]:
     return [
         g0_rfp(rfp),
         g1_grounding(claims, slides, ev),
@@ -380,4 +369,48 @@ def run_code_gates(rfp, bc_engine, bc_out, claims, slides, facts, kpis, ev) -> l
         g9_format(rfp, slides, facts),
         g10_must_cover(slides),
         g12_client_language(slides),
+        g13_claim_strength(slides, facts, kpis, ev, llm_levels),
+        g15_sceptic(slides, facts, rfp, bc_out, kpis, ev),
     ]
+
+
+# Console-facing catalogue (served by /api/config): every gate, its tier, whether it blocks, what it checks.
+GATE_CATALOGUE = [
+    {"gate": "G0", "kind": "code", "blocking": True, "checks": "RFP parsed into typed requirements, constraints, KPIs"},
+    {
+        "gate": "G1",
+        "kind": "code",
+        "blocking": True,
+        "checks": "Each quote matches its cached source; slides cite known ids",
+    },
+    {"gate": "G2", "kind": "code", "blocking": True, "checks": "Every requirement covered by a slide"},
+    {"gate": "G3", "kind": "code", "blocking": True, "checks": "Business-case invariants (no double counting, sums)"},
+    {"gate": "G4", "kind": "code", "blocking": True, "checks": "Investment cap in every scenario; benefits in time"},
+    {"gate": "G5", "kind": "code", "blocking": True, "checks": "Scope: no ERP/POS replacement or excluded work"},
+    {"gate": "G6", "kind": "code", "blocking": True, "checks": "Number provenance: no typed numbers on slides"},
+    {"gate": "G7", "kind": "code", "blocking": True, "checks": "Realism labels match computed verdicts"},
+    {
+        "gate": "G8",
+        "kind": "llm",
+        "blocking": False,
+        "checks": "Support: atomic claims entailed by their quotes; two verifiers remove a claim",
+    },
+    {"gate": "G9", "kind": "code", "blocking": True, "checks": "10-15 slides, two columns, word budgets"},
+    {"gate": "G10", "kind": "code", "blocking": True, "checks": "Must-cover sections present"},
+    {"gate": "G11-partner", "kind": "llm", "blocking": True, "checks": "Partner sign-off: judge panel, binary items"},
+    {"gate": "G11-ceo", "kind": "llm", "blocking": True, "checks": "Client CEO sign-off: 7-point CEO rubric, panel"},
+    {"gate": "G12", "kind": "code", "blocking": True, "checks": "No internal system vocabulary on slides"},
+    {
+        "gate": "G13",
+        "kind": "code",
+        "blocking": True,
+        "checks": "Claim strength: wording no stronger than evidence grade and realism verdict",
+    },
+    {
+        "gate": "G14-*",
+        "kind": "code+llm",
+        "blocking": False,
+        "checks": "Method critics: Pyramid, Storyboard tests, Strategy kernel, Chart craft, Story, Domain, Procurement",
+    },
+    {"gate": "G15", "kind": "code", "blocking": True, "checks": "Sceptic: every number re-derived from source data"},
+]

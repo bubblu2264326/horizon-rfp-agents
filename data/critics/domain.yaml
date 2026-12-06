@@ -1,0 +1,14 @@
+id: domain
+gate: G14-domain
+name: Retail supply-chain domain (bullwhip, strategic fit, named KPIs)
+role: a grocery supply-chain practitioner applying Lee's bullwhip causes, Chopra's strategic fit and standard KPI definitions
+sources:
+  - "Lee, Padmanabhan & Whang (1997), Information distortion in a supply chain: the bullwhip effect, Management Science 43(4)"
+  - "Chopra, S. & Meindl, P. Supply Chain Management: Strategy, Planning, and Operation (efficiency vs responsiveness)"
+  - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice (MAPE/WAPE, forecast value added)"
+items:
+  - {id: DM1, stage: both, question: "The diagnosis names which bullwhip causes apply (promotions, order batching, forecast updating, rationing/shortage gaming)", check: "det:bullwhip", owner: research, fix: "Name the bullwhip causes behind the stockouts and waste"}
+  - {id: DM2, stage: deck, question: "The efficiency-vs-responsiveness position is explicit by category (fresh vs ambient)", check: "det:efficiency_responsiveness", fix: "Say where fresh and ambient sit on efficiency vs responsiveness"}
+  - {id: DM3, stage: deck, question: "KPIs are defined precisely: forecast error metric (WAPE/MAPE/bias) at a stated level and lag, OSA, waste % of sales", check: "det:named_kpis", fix: "Define forecast accuracy as WAPE at SKU-store level and lag; define OSA and waste %"}
+  - {id: DM4, stage: deck, question: "There is a planning governance cadence (S&OP/IBP), not just a model", check: "det:governance", fix: "Add the S&OP/IBP cadence that owns the forecast"}
+  - {id: DM5, stage: deck, question: "Incentives are aligned across buyers, stores and suppliers", fix: "Show how buyer, store and supplier incentives align with the targets"}

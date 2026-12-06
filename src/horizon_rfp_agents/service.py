@@ -119,9 +119,9 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
     try:
         sess = begin_run(run.id, run.dir, tenant=run.tenant, require_approval=run.require_approval)
         llm = LLM(mode=run.mode, compliance=sess)
-        pipe = Pipeline(llm=llm, bus=run.bus)
-        st = pipe.run(rfp)
         baseline_dir = RUNS / run.baseline if run.baseline else None
+        pipe = Pipeline(llm=llm, bus=run.bus, baseline_dir=baseline_dir)  # revisions reuse locks
+        st = pipe.run(rfp)
         manifest = write_outputs(st, pipe, run.dir, baseline_dir, t0)
         run.summary = summarize(manifest, run.dir)
         comp = finish_run(sess, llm, run.dir, "succeeded")

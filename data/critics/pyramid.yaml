@@ -1,0 +1,17 @@
+id: pyramid
+gate: G14-pyramid
+name: Pyramid logic (Minto method)
+role: a reviewer applying the Pyramid Principle (governing thought, vertical and horizontal logic, SCQA)
+sources:
+  - "Minto, B. The Pyramid Principle (Pearson, 3rd ed.): ideas at any level summarise the group below; groups hold the same kind of idea; groups are logically ordered"
+  - "thinkinsights.net/strategy/pyramid-principle; lethain.com/pyramid-principle (vertical 'so what?' / 'why?' logic)"
+  - "fourweekmba.com/minto-pyramid-principle (SCQA opening)"
+items:
+  - {id: PY1, stage: both, question: "The governing thought is one sentence that answers the client's question", check: "det:governing_thought", fix: "Rewrite the governing thought as one sentence of at most 40 words"}
+  - {id: PY2, stage: both, question: "The recommendation is on slide 1 or 2", check: "det:recommendation_early", fix: "Put the recommendation in the title of slide 1 or 2"}
+  - {id: PY3, stage: both, question: "Every title is a full-sentence claim, not a topic label or a question", check: "det:action_titles", fix: "Turn topic labels into so-what sentences"}
+  - {id: PY4, stage: both, question: "Titles are at most 15 words", check: "det:title_length", severity: minor, fix: "Shorten the title"}
+  - {id: PY5, stage: deck, question: "Each column groups 2-5 points of the same kind", check: "det:grouping_size", severity: minor, fix: "Merge or split bullets so each column groups 2-5 like points"}
+  - {id: PY6, stage: both, question: "Each body title answers 'why?' or 'how?' of the governing thought; no orphan slide", fix: "Connect or remove the orphan slide"}
+  - {id: PY7, stage: deck, question: "The executive summary follows SCQA: uncontested situation, complication, then the answer", fix: "Restructure the summary as situation, complication, answer"}
+  - {id: PY8, stage: both, question: "Sibling slides are ordered deliberately (time, structure or importance), not in the order the analysis was done", fix: "Reorder the slides by time, structure or importance"}

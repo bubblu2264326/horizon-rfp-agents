@@ -1,0 +1,14 @@
+id: strategy_kernel
+gate: G14-strategy_kernel
+name: Strategy kernel (Rumelt method)
+role: a reviewer applying the strategy kernel - diagnosis, guiding policy, coherent actions - and its bad-strategy signs
+sources:
+  - "Rumelt, R. Good Strategy/Bad Strategy (Crown, 2011)"
+  - "NASA APPEL summary: https://appel.nasa.gov/2012/01/23/5-1_good_bad_strategy-html/"
+  - "Farnam Street, A primer on strategy: https://fs.blog/a-primer-on-strategy/"
+items:
+  - {id: SK1, stage: both, question: "Diagnosis: the deck names what is really going on (root causes), not just symptoms or goals", fix: "State the diagnosis as root causes with how they will be tested"}
+  - {id: SK2, stage: both, question: "Guiding policy: there is one approach that says what we will and will NOT do", check: "det:rejected_options", fix: "State the guiding policy and the options rejected"}
+  - {id: SK3, stage: deck, question: "Coherent actions: the actions reinforce each other and resources are committed in sequence", fix: "Show how actions build on each other and which resources each needs"}
+  - {id: SK4, stage: deck, question: "No fluff: no buzzwords standing in for a mechanism (leverage, synergy, transform, world-class...)", check: "det:fluff", fix: "Replace buzzwords with the mechanism"}
+  - {id: SK5, stage: both, question: "Goals are not mistaken for strategy: targets are tied to the actions that move them", fix: "Tie each target to the lever and action that moves it"}

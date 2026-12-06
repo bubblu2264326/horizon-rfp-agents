@@ -44,6 +44,7 @@ from pydantic import BaseModel
 from .compliance.approval import GATED_ARTEFACTS, ApprovalError, decide, is_released
 from .compliance.audit import verify_run
 from .config import RUNS, SETTINGS  # noqa: F401  (RUNS kept for callers/tests that patch it)
+from .gates import GATE_CATALOGUE
 from .rfp import load_rfp
 from .runtime import DEFAULT_TENANT, RuntimeSettings
 from .runtime.auth import ApiKeyMiddleware, parse_keys
@@ -73,6 +74,8 @@ ARTEFACTS = {
             "status",
             "compliance",
             "approval",
+            "quality",
+            "locks",
         )
     },
     "compliance.md": "text/markdown",
@@ -212,6 +215,9 @@ def config() -> dict[str, Any]:
         "llm_mode": SETTINGS.llm_mode,
         "budget_usd": SETTINGS.run_budget_usd,
         "max_critique_rounds": SETTINGS.max_critique_rounds,
+        "gates": GATE_CATALOGUE,
+        "judge_panel": [role(s) for s in p.panel],
+        "support_verifiers": [role(s) for s in p.verifiers],
         "models": {
             "research": role(p.research),
             "strategy": role(p.strategy),

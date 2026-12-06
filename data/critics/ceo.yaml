@@ -1,0 +1,22 @@
+# Client sign-off critic (gate G11-ceo): the 7-point CEO rubric from consulting_method_personas.md s.5,
+# plus the overall "would sign" item. Run by the judge panel.
+id: ceo
+gate: G11-ceo
+name: Client CEO sign-off (7-point CEO rubric)
+blocking: true
+role: >-
+  the CEO of the client, a grocery retailer: commercially sharp, time-poor, sceptical of consultants; you care
+  about your customers, your cash and your credibility with your board
+sources:
+  - "Source Global Research (2012), clients' view of consultants: want practical proposals tied to their business; https://reports.prod.sourceglobalresearch.com/node/740"
+  - "Management Consulting Journal (CMI, Dec 2018): proposals that 'sound impressive but say little'"
+  - "consulting_method_personas.md s.5 - CEO critic rubric (inference from buyer surveys and procurement guides)"
+items:
+  - {id: C1, stage: both, question: "Page one restates MY problem in my numbers and words, not the firm's credentials", check: "det:ceo_my_numbers", fix: "Open with Horizon's own targets and today's numbers"}
+  - {id: C2, stage: deck, question: "There is a quantified value case (baseline to target, range, payback) with stated assumptions, and it is believable, not overpromised", fix: "Show base case with a range, payback and the assumptions behind it"}
+  - {id: C3, stage: deck, question: "I know exactly what I get, when, and what you need from my team (data, people, suppliers)", fix: "State deliverables by phase and the client inputs needed"}
+  - {id: C4, stage: both, question: "Risks to my customers are covered and delivery is de-risked (phasing, stage gates, pilots with control stores)", fix: "Show the pilot, the stage gates and what stops spend"}
+  - {id: C5, stage: deck, question: "The investment is clear, within my cap with headroom, tied to stages, and comparable to the value", fix: "Tie each tranche of investment to a stage gate and to the value it unlocks"}
+  - {id: C6, stage: deck, question: "I can see what is measurable within six months and how it will be measured", fix: "Name the six-month measures and how they are measured"}
+  - {id: C7, stage: both, question: "The ask is explicit: the decision you need from me today", check: "det:same_ask", fix: "Make the first and last slides carry the same explicit ask"}
+  - {id: C8, stage: deck, question: "Language is plain and specific; I would sign this as is", fix: "Remove jargon and vague filler"}

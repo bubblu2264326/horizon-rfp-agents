@@ -13,6 +13,7 @@
   horizon worker [--concurrency N]    consume the run queue (needs DATABASE_URL); /healthz + /metrics on :9100
   horizon migrate                     apply database migrations (DATABASE_URL)
   horizon apikey [--tenant T]         mint an API key and print its HORIZON_API_KEYS entry
+  horizon stability --runs 3          run the brief N times and report a stability score (replay or live)
 Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh
      HORIZON_RESIDENCY=global|gcc|gcc-sa  HORIZON_TENANT  HORIZON_REQUIRE_APPROVAL=1  (docs/compliance.md)
      runtime backends (DATABASE_URL, REDIS_URL, OBJECT_STORE, ...): see docs/runtime.md
@@ -160,6 +161,49 @@ def cmd_review(a):
     print(json.dumps(st, indent=1))
 
 
+def run_stability(rfp, runs: int, mode: str, label: str = "stab") -> tuple[dict, list[Path]]:
+    """Run the pipeline `runs` times, score agreement across runs, write the score into every manifest."""
+    from datetime import datetime
+
+    from .config import RUNS
+    from .events import EventBus
+    from .quality.stability import snapshot_from_run, stability_score, write_into_manifests
+    from .service import Run, execute
+
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    dirs = []
+    for i in range(runs):
+        rid = f"{stamp}-{label}{i + 1}"
+        run = Run(
+            id=rid, dir=RUNS / rid, kind="base", mode=mode, bus=EventBus(sink=RUNS / rid / "events.jsonl", echo=False)
+        )
+        execute(run, rfp)
+        dirs.append(run.dir)
+    result = stability_score([snapshot_from_run(d) for d in dirs])
+    result["mode"] = mode
+    write_into_manifests(dirs, result)
+    out = RUNS / f"{stamp}-stability.json"
+    out.write_text(json.dumps({**result, "runs_dirs": [d.name for d in dirs]}, indent=1))
+    return result, dirs
+
+
+def cmd_stability(a):
+    from .config import SETTINGS
+    from .rfp import load_rfp
+
+    mode = a.mode or SETTINGS.llm_mode
+    result, dirs = run_stability(load_rfp(Path(a.rfp) if a.rfp else None), a.runs, mode)
+    print(f"\n=== STABILITY over {result['runs']} {mode} runs ===")
+    print(f"score       : {result['score']:.3f}  (1.0 = identical decisions, numbers and headline)")
+    for k, v in result["components"].items():
+        print(f"  {k:<10}: {v:.3f}")
+    print(
+        f"majority    : levers {result['majority']['lever_categories']} "
+        f"(agreement {result['majority']['lever_agreement']:.0%})"
+    )
+    print(f"runs        : {', '.join(d.name for d in dirs)}  (score written into each manifest.json)")
+
+
 def cmd_serve(a):
     import uvicorn
 
@@ -247,6 +291,11 @@ def main(argv=None):
     rp = sub.add_parser("replay")
     rp.add_argument("--rfp")
     rp.set_defaults(fn=cmd_replay)
+    sb = sub.add_parser("stability", help="run N times and report a run-to-run stability score")
+    sb.add_argument("--runs", type=int, default=3)
+    sb.add_argument("--mode", choices=["live", "replay", "refresh"], default=None)
+    sb.add_argument("--rfp")
+    sb.set_defaults(fn=cmd_stability)
     sv = sub.add_parser("serve", help="HTTP API for the web console")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)

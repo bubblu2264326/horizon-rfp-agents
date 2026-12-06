@@ -16,7 +16,17 @@ from typing import Any
 from ..config import SETTINGS
 from ..facts import facts_table
 from ..llm import LLM, spotlight
-from ..state import RFP, Claim, CritiqueIssue, Fact, GhostDeck, KPIAssessment, SlideContent, SlidePlan
+from ..state import (
+    RFP,
+    Claim,
+    CritiqueIssue,
+    Fact,
+    GhostDeck,
+    HeadlinePolish,
+    KPIAssessment,
+    SlideContent,
+    SlidePlan,
+)
 
 AGENT = "strategy"
 
@@ -33,6 +43,18 @@ CHARTS = {
     "traceability_table": "Table: requirement -> slides -> evidence (appendix)",
 }
 
+# Best-of-N storylines: each candidate gets a different opening mandate so the candidates genuinely differ.
+MANDATES = [
+    ("lead-with-recommendation", "Open with the recommendation and the stage-gated pilot it asks for; then prove it."),
+    (
+        "lead-with-verdict",
+        "Open with the honest verdict on the client's targets; then show what is achievable and how.",
+    ),
+    ("lead-with-value", "Open with the value at stake and the cash it releases; then show how the risk is contained."),
+    ("lead-with-diagnosis", "Open with the diagnosis of what really causes stockouts and waste; then the fix."),
+    ("lead-with-risk", "Open with the CEO's most feared question and answer it; then the plan."),
+]
+
 SKELETON = """Recommended skeleton (adapt titles to the evidence; keep 12-14 slides):
 S01 title | S02 executive summary (SCQA, governing thought) | S03 Horizon vs verified benchmarks |
 S04 root causes of stockouts and waste | S05 target realism scorecard | S06 levers by statement-of-work pillar
@@ -40,7 +62,8 @@ S04 root causes of stockouts and waste | S05 target realism scorecard | S06 leve
 replacement, governance) | S08 quick wins measurable within the time-to-value window + pilot design |
 S09 value at stake: benefit waterfall with no double counting | S10 investment, NPV and payback vs the cap |
 S11 stage-gated roadmap | S12 risks and mitigations (incl. food safety, availability, unresolved review points) |
-S13 assumptions, data gaps and decisions needed from the CEO | S14 appendix: traceability"""
+S13 assumptions, data gaps and decisions needed from the CEO | S14 appendix: traceability
+A slide on options considered and rejected (what we will not do and why) may replace or join S07."""
 
 SYSTEM = """You are the Strategy & Storyboarding lead on a top-tier consulting proposal team. You turn
 verified research into a CEO-ready executive deck (16:9, two columns per slide).
@@ -69,6 +92,16 @@ Craft rules:
   is released only after the pilot readout ({{bc.g1_total}}); never ask for the whole of year one up front.
 - Anything the business case does not cost (for example store colleague time for counts and audits)
   appears in a slide body as an explicit client decision with an owner role, not only as a flag.
+- Calibrated wording (checked by code): the certainty of a sentence must match what backs it. Business-case
+  figures are projections - "our base case models", "is expected to", never "will deliver". Evidence graded
+  C is attributed ("one study reports"); grade D or a vendor figure is hedged ("a vendor claims", "up to").
+  An Unrealistic target is never promised; a Stretch target is "possible if the pilot proves ...". Never
+  "guarantee", "eliminate", "ensure" an outcome. Actions we control ("we will run the pilot") may be firm.
+- A factual sentence says only what its cited quote says: no wider scope, no stronger certainty, no extra
+  number. Independent fact-checkers read each claim against the quote; claims they reject are deleted.
+- Storyboard: the recommendation is on slide 1 or 2; rejected options and the biggest risk each get a
+  slide; the deck ends with the ask; background is at most a quarter of the body; titles alone read as a
+  memo of one sentence per slide.
 
 NUMBER RULE (enforced by code - violations are rejected): never type a digit. Every number must be a
 placeholder {{fact_key}} copied exactly from the FACTS table. Do not do arithmetic. Years such as 2026 are
@@ -131,6 +164,8 @@ class StrategyAgent:
         facts: dict[str, Fact],
         feedback: list[CritiqueIssue] | None = None,
         previous: GhostDeck | None = None,
+        mandate: tuple[str, str] | None = None,
+        governing_thought: str | None = None,
     ) -> GhostDeck:
         reqs = "\n".join(f"- {r.id} [{r.category}] {r.text}" for r in rfp.requirements)
         charts = "\n".join(f"- {k}: {v}" for k, v in CHARTS.items())
@@ -144,13 +179,31 @@ class StrategyAgent:
             "'chart_left'/'table_left' with a chart id from the catalogue. Titles: action titles, no digits "
             "(use {{fact_key}} if a number is essential). fact_keys: the facts each slide will quote."
         )
+        if governing_thought:
+            user += (
+                f"\n\nGOVERNING THOUGHT (fixed, computed from the verdicts and business case - use it verbatim and "
+                f"make the storyline prove it):\n{governing_thought}"
+            )
+        if mandate:
+            user += f"\n\nSTORYLINE MANDATE ({mandate[0]}): {mandate[1]}"
         if feedback:
             user += (
                 "\n\nREVIEW FEEDBACK ON YOUR PREVIOUS GHOST DECK - fix every point:\n"
                 + "\n".join(f"- [{i.severity}] {i.slide_id}: {i.problem} -> {i.fix}" for i in feedback)
                 + f"\n\nPREVIOUS GHOST DECK:\n{previous.model_dump_json() if previous else ''}"
             )
-        return self._call("ghost_deck" + ("_rev" if feedback else ""), user, GhostDeck)
+        tag = "_rev" if feedback else (f":{mandate[0]}" if mandate else "")
+        return self._call("ghost_deck" + tag, user, GhostDeck)
+
+    def polish_headline(self, template: str, must_keep: list[str]) -> str:
+        """Let the writer polish the computed headline; code checks the polish keeps every key fact."""
+        user = (
+            f"HEADLINE (computed from the realism verdicts and the business case):\n{template}\n\n"
+            "Polish it into one crisp executive sentence (at most 40 words). Keep EVERY {{placeholder}} exactly as "
+            f"written, keep the counts ('three of eight' style) and these terms verbatim: {must_keep}. Do not add "
+            "numbers, claims or adjectives that are not in the original."
+        )
+        return self._call("headline_polish", user, HeadlinePolish).headline
 
     def write_slide(
         self,
