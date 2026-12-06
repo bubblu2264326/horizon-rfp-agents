@@ -64,7 +64,6 @@ services:
       - NET_BIND_SERVICE
     environment:
       HORIZON_DOMAIN: ${HORIZON_DOMAIN:-localhost}
-      ACME_EMAIL: ${ACME_EMAIL:-}
     ports:
       - "${HTTP_PORT:-80}:80"
       - "${HTTPS_PORT:-443}:443"

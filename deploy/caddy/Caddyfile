@@ -5,7 +5,7 @@
 # Only explicit hostnames are served. There is deliberately no catch-all site: web/src/proxy.ts
 # trusts requests whose Host is "localhost", so the edge must never forward arbitrary Host headers.
 {
-	email {$ACME_EMAIL}
+	# No ACME email: Let's Encrypt stopped expiry emails in 2025 and accounts work without one.
 	admin 127.0.0.1:2019
 	servers {
 		# Long-lived SSE streams: no read/write deadline on the client side.

@@ -1,0 +1,15 @@
+{
+  "_comment": "Replay-eval quality gates. CI fails if a replay run is worse than this. Raising the bar is a normal PR; lowering it needs a reviewer to agree it is intended (record why in the PR).",
+  "status": "succeeded",
+  "gates_total_min": 14,
+  "all_blocking_gates_pass": true,
+  "advisory_gates_failed_max": 0,
+  "open_issues_max": 0,
+  "qa_rounds_max": 2,
+  "slides_min": 13,
+  "slides_max": 15,
+  "grounding_ratio_min": 0.95,
+  "usd_paid_max": 0.0,
+  "llm_failures_max": 0,
+  "llm_live_calls_max": 0
+}
