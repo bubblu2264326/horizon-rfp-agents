@@ -199,7 +199,7 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 - **LangGraph, not our own harness.** A fixed graph keeps hand-offs typed and loops bounded (decision 1), and its Postgres checkpointer gives resumable runs.
 - **Kafka and Temporal stay on the roadmap.** At this load (tens to hundreds of runs an hour) they add operating cost without benefit. ARCHITECTURE.md says when they would be justified.
 
-## Production runtime (feat/runtime)
+### 8a · Production runtime (feat/runtime)
 
 **What we built.** Runs now go through `horizon_rfp_agents/runtime/`: a run store (files in dev, Postgres in production), a Postgres job queue with separate `horizon worker` processes, runs that resume after a crash, live events that work from any API replica, tenants with API keys, per-tenant limits, and Prometheus, OpenTelemetry and JSON logs. Dev mode still needs nothing installed. Full contract: `docs/runtime.md`.
 
@@ -210,6 +210,20 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 - **Run inputs stored as `json`, not `jsonb`.** A test caught this: jsonb reorders keys, which changed the prompts and broke replay-cache hits.
 
 **Tested offline.** A worker process is hard-killed inside QA and a second one resumes at QA with a gap-free event log. Also tested: retry resumes rather than restarts, cancellation, graceful drain, S3 + Redis via moto/fakeredis, and real Postgres via `pgserver`.
+
+## Entry 9 · Putting the pieces together (6 Dec 2026)
+
+**What happened.** The branches were built separately, so the work was in the joins. Merged in this order: GCC evidence, then the gateway and compliance layer, the runtime, the quality layer and the infrastructure. Each merge had to pass the offline test suite before the next one started.
+
+**Joins that needed thought.**
+- **Compliance had to follow runs into the workers.** The gateway branch put its hooks (residency policy, redaction, hash-chained audit log, approval) into the old in-process runner. The runtime branch replaced that runner with a queue and workers. Without a fix, every run started from the API would have skipped compliance. The hooks now live in the worker's executor too, and a failed or cancelled run still writes its compliance record.
+- **Approval is a release gate, not a start gate.** The pipeline runs in full; the run then waits as `awaiting_approval`, and the deck is withheld (HTTP 409) until a named reviewer approves. That matches how a partner signs off a proposal: they review the finished thing. `awaiting_approval` and `rejected` count as finished, so workers never pick those runs up again.
+- **The tenant comes from the API key, not the request.** When API keys are on, the key decides the tenant, so one client cannot claim another client's residency profile. Without keys (local development), the caller may name it.
+- **Approval works with cloud storage too.** Approving a run rewrites approval, audit and compliance files. With S3 those files are downloaded to a scratch folder, changed and uploaded again, so the audit chain stays intact whichever store is used.
+- **Revisions reuse the baseline's locked levers**, so the worker now fetches `locks.json` along with the baseline's slides. A revised brief keeps the same strategic choices unless the change forces a new one.
+- **Infrastructure had assumed the wrong queue.** The infra branch scaled workers on a Redis Streams lag, but the runtime queues jobs in a Postgres table. Workers now autoscale on a count of queued rows; Redis only carries live events. Lesson: parallel builders need the interface written down before they start, not after.
+
+**Expected break.** Every prompt change (GCC evidence, quality gates) means the recorded answers no longer match, so replay misses. One paid live run re-records them; that is the final step before the demo.
 
 ---
 

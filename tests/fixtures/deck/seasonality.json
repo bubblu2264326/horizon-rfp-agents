@@ -1,0 +1,9 @@
+{
+  "programme_start": "2027-01-01",
+  "windows": [
+    {"name": "Ramadan", "start": "2027-02-08", "end": "2027-03-09", "kind": "peak", "note": "change freeze on ordering"},
+    {"name": "Eid al-Fitr", "start": "2027-03-10", "end": "2027-03-13", "kind": "peak"},
+    {"name": "Eid al-Adha", "start": "2027-05-16", "end": "2027-05-19", "kind": "peak"},
+    {"name": "Ramadan", "start": "2028-01-28", "end": "2028-02-26", "kind": "peak", "note": "change freeze on ordering"}
+  ]
+}

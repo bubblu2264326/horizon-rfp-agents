@@ -101,6 +101,7 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
     from .compliance.runtime import begin_run, finish_failed_run, finish_run
     from .graph import Pipeline
     from .llm import LLM
+    from .render import refresh_deck
     from .report import write_outputs
 
     t0 = time.time()
@@ -125,6 +126,7 @@ def execute(run: Run, rfp: RFP) -> dict[str, Any]:
         manifest = write_outputs(st, pipe, run.dir, baseline_dir, t0)
         run.summary = summarize(manifest, run.dir)
         comp = finish_run(sess, llm, run.dir, "succeeded")
+        refresh_deck(run.dir)  # adds the compliance appendix now that compliance.json exists
         run.summary["compliance"] = {k: comp["slide"][k] for k in ("residency", "human_review", "policy_refusals")}
         run.bus.emit("compliance", None, "compliance report written", **run.summary["compliance"])
         run.status = "awaiting_approval" if comp["human_review"]["status"] == "awaiting_approval" else "succeeded"
