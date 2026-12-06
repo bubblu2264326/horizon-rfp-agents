@@ -135,3 +135,13 @@ polish it, under validation); the lever set is chosen by rule and locked when th
 revisions reuse the locks. `horizon stability --runs N` scores agreement on levers, verdicts, numbers and
 headline and writes it into each manifest.
 **Why.** Hosted models are not deterministic; decisions that matter must not depend on sampling.
+
+## 21. Knowledge layer: local hybrid search, deterministic graph, retrieval behind a flag
+**Decision.** Evidence and client documents are indexed locally (fastembed `multilingual-e5-small` on CPU,
+BM25 + vectors fused with RRF; SQLite for dev, Postgres + pgvector HNSW for production). The knowledge
+graph is built deterministically from the typed artefacts, not by LLM entity extraction. The Research
+agent uses retrieval only with `HORIZON_RETRIEVAL=on`.
+**Why.** No client text leaves the machine (GCC residency); hybrid + contextual headers is the strongest
+cheap retrieval recipe; our graph questions (coverage, support, impact of a change) are over entities we
+already hold in typed form. Off by default keeps prompts byte-identical, so replay caches stay valid.
+**Cost.** First index takes minutes on CPU; no GraphRAG-style global summaries. See docs/knowledge.md.

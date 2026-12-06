@@ -15,6 +15,7 @@ from typing import Any
 
 from ..config import SETTINGS
 from ..evidence import EvidencePack
+from ..knowledge.research_context import evidence_block
 from ..llm import LLM, spotlight
 from ..state import (
     RFP,
@@ -85,6 +86,12 @@ PILLARS = [
 ]
 
 
+def _tree_query(rfp: RFP) -> str:
+    """Retrieval query for the issue tree: context, KPI names and the RFP's scope requirements."""
+    scope = " ".join(r.text for r in rfp.requirements if r.category == "scope")
+    return f"{rfp.context} {' '.join(k.name for k in rfp.kpis)} {scope}"
+
+
 class ResearchAgent:
     def __init__(self, llm: LLM, ev: EvidencePack):
         self.llm, self.ev, self.p = llm, ev, SETTINGS.profile
@@ -100,10 +107,14 @@ class ResearchAgent:
             fallback=self.p.fallback,
         )
 
+    def _evidence(self, query: str, items=None, region: str | None = None) -> str:
+        """Whole catalogue (default) or top-k retrieved evidence when HORIZON_RETRIEVAL=on."""
+        return evidence_block(self.ev, query, items, region=region)
+
     # ---------------------------------------------------------------- calls
     def issue_tree(self, rfp: RFP) -> IssueTree:
         user = (
-            f"{_rfp_block(rfp)}\n\nEVIDENCE PACK:\n{spotlight('EVIDENCE', self.ev.catalogue())}\n\n"
+            f"{_rfp_block(rfp)}\n\nEVIDENCE PACK:\n{spotlight('EVIDENCE', self._evidence(_tree_query(rfp), region=rfp.region))}\n\n"
             "Task: build the issue tree for this engagement.\n"
             "- governing_question: the one question the proposal must answer.\n"
             "- branches: 4-6 MECE branches (diagnostic, growth, supply & demand, waste & margin, data & AI, "
@@ -118,7 +129,8 @@ class ResearchAgent:
     def workstream(self, rfp: RFP, pillar: str, req_ids: list[str], topics: list[str]) -> Workstream:
         items = self.ev.by_topics(topics, region=rfp.region) or list(self.ev.items.values())
         user = (
-            f"{_rfp_block(rfp)}\n\nRELEVANT EVIDENCE:\n{spotlight('EVIDENCE', self.ev.catalogue(items))}\n\n"
+            f"{_rfp_block(rfp)}\n\nRELEVANT EVIDENCE:\n"
+            f"{spotlight('EVIDENCE', self._evidence(pillar + ' ' + ' '.join(topics), items, rfp.region))}\n\n"
             f"Task: analyse the workstream '{pillar}' (requirements {', '.join(req_ids)}).\n"
             "- summary: 2-3 sentences, no numbers.\n"
             "- levers: 3-5 concrete levers. For each: kpi_ids, business_case_lever (waste | lost_sales | "
@@ -171,7 +183,7 @@ class ResearchAgent:
         """Critique loop: answer QA issues owned by Research with new evidence or an explicit data gap."""
         listing = "\n".join(f"- {i.slide_id} [{i.severity}] {i.problem} -> requested: {i.fix}" for i in issues)
         user = (
-            f"{_rfp_block(rfp)}\n\nEVIDENCE PACK:\n{spotlight('EVIDENCE', self.ev.catalogue())}\n\n"
+            f"{_rfp_block(rfp)}\n\nEVIDENCE PACK:\n{spotlight('EVIDENCE', self._evidence(listing, region=rfp.region))}\n\n"
             f"The Engagement Lead raised these issues that need research:\n{listing}\n\n"
             "For each: answer with evidenced support points (exact quotes) if the pack supports an answer; "
             "otherwise state the data gap honestly. Never invent evidence."

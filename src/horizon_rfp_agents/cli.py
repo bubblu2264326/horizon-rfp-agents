@@ -6,6 +6,7 @@
   horizon graph                       print the orchestration graph (Mermaid)
   horizon replay                      re-run from recorded LLM responses only (no API keys, $0)
   horizon serve                       HTTP API + live event stream for the web console (port 8000)
+  horizon kb ingest|search|graph|methods|sql|eval   knowledge layer (docs/knowledge.md)
   horizon audit verify <run>          check the run's hash-chained audit log (exit 1 if tampered)
   horizon compliance <run>            print the run's AI register / compliance report
   horizon approve|reject <run> --reviewer NAME [--note ...]   human release gate
@@ -17,6 +18,7 @@
 Env: HORIZON_PROFILE=budget|deepseek-only   HORIZON_LLM_MODE=live|replay|refresh
      HORIZON_RESIDENCY=global|gcc|gcc-sa  HORIZON_TENANT  HORIZON_REQUIRE_APPROVAL=1  (docs/compliance.md)
      runtime backends (DATABASE_URL, REDIS_URL, OBJECT_STORE, ...): see docs/runtime.md
+     HORIZON_RETRIEVAL=off|on  HORIZON_KB_BACKEND=sqlite|postgres  (docs/knowledge.md)
 """
 
 from __future__ import annotations
@@ -300,6 +302,9 @@ def main(argv=None):
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
     sv.set_defaults(fn=cmd_serve)
+    from .knowledge.cli import add_kb_parser
+
+    add_kb_parser(sub)
     au = sub.add_parser("audit", help="audit log tools")
     au_sub = au.add_subparsers(dest="audit_cmd", required=True)
     av = au_sub.add_parser("verify", help="verify a run's hash-chained audit log")
