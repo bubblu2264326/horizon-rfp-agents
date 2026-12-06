@@ -1,0 +1,98 @@
+# Horizon edge proxy (Caddy 2). Automatic HTTPS: a real domain in HORIZON_DOMAIN gets a public ACME
+# certificate; "localhost" gets a certificate from Caddy's internal CA.
+# Docs: https://caddyserver.com/docs/caddyfile/directives/reverse_proxy
+#
+# Only explicit hostnames are served. There is deliberately no catch-all site: web/src/proxy.ts
+# trusts requests whose Host is "localhost", so the edge must never forward arbitrary Host headers.
+{
+	# No ACME email: Let's Encrypt stopped expiry emails in 2025 and accounts work without one.
+	admin 127.0.0.1:2019
+	servers {
+		# Long-lived SSE streams: no read/write deadline on the client side.
+		timeouts {
+			read_header 10s
+			idle 5m
+		}
+	}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+(api_upstreams) {
+	reverse_proxy {
+		# Docker DNS returns every replica of the "api" service; Caddy re-resolves and balances.
+		dynamic a {
+			name api
+			port 8000
+			refresh 10s
+			versions ipv4
+		}
+		lb_policy least_conn
+		lb_retries 2
+		# Active health checks do not run for dynamic upstreams, so use passive ones.
+		fail_duration 30s
+		max_fails 3
+		unhealthy_status 502 503 504
+		# SSE responses (text/event-stream) are flushed per write by Caddy automatically;
+		# upstream read/write timeouts default to none, which long-lived streams need.
+	}
+}
+
+# Web console (people). /api/* is proxied by Next.js to the API, behind the console's Basic auth.
+{$HORIZON_DOMAIN} {
+	import security_headers
+	encode {
+		zstd
+		gzip
+		# Explicit allow-list so text/event-stream is never compressed (compression buffers SSE).
+		match {
+			header Content-Type text/html*
+			header Content-Type text/css*
+			header Content-Type text/plain*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type image/svg+xml*
+		}
+	}
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy web:3000 {
+		fail_duration 30s
+		unhealthy_status 502 503 504
+	}
+	log {
+		output stdout
+		format json
+	}
+}
+
+# Machine clients and load tests: the API directly, authenticated by HORIZON_API_KEYS in the app.
+api.{$HORIZON_DOMAIN} {
+	import security_headers
+	request_body {
+		max_size 20MB
+	}
+	@internal path /metrics /metrics/*
+	respond @internal 404
+	import api_upstreams
+	log {
+		output stdout
+		format json
+	}
+}
+
+# Grafana (only answers when the observability profile is running).
+grafana.{$HORIZON_DOMAIN} {
+	import security_headers
+	reverse_proxy grafana:3000
+}

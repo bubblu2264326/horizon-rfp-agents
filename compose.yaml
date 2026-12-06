@@ -1,0 +1,396 @@
+# Horizon RFP agents: production-shaped single-host stack.
+#
+#   docker compose up -d                                   # core stack
+#   docker compose --profile observability up -d           # + OTel collector, Prometheus, Grafana
+#
+# compose.override.yaml (dev conveniences) is merged automatically when present; for a server deploy
+# run `docker compose -f compose.yaml up -d` so only the hardened base applies.
+#
+# Networks (only the reverse proxy publishes ports):
+#   public   : proxy only; the one network with published ports and internet egress (ACME).
+#   frontend : internal; proxy -> web, proxy -> api (machine clients), web -> api.
+#   backend  : internal; api/worker/migrate -> postgres, redis, object store, LLM gateway.
+#   egress   : gateway only; the single path from the stack to model providers.
+# Internal networks have no route to the internet, so app containers cannot exfiltrate data
+# or call a model provider except through the gateway (budgets, logging, residency routing).
+
+name: horizon
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql+psycopg://horizon:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/horizon
+  REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379/0
+  OBJECT_STORE: s3
+  S3_ENDPOINT_URL: http://objectstore:8333
+  S3_BUCKET: ${S3_BUCKET:-horizon-runs}
+  AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY}
+  AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY}
+  AWS_REGION: ${S3_REGION:-us-east-1}
+  HORIZON_API_KEYS: ${HORIZON_API_KEYS:?set HORIZON_API_KEYS}
+  HORIZON_RESIDENCY: ${HORIZON_RESIDENCY:-global}         # global | gcc | gcc-sa (docs/compliance.md)
+  HORIZON_TENANT: ${HORIZON_TENANT:-}
+  HORIZON_REQUIRE_APPROVAL: ${HORIZON_REQUIRE_APPROVAL:-1}  # client work: deck withheld until approved
+  HORIZON_AUDIT_KEY: ${HORIZON_AUDIT_KEY:?set HORIZON_AUDIT_KEY}
+  HORIZON_LLM_MODE: ${HORIZON_LLM_MODE:-live}
+  HORIZON_PROFILE: ${HORIZON_PROFILE:-budget}
+  # Models only through the gateway: the app containers have no internet route. The REGION/TRAINING/
+  # MAX_CLASS declarations must describe what GATEWAY_CONFIG's aliases resolve to.
+  LLM_GATEWAY_URL: http://gateway:4000/v1
+  LLM_GATEWAY_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
+  LLM_GATEWAY_REGION: ${LLM_GATEWAY_REGION:-GLOBAL}
+  LLM_GATEWAY_TRAINING: ${LLM_GATEWAY_TRAINING:-unknown}
+  LLM_GATEWAY_MAX_CLASS: ${LLM_GATEWAY_MAX_CLASS:-confidential}
+  # Direct provider keys are deliberately not passed to the app (they live in the gateway only).
+  DEEPSEEK_API_KEY: ""
+  GEMINI_API_KEY: ""
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  OTEL_SERVICE_NAMESPACE: horizon
+  LOG_FORMAT: json
+
+x-hardening: &hardening
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  init: true
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+x-horizon-image: &horizon-image
+  image: ${HORIZON_REGISTRY:-ghcr.io/horizon}/horizon-api:${HORIZON_TAG:-latest}
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+services:
+  # ------------------------------------------------------------------ edge
+  proxy:
+    image: caddy:2.11.9-alpine
+    <<: *hardening
+    cap_add:
+      - NET_BIND_SERVICE
+    environment:
+      HORIZON_DOMAIN: ${HORIZON_DOMAIN:-localhost}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"   # HTTP/3
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    tmpfs:
+      - /tmp
+    networks: [public, frontend]
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ------------------------------------------------------------------ application
+  web:
+    image: ${HORIZON_REGISTRY:-ghcr.io/horizon}/horizon-web:${HORIZON_TAG:-latest}
+    build:
+      context: ./web
+      args:
+        API_ORIGIN: http://api:8000
+    <<: *hardening
+    environment:
+      ACCESS_USER: ${ACCESS_USER:-horizon}
+      ACCESS_PASSWORD: ${ACCESS_PASSWORD:?set ACCESS_PASSWORD (the console is reachable from outside)}
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:mode=1777
+    networks: [frontend]
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 512M}
+
+  api:
+    <<: [*horizon-image, *hardening]
+    command: ["api", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *app-env
+      HEALTHCHECK_PORT: "8000"
+    tmpfs:
+      - /tmp
+    volumes:
+      - llm-cache:/app/.cache
+      - runs:/app/runs
+    networks: [frontend, backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      bucket-init:
+        condition: service_completed_successfully
+    deploy:
+      replicas: ${API_REPLICAS:-2}
+      resources:
+        limits: {cpus: "1.0", memory: 1G}
+    stop_grace_period: 30s
+
+  worker:
+    <<: [*horizon-image, *hardening]
+    command: ["worker", "--concurrency", "${HORIZON_WORKER_CONCURRENCY:-2}"]
+    environment:
+      <<: *app-env
+      HORIZON_WORKER_CONCURRENCY: ${HORIZON_WORKER_CONCURRENCY:-2}
+      HEALTHCHECK_PORT: "9100"
+    tmpfs:
+      - /tmp
+    volumes:
+      - llm-cache:/app/.cache
+      - runs:/app/runs
+    networks: [backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
+      bucket-init:
+        condition: service_completed_successfully
+    deploy:
+      replicas: ${WORKER_REPLICAS:-2}
+      resources:
+        limits: {cpus: "2.0", memory: 2G}
+    # A live run takes ~2 min; let in-flight runs finish (or be re-queued) on shutdown.
+    stop_grace_period: 180s
+
+  migrate:
+    <<: [*horizon-image, *hardening]
+    command: ["migrate"]
+    environment:
+      <<: *app-env
+    restart: "no"
+    healthcheck:
+      disable: true
+    tmpfs:
+      - /tmp
+    networks: [backend]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ------------------------------------------------------------------ LLM gateway
+  gateway:
+    # LiteLLM proxy. Pinned to the LTS release *by digest*: floating LiteLLM tags were hijacked in
+    # the Oct 2026 supply-chain incident (https://docs.litellm.ai/blog/security-incident-oct-21-2026).
+    # Verify before bumping: cosign verify (see docs/runbook.md).
+    image: ghcr.io/berriai/litellm-non_root:v1.108.26@sha256:dd3b826da7684db474ea9f4f3369e09c0e4a6ae61119835f2092ff5f5e9a50cb
+    command: ["--config", "/etc/litellm/${GATEWAY_CONFIG:-config.global.yaml}", "--port", "4000", "--num_workers", "2"]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?set LITELLM_SALT_KEY}
+      DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD:?set LITELLM_DB_PASSWORD}@postgres:5432/litellm
+      STORE_MODEL_IN_DB: "False"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # In-region providers (read by config.gcc.yaml); empty unless GATEWAY_CONFIG=config.gcc.yaml.
+      HUMAIN_BASE_URL: ${HUMAIN_BASE_URL:-}
+      HUMAIN_API_KEY: ${HUMAIN_API_KEY:-}
+      CORE42_BASE_URL: ${CORE42_BASE_URL:-}
+      CORE42_API_KEY: ${CORE42_API_KEY:-}
+      OCI_GENAI_BASE_URL: ${OCI_GENAI_BASE_URL:-}
+      OCI_GENAI_API_KEY: ${OCI_GENAI_API_KEY:-}
+      FALCON_BASE_URL: ${FALCON_BASE_URL:-}
+      FALCON_API_KEY: ${FALCON_API_KEY:-}
+      JAIS_BASE_URL: ${JAIS_BASE_URL:-}
+      JAIS_API_KEY: ${JAIS_API_KEY:-}
+      LITELLM_LOG: INFO
+      JSON_LOGS: "True"
+    volumes:
+      # GATEWAY_CONFIG=config.gcc.yaml: every alias resolves in-region (no out-of-region fallback).
+      - ./deploy/litellm:/etc/litellm:ro
+    networks: [backend, egress]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1G}
+
+  # ------------------------------------------------------------------ data
+  postgres:
+    # pgvector on Postgres 18 (knowledge-base embeddings). Extensions are created by initdb/.
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set POSTGRES_SUPERUSER_PASSWORD}
+      POSTGRES_DB: postgres
+      HORIZON_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      LITELLM_DB_PASSWORD: ${LITELLM_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    shm_size: 256m
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d horizon"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  redis:
+    # Valkey: BSD-licensed, protocol-compatible Redis fork (Linux Foundation). REDIS_URL works as is.
+    image: valkey/valkey:8.1.12-alpine3.24
+    restart: unless-stopped
+    read_only: true
+    # The entrypoint chowns /data then drops to the valkey user, so keep the default capabilities.
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - valkey-server
+      - --requirepass
+      - ${REDIS_PASSWORD}
+      - --appendonly
+      - "yes"
+      - --maxmemory-policy
+      - noeviction        # queue data must never be evicted
+    volumes:
+      - redisdata:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+  objectstore:
+    # S3-compatible store for run artefacts (decks, traces, events). SeaweedFS rather than MinIO:
+    # MinIO community images stopped being published in Oct 2025 and the repo was archived in 2026.
+    # In production use the cloud's in-region object storage (S3 me-central-1, OCI Object Storage).
+    image: chrislusf/seaweedfs:4.56
+    command: ["server", "-dir=/data", "-s3", "-s3.port=8333", "-master.volumeSizeLimitMB=1024", "-volume.max=0"]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+    volumes:
+      - objdata:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+  bucket-init:
+    image: amazon/aws-cli:2.43.3
+    restart: "no"
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      AWS_REGION: ${S3_REGION:-us-east-1}
+      S3_BUCKET: ${S3_BUCKET:-horizon-runs}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        aws --endpoint-url http://objectstore:8333 s3api head-bucket --bucket "$$S3_BUCKET" 2>/dev/null
+        || aws --endpoint-url http://objectstore:8333 s3api create-bucket --bucket "$$S3_BUCKET"
+    networks: [backend]
+    depends_on:
+      objectstore:
+        condition: service_healthy
+
+  # ------------------------------------------------------------------ observability (opt-in)
+  otel-collector:
+    profiles: [observability]
+    image: otel/opentelemetry-collector-contrib:0.166.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    <<: *hardening
+    volumes:
+      - ./deploy/observability/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    networks: [backend]
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.16.0
+    <<: *hardening
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.enable-otlp-receiver
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    networks: [backend]
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:13.0.14
+    <<: *hardening
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD}
+      GF_SERVER_ROOT_URL: https://grafana.${HORIZON_DOMAIN:-localhost}/
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    networks: [frontend, backend]
+
+networks:
+  public: {}
+  frontend:
+    internal: true
+  backend:
+    internal: true
+  egress: {}
+
+volumes:
+  caddy-data: {}
+  caddy-config: {}
+  pgdata: {}
+  redisdata: {}
+  objdata: {}
+  llm-cache: {}
+  runs: {}
+  promdata: {}
+  grafanadata: {}

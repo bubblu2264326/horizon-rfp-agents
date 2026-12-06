@@ -1,7 +1,8 @@
 SHELL := /bin/bash
 export PATH := $(HOME)/.local/bin:$(HOME)/.local/node/bin:$(PATH)
 
-.PHONY: install lint fmt test run replay revise api web dev share tunnel tunnel-ssh graph
+.PHONY: install lint fmt test run replay revise api web dev share tunnel tunnel-ssh graph \
+        compose-up compose-down compose-logs k8s-render lint-infra tools eval-replay loadtest
 
 install:            ## Python + web dependencies
 	uv sync
@@ -51,3 +52,57 @@ dev:                ## API and web console together
 
 graph:              ## Print the orchestration graph as Mermaid
 	uv run horizon graph
+
+# ------------------------------------------------------------------------------- deployment
+# Pinned, checksum-verified tools (kustomize, kubeconform, hadolint, actionlint, caddy, k6, trivy).
+TOOLS_DIR      := $(CURDIR)/.tools/bin
+export PATH    := $(TOOLS_DIR):$(PATH)
+COMPOSE        ?= docker compose
+K8S_OVERLAYS   := base overlays/dev overlays/prod-gcc
+K8S_VERSION    ?= 1.34.0
+K8S_SCHEMAS    := -schema-location default \
+                  -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+RENDER_DIR     := build/k8s
+
+tools:              ## Install pinned infra tools into .tools/bin (sha256-verified)
+	TOOLS_DIR="$(TOOLS_DIR)" scripts/ci/install-tools.sh
+
+compose-up:         ## Full stack on this host (needs .env; see .env.example). Dev override applies.
+	@test -f .env || { echo 'Create .env from .env.example first'; exit 1; }
+	$(COMPOSE) up -d --build --wait
+
+compose-down:       ## Stop the stack (volumes are kept; add -v by hand to wipe data)
+	$(COMPOSE) --profile observability down --remove-orphans
+
+compose-logs:
+	$(COMPOSE) logs -f --tail=200
+
+k8s-render:         ## kustomize build every overlay into build/k8s/<overlay>.yaml
+	@mkdir -p $(RENDER_DIR)
+	@for o in $(K8S_OVERLAYS); do \
+	  out=$(RENDER_DIR)/$$(basename $$o).yaml; \
+	  kustomize build deploy/k8s/$$o > $$out && echo "rendered $$out ($$(grep -c '^kind:' $$out) objects)"; \
+	done
+
+lint-infra: tools k8s-render  ## YAML, Dockerfiles, workflows, Caddyfile, compose, k8s schemas + policy
+	uvx yamllint -s compose.yaml compose.override.yaml deploy .github eval .yamllint.yaml
+	hadolint Dockerfile web/Dockerfile
+	actionlint
+	HORIZON_DOMAIN=example.com caddy validate --config deploy/caddy/Caddyfile --adapter caddyfile
+	@if $(COMPOSE) version >/dev/null 2>&1; then \
+	  $(COMPOSE) --env-file .env.example -f compose.yaml config -q && \
+	  $(COMPOSE) --env-file .env.example --profile observability config -q && echo "compose config ok"; \
+	else echo "SKIP compose config: docker compose not installed"; fi
+	@for f in $(RENDER_DIR)/*.yaml; do \
+	  kubeconform -strict -summary -kubernetes-version $(K8S_VERSION) $(K8S_SCHEMAS) $$f || exit 1; \
+	done
+	uv run --no-project --with pyyaml python scripts/ci/check_k8s_policy.py --allow-latest $(RENDER_DIR)/base.yaml
+	uv run --no-project --with pyyaml python scripts/ci/check_k8s_policy.py $(RENDER_DIR)/dev.yaml $(RENDER_DIR)/prod-gcc.yaml
+	k6 inspect loadtest/k6/runs.js > /dev/null && echo "k6 script ok"
+
+eval-replay:        ## Replay the pipeline ($0) and fail if quality gates regress vs eval/quality-baseline.json
+	HORIZON_LLM_MODE=replay uv run horizon replay
+	uv run --no-project python scripts/ci/check_quality_gates.py
+
+loadtest:           ## k6 load test against BASE_URL (default http://localhost:8000); replay mode, $0
+	k6 run -e BASE_URL=$${BASE_URL:-http://localhost:8000} -e API_KEY=$${API_KEY:-} loadtest/k6/runs.js

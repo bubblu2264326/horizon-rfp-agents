@@ -1,0 +1,41 @@
+# Horizon RFP agents: Kubernetes base. Render with `make k8s-render` (kustomize build).
+# Overlays: ../overlays/dev (single cluster, in-cluster backing services) and
+#           ../overlays/prod-gcc (GCC in-region cluster, managed data services, Gateway API).
+#
+# Cluster prerequisites (installed by the platform team, not here):
+#   - KEDA >= 2.16          (ScaledObject for workers)          https://keda.sh
+#   - External Secrets Operator, external-secrets.io/v1         https://external-secrets.io
+#   - a CNI that enforces NetworkPolicy (Cilium, Calico, Azure CNI powered by Cilium, VPC CNI + NP)
+#   - metrics-server        (HPA on CPU)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: horizon
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: horizon
+      app.kubernetes.io/managed-by: kustomize
+    includeSelectors: false
+
+resources:
+  - namespace.yaml
+  - serviceaccounts.yaml
+  - config.yaml
+  - external-secrets.yaml
+  - api.yaml
+  - worker.yaml
+  - web.yaml
+  - gateway.yaml
+  - migrate-job.yaml
+  - ingress.yaml
+  - networkpolicies.yaml
+  - ../../litellm
+
+images:
+  - name: horizon-api
+    newName: ghcr.io/horizon/horizon-api
+    newTag: latest
+  - name: horizon-web
+    newName: ghcr.io/horizon/horizon-web
+    newTag: latest

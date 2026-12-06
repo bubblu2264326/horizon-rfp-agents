@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const API_ORIGIN = process.env.API_ORIGIN ?? "http://127.0.0.1:8000";
 
 const nextConfig: NextConfig = {
+  // Self-contained server (server.js + traced node_modules) for the container image; see web/Dockerfile.
+  // Note: rewrites are resolved at build time, so API_ORIGIN must be set when `next build` runs.
+  output: "standalone",
   // The browser only ever talks to this server; /api/* is proxied to the Python service, which can
   // stay bound to localhost. This makes the console usable from other devices on the network.
   async rewrites() {

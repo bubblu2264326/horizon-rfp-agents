@@ -1,0 +1,14 @@
+# Build context for the Python image (Dockerfile at repo root). Allow-list style: ignore all, then
+# re-include exactly what the image needs, so secrets and local state can never leak into a layer.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!data/
+!.cache/llm_cache.sqlite
+!deploy/docker/healthcheck.py
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

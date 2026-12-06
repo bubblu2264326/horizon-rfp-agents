@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: horizon-config
+data:
+  HORIZON_RESIDENCY: gcc                         # gcc-sa once all processing must stay in the Kingdom
+  HORIZON_REQUIRE_APPROVAL: "1"
+  HORIZON_LLM_MODE: live
+  # What config.gcc.yaml's aliases resolve to (keep in sync with that file).
+  LLM_GATEWAY_REGION: SA
+  LLM_GATEWAY_TRAINING: "false"
+  LLM_GATEWAY_MAX_CLASS: personal
+  AWS_REGION: me-riyadh-1                        # REGION
+  # ENDPOINT: Object Storage S3 Compatibility API in the same region (customer-secret keys).
+  S3_ENDPOINT_URL: https://tenancy-namespace.compat.objectstorage.me-riyadh-1.oraclecloud.com
+  S3_BUCKET: horizon-runs-prod-ruh               # private bucket, customer-managed key in OCI Vault
+  REDIS_ADDRESS: horizon-prod.redis.me-riyadh-1.oci.oraclecloud.com:6379   # ENDPOINT: OCI Cache
+  HORIZON_WORKER_CONCURRENCY: "2"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+data:
+  REDIS_HOST: horizon-prod.redis.me-riyadh-1.oci.oraclecloud.com           # ENDPOINT
+  REDIS_PORT: "6379"

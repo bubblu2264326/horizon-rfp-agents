@@ -1,0 +1,89 @@
+# LiteLLM gateway config for the `global` residency (development and synthetic data).
+# The in-region counterpart is config.gcc.yaml (owned with the gateway/compliance layer).
+# Docs: https://docs.litellm.ai/docs/proxy/configs , /proxy/reliability , /proxy/provider_budget_routing
+#
+# Horizon addresses one alias per role, `horizon-<role>` (gateway/policy.yaml, endpoint `gateway`):
+#   horizon-research, horizon-strategy   writer family
+#   horizon-judge                         Partner/CEO critique; different family from the writer (decision #4)
+#   horizon-verifier                      claim/evidence entailment (G8), cheap
+#   horizon-fallback                      used by Horizon's router when a primary route fails
+#   horizon-arabic                        Arabic-capable model
+#   horizon-embedding                     knowledge-base embeddings (pgvector)
+# Declare what these aliases resolve to in the app env: LLM_GATEWAY_REGION=GLOBAL,
+# LLM_GATEWAY_TRAINING=unknown (Gemini free tier may train on prompts; DeepSeek terms unreviewed).
+#
+# Auth and storage come from env, so this file and config.gcc.yaml need no general_settings:
+#   LITELLM_MASTER_KEY (master key), DATABASE_URL (virtual keys, spend, budgets), LITELLM_SALT_KEY.
+# Horizon retries and circuit-breaks on its side; gateway retries stay at 1 so the layers don't multiply.
+
+model_list:
+  - model_name: horizon-research
+    litellm_params: &deepseek
+      model: deepseek/deepseek-flash
+      api_key: os.environ/DEEPSEEK_API_KEY
+      timeout: 120
+      max_budget: 20          # USD per budget_duration for this deployment
+      budget_duration: 1d
+    model_info: {region: CN, family: deepseek}
+  - model_name: horizon-strategy
+    litellm_params: *deepseek
+    model_info: {region: CN, family: deepseek}
+  - model_name: horizon-judge
+    litellm_params:
+      model: gemini/gemini-4-hydrogen
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 120
+      max_budget: 10
+      budget_duration: 1d
+    model_info: {region: GLOBAL, family: gemini}
+  - model_name: horizon-verifier
+    litellm_params: &flashlite
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 60
+      max_budget: 5
+      budget_duration: 1d
+    model_info: {region: GLOBAL, family: gemini}
+  - model_name: horizon-fallback
+    litellm_params: *flashlite
+    model_info: {region: GLOBAL, family: gemini}
+  - model_name: horizon-arabic
+    litellm_params: *flashlite
+    model_info: {region: GLOBAL, family: gemini}
+  - model_name: horizon-embedding
+    litellm_params:
+      model: gemini/gemini-embedding-001
+      api_key: os.environ/GEMINI_API_KEY
+    model_info: {mode: embedding, region: GLOBAL, family: gemini}
+
+litellm_settings:
+  num_retries: 1
+  request_timeout: 120
+  drop_params: true
+  # The judge falls back within its own family, never to the writer's, so an outage cannot silently
+  # turn the critique into self-review.
+  fallbacks:
+    - {"horizon-research": ["horizon-fallback"]}
+    - {"horizon-strategy": ["horizon-fallback"]}
+    - {"horizon-judge": ["horizon-fallback"]}
+  # Client RFP content must not land in gateway logs or callbacks; Horizon's audit log keeps hashes.
+  turn_off_message_logging: true
+  # Hard ceiling for the whole gateway, on top of the per-run budget enforced in the app.
+  max_budget: 300
+  budget_duration: 30d
+
+router_settings:
+  routing_strategy: simple-shuffle
+  allowed_fails: 3
+  cooldown_time: 30
+  # Spend, cooldowns and provider budgets shared across gateway replicas.
+  redis_host: os.environ/REDIS_HOST
+  redis_port: os.environ/REDIS_PORT
+  redis_password: os.environ/REDIS_PASSWORD
+  provider_budget_config:
+    deepseek: {budget_limit: 40, time_period: 1d}
+    gemini: {budget_limit: 20, time_period: 1d}
+
+general_settings:
+  store_prompts_in_spend_logs: false
+  disable_master_key_return: true

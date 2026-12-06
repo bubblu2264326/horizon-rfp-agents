@@ -1,0 +1,204 @@
+# Zero-trust pod networking: deny everything, then allow exactly the flows in docs/ARCHITECTURE.md §6.
+# https://kubernetes.io/docs/concepts/services-networking/network-policies/
+#
+# Placeholders the overlays patch:
+#   - ingress controller namespace label    (default: kubernetes.io/metadata.name=ingress)
+#   - monitoring namespace label            (default: kubernetes.io/metadata.name=monitoring)
+#   - private-endpoint CIDR of managed data services (default 10.240.0.0/16)
+#   - model-provider egress for the gateway (base: public internet on 443; prod-gcc: in-region CIDRs)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+# ----------------------------------------------------------------------------- web
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: web}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: ingress}
+      ports:
+        - {protocol: TCP, port: 3000}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: api}
+      ports:
+        - {protocol: TCP, port: 8000}
+---
+# ----------------------------------------------------------------------------- api
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: api}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: web}
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: ingress}
+      ports:
+        - {protocol: TCP, port: 8000}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {protocol: TCP, port: 8000}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: gateway}
+      ports:
+        - {protocol: TCP, port: 4000}
+    - to:
+        - podSelector:
+            matchLabels: {horizon.io/data-service: "true"}
+        - ipBlock:
+            cidr: 10.240.0.0/16
+      ports:
+        - {protocol: TCP, port: 5432}   # PostgreSQL
+        - {protocol: TCP, port: 6379}   # Redis/Valkey
+        - {protocol: TCP, port: 6380}   # Redis/Valkey TLS (Azure Cache)
+        - {protocol: TCP, port: 443}    # object storage private endpoint
+        - {protocol: TCP, port: 8333}   # in-cluster S3 (dev)
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {protocol: TCP, port: 4317}
+        - {protocol: TCP, port: 4318}
+---
+# ----------------------------------------------------------------------------- worker
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: worker
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: worker}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {protocol: TCP, port: 9100}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: gateway}
+      ports:
+        - {protocol: TCP, port: 4000}
+    - to:
+        - podSelector:
+            matchLabels: {horizon.io/data-service: "true"}
+        - ipBlock:
+            cidr: 10.240.0.0/16
+      ports:
+        - {protocol: TCP, port: 5432}   # PostgreSQL
+        - {protocol: TCP, port: 6379}   # Redis/Valkey
+        - {protocol: TCP, port: 6380}   # Redis/Valkey TLS (Azure Cache)
+        - {protocol: TCP, port: 443}    # object storage private endpoint
+        - {protocol: TCP, port: 8333}   # in-cluster S3 (dev)
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {protocol: TCP, port: 4317}
+        - {protocol: TCP, port: 4318}
+---
+# ----------------------------------------------------------------------------- migrate
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: migrate
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: migrate}
+  policyTypes: [Ingress, Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {horizon.io/data-service: "true"}
+        - ipBlock:
+            cidr: 10.240.0.0/16
+      ports:
+        - {protocol: TCP, port: 5432}   # PostgreSQL
+        - {protocol: TCP, port: 6379}   # Redis/Valkey
+        - {protocol: TCP, port: 6380}   # Redis/Valkey TLS (Azure Cache)
+        - {protocol: TCP, port: 443}    # object storage private endpoint
+        - {protocol: TCP, port: 8333}   # in-cluster S3 (dev)
+---
+# ----------------------------------------------------------------------------- gateway
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gateway
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: gateway}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: api}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: worker}
+      ports:
+        - {protocol: TCP, port: 4000}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {protocol: TCP, port: 4000}
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {horizon.io/data-service: "true"}
+        - ipBlock:
+            cidr: 10.240.0.0/16
+      ports:
+        - {protocol: TCP, port: 5432}   # PostgreSQL
+        - {protocol: TCP, port: 6379}   # Redis/Valkey
+        - {protocol: TCP, port: 6380}   # Redis/Valkey TLS (Azure Cache)
+        - {protocol: TCP, port: 443}    # object storage private endpoint
+        - {protocol: TCP, port: 8333}   # in-cluster S3 (dev)
+    # Model providers over HTTPS. The only internet egress in the namespace.
+    # prod-gcc replaces this rule with the in-region provider endpoints only.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16]
+      ports:
+        - {protocol: TCP, port: 443}

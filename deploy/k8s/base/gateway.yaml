@@ -1,0 +1,108 @@
+# LiteLLM gateway. The only workload allowed to reach model providers (see networkpolicies.yaml).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels: &labels
+    app.kubernetes.io/name: gateway
+    app.kubernetes.io/component: llm-gateway
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gateway
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: horizon-gateway
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534             # numeric user of the litellm-non_root image
+        runAsGroup: 65534
+        fsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: gateway
+      containers:
+        - name: gateway
+          # Pinned by digest (LiteLLM tags were hijacked in the Oct 2026 incident). Verify with cosign
+          # before bumping: docs/runbook.md "Upgrade the LLM gateway".
+          image: ghcr.io/berriai/litellm-non_root:v1.108.26@sha256:dd3b826da7684db474ea9f4f3369e09c0e4a6ae61119835f2092ff5f5e9a50cb
+          args: ["--config", "/etc/litellm/config.global.yaml", "--port", "4000", "--num_workers", "2"]
+          ports:
+            - {name: http, containerPort: 4000}
+          envFrom:
+            - configMapRef: {name: gateway-config}
+            - secretRef: {name: horizon-gateway}
+          securityContext:
+            allowPrivilegeEscalation: false
+            # Read-only root with writable /tmp and HOME cache. Not yet exercised against a live
+            # cluster (see docs/runbook.md); if Prisma needs more writable paths, add emptyDirs.
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 250m, memory: 768Mi}
+            limits: {cpu: "2", memory: 1536Mi}
+          startupProbe:
+            httpGet: {path: /health/liveliness, port: http}
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            httpGet: {path: /health/liveliness, port: http}
+            periodSeconds: 15
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet: {path: /health/readiness, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          volumeMounts:
+            - {name: config, mountPath: /etc/litellm, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+            - {name: cache, mountPath: /app/.cache}
+      volumes:
+        - name: config
+          configMap:
+            name: litellm-config
+        - name: tmp
+          emptyDir: {sizeLimit: 256Mi}
+        - name: cache
+          emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels:
+    app.kubernetes.io/name: gateway
+spec:
+  selector:
+    app.kubernetes.io/name: gateway
+  ports:
+    - {name: http, port: 4000, targetPort: http}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway
+spec:
+  maxUnavailable: 1
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gateway
