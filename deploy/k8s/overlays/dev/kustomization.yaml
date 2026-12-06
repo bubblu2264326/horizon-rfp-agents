@@ -34,6 +34,7 @@ secretGenerator:
       - AWS_SECRET_ACCESS_KEY=dev-only-s3-secret
       - HORIZON_API_KEYS=dev-only-api-key
       - LLM_GATEWAY_KEY=sk-dev-only-master
+      - HORIZON_AUDIT_KEY=dev-only-audit
   - name: horizon-gateway
     literals:
       - LITELLM_MASTER_KEY=sk-dev-only-master
@@ -68,6 +69,7 @@ patches:
       - {op: replace, path: /data/HORIZON_LLM_MODE, value: replay}
       - {op: add, path: /data/S3_ENDPOINT_URL, value: "http://objectstore:8333"}
       - {op: replace, path: /data/HORIZON_RESIDENCY, value: global}
+      - {op: replace, path: /data/HORIZON_REQUIRE_APPROVAL, value: "0"}
   - target: {kind: Deployment, name: "api|web|gateway"}
     patch: |-
       - {op: replace, path: /spec/replicas, value: 1}

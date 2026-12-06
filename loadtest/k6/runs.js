@@ -21,6 +21,8 @@ const AUTH_SCHEME = __ENV.AUTH_SCHEME === undefined ? 'Bearer ' : __ENV.AUTH_SCH
 const HEALTH_PATH = __ENV.HEALTH_PATH || '/healthz';
 const RUN_TIMEOUT_S = Number(__ENV.RUN_TIMEOUT_S || 120);
 
+const DONE_OK = ['succeeded', 'awaiting_approval'];
+
 const runCompletion = new Trend('run_completion_seconds', false);
 const sseTimeToFirstEvent = new Trend('sse_time_to_first_event_ms', true);
 const sseCompleted = new Rate('sse_completed');
@@ -116,7 +118,7 @@ export function readPath() {
 
 export function runLifecycle() {
   const t0 = Date.now();
-  const created = http.post(`${BASE_URL}/api/runs`, JSON.stringify({ mode: 'replay' }), {
+  const created = http.post(`${BASE_URL}/api/runs`, JSON.stringify({ mode: 'replay', require_approval: false }), {
     headers: headers(),
     tags: { kind: 'create', name: 'POST /api/runs' },
   });
@@ -133,7 +135,8 @@ export function runLifecycle() {
     headers: headers(),
     tags: { kind: 'status', name: 'GET /api/runs/{id}' },
   });
-  const ok = final.status === 200 && final.json('status') === 'succeeded';
+  // awaiting_approval = finished, deck held for a reviewer (if the server forces HORIZON_REQUIRE_APPROVAL).
+  const ok = final.status === 200 && DONE_OK.includes(final.json('status'));
   runsSucceeded.add(ok);
   if (ok) runCompletion.add((Date.now() - t0) / 1000);
 }
@@ -165,7 +168,7 @@ function pollRun(id) {
     });
     check(r, { 'status 200': (x) => x.status === 200 });
     const s = r.status === 200 ? r.json('status') : null;
-    if (s === 'succeeded' || s === 'failed') return;
+    if (DONE_OK.includes(s) || s === 'failed' || s === 'rejected') return;
     sleep(1);
   }
 }

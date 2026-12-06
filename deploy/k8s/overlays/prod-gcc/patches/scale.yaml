@@ -4,7 +4,7 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: api
 spec:
-  minReplicas: 3          # one per AZ
+  minReplicas: 3          # one per fault domain
   maxReplicas: 12
 ---
 apiVersion: apps/v1
@@ -15,9 +15,16 @@ spec:
   replicas: 3
   template:
     spec:
+      # Riyadh is a single-availability-domain region: spread across its three fault domains instead.
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: api
+        - maxSkew: 1
+          topologyKey: oci.oraclecloud.com/fault-domain
           whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:

@@ -5,7 +5,7 @@
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
           - matchExpressions:
-              - {key: topology.kubernetes.io/region, operator: In, values: [me-central-1]}   # REGION
+              - {key: topology.kubernetes.io/region, operator: In, values: [me-riyadh-1]}   # REGION
               - {key: data-residency, operator: In, values: [gcc]}
 - op: add
   path: /spec/template/spec/tolerations

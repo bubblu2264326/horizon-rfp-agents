@@ -13,7 +13,7 @@ spec:
     - name: https-console
       protocol: HTTPS
       port: 443
-      hostname: horizon.example.ae
+      hostname: horizon.example.sa
       tls:
         mode: Terminate
         certificateRefs:
@@ -26,7 +26,7 @@ spec:
     - name: https-api
       protocol: HTTPS
       port: 443
-      hostname: api.horizon.example.ae
+      hostname: api.horizon.example.sa
       tls:
         mode: Terminate
         certificateRefs:
@@ -45,7 +45,7 @@ metadata:
 spec:
   parentRefs:
     - {name: horizon, namespace: gateway-system, sectionName: https-console}
-  hostnames: [horizon.example.ae]
+  hostnames: [horizon.example.sa]
   rules:
     - matches:
         - path: {type: PathPrefix, value: /}
@@ -62,7 +62,7 @@ metadata:
 spec:
   parentRefs:
     - {name: horizon, namespace: gateway-system, sectionName: https-api}
-  hostnames: [api.horizon.example.ae]
+  hostnames: [api.horizon.example.sa]
   rules:
     - matches:
         - path: {type: PathPrefix, value: /api}

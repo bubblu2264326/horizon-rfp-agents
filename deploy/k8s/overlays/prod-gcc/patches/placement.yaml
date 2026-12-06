@@ -1,6 +1,6 @@
 # Pin workloads to the in-region application node pool, spread across the region's zones.
-# Node pool labels are set by the platform team when the pool is created (EKS managed node group /
-# AKS node pool / OKE node pool) and must match.
+# Node pool labels are set by the platform team when the pool is created (OKE node pool / EKS managed
+# node group / AKS node pool) and must match. Verify the region label value your provider sets.
 - op: add
   path: /spec/template/spec/affinity
   value:
@@ -8,7 +8,7 @@
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
           - matchExpressions:
-              - {key: topology.kubernetes.io/region, operator: In, values: [me-central-1]}   # REGION
+              - {key: topology.kubernetes.io/region, operator: In, values: [me-riyadh-1]}   # REGION
               - {key: horizon.io/node-pool, operator: In, values: [app]}
               - {key: data-residency, operator: In, values: [gcc]}
 - op: add

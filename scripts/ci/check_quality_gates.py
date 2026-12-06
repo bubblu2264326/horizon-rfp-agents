@@ -26,13 +26,12 @@ def load(p: Path):
 
 
 def latest_run(runs: Path) -> Path:
+    # Only the run the replay just wrote (runs/LATEST). Never fall back to "newest directory": a failed
+    # replay would then be judged on a stale, committed run and pass.
     marker = runs / "LATEST"
-    if marker.exists():
-        return runs / marker.read_text().strip()
-    dirs = sorted((d for d in runs.iterdir() if (d / "manifest.json").exists()), key=lambda d: d.stat().st_mtime)
-    if not dirs:
-        sys.exit(f"no runs found under {runs}")
-    return dirs[-1]
+    if not marker.exists():
+        sys.exit(f"{marker} not found: the replay did not finish, or pass --run-dir explicitly")
+    return runs / marker.read_text().strip()
 
 
 def main() -> int:
@@ -63,7 +62,8 @@ def main() -> int:
     def add(name: str, actual, expected: str, ok: bool) -> None:
         checks.append((name, str(actual), expected, ok))
 
-    add("run status", status.get("status"), f"== {b['status']}", status.get("status") == b["status"])
+    allowed = b["status"] if isinstance(b["status"], list) else [b["status"]]
+    add("run status", status.get("status"), f"in {allowed}", status.get("status") in allowed)
     add("gates evaluated", len(final), f">= {b['gates_total_min']}", len(final) >= b["gates_total_min"])
     if b.get("all_blocking_gates_pass", True):
         add("blocking gates failed", ",".join(blocking_failed) or "none", "none", not blocking_failed)

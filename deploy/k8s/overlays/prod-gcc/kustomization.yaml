@@ -1,16 +1,16 @@
-# prod-gcc: production in a GCC region, with client data and model calls kept in-region.
+# prod-gcc: production in a GCC region, with client data and model calls kept in-country.
 #
-# Reference topology (see docs/ARCHITECTURE.md §8): AWS me-central-1 (UAE, 3 AZs)
-#   EKS  +  RDS for PostgreSQL 17/18 with pgvector  +  ElastiCache for Valkey (TLS, AUTH)
-#        +  S3 (bucket in me-central-1, SSE-KMS, Block Public Access)  +  Secrets Manager
-# Equivalent stacks, selected by changing the values marked REGION / ENDPOINT below:
-#   Azure UAE North (Dubai, AZs)  AKS + Azure Database for PostgreSQL Flexible Server (vector ext.)
-#                                 + Azure Managed Redis + Key Vault; object store via S3-compatible
-#                                 layer (no native S3 API on Blob) - see ARCHITECTURE §8.
-#   OCI Riyadh me-riyadh-1 / Jeddah me-jeddah-1 (KSA, PDPL)  ·  Abu Dhabi me-abudhabi-1 / Dubai me-dubai-1
-#                                 OKE + OCI Database with PostgreSQL (pgvector) + OCI Cache
-#                                 + Object Storage S3 Compatibility API + OCI Vault;
-#                                 OCI Generative AI is in-region in Riyadh (gpt-oss etc.).
+# Reference topology (docs/ARCHITECTURE.md §8): OCI Saudi Arabia Central, Riyadh (me-riyadh-1), for a
+# KSA tenant under PDPL - the strictest case, and the region deploy/litellm/config.gcc.yaml resolves
+# to (HUMAIN, Falcon: region SA).
+#   OKE  +  OCI Database with PostgreSQL (pgvector)  +  OCI Cache (Valkey/Redis, TLS)
+#        +  Object Storage via its S3 Compatibility API  +  OCI Vault  +  OCIR (in-region registry)
+# Equivalent stacks, selected by changing the values marked REGION / ENDPOINT:
+#   OCI Jeddah me-jeddah-1 (KSA DR pair) · OCI Abu Dhabi me-abudhabi-1 / Dubai me-dubai-1 (UAE)
+#   AWS me-central-1 (UAE, 3 AZs): EKS + RDS PostgreSQL (pgvector) + ElastiCache Valkey + S3 + Secrets Manager
+#   Azure UAE North (Dubai, AZs): AKS + PostgreSQL Flexible Server (vector) + Azure Managed Redis + Key Vault;
+#     Blob has no S3 API, so the object store needs an S3-compatible layer (ARCHITECTURE §8).
+# For a UAE tenant also set LLM_GATEWAY_REGION=AE and point config.gcc.yaml at UAE endpoints (Core42, Jais).
 #
 # Image tags are set by the release pipeline: kustomize edit set image ...=...@sha256:<digest>
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -28,24 +28,24 @@ labels:
   - pairs:
       horizon.io/environment: prod
       data-residency: gcc
-      data-residency.horizon.io/country: ae
+      data-residency.horizon.io/country: sa
       data-classification: client-confidential
     includeSelectors: false
     includeTemplates: true
 
 commonAnnotations:
-  data-residency.horizon.io/region: me-central-1        # REGION
+  data-residency.horizon.io/region: me-riyadh-1         # REGION
   data-residency.horizon.io/policy: "client data, prompts, outputs and logs stay in-region"
 
 images:
   - name: ghcr.io/horizon/horizon-api
-    newName: registry.me-central-1.example.internal/horizon/horizon-api   # in-region registry mirror
+    newName: me-riyadh-1.ocir.io/tenancy-namespace/horizon/horizon-api   # in-region registry mirror
     newTag: 1.0.0
   - name: ghcr.io/horizon/horizon-web
-    newName: registry.me-central-1.example.internal/horizon/horizon-web
+    newName: me-riyadh-1.ocir.io/tenancy-namespace/horizon/horizon-web
     newTag: 1.0.0
   - name: ghcr.io/berriai/litellm-non_root
-    newName: registry.me-central-1.example.internal/mirror/litellm-non_root
+    newName: me-riyadh-1.ocir.io/tenancy-namespace/mirror/litellm-non_root
 
 patches:
   - path: patches/config.yaml
@@ -54,7 +54,6 @@ patches:
   - path: patches/placement-job.yaml
     target: {kind: Job, name: migrate}
   - path: patches/scale.yaml
-  - path: patches/workload-identity.yaml
   - target: {kind: Deployment, name: gateway}
     patch: |-
       - {op: replace, path: /spec/template/spec/containers/0/args/1, value: /etc/litellm/config.gcc.yaml}
@@ -70,8 +69,8 @@ patches:
         path: /spec/egress/1
         value:
           to:
-            - ipBlock: {cidr: 10.250.0.0/24}     # ENDPOINT: VPC endpoints / private links to in-region providers
-            - ipBlock: {cidr: 192.0.2.0/24}      # ENDPOINT: placeholder for provider public ranges in-region
+            - ipBlock: {cidr: 10.250.0.0/24}     # ENDPOINT: private endpoints / service gateway (OCI Generative AI)
+            - ipBlock: {cidr: 192.0.2.0/24}      # ENDPOINT: HUMAIN / Falcon published ranges in KSA (placeholder)
           ports:
             - {protocol: TCP, port: 443}
   # In-region provider keys instead of DeepSeek/Gemini.
@@ -84,14 +83,12 @@ patches:
           - {secretKey: LITELLM_SALT_KEY, remoteRef: {key: litellm-salt-key}}
           - {secretKey: DATABASE_URL, remoteRef: {key: litellm-database-url}}
           - {secretKey: REDIS_PASSWORD, remoteRef: {key: horizon-redis-password}}
-          - {secretKey: OCI_GENAI_API_BASE, remoteRef: {key: oci-genai-api-base}}
-          - {secretKey: OCI_GENAI_API_KEY, remoteRef: {key: oci-genai-api-key}}
-          - {secretKey: CORE42_API_BASE, remoteRef: {key: core42-api-base}}
-          - {secretKey: CORE42_API_KEY, remoteRef: {key: core42-api-key}}
-          - {secretKey: HUMAIN_API_BASE, remoteRef: {key: humain-api-base}}
+          - {secretKey: HUMAIN_BASE_URL, remoteRef: {key: humain-base-url}}
           - {secretKey: HUMAIN_API_KEY, remoteRef: {key: humain-api-key}}
-          - {secretKey: AZURE_UAE_API_BASE, remoteRef: {key: azure-uaenorth-api-base}}
-          - {secretKey: AZURE_UAE_API_KEY, remoteRef: {key: azure-uaenorth-api-key}}
+          - {secretKey: FALCON_BASE_URL, remoteRef: {key: falcon-base-url}}
+          - {secretKey: FALCON_API_KEY, remoteRef: {key: falcon-api-key}}
+          - {secretKey: OCI_GENAI_BASE_URL, remoteRef: {key: oci-genai-base-url}}
+          - {secretKey: OCI_GENAI_API_KEY, remoteRef: {key: oci-genai-api-key}}
   # Gateway API replaces the generic Ingress in production.
   - target: {kind: Ingress, name: horizon}
     patch: |-

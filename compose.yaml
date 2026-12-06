@@ -26,11 +26,22 @@ x-app-env: &app-env
   AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY}
   AWS_REGION: ${S3_REGION:-us-east-1}
   HORIZON_API_KEYS: ${HORIZON_API_KEYS:?set HORIZON_API_KEYS}
-  HORIZON_RESIDENCY: ${HORIZON_RESIDENCY:-global}
+  HORIZON_RESIDENCY: ${HORIZON_RESIDENCY:-global}         # global | gcc | gcc-sa (docs/compliance.md)
+  HORIZON_TENANT: ${HORIZON_TENANT:-}
+  HORIZON_REQUIRE_APPROVAL: ${HORIZON_REQUIRE_APPROVAL:-1}  # client work: deck withheld until approved
+  HORIZON_AUDIT_KEY: ${HORIZON_AUDIT_KEY:?set HORIZON_AUDIT_KEY}
   HORIZON_LLM_MODE: ${HORIZON_LLM_MODE:-live}
   HORIZON_PROFILE: ${HORIZON_PROFILE:-budget}
-  LLM_GATEWAY_URL: http://gateway:4000
+  # Models only through the gateway: the app containers have no internet route. The REGION/TRAINING/
+  # MAX_CLASS declarations must describe what GATEWAY_CONFIG's aliases resolve to.
+  LLM_GATEWAY_URL: http://gateway:4000/v1
   LLM_GATEWAY_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY}
+  LLM_GATEWAY_REGION: ${LLM_GATEWAY_REGION:-GLOBAL}
+  LLM_GATEWAY_TRAINING: ${LLM_GATEWAY_TRAINING:-unknown}
+  LLM_GATEWAY_MAX_CLASS: ${LLM_GATEWAY_MAX_CLASS:-confidential}
+  # Direct provider keys are deliberately not passed to the app (they live in the gateway only).
+  DEEPSEEK_API_KEY: ""
+  GEMINI_API_KEY: ""
   OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
   OTEL_SERVICE_NAMESPACE: horizon
   LOG_FORMAT: json
@@ -183,7 +194,7 @@ services:
     # the Oct 2026 supply-chain incident (https://docs.litellm.ai/blog/security-incident-oct-21-2026).
     # Verify before bumping: cosign verify (see docs/runbook.md).
     image: ghcr.io/berriai/litellm-non_root:v1.108.26@sha256:dd3b826da7684db474ea9f4f3369e09c0e4a6ae61119835f2092ff5f5e9a50cb
-    command: ["--config", "/etc/litellm/config.yaml", "--port", "4000", "--num_workers", "2"]
+    command: ["--config", "/etc/litellm/${GATEWAY_CONFIG:-config.global.yaml}", "--port", "4000", "--num_workers", "2"]
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -199,20 +210,22 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      # GCC in-region providers (used by config.gcc.yaml); empty unless HORIZON_RESIDENCY=gcc.
-      CORE42_API_BASE: ${CORE42_API_BASE:-}
-      CORE42_API_KEY: ${CORE42_API_KEY:-}
-      HUMAIN_API_BASE: ${HUMAIN_API_BASE:-}
+      # In-region providers (read by config.gcc.yaml); empty unless GATEWAY_CONFIG=config.gcc.yaml.
+      HUMAIN_BASE_URL: ${HUMAIN_BASE_URL:-}
       HUMAIN_API_KEY: ${HUMAIN_API_KEY:-}
-      OCI_GENAI_API_BASE: ${OCI_GENAI_API_BASE:-}
+      CORE42_BASE_URL: ${CORE42_BASE_URL:-}
+      CORE42_API_KEY: ${CORE42_API_KEY:-}
+      OCI_GENAI_BASE_URL: ${OCI_GENAI_BASE_URL:-}
       OCI_GENAI_API_KEY: ${OCI_GENAI_API_KEY:-}
-      AZURE_UAE_API_BASE: ${AZURE_UAE_API_BASE:-}
-      AZURE_UAE_API_KEY: ${AZURE_UAE_API_KEY:-}
+      FALCON_BASE_URL: ${FALCON_BASE_URL:-}
+      FALCON_API_KEY: ${FALCON_API_KEY:-}
+      JAIS_BASE_URL: ${JAIS_BASE_URL:-}
+      JAIS_API_KEY: ${JAIS_API_KEY:-}
       LITELLM_LOG: INFO
       JSON_LOGS: "True"
     volumes:
-      # HORIZON_RESIDENCY=gcc mounts config.gcc.yaml: no model call leaves the region.
-      - ./deploy/litellm/config.${HORIZON_RESIDENCY:-global}.yaml:/etc/litellm/config.yaml:ro
+      # GATEWAY_CONFIG=config.gcc.yaml: every alias resolves in-region (no out-of-region fallback).
+      - ./deploy/litellm:/etc/litellm:ro
     networks: [backend, egress]
     depends_on:
       postgres:

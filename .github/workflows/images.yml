@@ -149,7 +149,7 @@ jobs:
           cp .env.example .env
           for k in POSTGRES_SUPERUSER_PASSWORD POSTGRES_PASSWORD LITELLM_DB_PASSWORD REDIS_PASSWORD \
                    S3_ACCESS_KEY S3_SECRET_KEY HORIZON_API_KEYS ACCESS_PASSWORD GRAFANA_ADMIN_PASSWORD \
-                   LITELLM_SALT_KEY; do
+                   LITELLM_SALT_KEY HORIZON_AUDIT_KEY; do
             sed -i "s|^$k=.*|$k=$(openssl rand -hex 16)|" .env
           done
           sed -i "s|^LITELLM_MASTER_KEY=.*|LITELLM_MASTER_KEY=sk-$(openssl rand -hex 16)|" .env
