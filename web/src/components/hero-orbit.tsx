@@ -56,7 +56,8 @@ const CONTRACTS = [
 export function HeroOrbit({ gates: count = 14 }: { gates?: number }) {
   const gates = Array.from({ length: count }, (_, i) => {
     const a = (i / count) * Math.PI * 2 - Math.PI / 2;
-    return { x: P.core.x + Math.cos(a) * 92, y: P.core.y + Math.sin(a) * 92 };
+    // Rounded: server and browser Math differ in the last digit, which breaks hydration.
+    return { x: +(P.core.x + Math.cos(a) * 92).toFixed(2), y: +(P.core.y + Math.sin(a) * 92).toFixed(2) };
   });
 
   return (

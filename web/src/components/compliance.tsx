@@ -33,6 +33,13 @@ const REVIEW_COPY: Record<string, [string, string]> = {
 };
 
 const nice = (k: string) => k.replace(/_/g, " ");
+const INPUT_LABEL: Record<string, string> = {
+  rfp: "Client brief (RFP)",
+  revision_request: "Client change request",
+  evidence_pack: "Evidence pack",
+  business_case_assumptions: "Business-case assumptions",
+  benchmarks: "Benchmarks",
+};
 const regionName = (r: string | null | undefined) => (r ? `${countryName(r)} (${r})` : "–");
 
 /** Per-run compliance: where data went, what was masked or refused, who signed off, and the audit-log check. */
@@ -147,7 +154,7 @@ export function CompliancePanel({ id }: { id: string }) {
             <tbody>
               {Object.entries(rep.data.inputs).map(([k, v]) => (
                 <tr key={k} className="border-t border-line">
-                  <td className="py-2 capitalize">{nice(k)}</td>
+                  <td className="py-2">{INPUT_LABEL[k] ?? nice(k)}</td>
                   <td className="py-2 text-right">
                     <ClassChip c={v} />
                   </td>

@@ -228,7 +228,9 @@ export function RunView({ id }: { id: string }) {
             animate={{ opacity: 1, y: 0 }}
             className="mt-2 max-w-4xl text-[24px] font-semibold leading-tight tracking-tight md:text-[30px]"
           >
-            {failed
+            {!run && s.status === "connecting"
+              ? "Loading proposal…"
+              : failed
               ? "This proposal could not be finished"
               : cancelled
                 ? "This proposal was cancelled"
@@ -335,7 +337,8 @@ export function RunView({ id }: { id: string }) {
 
       {!finished && !failed && !cancelled && (
         <div className="mt-8">
-          <BuildProgress s={s} elapsed={elapsed} />
+          {/* Until the run record arrives we don't know whether it is still building: don't flash the progress view. */}
+          {!run && s.status === "connecting" ? <div className="card h-72 animate-pulse" /> : <BuildProgress s={s} elapsed={elapsed} />}
         </div>
       )}
 
@@ -406,7 +409,7 @@ export function RunView({ id }: { id: string }) {
             {tab === "quality" && (
               <QualityTab s={s} critiques={art?.critiques} quality={art?.quality} manifest={art?.manifest} gates={art?.gates} />
             )}
-            {tab === "compliance" && <CompliancePanel id={id} />}
+            {tab === "compliance" && <CompliancePanel key={approval?.status ?? "none"} id={id} />}
             {art && tab === "trace" && <TraceTab deck={art.deck} id={id} />}
             {art && tab === "changes" && <ChangesTab art={art} />}
             {tab === "activity" && <LiveTab s={s} />}

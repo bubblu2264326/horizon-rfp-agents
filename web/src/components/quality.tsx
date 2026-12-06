@@ -238,7 +238,7 @@ function Rounds({ q }: { q: QualityReport }) {
       <p className={cn("mt-4 border-t border-line pt-3 text-[12.5px]", stop.tone === "pass" ? "text-pass" : "text-warn")}>{stop.long}</p>
       {q.kept_round && q.kept_round !== q.score_history.length && (
         <p className="mt-1 text-[12px] text-muted">
-          A later rewrite scored worse, so the round-{q.kept_round} deck was kept.
+          Later rounds did not beat it, so the round-{q.kept_round} deck is the one shipped.
         </p>
       )}
     </section>
@@ -418,6 +418,8 @@ function CriticRow({ c, gate }: { c: CriticRound; gate?: Gate }) {
 
 function Support({ q }: { q: QualityReport }) {
   const removed = removedClaims(q);
+  // The first round checks every claim before anything is deleted: the fairest tally.
+  const first: SupportRound | undefined = q.support[0];
   const last: SupportRound | undefined = q.support[q.support.length - 1];
   const verdictsOf = (slide: string, where: string, round: number) => {
     const r = q.support.find((x) => x.round === round);
@@ -426,8 +428,8 @@ function Support({ q }: { q: QualityReport }) {
       .filter(([k]) => k.startsWith(`${slide}.${where}.`) || k === `${slide}.${where}`)
       .flatMap(([, v]) => v);
   };
-  const tally = last
-    ? Object.values(last.votes).reduce(
+  const tally = first
+    ? Object.values(first.votes).reduce(
         (a, vs) => {
           const v = vs.every((x) => x.verdict === "supported") ? "supported" : vs.every((x) => x.verdict === "unsupported") ? "unsupported" : "mixed";
           a[v] += 1;
@@ -446,6 +448,7 @@ function Support({ q }: { q: QualityReport }) {
       </SectionTitle>
       {tally && (
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
+          <span className="text-faint">First check:</span>
           <span>
             <b className="font-mono text-pass">{tally.supported}</b> <span className="text-muted">supported by both</span>
           </span>
