@@ -101,6 +101,26 @@ browser ──POST /api/runs──▶ FastAPI ──▶ RunService (bounded work
 - **Scaling out is a deployment change.** Swap the worker pool for a queue consumer (Redis/RQ, Cloud
   Tasks) and the in-process bus for pub/sub; the API and event contract stay the same.
 
+### Compliance: residency, redaction, audit (GCC clients)
+
+Every model call goes through a residency-aware router and a compliance layer
+([docs/compliance.md](docs/compliance.md)):
+
+- **Routing by policy, enforced in code.** `HORIZON_RESIDENCY=global|gcc|gcc-sa` (or per tenant) selects
+  which endpoints each role may use. `gcc` sends client data only to in-region gpt-oss / Falcon-H1 / Jais
+  endpoints (HUMAIN, Core42, OCI Abu Dhabi; URLs by env) and personal data only to the tenant's home
+  country; anything else raises `PolicyViolation` before a byte leaves. An OpenAI-compatible gateway
+  (LiteLLM / Cloudflare AI Gateway: `LLM_GATEWAY_URL`) is addressed by role aliases (`horizon-research`...).
+  Retries with jittered backoff, per-endpoint circuit breakers and timeouts; every routing decision is logged.
+- **PII and secrets masked before any call** (emails, GCC phones, Saudi ID/Iqama, Emirates ID, IBAN, cards,
+  keys, names with context), restored in the output; clean prompts stay byte-identical, so replay still works.
+- **Tamper-evident audit log** per run (`audit.jsonl`, hash-chained, no prompt text):
+  `uv run horizon audit verify latest`.
+- **AI register** per run (`compliance.json` + `compliance.md`, modelled on DIFC Regulation 10): models, regions,
+  data classes, redactions, policy decisions, human review.
+- **Human release gate:** `HORIZON_REQUIRE_APPROVAL=1` ends runs in `awaiting_approval`; the deck is withheld
+  until `POST /api/runs/{id}/approve` (or `horizon approve <run> --reviewer NAME`).
+
 ---
 
 ## 2. How the problem is broken down

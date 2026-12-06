@@ -1,107 +1,58 @@
-# LiteLLM gateway: HORIZON_RESIDENCY=gcc.
-# Every alias resolves to an endpoint hosted *in the GCC*. There is no global provider in this file,
-# so a request can only fail closed, never fall back out of region. Keys and endpoints come from the
-# secret store of the in-region cluster.
+# LiteLLM proxy config for the `gcc` residency (example; endpoints are placeholders).
 #
-# PLACEHOLDERS: model names and api_base values below are illustrative. Before go-live, confirm for
-# each provider (a) the hosting region, (b) that prompts/outputs are not retained or used for
-# training, (c) that processing - not only storage - stays in-country, and record it in the DPIA.
-#   Core42 Compass (UAE)            OpenAI-compatible API, UAE-hosted models
-#   HUMAIN (KSA)                    OpenAI-compatible API, KSA-hosted models
-#   OCI Generative AI (Riyadh/Jeddah/Abu Dhabi/Dubai)  OpenAI-compatible endpoint, e.g. gpt-oss
-#   Azure OpenAI (UAE North)        regional "Standard" deployment (not Global/DataZone)
+#   docker run -p 4000:4000 -v $PWD/deploy/litellm:/app -e HUMAIN_BASE_URL=... -e CORE42_BASE_URL=... \
+#     ghcr.io/berriai/litellm:main-stable --config /app/config.gcc.yaml
+#   export LLM_GATEWAY_URL=http://<gateway-host>:4000/v1 LLM_GATEWAY_KEY=<virtual key>
+#   export LLM_GATEWAY_REGION=SA LLM_GATEWAY_TRAINING=false LLM_GATEWAY_MAX_CLASS=personal   # declare what the aliases resolve to
 #
-# Writer and judge are still different model families (decision #4).
+# Horizon addresses one alias per role (`horizon-<role>`). Every deployment behind an alias MUST be in the
+# region declared by LLM_GATEWAY_REGION: Horizon's router trusts that declaration for residency decisions,
+# so a fallback to an out-of-region deployment here would silently break the policy. Keep the gateway in
+# the same country as the tenant (e.g. on OCI Riyadh/Jeddah or a HUMAIN tenancy for KSA tenants).
+#
+# Reliability settings follow https://docs.litellm.ai/docs/proxy/reliability (num_retries, fallbacks,
+# allowed_fails / cooldown_time). Horizon also retries and circuit-breaks on its side; keep gateway retries
+# low (1) so the two layers do not multiply.
 
 model_list:
-  # ---------------------------------------------------------------- writer: gpt-oss on OCI, in-region
-  - model_name: research
-    litellm_params:
-      model: openai/gpt-oss-120b
-      api_base: os.environ/OCI_GENAI_API_BASE
-      api_key: os.environ/OCI_GENAI_API_KEY
-      timeout: 180
-      max_budget: 30
-      budget_duration: 1d
-    model_info: {family: gpt-oss, residency: gcc, provider_region: oci-me-abudhabi-1}
-  - model_name: strategy
-    litellm_params:
-      model: openai/gpt-oss-120b
-      api_base: os.environ/OCI_GENAI_API_BASE
-      api_key: os.environ/OCI_GENAI_API_KEY
-      timeout: 180
-      max_budget: 30
-      budget_duration: 1d
-    model_info: {family: gpt-oss, residency: gcc, provider_region: oci-me-abudhabi-1}
-
-  # ---------------------------------------------------------------- judge: different family, in-region
-  - model_name: judge
-    litellm_params:
-      model: openai/jais-2-70b-chat          # placeholder: Core42 Compass model id
-      api_base: os.environ/CORE42_API_BASE
-      api_key: os.environ/CORE42_API_KEY
-      timeout: 180
-      max_budget: 15
-      budget_duration: 1d
-    model_info: {family: jais, residency: gcc, provider_region: uae}
-  - model_name: verifier
-    litellm_params:
-      model: openai/allam-2-7b-instruct      # placeholder: HUMAIN model id
-      api_base: os.environ/HUMAIN_API_BASE
-      api_key: os.environ/HUMAIN_API_KEY
-      timeout: 60
-      max_budget: 5
-      budget_duration: 1d
-    model_info: {family: allam, residency: gcc, provider_region: ksa}
-  - model_name: embedding
-    litellm_params:
-      model: azure/text-embedding-3-large    # placeholder: Azure deployment name in UAE North
-      api_base: os.environ/AZURE_UAE_API_BASE
-      api_key: os.environ/AZURE_UAE_API_KEY
-      api_version: "2025-04-01-preview"
-    model_info: {mode: embedding, family: openai, residency: gcc, provider_region: azure-uaenorth}
-
-  # ---------------------------------------------------------------- in-region fallbacks
-  - model_name: writer-fallback
-    litellm_params:
-      model: azure/gpt-5-mini                 # placeholder: regional Standard deployment, UAE North
-      api_base: os.environ/AZURE_UAE_API_BASE
-      api_key: os.environ/AZURE_UAE_API_KEY
-      api_version: "2025-04-01-preview"
-      timeout: 180
-    model_info: {family: openai, residency: gcc, provider_region: azure-uaenorth}
-  - model_name: judge-fallback
-    litellm_params:
-      model: openai/allam-2-7b-instruct
-      api_base: os.environ/HUMAIN_API_BASE
+  - model_name: horizon-research
+    litellm_params: &humain
+      model: openai/openai/gpt-oss-120b
+      api_base: os.environ/HUMAIN_BASE_URL
       api_key: os.environ/HUMAIN_API_KEY
       timeout: 120
-    model_info: {family: allam, residency: gcc, provider_region: ksa}
+    model_info: {region: SA}
+  - model_name: horizon-strategy
+    litellm_params: *humain
+    model_info: {region: SA}
+  - model_name: horizon-verifier
+    litellm_params: *humain
+    model_info: {region: SA}
+  - model_name: horizon-fallback
+    litellm_params: *humain
+    model_info: {region: SA}
+  # judge on a different model family from the writer (self-preference bias); Arabic-capable
+  - model_name: horizon-judge
+    litellm_params: &falcon
+      model: openai/tiiuae/Falcon-H1-34B-Arabic-Instruct
+      api_base: os.environ/FALCON_BASE_URL
+      api_key: os.environ/FALCON_API_KEY
+      timeout: 120
+    model_info: {region: SA}
+  - model_name: horizon-arabic
+    litellm_params: *falcon
+    model_info: {region: SA}
 
 litellm_settings:
+  num_retries: 1
+  request_timeout: 120
+  drop_params: true            # e.g. reasoning_effort on models that do not take it
   fallbacks:
-    - research: [writer-fallback]
-    - strategy: [writer-fallback]
-    - judge: [judge-fallback]
-    - verifier: [judge-fallback]
-  num_retries: 2
-  request_timeout: 200
-  drop_params: true
+    - {"horizon-judge": ["horizon-fallback"]}
+    - {"horizon-research": ["horizon-fallback"]}
+  # Do not log prompt/response bodies in the gateway: Horizon's audit log keeps hashes only.
   turn_off_message_logging: true
-  max_budget: 500
-  budget_duration: 30d
 
 router_settings:
-  routing_strategy: simple-shuffle
   allowed_fails: 3
   cooldown_time: 30
-  enable_pre_call_checks: true
-  redis_host: os.environ/REDIS_HOST
-  redis_port: os.environ/REDIS_PORT
-  redis_password: os.environ/REDIS_PASSWORD
-
-general_settings:
-  master_key: os.environ/LITELLM_MASTER_KEY
-  database_url: os.environ/DATABASE_URL
-  store_prompts_in_spend_logs: false
-  disable_master_key_return: true

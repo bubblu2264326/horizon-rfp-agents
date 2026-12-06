@@ -178,6 +178,27 @@ Then: Ramadan seasonality, the "does the source support it?" check, judging in b
 
 Full report: `../reports/AI consulting proposal systems GCC.md`.
 
+## Entry 8 · Build everything, in parallel (6 Dec 2026)
+
+**Decision (user).** We have two more days, so we build the whole list, not just the top 5, to production grade, with tests.
+
+**How we organised it.** Seven engineers (agents) worked in parallel, each in its own git worktree and branch, owning separate files:
+
+| Branch | Owns | Why it exists |
+|---|---|---|
+| `feat/runtime` | Postgres/file run store, job queue, separate workers, resumable runs, cross-replica event streaming, health, metrics, tracing | So a run survives a crash and scales out (assessor: scalability) |
+| `feat/infra` | Dockerfiles, docker-compose, Kubernetes (Kustomize, KEDA autoscaling on queue depth, NetworkPolicies), CI/CD, load test, ARCHITECTURE.md | Shows the system can be deployed and scaled, including in-region GCC deployment |
+| `feat/gateway` | Model gateway (LiteLLM-compatible), routing by region, data classification, PII redaction, hash-chained audit log, AI register, human approval | Compliance: Saudi PDPL / UAE PDPL / DIFC Reg. 10 |
+| `feat/knowledge` | Ingestion, hybrid vector + keyword search (pgvector), knowledge graph, method library, tabular querying | The "knowledge funnel" idea from Entry 3, and groundwork for stage B (reading client data) |
+| `feat/gcc` | 15–25 quote-verified GCC sources, GCC benchmarks, Hijri/Ramadan seasonality | The region the assessor targets; zero GCC sources before |
+| `feat/quality` | Claim-strength gate, support check, judge panel and both-order judging, method-named critics, best-of-N storylines, stability score | What the research says actually improves accuracy |
+| `feat/deck` | Native charts, process-flow diagram, animated HTML deck, visual QA | The CEO deck should build itself, click by click |
+
+**Choices we kept, and why.**
+- **Python, not Node or Rust.** The work waits on model answers, so language speed doesn't matter, and the agent ecosystem is Python-first.
+- **LangGraph, not our own harness.** A fixed graph keeps hand-offs typed and loops bounded (decision 1), and its Postgres checkpointer gives resumable runs.
+- **Kafka and Temporal stay on the roadmap.** At this load (tens to hundreds of runs an hour) they add operating cost without benefit. ARCHITECTURE.md says when they would be justified.
+
 ---
 
 ## Open threads
