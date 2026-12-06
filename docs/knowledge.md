@@ -15,7 +15,7 @@ Everything runs locally on CPU. No document text goes to an external API (GCC da
 ## 1. Using it
 
 ```bash
-uv run horizon kb ingest                                   # evidence pack, incremental (first run embeds ~2.9k chunks)
+uv run horizon kb ingest                                   # evidence pack, incremental (first run embeds ~2.5k chunks, ~6 min)
 uv run horizon kb ingest --path uploads/ --geography KSA   # client PDF/DOCX/XLSX/CSV/MD/TXT/HTML
 uv run horizon kb search "why do shelves go empty" -k 5 --min-reliability B --geography UK
 uv run horizon kb graph --export runs/kg --gaps            # JSON (web view) + GraphML; coverage gaps
@@ -104,8 +104,8 @@ attributing a shared-source chunk first to the item whose quote it contains.
 [fastembed](https://qdrant.github.io/fastembed/examples/Supported_Models/)): GCC users may query or upload in
 Arabic, and the multilingual model maps Arabic queries onto English passages (see §7). English-only
 alternatives (`BAAI/bge-small-en-v1.5`, 67 MB) are one env var away; changing model resets the index.
-Throughput on this 4-core laptop is roughly 2–6 chunks/s, so the first full index of the pack takes
-minutes; later runs only embed what changed.
+On this 4-core, 7 GB laptop the full pack (75 items → 57 unique sources → 2,495 chunks) indexed in
+6 min wall clock at a 1.9 GB peak RSS (~4 chunks/s under load); later runs only embed what changed.
 
 **Backends** (`stores/`), same interface (`KBStore`), same tests:
 
@@ -161,7 +161,7 @@ same SQLite or Postgres database (JSONB in Postgres) — property-graph tables w
 database; loaded into a NetworkX `MultiDiGraph` for traversal. Exports: JSON for a web view (React Flow /
 d3 friendly) and GraphML (properties serialised as JSON strings).
 
-On the submitted run the graph has ~470 nodes and ~1,170 edges (plus GCC items after the merge):
+On the submitted run (with the 75-item pack incl. GCC) the graph has 518 nodes and 1,221 edges:
 `requirements_without("slide")` is empty; `impact_of("C-01")` reaches 8 costs, the business case, 55 facts
 and 12 of 14 slides; `evidence_for("L1")` returns DB-45, DB-18, DB-14 via `A-WASTE`.
 
@@ -187,7 +187,30 @@ with the evidence item(s) whose source answers it; 22 English, 2 Arabic over the
 (`evaluation.py`): recall@k (a top-k chunk comes from a source an expected item cites), MRR, quote-hit@5
 (a top-k chunk contains the expected item's verbatim quote), item-recall@5 (what the Research agent gets).
 
-EVAL_RESULTS
+Results on the full 75-item pack (57 unique sources, 2,495 chunks), `multilingual-e5-small`, 6 Dec 2026
+(`uv run horizon kb eval [--mode ...] [--rerank]`). English (22 questions):
+
+| Configuration | recall@1 | recall@3 | recall@5 | recall@10 | MRR | quote-hit@5 | item-recall@5 |
+|---|---|---|---|---|---|---|---|
+| **Hybrid (BM25 + dense, RRF) + contextual headers — default** | **0.864** | **0.955** | **0.955** | 0.955 | **0.902** | **0.727** | 0.909 |
+| BM25 only + headers | 0.727 | 0.818 | 0.864 | 0.909 | 0.792 | 0.591 | – |
+| Dense only + headers | 0.864 | 0.864 | 1.000 | 1.000 | 0.895 | 0.636 | – |
+| Hybrid + cross-encoder rerank (ms-marco-MiniLM-L-6) | 0.818 | 0.909 | 0.955 | 0.955 | 0.867 | 0.682 | – |
+| Hybrid, **no** contextual headers (ablation) | 0.818 | 0.864 | 0.955 | 0.955 | 0.861 | 0.591 | 0.909 |
+| BM25 only, no headers | 0.682 | 0.818 | 0.909 | 0.909 | 0.763 | 0.591 | – |
+| Dense only, no headers | 0.727 | 0.818 | 0.955 | 1.000 | 0.813 | 0.591 | – |
+| Offline hash embedder + headers (test floor) | 0.818 | 0.955 | 0.955 | 0.955 | 0.871 | 0.727 | 0.955 |
+
+Arabic questions over the English corpus (2 only — indicative): hybrid recall@5 1.0, MRR 0.625; BM25
+alone 0.0 (no shared tokens); without headers recall@5 falls to 0.5.
+
+Reading: hybrid gives the best top-of-list ranking (recall@1/@3, MRR) and the best quote-hit — what
+matters when an agent reads only the first few chunks. Deterministic contextual headers help every
+leg (hybrid MRR 0.861 → 0.902, quote-hit 0.591 → 0.727, dense recall@1 0.727 → 0.864), in the direction
+Anthropic reports. The English MiniLM reranker does **not** help on this corpus, so it stays off.
+Remaining miss: Q20 ("how fast are US grocery store sales growing in 2026") — the Census source is a
+numeric table that neither leg ranks above narrative GCC market-growth sources; Q03/Q13 land at rank 2–3.
+With 22 questions one query is 4.5 points: treat differences under ~10 points as noise.
 
 Guards: `test_offline_retrieval_quality_floor` (hash embedder, always runs: English recall@5 ≥ 0.85,
 MRR ≥ 0.7) and `test_model_retrieval_quality` (runs when the e5 index exists in `.cache/kb`). Add a case
@@ -195,7 +218,7 @@ whenever retrieval misses something in practice.
 
 ## 8. Method & case library
 
-`data/knowledge/methods.yaml` — 11 methods, ~85 rules. Each rule is phrased as a pass/fail check with
+`data/knowledge/methods.yaml` — 11 methods, 84 rules (55 verified, 29 unverified). Each rule is phrased as a pass/fail check with
 `check: code | llm | human`, `applies_to` (deck, storyline, slide, chart, issue_tree, hypothesis, strategy,
 kpi, business_case, diagnostic, proposal), and `verified`: **true** only when confirmed against a source
 fetched during the project research (the persona research notes' *web-verified* items, the evidence pack,
