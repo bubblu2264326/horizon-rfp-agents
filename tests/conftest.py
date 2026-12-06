@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 import pytest
+
+# Fixtures and fake answers were written against the original brief; GCC tests load the GCC brief explicitly.
+os.environ.setdefault("HORIZON_RFP", "horizon")
 
 sys.path.insert(0, str(Path(__file__).parent))
 
