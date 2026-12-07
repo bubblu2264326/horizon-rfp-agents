@@ -19,6 +19,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from ..rfp import client_short
+from ..state import RFP
 from . import theme as T
 from .html_renderer import _font_face
 from .spec import DeckSpec
@@ -80,6 +82,7 @@ def story_data(spec: DeckSpec, run_dir: Path) -> dict[str, Any]:
     first = spec.slides[0] if spec.slides else None
     return {
         "client": spec.client,
+        "short": client_short(RFP.model_validate(rfp)),
         "title": first.title if first else spec.title,
         "takeaway": next(
             (e.data.get("text", "") for e in (first.elements if first else []) if e.role == "takeaway"), ""
@@ -260,7 +263,7 @@ SCENES.push({kick:'',need:[],build:function(){
   return [function(){show(t,100);show(hint,900);return '';}];
 }});
 
-SCENES.push({kick:'Where Horizon is today',need:['rfp.stores','rfp.revenue'],build:function(){
+SCENES.push({kick:'Where '+(D.short||'the client')+' is today',need:['rfp.stores','rfp.revenue'],build:function(){
   var g=svg(80,150,760,430), n=Math.min(+F['rfp.stores'].replace(/\D/g,'')||150,180), cols=15, dotsArr=[];
   for(var i=0;i<n;i++){var c=sv('rect',{x:(i%cols)*50,y:Math.floor(i/cols)*40,width:34,height:26,rx:6,fill:'#2557D6',opacity:0},g);c.style.transition='opacity .4s';dotsArr.push(c);}
   var s1=stat(960,170,F['rfp.revenue'],'revenue a year','gold'),s2=stat(960,330,F['rfp.stores'],'stores'+(F['rfp.dcs']?', '+F['rfp.dcs']+' distribution centres':'')),

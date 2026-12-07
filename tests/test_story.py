@@ -74,3 +74,15 @@ def test_render_run_writes_story_beside_the_deck(tmp_path):
     render_run(RUN, tmp_path)
     assert (tmp_path / "story.html").exists() and (tmp_path / "deck.html").exists()
     assert 'href="story.html"' in (tmp_path / "deck.html").read_text()
+
+
+def test_scene_titles_name_the_runs_client(tmp_path):
+    run = tmp_path / "run"
+    shutil.copytree(RUN, run, ignore=shutil.ignore_patterns("deck_png", "*.pptx"))
+    rfp = json.loads((run / "rfp.json").read_text())
+    rfp["client"] = "Northwind Grocers"
+    (run / "rfp.json").write_text(json.dumps(rfp))
+    assert story_data(load_run_spec(run), run)["short"] == "Northwind"
+    assert story_data(load_run_spec(RUN), RUN)["short"] == "Horizon"  # the shipped brief is unchanged
+    html = render_story(load_run_spec(run), run, tmp_path / "story.html").read_text()
+    assert "Where Horizon is today" not in html
