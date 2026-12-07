@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandate · How we built a three-agent proposal team</title>
+<link rel="icon" href="../img/mandate-mark.svg">
+<style>
+@font-face{font-family:Geist;src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900}
+:root{
+  --navy:#0B1630; --navy2:#13224A; --ink:#0E1626; --body:#3A4457; --muted:#6B7488; --line:#E3E7EF;
+  --paper:#FFFFFF; --soft:#F5F7FB; --accent:#2557D6; --accentSoft:#EAF0FD; --gold:#E8B65A;
+  --green:#1F9D6B; --amber:#C98512; --red:#C2413B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05080F;font-family:Geist,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:96px 120px 88px;display:none;overflow:hidden}
+.slide.on{display:block}
+.slide.dark{background:radial-gradient(1200px 700px at 85% 10%,#1B3170 0%,rgba(11,22,48,0) 60%),var(--navy);color:#fff}
+/* type */
+.kicker{font-size:22px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:22px;display:flex;gap:14px;align-items:center}
+.dark .kicker{color:var(--gold)}
+.kicker .n{display:none}
+.dark .kicker .n{color:#8FA0C8}
+h1{font-size:92px;line-height:1.02;letter-spacing:-.035em;font-weight:700}
+h2{font-size:64px;line-height:1.1;letter-spacing:-.028em;font-weight:680;max-width:1580px}
+h3{font-size:33px;line-height:1.2;letter-spacing:-.01em;font-weight:640}
+p,li{font-size:30px;line-height:1.5;color:var(--body)}
+.dark p,.dark li{color:#C9D3EC}
+.lead{font-size:32px;line-height:1.45;color:var(--body);max-width:1500px;margin-top:28px}
+.dark .lead{color:#C9D3EC}
+.gold{color:var(--gold)} .acc{color:var(--accent)}
+.small{font-size:24px;color:var(--muted);line-height:1.45}
+.dark .small{color:#8FA0C8}
+.foot{position:absolute;left:120px;right:120px;bottom:40px;display:flex;justify-content:space-between;font-size:18px;color:var(--muted)}
+.dark .foot{color:#7184B3}
+.foot b{font-weight:600;color:var(--ink)} .dark .foot b{color:#fff}
+/* layout */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:72px}
+.cols.w64{grid-template-columns:1.05fr 1.25fr}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:72px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:72px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:40px 40px}
+.dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.card h3{margin-bottom:12px}
+.card p{font-size:26px;line-height:1.5}
+.tag{display:inline-block;font-size:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--accentSoft);color:var(--accent);margin-bottom:16px}
+.dark .tag{background:rgba(232,182,90,.14);color:var(--gold)}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:36px;margin:18px 0}
+ul.clean li:before{content:"";position:absolute;left:4px;top:.62em;width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.dark ul.clean li:before{background:var(--gold)}
+.big{font-size:84px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.dark .big{color:#fff}
+.stat .lbl{font-size:21px;color:var(--muted);margin-top:12px;line-height:1.35}
+.dark .stat .lbl{color:#9FB0D6}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(11,22,48,.45);background:#0b0f19}
+.dark .shot{border-color:rgba(255,255,255,.14);box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}
+.shot img{display:block;width:100%}
+.cap{font-size:19px;color:var(--muted);margin-top:14px}
+.dark .cap{color:#8FA0C8}
+table.t{width:100%;border-collapse:collapse;margin-top:40px}
+table.t th{font-size:18px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:left;font-weight:600;padding:0 18px 14px;border-bottom:2px solid var(--ink)}
+table.t td{font-size:26px;line-height:1.4;color:var(--body);padding:22px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td:first-child{font-weight:640;color:var(--ink)}
+table.t td.ag{color:var(--accent);font-weight:600}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:18px;font-weight:600}
+.p-ok{background:#E3F5EC;color:var(--green)} .p-no{background:#FBE9E8;color:var(--red)} .p-mid{background:#FDF3E1;color:var(--amber)}
+/* animation */
+.slide.on .a{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .a1{animation-delay:.08s}.slide.on .a2{animation-delay:.2s}.slide.on .a3{animation-delay:.32s}
+.slide.on .a4{animation-delay:.44s}.slide.on .a5{animation-delay:.56s}.slide.on .a6{animation-delay:.68s}
+.slide.on .a7{animation-delay:.8s}.slide.on .a8{animation-delay:.92s}.slide.on .a9{animation-delay:1.04s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.slide.on .draw path.flow,.slide.on .draw line.flow{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.4s .4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* journey line */
+.journey{display:flex;gap:0;margin-top:150px;position:relative}
+.journey .step{flex:1;position:relative;padding-top:62px;padding-right:26px}
+.journey .step:before{content:"";position:absolute;top:18px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),rgba(232,182,90,.25))}
+.journey .step .dot{position:absolute;top:6px;left:0;width:28px;height:28px;border-radius:50%;background:var(--navy);border:3px solid var(--gold)}
+.journey .step h3{color:#fff;font-size:36px;margin-bottom:14px}
+.journey .step p{font-size:27px}
+/* progress */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);transition:width .4s ease;z-index:5}
+#hint{position:fixed;right:18px;bottom:14px;font:14px Geist,sans-serif;color:#61708f;z-index:5}
+/* recording */
+.rec{position:relative}
+.rec .badge{position:absolute;left:18px;top:18px;background:rgba(11,22,48,.86);color:#fff;font-size:17px;font-weight:600;padding:8px 14px;border-radius:999px;display:flex;gap:10px;align-items:center;z-index:2}
+.rec .badge i{width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.flowbox rect{rx:16}
+@media print{
+  html,body{background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:1920px;height:auto}
+  .slide{display:block!important;position:relative;height:1080px;page-break-after:always;break-after:page}
+  .slide .a{animation:none!important;opacity:1!important;transform:none!important}
+  .draw path.flow,.draw line.flow{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+  #bar,#hint{display:none}
+  @page{size:1920px 1080px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 · TITLE -->
+<section class="slide dark" data-title="Title">
+  <div style="position:absolute;right:120px;top:96px" class="a a1">
+    <img src="../img/mandate-mark.svg" alt="" style="width:120px;height:120px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))">
+  </div>
+  <div style="margin-top:210px">
+    <div class="kicker a a1">AI Forward Deployed Engineer · take-home</div>
+    <h1 class="a a2">Mandate: three AI agents that turn<br>a client RFP into an<br><span class="gold">evidence-checked proposal.</span></h1>
+    <p class="lead a a3">How we approached the problem, what we built, and what it produced on the Horizon Retail Group RFP.</p>
+  </div>
+  <div class="foot a a4"><span><b>Mandate</b> · proposal studio</span><span>7 December 2026</span></div>
+</section>
+
+<!-- 2 · AGENDA / JOURNEY -->
+<section class="slide dark" data-title="The journey">
+  <div class="kicker a a1"><span class="n">01</span> How this deck is organised</div>
+  <h2 class="a a2">We built the system the way a consultant would learn the job: <span class="gold">understand the work first, then automate it.</span></h2>
+  <div class="journey">
+    <div class="step a a3"><span class="dot"></span><h3>Understand</h3><p>What the brief really asks for, and who does this work today.</p></div>
+    <div class="step a a4"><span class="dot"></span><h3>Learn the craft</h3><p>How proposal teams think, and where AI systems fail.</p></div>
+    <div class="step a a5"><span class="dot"></span><h3>Design</h3><p>Copy the strong steps, improve the weak ones.</p></div>
+    <div class="step a a6"><span class="dot"></span><h3>Build</h3><p>Three agents, a fixed graph, 23 quality checks.</p></div>
+    <div class="step a a7"><span class="dot"></span><h3>Prove</h3><p>A live run, the deck, a client change, and the limits.</p></div>
+  </div>
+  <div class="foot"><span><b>Mandate</b></span><span>2</span></div>
+</section>
+
+<!-- 3 · THE BRIEF -->
+<section class="slide" data-title="The brief">
+  <div class="kicker a a1"><span class="n">02</span> Understand · the brief</div>
+  <h2 class="a a2">The task: three agents that challenge each other and turn one RFP into an evidence-backed proposal.</h2>
+  <div class="cols">
+    <div class="a a3">
+      <span class="tag">The client (fictional)</span>
+      <h3>Horizon Retail Group, a grocer</h3>
+      <p style="margin-top:10px">150 stores · 4 distribution centres · 25,000 products · 450 suppliers. Weak forecasts, empty shelves and waste are eating profit. Eight targets over three years, from +15% revenue to 97% on-shelf availability.</p>
+      <p style="margin-top:18px"><b style="color:var(--ink)">Hard rules:</b> at most $8M over 3 years · benefits within 6 months · no ERP or POS replacement · no double counting.</p>
+    </div>
+    <div class="a a4">
+      <span class="tag">What the system must show</span>
+      <ul class="clean">
+        <li>Agents with clear roles, grounded in evidence, sharing context</li>
+        <li>Structured hand-offs, critique loops and quality gates</li>
+        <li>Guardrails against hallucination, scope creep and overpromising</li>
+        <li>Traceability: requirement → evidence → slide</li>
+        <li>A live re-run when a requirement changes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · source: candidate brief</span><span>3</span></div>
+</section>
+
+<!-- 4 · WHAT IS THIS WORK -->
+<section class="slide" data-title="What the work is">
+  <div class="kicker a a1"><span class="n">03</span> Understand · the real job</div>
+  <h2 class="a a2">First insight: this is the <span class="acc">pitch</span>, not the project. So be honest about what we can't know yet.</h2>
+  <div class="cols">
+    <div class="card a a3" style="border-left:6px solid var(--accent)">
+      <span class="tag">Stage A · what the brief asks for</span>
+      <h3>The proposal (the pitch)</h3>
+      <p>The client sends a short brief. Firms answer with a proposal to win the work. They have <b>only the brief and public knowledge</b>, no internal data.</p>
+      <p style="margin-top:14px">So a good proposal flags its assumptions and data gaps, and makes the first phase a diagnostic.</p>
+    </div>
+    <div class="card a a4" style="opacity:.85">
+      <span class="tag" style="background:#EEF0F4;color:var(--muted)">Stage B · the next product</span>
+      <h3>The engagement (the job)</h3>
+      <p>The winning team spends months inside the company with data, processes and interviews.</p>
+      <p style="margin-top:14px">The same agents, given the client's data, become the engagement team. We kept that out of scope and said so.</p>
+    </div>
+  </div>
+  <p class="small a a5" style="margin-top:40px">"Build the system, not a retail platform": the engine takes any brief; it is proven on this one.</p>
+  <div class="foot"><span><b>Mandate</b> · design journal, entry 1</span><span>4</span></div>
+</section>
+
+<!-- 5 · WHO DOES IT TODAY -->
+<section class="slide" data-title="Who does this today">
+  <div class="kicker a a1"><span class="n">04</span> Understand · the team we augment</div>
+  <h2 class="a a2">To automate a proposal team, we first wrote down what that team knows and the steps it takes.</h2>
+  <div class="cols4">
+    <div class="card a a3"><span class="tag">1 · Listen</span><h3>Read the brief</h3><p>Every requirement, target and rule, plus what sits between the lines.</p></div>
+    <div class="card a a4"><span class="tag">2 · Hypothesise</span><h3>Day-one answer</h3><p>A partner's first answer, then an issue tree that breaks the problem into parts.</p></div>
+    <div class="card a a5"><span class="tag">3 · Prove</span><h3>Evidence and value</h3><p>Benchmarks, root causes, and a business case that adds up.</p></div>
+    <div class="card a a6"><span class="tag">4 · Persuade</span><h3>Storyline, then review</h3><p>Slide titles first, then content, then a partner and the client's eyes on it.</p></div>
+  </div>
+  <div class="cols" style="margin-top:44px;gap:40px">
+    <div class="a a7"><h3 style="color:var(--green)">Where people are strong</h3><p style="margin-top:8px">Judgement, a quick first answer, pushing back on a client when a target is unrealistic.</p></div>
+    <div class="a a8"><h3 style="color:var(--red)">Where people fall short</h3><p style="margin-top:8px">Time pressure: skipped storyboards, arithmetic slips, citations nobody checks, uneven reviews, slow rework when the client changes something.</p></div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · design journal, entry 7</span><span>5</span></div>
+</section>
+
+<!-- 6 · HOW WE LEARNED -->
+<section class="slide" data-title="How we learned the craft">
+  <div class="kicker a a1"><span class="n">05</span> Learn the craft · research</div>
+  <h2 class="a a2">We learned the craft from the people who do it, and from the people who've seen AI systems fail.</h2>
+  <div class="cols w64">
+    <div class="a a3">
+      <span class="tag">Where we looked</span>
+      <ul class="clean">
+        <li><b style="color:var(--ink)">Consulting method:</b> books and guides on problem solving, storylines and slide craft</li>
+        <li><b style="color:var(--ink)">Practitioners:</b> blog posts, forum threads and social posts from consultants and AI builders</li>
+        <li><b style="color:var(--ink)">Research:</b> papers on AI judges, verification and evaluation</li>
+        <li><b style="color:var(--ink)">The domain:</b> industry and government sources on retail supply chains, with a GCC focus</li>
+      </ul>
+      <p class="small" style="margin-top:22px">13 research tracks, each written up with its sources in the repo's research notes.</p>
+    </div>
+    <div class="a a4">
+      <span class="tag">What practitioners warned us about</span>
+      <table class="t" style="margin-top:6px">
+        <tr><td>Errors compound</td><td>A small slip upstream becomes a confident mistake downstream.</td></tr>
+        <tr><td>Self-grading is theatre</td><td>A model that writes and grades its own work tends to pass it.</td></tr>
+        <tr><td>Judges grade prose</td><td>A judge can pass well-written text that states a wrong fact.</td></tr>
+        <tr><td>Invented citations</td><td>Published consulting reports have been caught citing sources that don't exist.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · research/00-SYNTHESIS.md, 06-practitioner-voice.md</span><span>6</span></div>
+</section>
+
+<!-- 7 · REPLICATE THEN IMPROVE -->
+<section class="slide" data-title="Replicate, then improve">
+  <div class="kicker a a1"><span class="n">06</span> Design · replicate, then improve</div>
+  <h2 class="a a2">Every step a consultant takes became a system step, done every time, not only when there's time.</h2>
+  <table class="t a a3">
+    <tr><th style="width:20%">Consultant's step</th><th style="width:16%">Done by</th><th>What the system does better</th></tr>
+    <tr><td>Read the brief</td><td class="ag">Intake</td><td>Every requirement becomes a typed item; nothing can be silently skipped.</td></tr>
+    <tr><td>Issue tree, evidence</td><td class="ag">Research agent</td><td>Every quote is matched word for word against the saved source; unmatched claims are dropped.</td></tr>
+    <tr><td>Size the value</td><td class="ag">Code, not a model</td><td>Same numbers every run; double counting blocked; low, base and high cases always shown.</td></tr>
+    <tr><td>Storyline first</td><td class="ag">Strategy agent</td><td>Slide titles are written and reviewed before any slide; several storylines compete.</td></tr>
+    <tr><td>Partner review</td><td class="ag">Engagement Lead &amp; QA</td><td>Every check on every run, by a judge from a different model family than the writer.</td></tr>
+    <tr><td>Client changes a rule</td><td class="ag">Revision flow</td><td>A confirmed change re-runs in minutes, with a report of which slides changed.</td></tr>
+  </table>
+  <div class="foot"><span><b>Mandate</b> · design journal, entry 7</span><span>7</span></div>
+</section>
+
+<!-- 8 · PRINCIPLES -->
+<section class="slide dark" data-title="Design principles">
+  <div class="kicker a a1"><span class="n">07</span> Design · five design rules</div>
+  <h2 class="a a2">The models write. <span class="gold">Code decides the flow, owns the numbers and checks the facts.</span></h2>
+  <div class="cols3" style="grid-template-columns:repeat(5,1fr);gap:22px;margin-top:64px">
+    <div class="card a a3"><span class="tag">1</span><h3>A fixed graph</h3><p>Agents pass typed objects through set steps. No free-form agent chat.</p></div>
+    <div class="card a a4"><span class="tag">2</span><h3>Code owns numbers</h3><p>The business case is tested Python. Slides can only quote numbers from a registry of facts.</p></div>
+    <div class="card a a5"><span class="tag">3</span><h3>Quotes or nothing</h3><p>A claim needs a source and an exact quote, or it becomes a stated data gap.</p></div>
+    <div class="card a a6"><span class="tag">4</span><h3>Separate judges</h3><p>The reviewer is set to a different model family and never sees the writer's reasoning. Fallbacks are logged.</p></div>
+    <div class="card a a7"><span class="tag">5</span><h3>Honest by design</h3><p>Realism is computed. The system can't upgrade "Unrealistic" to please the client.</p></div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · docs/decisions.md (23 recorded decisions)</span><span>8</span></div>
+</section>
+
+<!-- 9 · ARCHITECTURE -->
+<section class="slide" data-title="Architecture">
+  <div class="kicker a a1"><span class="n">08</span> Build · the graph</div>
+  <h2 class="a a2">Three agents in one LangGraph pipeline: plan, write, check, and loop until the deck passes or stops improving.</h2>
+  <svg class="draw a a3" viewBox="0 0 1680 560" style="width:100%;margin-top:40px" font-family="Geist, sans-serif">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2557D6"/></marker>
+    <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C98512"/></marker></defs>
+    <!-- lanes -->
+    <g font-size="17" font-weight="600" letter-spacing="2" fill="#6B7488">
+      <text x="0" y="24">RFP</text><text x="250" y="24">AGENT 1 · RESEARCH &amp; ANALYSIS</text><text x="700" y="24">AGENT 2 · STRATEGY &amp; STORYBOARD</text><text x="1210" y="24">AGENT 3 · ENGAGEMENT LEAD &amp; QA</text>
+    </g>
+    <g font-size="21">
+      <rect x="0" y="60" width="190" height="110" rx="16" fill="#F5F7FB" stroke="#E3E7EF"/><text x="22" y="105" font-weight="650" fill="#0E1626">Intake</text><text x="22" y="138" fill="#6B7488" font-size="17">typed requirements</text>
+      <rect x="250" y="60" width="380" height="110" rx="16" fill="#EAF0FD" stroke="#2557D6"/><text x="272" y="105" font-weight="650" fill="#0E1626">Research</text><text x="272" y="138" fill="#3A4457" font-size="17">issue tree · root causes · quoted evidence</text>
+      <rect x="250" y="220" width="380" height="110" rx="16" fill="#FFF8EA" stroke="#E8B65A"/><text x="272" y="265" font-weight="650" fill="#0E1626">Business case (code)</text><text x="272" y="298" fill="#3A4457" font-size="17">value · cost · realism verdicts · facts</text>
+      <rect x="700" y="60" width="440" height="110" rx="16" fill="#EAF0FD" stroke="#2557D6"/><text x="722" y="105" font-weight="650" fill="#0E1626">Storyboard</text><text x="722" y="138" fill="#3A4457" font-size="17">competing storylines · slide titles first</text>
+      <rect x="700" y="220" width="440" height="110" rx="16" fill="#F5F7FB" stroke="#E3E7EF"/><text x="722" y="265" font-weight="650" fill="#0E1626">Skeleton review</text><text x="722" y="298" fill="#3A4457" font-size="17">run by agent 3: titles checked before any slide</text>
+      <rect x="700" y="380" width="440" height="110" rx="16" fill="#EAF0FD" stroke="#2557D6"/><text x="722" y="425" font-weight="650" fill="#0E1626">Write slides</text><text x="722" y="458" fill="#3A4457" font-size="17">numbers only as {{fact}} references</text>
+      <rect x="1210" y="380" width="470" height="110" rx="16" fill="#EAF0FD" stroke="#2557D6"/><text x="1232" y="425" font-weight="650" fill="#0E1626">QA: 23 checks</text><text x="1232" y="458" fill="#3A4457" font-size="17">code · verifiers · Partner &amp; CEO judges · critics</text>
+      <rect x="1210" y="220" width="470" height="110" rx="16" fill="#FFF8EA" stroke="#E8B65A"/><text x="1232" y="265" font-weight="650" fill="#0E1626">Revise / research more</text><text x="1232" y="298" fill="#3A4457" font-size="17">issues routed to the agent that owns them</text>
+      <rect x="1210" y="60" width="470" height="110" rx="16" fill="#0B1630"/><text x="1232" y="105" font-weight="650" fill="#fff">Finalize → human approval</text><text x="1232" y="138" fill="#C9D3EC" font-size="17">keeps the best round · discloses open issues</text>
+    </g>
+    <g stroke="#2557D6" stroke-width="3" fill="none" marker-end="url(#ar)">
+      <line class="flow" x1="190" y1="115" x2="246" y2="115"/>
+      <line class="flow" x1="440" y1="170" x2="440" y2="216"/>
+      <path class="flow" d="M630 275 C665 275 665 115 696 115"/>
+      <line class="flow" x1="920" y1="170" x2="920" y2="216"/>
+      <line class="flow" x1="920" y1="330" x2="920" y2="376"/>
+      <line class="flow" x1="1140" y1="435" x2="1206" y2="435"/>
+    </g>
+    <g stroke="#C98512" stroke-width="3" fill="none" marker-end="url(#arg)" stroke-dasharray="8 7">
+      <line x1="1445" y1="380" x2="1445" y2="334"/>
+      <path d="M1210 300 C1170 300 1170 420 1144 420"/>
+      <line x1="1445" y1="220" x2="1445" y2="174"/>
+    </g>
+    <text x="1460" y="362" font-size="17" fill="#C98512" font-weight="600">issues found</text>
+    <text x="1460" y="204" font-size="17" fill="#C98512" font-weight="600">clean, plateau, or 5 rounds</text>
+    <text x="0" y="545" font-size="18" fill="#6B7488">Models: DeepSeek Flash writes; Gemini judges and verifies (a different family), with logged fallbacks. Every call is recorded, so an unchanged brief replays for $0.</text>
+  </svg>
+  <div class="foot"><span><b>Mandate</b> · src/horizon_rfp_agents/graph.py</span><span>9</span></div>
+</section>
+
+<!-- 10 · AGENT 1 -->
+<section class="slide" data-title="Agent 1 · Research">
+  <div class="kicker a a1"><span class="n">09</span> Build · agent 1</div>
+  <h2 class="a a2">Research &amp; Analysis breaks the problem down and only keeps claims it can quote.</h2>
+  <div class="cols">
+    <div class="a a3">
+      <ul class="clean">
+        <li>Builds an <b style="color:var(--ink)">issue tree</b> covering every requirement, and 5–7 root causes with the test on the client's own data that would confirm each one</li>
+        <li>Draws on an <b style="color:var(--ink)">evidence pack of 75 sources</b>, each typed and graded (academic, government, industry, company, vendor, media)</li>
+        <li>Every quote is string-matched against the saved source. No match, no claim</li>
+        <li>Each target gets a <b style="color:var(--ink)">realism verdict computed in code</b> against benchmark ranges</li>
+      </ul>
+    </div>
+    <div class="a a4">
+      <div class="card">
+        <span class="tag">Example verdicts from the run</span>
+        <table class="t" style="margin-top:4px">
+          <tr><td>Revenue +15%</td><td><span class="pill p-ok">Realistic</span></td></tr>
+          <tr><td>Waste $15M → $7.5M</td><td><span class="pill p-mid">Stretch</span></td></tr>
+          <tr><td>Gross margin 25% → 30%</td><td><span class="pill p-no">Unrealistic</span></td></tr>
+          <tr><td>Forecast accuracy 65% → 85%</td><td><span class="pill p-no">Unrealistic</span></td></tr>
+          <tr><td>On-shelf availability 88% → 97%</td><td><span class="pill p-no">Unrealistic</span></td></tr>
+        </table>
+        <p class="small" style="margin-top:16px">"Realistic" means the target sits inside the benchmark range. The base case itself commits less than the target.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · runs/20261207-134136-base</span><span>10</span></div>
+</section>
+
+<!-- 11 · AGENT 2 -->
+<section class="slide" data-title="Agent 2 · Strategy">
+  <div class="kicker a a1"><span class="n">10</span> Build · agent 2</div>
+  <h2 class="a a2">Strategy &amp; Storyboarding is the only writer, and it plans the story before writing a slide.</h2>
+  <div class="cols w64">
+    <div class="a a3">
+      <ul class="clean">
+        <li><b style="color:var(--ink)">Answer first:</b> one governing thought, then a pyramid of supporting points</li>
+        <li><b style="color:var(--ink)">Several storylines compete;</b> the best one goes forward, and a bull vs bear debate tests it</li>
+        <li><b style="color:var(--ink)">A ghost deck</b> of action titles is reviewed before any content is written</li>
+        <li>Slides reference numbers as <code style="font-size:24px;background:var(--soft);padding:2px 8px;border-radius:6px">{{bc.g0_y1}}</code>; code fills them in, so the model can't type a figure</li>
+        <li>Rendered to PowerPoint and HTML, 16:9, two columns per slide</li>
+      </ul>
+    </div>
+    <div class="a a4">
+      <div class="shot"><img src="media/deck-title.jpg" alt="Slide 1 of the generated deck"></div>
+      <p class="cap">Slide 1 of the generated deck: the recommendation, the money and the honest verdict, first.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · agents/strategy.py</span><span>11</span></div>
+</section>
+
+<!-- 12 · AGENT 3 -->
+<section class="slide" data-title="Agent 3 · QA">
+  <div class="kicker a a1"><span class="n">11</span> Build · agent 3</div>
+  <h2 class="a a2">Engagement Lead &amp; QA reviews as the Partner and as the client's CEO, through 23 checks in four layers.</h2>
+  <div class="cols4">
+    <div class="card a a3"><span class="tag">Code checks</span><h3>Facts and rules</h3><p>Coverage of every requirement, budget cap in every scenario, scope, number provenance, slide format.</p></div>
+    <div class="card a a4"><span class="tag">Verifiers</span><h3>Does the quote support it?</h3><p>Two verifier slots check each claim against its quote. A sceptic re-derives the figures from source data.</p></div>
+    <div class="card a a5"><span class="tag">Judge panels</span><h3>Partner &amp; CEO</h3><p>Yes/no checklists, scored in both orders, set to a different model family from the writer.</p></div>
+    <div class="card a a6"><span class="tag">Method critics</span><h3>Consulting craft</h3><p>Pyramid logic, storyboard tests, strategy kernel, chart craft, story arc, retail domain, procurement.</p></div>
+  </div>
+  <p class="lead a a7" style="font-size:27px">Failed checks route back to the agent that owns the problem. The loop stops when the deck is clean, stops improving, or reaches 5 rounds; <b style="color:var(--ink)">it keeps the best round, not the last</b>, and discloses what's still open.</p>
+  <div class="foot"><span><b>Mandate</b> · docs/quality.md</span><span>12</span></div>
+</section>
+
+<!-- 13 · GUARDRAILS -->
+<section class="slide" data-title="Guardrails">
+  <div class="kicker a a1"><span class="n">12</span> Build · guardrails</div>
+  <h2 class="a a2">The three risks the brief names, and what stops each.</h2>
+  <div class="cols3">
+    <div class="card a a3" style="border-top:6px solid var(--red)"><h3>Hallucination</h3>
+      <ul class="clean"><li>Quotes matched word for word</li><li>Two verifier slots per claim</li><li>Numbers only from the facts registry</li><li>A sceptic re-derived 59 of 71 figures: 0 mismatches</li></ul></div>
+    <div class="card a a4" style="border-top:6px solid var(--amber)"><h3>Scope creep</h3>
+      <ul class="clean"><li>Hard rules parsed into typed constraints</li><li>Scope check blocks ERP or POS replacement</li><li>A rejected-options slide says what we won't do</li></ul></div>
+    <div class="card a a5" style="border-top:6px solid var(--accent)"><h3>Overpromising</h3>
+      <ul class="clean"><li>Realism verdicts computed, not judged</li><li>Claim wording can't be stronger than the evidence</li><li>Low, base and high cases on every money slide</li></ul></div>
+  </div>
+  <p class="small a a6" style="margin-top:40px">Plus: client data classes, PII redaction before any model call, routing by region, and a hash-chained audit log of every call.</p>
+  <div class="foot"><span><b>Mandate</b> · docs/decisions.md, docs/compliance.md</span><span>13</span></div>
+</section>
+
+<!-- 14 · TRACEABILITY -->
+<section class="slide" data-title="Traceability">
+  <div class="kicker a a1"><span class="n">13</span> Build · traceability</div>
+  <h2 class="a a2">Every requirement can be followed to its evidence and to the slide that answers it.</h2>
+  <div class="cols w64" style="align-items:start">
+    <div class="a a3">
+      <ul class="clean">
+        <li>An evidence report ships with every run: every check, every round, every claim and its source</li>
+        <li>The deck's appendix slide traces each requirement and claim</li>
+        <li>The console shows the same trace: which claims were verified and which were removed</li>
+      </ul>
+    </div>
+    <div class="a a4"><div class="shot"><img src="media/trace-crop.jpg" alt="Evidence report"></div><p class="cap">The evidence report for the submission run: every check, round by round, with what it found.</p></div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · runs/20261207-134136-base/trace.html</span><span>14</span></div>
+</section>
+
+<!-- 15 · WATCH IT RUN -->
+<section class="slide dark" data-title="Watch it run">
+  <div class="kicker a a1"><span class="n">14</span> Prove · watch it run</div>
+  <div style="display:grid;grid-template-columns:1fr 2.1fr;gap:64px;margin-top:10px;align-items:start">
+    <div>
+      <h2 class="a a2" style="font-size:52px">The console shows each agent's step as it happens.</h2>
+      <div class="a a3" style="margin-top:44px;display:grid;gap:34px">
+        <div class="stat"><div class="big">235</div><div class="lbl">model calls in the live run (193 live, 42 from cache), about 23 minutes</div></div>
+        <div class="stat"><div class="big">$0.77</div><div class="lbl">paid for the live run; $1.51 at list price (judges ran on a free tier)</div></div>
+        <div class="stat"><div class="big">$0</div><div class="lbl">to replay it: every call is recorded</div></div>
+      </div>
+    </div>
+    <div class="a a4">
+      <div class="shot rec"><span class="badge" style="left:auto;right:18px"><i></i>Screen capture · replay of the submission run</span><img id="recimg" src="media/run/f040.jpg" alt="Console during a run"></div>
+      <p class="cap">Real capture of the console, sped up. The replay serves the recorded model answers, so it finishes in seconds.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · runs/20261207-134136-base/cost.json</span><span>15</span></div>
+</section>
+
+<!-- 16 · WHAT IT PRODUCED -->
+<section class="slide" data-title="What it produced">
+  <div class="kicker a a1"><span class="n">15</span> Prove · the output</div>
+  <h2 class="a a2">The result: a 14-slide deck that commits $5.66M and releases $2.07M more only if the pilot proves out.</h2>
+  <div class="cols w64" style="align-items:start">
+    <div class="a a3" style="display:grid;grid-template-columns:1fr 1fr;gap:38px 30px">
+      <div class="stat"><div class="big" style="font-size:66px">$7.73M</div><div class="lbl">planned cost over 3 years, under the $8M cap</div></div>
+      <div class="stat"><div class="big" style="font-size:66px">$4.9M</div><div class="lbl">yearly profit by year 3 (base case), plus $7.8M inventory cash, counted once</div></div>
+      <div class="stat"><div class="big" style="font-size:66px">18/23</div><div class="lbl">checks passed in the kept round (round 3 of 5; the round cap was hit)</div></div>
+      <div class="stat"><div class="big" style="font-size:66px">15</div><div class="lbl">open issues disclosed, not hidden</div></div>
+    </div>
+    <div class="a a4"><div class="shot"><img src="media/story.jpg" alt="The animated walkthrough"></div><p class="cap">The animated walkthrough generated beside the deck. Year one of the commitment is $2.27M.</p></div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · runs/20261207-134136-base (live run, Gulf version of the brief)</span><span>16</span></div>
+</section>
+
+<!-- 17 · CLIENT CHANGE -->
+<section class="slide" data-title="A client change">
+  <div class="kicker a a1"><span class="n">16</span> Prove · a revised requirement</div>
+  <h2 class="a a2">A client changes a rule: a person confirms it, the deck is re-planned, and changes are reported.</h2>
+  <div class="cols w64" style="align-items:start">
+    <div class="a a3">
+      <div class="card" style="margin-bottom:26px"><span class="tag">Example</span><p style="font-size:26px">"The client cuts the 3-year cap from $8M to $6M."</p></div>
+      <ul class="clean">
+        <li>A model restates it as a typed change: <code style="font-size:22px;background:var(--soft);padding:2px 8px;border-radius:6px">budget cap → $6.0M</code></li>
+        <li>A person confirms it before anything runs</li>
+        <li>The business case descopes to <b style="color:var(--ink)">$5.82M</b>, rounding down with a buffer so the cap is never breached</li>
+        <li>A change report lists which slides changed: here 14 rewritten and 1 added</li>
+      </ul>
+    </div>
+    <div class="a a4"><div class="shot"><img src="media/revise.jpg" alt="Client change screen"></div><p class="cap">The "client changed something?" screen in the console.</p></div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · runs/20261206-172117-revised (shown on the earlier, 14-check build)</span><span>17</span></div>
+</section>
+
+<!-- 18 · PRODUCTION -->
+<section class="slide" data-title="Production and the GCC">
+  <div class="kicker a a1"><span class="n">17</span> Prove · production grade</div>
+  <h2 class="a a2">Built to become a product: any client brief in, compliance built in, designed to scale.</h2>
+  <div class="cols4">
+    <div class="card a a3"><span class="tag">Any brief</span><h3>Intake</h3><p>Paste or upload a client's RFP. It lists what it understood and what's missing. Run end to end on a second client's brief.</p></div>
+    <div class="card a a4"><span class="tag">Compliance</span><h3>GCC-aware</h3><p>Data classes, PII redaction, routing by processing region, an audit log, and a human approval gate before release.</p></div>
+    <div class="card a a5"><span class="tag">Scale</span><h3>Jobs, not scripts</h3><p>API, worker queue, Postgres and Redis, resumable runs, Docker and Kubernetes manifests. Written, not load-tested.</p></div>
+    <div class="card a a6"><span class="tag">Where people work</span><h3>Console and chat</h3><p>A web console, plus an MCP server that brings the studio into Claude and ChatGPT.</p></div>
+  </div>
+  <p class="small a a7" style="margin-top:40px"><b style="color:var(--ink)">Engineering:</b> 337 automated tests and lint on every push (CI), and a quality baseline for evals. The live runs here used DeepSeek and Gemini outside the GCC. The router can pin a client to in-region models; the compliance report on each run states where processing happened.</p>
+  <div class="foot"><span><b>Mandate</b> · docs/ARCHITECTURE.md, docs/compliance.md, docs/mcp.md</span><span>18</span></div>
+</section>
+
+<!-- 19 · HONEST LIMITS -->
+<section class="slide" data-title="Limits and next steps">
+  <div class="kicker a a1"><span class="n">18</span> Prove · what's not done</div>
+  <h2 class="a a2">What we'd fix next, stated as plainly as the deck states its own gaps.</h2>
+  <div class="cols">
+    <div class="a a3">
+      <h3 style="margin-bottom:14px">Open today</h3>
+      <ul class="clean">
+        <li>5 of 23 checks still fail on the live run: claim strength, quote support, two storyline critics and the domain critic</li>
+        <li>The free-tier judge failed often (53 fallbacks); the fallback model carried most judging</li>
+        <li>The evidence pack is grocery-specific; a new sector needs new sources</li>
+        <li>The Docker stack is written and linted but wasn't run on the build machine</li>
+      </ul>
+    </div>
+    <div class="a a4">
+      <h3 style="margin-bottom:14px">Next</h3>
+      <ul class="clean">
+        <li>Stage B: the same agents working on the client's own data</li>
+        <li>In-region models for GCC clients by default</li>
+        <li>Single sign-on in front of the console</li>
+        <li>Measured stability across repeated runs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · docs/design-journal.md, open threads</span><span>19</span></div>
+</section>
+
+<!-- 20 · CLOSE -->
+<section class="slide dark" data-title="Close">
+  <div style="margin-top:170px">
+    <div class="kicker a a1">Live demo</div>
+    <h1 class="a a2" style="font-size:80px">Understand the job. Copy what works.<br><span class="gold">Check what a person wouldn't have time to.</span></h1>
+    <div class="a a3" style="display:flex;gap:40px;margin-top:64px">
+      <div class="card" style="flex:1"><h3 style="color:#fff">1 · Replay</h3><p>The submission run, end to end, for $0</p></div>
+      <div class="card" style="flex:1"><h3 style="color:#fff">2 · Explore</h3><p>Deck, walkthrough, evidence report</p></div>
+      <div class="card" style="flex:1"><h3 style="color:#fff">3 · Change</h3><p>A revised requirement, re-run live</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Mandate</b> · github.com/bubblu2264326/horizon-rfp-agents</span><span>20</span></div>
+</section>
+
+</div></div>
+<div id="bar"></div><div id="hint">← → to navigate · F for full screen</div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')], stage=document.getElementById('stage'), bar=document.getElementById('bar');
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    bar.style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1));rec(slides[i].dataset.title==='Watch it run')}
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX>innerWidth/3?i+1:i-1)});
+  // screen capture: frame sequence of a real replay run
+  const N=93, img=document.getElementById('recimg'), frames=[];let t=null,f=0;
+  function rec(on){clearInterval(t);if(!on)return;
+    if(!frames.length)for(let k=0;k<N;k++){const im=new Image();im.src='media/run/f'+String(k).padStart(3,'0')+'.jpg';frames.push(im)}
+    f=0;t=setInterval(()=>{img.src=frames[f].src;f=(f+1)%N;if(f===0){clearInterval(t);setTimeout(()=>rec(true),2500)}},220)}
+  show(i);
+})();
+</script>
+</body>
+</html>

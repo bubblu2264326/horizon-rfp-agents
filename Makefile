@@ -2,7 +2,7 @@ SHELL := /bin/bash
 export PATH := $(HOME)/.local/bin:$(HOME)/.local/node/bin:$(PATH)
 
 .PHONY: install lint fmt test run replay revise api web dev share tunnel tunnel-ssh graph \
-        compose-up compose-down compose-logs k8s-render lint-infra tools eval-replay loadtest
+        local local-down compose-up compose-down compose-logs k8s-render lint-infra tools eval-replay loadtest
 
 install:            ## Python + web dependencies
 	uv sync
@@ -39,12 +39,10 @@ share:              ## Console on your network (phones etc.): http://<this-machi
 	cd web && npm run build
 	trap 'kill 0' EXIT; uv run horizon serve & (cd web && npx next start -H 0.0.0.0 -p 3000)
 
-tunnel:             ## Public HTTPS link to the console (needs `make share` running + ACCESS_PASSWORD set)
-	@grep -q '^ACCESS_PASSWORD=.' web/.env.local || { echo 'Set ACCESS_PASSWORD in web/.env.local first'; exit 1; }
+tunnel:             ## Public HTTPS link to the console (needs `make share` running)
 	cloudflared tunnel --no-autoupdate --edge-ip-version 4 --url http://localhost:3000
 
-tunnel-ssh:         ## Fallback public link over plain SSH (localhost.run), same password rule
-	@grep -q '^ACCESS_PASSWORD=.' web/.env.local || { echo 'Set ACCESS_PASSWORD in web/.env.local first'; exit 1; }
+tunnel-ssh:         ## Fallback public link over plain SSH (localhost.run)
 	ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -R 80:localhost:3000 nokey@localhost.run
 
 dev:                ## API and web console together
@@ -66,6 +64,18 @@ RENDER_DIR     := build/k8s
 
 tools:              ## Install pinned infra tools into .tools/bin (sha256-verified)
 	TOOLS_DIR="$(TOOLS_DIR)" scripts/ci/install-tools.sh
+
+LOCAL_PORT     ?= $(or $(MANDATE_PORT),3000)
+
+local:              ## One-command local run in Docker: console + API, no secrets, http://localhost:3000
+	$(COMPOSE) -f compose.local.yaml up -d --build
+	@for i in $$(seq 1 90); do curl -sf -o /dev/null http://localhost:$(LOCAL_PORT)/favicon.ico && break; sleep 2; done
+	@curl -sf -o /dev/null http://localhost:$(LOCAL_PORT)/favicon.ico \
+	  && echo 'Mandate is up: http://localhost:$(LOCAL_PORT)  (stop with: make local-down)' \
+	  || { echo 'Console did not come up; see: docker compose -f compose.local.yaml logs'; exit 1; }
+
+local-down:         ## Stop the local Docker run (add -v by hand to forget its runs)
+	$(COMPOSE) -f compose.local.yaml down --remove-orphans
 
 compose-up:         ## Full stack on this host (needs .env; see .env.example). Dev override applies.
 	@test -f .env || { echo 'Create .env from .env.example first'; exit 1; }

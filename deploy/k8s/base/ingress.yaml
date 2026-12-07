@@ -16,7 +16,7 @@ spec:
     - hosts: [horizon.example.com, api.horizon.example.com]
       secretName: horizon-tls
   rules:
-    # People: the web console (proxies /api/* to the API behind Basic auth).
+    # People: the web console (proxies /api/* to the API).
     - host: horizon.example.com
       http:
         paths:

@@ -46,7 +46,7 @@
 	}
 }
 
-# Web console (people). /api/* is proxied by Next.js to the API, behind the console's Basic auth.
+# Web console (people). /api/* is proxied by Next.js to the API.
 {$HORIZON_DOMAIN} {
 	import security_headers
 	encode {

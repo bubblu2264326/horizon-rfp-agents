@@ -31,7 +31,7 @@ flowchart LR
     edge[Reverse proxy<br/>Caddy / Gateway API]
   end
   subgraph app[Application tier - no internet egress]
-    web[web<br/>Next.js standalone<br/>Basic auth, /api proxy]
+    web[web<br/>Next.js standalone<br/>/api proxy]
     api[api x N<br/>FastAPI: runs, status, SSE]
     worker[worker x N<br/>LangGraph pipeline<br/>Research - Strategy - QA]
     migrate[[migrate Job<br/>horizon migrate]]
@@ -88,7 +88,7 @@ sequenceDiagram
   participant G as LLM gateway
   participant R as Redis (event fan-out)
   participant S as Object store
-  B->>W: POST /api/runs {mode} (+ Basic auth)
+  B->>W: POST /api/runs {mode}
   W->>A: /api/* rewrite, X-API-Key added by the console proxy
   A->>P: insert run + job (status queued, run_after now) in one transaction
   A-->>B: 202 {id, status: queued}
@@ -144,7 +144,7 @@ flowchart TB
     E[Caddy / Gateway API]
   end
   subgraph TB2[Boundary 2: application namespace - authenticated, default-deny network]
-    WEB[web: Basic auth]
+    WEB[web]
     API[api: API keys]
     WK[worker]
   end
@@ -171,7 +171,7 @@ flowchart TB
 | Boundary | What crosses | Controls |
 |---|---|---|
 | 1 Internet → edge | HTTPS requests | TLS (ACME), only named hosts served, body ≤ 20 MB, security headers, `/metrics` not routed |
-| 2 Edge → app | authenticated requests | console: HTTP Basic (`ACCESS_PASSWORD`), its proxy adds the console's own `X-API-Key`; API host: `X-API-Key` checked against `HORIZON_API_KEYS` (`<tenant>:<sha256>` entries, hashes only), which also sets the tenant; NetworkPolicy allows only edge → web/api and web → api |
+| 2 Edge → app | authenticated requests | console: no sign-in of its own (put SSO in front of it in production); its proxy adds the console's own `X-API-Key`; API host: `X-API-Key` checked against `HORIZON_API_KEYS` (`<tenant>:<sha256>` entries, hashes only), which also sets the tenant; NetworkPolicy allows only edge → web/api and web → api |
 | 2 Content | RFP text and revision wording are **data**, possibly hostile | typed `RequirementDiff` confirmed by a person; models never edit the RFP; output schemas validated; numbers only from code (decision #2); quotes string-matched (decision #3) — the OWASP LLM01/LLM05 controls ([OWASP LLM Top 10][owasp-llm]) |
 | 3 App → data | SQL, queue, artefacts | per-workload credentials, private endpoints only, TLS to managed services, encryption at rest with customer-managed keys in prod |
 | 4 App → models | prompts after classification and redaction | the app has **no internet route**; only the gateway can egress, and in `prod-gcc` only to in-region provider ranges; residency policy enforced in code before the call ([compliance.md §3](compliance.md)); `turn_off_message_logging` in the gateway |
@@ -235,7 +235,7 @@ a chart with a values schema is the right artefact, generated from the same base
 
 ## 6. Security model
 
-- **Identity and access.** People: console Basic auth today; production should move to the client's
+- **Identity and access.** People: the console has no sign-in today; production should move to the client's
   IdP (OIDC at the edge or in Next.js). Machines: per-tenant API keys sent as `X-API-Key`; only their
   SHA-256 is configured (`HORIZON_API_KEYS`), minted with `horizon apikey --tenant T`, rotated via the
   secret store. Per-tenant admission control: `HORIZON_TENANT_MAX_CONCURRENT_RUNS` and

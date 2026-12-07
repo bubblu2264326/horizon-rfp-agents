@@ -45,8 +45,6 @@ secretGenerator:
       - GEMINI_API_KEY=
   - name: horizon-web
     literals:
-      - ACCESS_USER=horizon
-      - ACCESS_PASSWORD=dev-only-console
       - HORIZON_API_KEY=hzn_dev-only-console-key
   - name: postgres-superuser
     literals:

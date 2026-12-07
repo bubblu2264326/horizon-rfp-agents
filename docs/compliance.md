@@ -361,7 +361,7 @@ code:
 ## 11. Open items
 
 - Reviewer identity should come from authentication, not the request body; the API has no authz of its
-  own (the console's proxy provides Basic auth).
+  own (the console has no sign-in today; production puts SSO in front of it).
 - Person-name recall is limited without NER; Arabic NER (e.g. a CAMeL Tools or Presidio custom engine)
   is the next step for customer extracts.
 - The gateway's region is a declaration; a production deployment should verify it (e.g. the gateway

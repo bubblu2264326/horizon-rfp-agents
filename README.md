@@ -28,6 +28,20 @@ supply-chain RFP. The system:
 
 ## 1. Quick start
 
+**Fastest: Docker. No keys, nothing to install but Docker.**
+
+```bash
+docker compose -f compose.local.yaml up --build    # or: make local
+```
+
+Open http://localhost:3000. The console opens on the submission proposals. A demo run replays the whole
+pipeline from recorded model answers in about 15 seconds, for $0, with no API key. For live runs on a new or
+changed brief, put your own `DEEPSEEK_API_KEY` and `GEMINI_API_KEY` in `.env` (copy `.env.example`) and run the
+command again: the keys are read at start-up and never built into an image. Stop with `make local-down`. The
+full production-shaped stack (Postgres, Redis, workers, gateway, TLS) is `compose.yaml`; see `docs/runbook.md`.
+
+**Without Docker:**
+
 ```bash
 # 1. install (uv: https://docs.astral.sh/uv/)
 uv sync
@@ -77,10 +91,9 @@ Tailwind v4, Motion, React Flow). It is written for the person who owns the prop
 Python service, so the API itself stays bound to localhost. Anyone on the same network can start live
 runs (which spend model credit), so use it on a trusted network.
 
-**Away from your network:** set `ACCESS_PASSWORD` (and optionally `ACCESS_USER`) in `web/.env.local`,
-run `make share`, then `make tunnel` ([cloudflared](https://github.com/cloudflare/cloudflared)) and open the
-`https://…trycloudflare.com` link it prints. With a password set, every page and every `/api/*` call
-needs HTTP Basic auth (`web/src/proxy.ts`). If Cloudflare's free tunnel is unavailable, `make tunnel-ssh`
+**Away from your network:** run `make share`, then `make tunnel` ([cloudflared](https://github.com/cloudflare/cloudflared)) and open the
+`https://…trycloudflare.com` link it prints.
+The console has no sign-in of its own, so share the link only with people you trust. If Cloudflare's free tunnel is unavailable, `make tunnel-ssh`
 gives a `https://…lhr.life` link over plain SSH instead.
 
 ### How a run executes (production design)

@@ -1,0 +1,78 @@
+# Mandate on one laptop: the console and the API, nothing else.
+#
+#   docker compose -f compose.local.yaml up --build      (or: make local)
+#   open http://localhost:3000
+#
+# - No database, queue, gateway or secrets. The API keeps runs as files and runs jobs in its own
+#   process (no DATABASE_URL, so HORIZON_QUEUE falls back to "inline").
+# - The submission proposals in ./runs are loaded on first start, so the console opens on them.
+# - Demo runs ("Run the demo" / mode "replay") replay recorded model answers baked into the image:
+#   the whole pipeline runs for $0 with no API key.
+# - Live runs need your own keys: put DEEPSEEK_API_KEY and GEMINI_API_KEY in a .env file next to
+#   this one (see .env.example). Compose reads it; the keys never enter an image.
+# - Ports are published on 127.0.0.1 only (change them with MANDATE_PORT / MANDATE_API_PORT). The
+#   console has no sign-in, so keep it local.
+#
+# The production-shaped stack (Postgres, Redis, object store, gateway, workers, TLS, monitoring)
+# is compose.yaml; see docs/runbook.md.
+
+name: mandate-local
+
+x-hardening: &hardening
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: [/tmp]
+  init: true
+  restart: unless-stopped
+
+services:
+  # One-shot: copy the committed proposals into the runs volume the API owns (uid 10001).
+  seed:
+    image: mandate-api:local
+    build: {context: ., dockerfile: Dockerfile}
+    user: "0:0"
+    entrypoint: ["sh", "-c"]
+    command:
+      - "cp -Rn /seed/. /app/runs/ 2>/dev/null; rm -f /app/runs/LATEST /app/runs/.checkpoints.sqlite*; chown -R 10001:10001 /app/runs"
+    volumes:
+      - ./runs:/seed:ro
+      - runs:/app/runs
+    restart: "no"
+
+  api:
+    <<: *hardening
+    image: mandate-api:local
+    build: {context: ., dockerfile: Dockerfile}
+    command: ["api", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      HORIZON_LLM_MODE: ${HORIZON_LLM_MODE:-replay}
+      HORIZON_RESIDENCY: ${HORIZON_RESIDENCY:-global}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LOG_FORMAT: text
+    volumes:
+      - runs:/app/runs
+      - llm-cache:/app/.cache   # first start copies the recorded answers out of the image
+    ports:
+      - "127.0.0.1:${MANDATE_API_PORT:-8000}:8000"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+  web:
+    <<: *hardening
+    image: mandate-web:local
+    build:
+      context: ./web
+      args: {API_ORIGIN: "http://api:8000"}
+    tmpfs: [/tmp, /app/.next/cache]
+    ports:
+      - "127.0.0.1:${MANDATE_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  runs:
+  llm-cache:

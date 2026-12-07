@@ -324,7 +324,51 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 - **Walkthrough:** scene titles now name each run's client.
 - **Product renamed:** now **Mandate** ("Horizon" was the client's name), with a new logo.
 
+## Entry 14 · Anyone can run it on a laptop (7 Dec 2026)
+- **The question:** how does a reviewer run Mandate locally without our keys and without the full production
+  stack? `compose.yaml` needs about ten secrets and seven services, which is the wrong first experience.
+- **What we found:**
+  - The API needs nothing external. With no `DATABASE_URL` it keeps runs as files and runs jobs in its own process.
+  - The image already contains the recorded model answers, so a demo run costs $0 and needs no key.
+- **Decision:** add `compose.local.yaml` (`make local`) with just two containers, the console and the API, plus a
+  one-shot step that loads the submission proposals.
+  - Nothing is published beyond 127.0.0.1.
+  - Keys for live runs come from the reviewer's own `.env` at start-up and never enter an image.
+  - **We do not ship our key.**
+- **Login removed:** the console's password gate was also removed, at the owner's request. Production puts SSO in
+  front of it instead.
+- **Checks done here:**
+  - The pinned base images exist with exactly the pinned digests.
+  - The API ran with production dependencies only and no browser, and a demo run succeeded: 18/23 checks, $0,
+    14 slides, deck and walkthrough written.
+  - The compose file validates against the Compose specification.
+- **Then tested for real:** we installed Docker 29.1 and Compose 2.40 and ran `compose.local.yaml`.
+  - Both images built (API about 1 GB, console about 300 MB).
+  - The seed step loaded the proposals, the API reported healthy, and the console answered with no sign-in.
+  - A demo run inside the containers succeeded: 18/23 checks, $0, 14 slides, 9 seconds. Deck, PowerPoint,
+    walkthrough and trace all downloaded.
+  - The console was also checked in Chrome.
+  - Ports can be changed (`MANDATE_PORT`, `MANDATE_API_PORT`) for machines where 3000/8000 are taken.
+
 ---
+
+## Entry 14 · The submission presentation, and an open console (7 Dec 2026)
+
+**The question.** The brief asks for the deck the system generated, and that exists. What was missing is a
+short deck about the *system*, for the live demo: how we thought, what we built, what it produced.
+
+**How.** We told the story in the order the work should have happened, even though the real path looped
+back several times: understand the brief and the job → learn the craft (research) → design (replicate, then
+improve) → build (graph, three agents, guardrails, traceability) → prove (a real run, the output, a client
+change, production, limits). Every number on it is read from the submission run's own files; sources are
+described by type, not by name. The run is shown as a real screen capture of the console replaying the
+submission run. An independent reviewer agent fact-checked the slides against the run files before we
+finished. Files: `docs/presentation/index.html` (open in a browser, arrow keys) and
+`docs/presentation/Mandate-presentation.pdf`.
+
+**Also.** The console's password gate was removed at the user's request: the console has no sign-in of its
+own now. Production should put single sign-on in front of it. The home page's cost tile said "~$0.15",
+which no recent run supports; it now says "under $1", matching the live run ($0.77).
 
 ## Open threads
 - Turn the research into a ranked build list (before the deadline vs. roadmap).

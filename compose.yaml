@@ -111,8 +111,6 @@ services:
         API_ORIGIN: http://api:8000
     <<: *hardening
     environment:
-      ACCESS_USER: ${ACCESS_USER:-horizon}
-      ACCESS_PASSWORD: ${ACCESS_PASSWORD:?set ACCESS_PASSWORD (the console is reachable from outside)}
       # Raw key the console's proxy sends as X-API-Key; its hash must be in HORIZON_API_KEYS.
       HORIZON_API_KEY: ${HORIZON_API_KEY:?set HORIZON_API_KEY}
     tmpfs:
