@@ -1,4 +1,4 @@
-"""DeckSpec -> ``deck.html``: one self-contained, animated, presentable HTML file (no CDN, no fonts, no images).
+"""DeckSpec -> ``deck.html``: one self-contained, animated, presentable HTML file (no CDN, no images; the Geist font is embedded).
 
 Why a hand-rolled engine rather than reveal.js (MIT) or Slidev:
   * the deck already has a fixed 16:9 geometry and a build order computed in Python (the same spec as the
@@ -16,6 +16,7 @@ mckinsey-style-visualization-skill, both MIT).
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
@@ -546,7 +547,8 @@ def render_slide(s: SlideSpec, total: int) -> str:
 
 
 CSS = r"""
-:root{--fs:1;--ease:cubic-bezier(.16,1,.3,1);--accent:#__ACCENT__;--navy:#__NAVY__;--ink:#__INK__;--g7:#__G7__;--g3:#__G3__;--g2:#__G2__;--g1:#__G1__;--stage-w:__W__px;--stage-h:__H__px}
+__FONTFACE__
+:root{--fs:.95;--gold:#__GOLD__;--ease:cubic-bezier(.16,1,.3,1);--accent:#__ACCENT__;--navy:#__NAVY__;--ink:#__INK__;--g7:#__G7__;--g3:#__G3__;--g2:#__G2__;--g1:#__G1__;--stage-w:__W__px;--stage-h:__H__px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0e1424;font-family:__FONT__;color:var(--ink);-webkit-font-smoothing:antialiased}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -608,7 +610,7 @@ svg .ref text{fill:var(--navy);font-weight:700;font-size:14px}
 .flow.shown .stage,.flow.shown .pain{opacity:1}
 .flow.shown .pain{transition-delay:calc(var(--k) * 140ms + 700ms)}
 .flow.shown .stage.hot rect,.flow.shown .pain.hot rect{animation:pulse 2.2s ease-in-out infinite 1.6s}
-@keyframes pulse{0%,100%{stroke-width:2;filter:none}50%{stroke-width:4;filter:drop-shadow(0 0 6px rgba(181,70,42,.55))}}
+@keyframes pulse{0%,100%{stroke-width:2;filter:none}50%{stroke-width:4;filter:drop-shadow(0 0 6px rgba(37,87,214,.55))}}
 .gantt .g-l{font-size:15px}.gantt .g-l.hot{fill:var(--accent);font-weight:700}
 .gantt .g-m{font-size:15px}.gantt .g-m.hot{font-weight:700}.gantt .w-l{fill:var(--accent);font-weight:700;font-size:13.3px}
 .tiles{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
@@ -637,12 +639,50 @@ svg .ref text{fill:var(--navy);font-weight:700;font-size:14px}
 .capbar .cb-cap span{position:absolute;right:-4px;top:-26px;white-space:nowrap;color:var(--navy);font-weight:700}
 .capbar .cb-leg{list-style:none;margin:0;padding:0;position:absolute;top:70px;display:flex;gap:18px;color:var(--ink)}
 .capbar .cb-leg i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+/* premium skin: depth, gradients and type hierarchy on top of the shared geometry */
+html,body{background:radial-gradient(1400px 900px at 50% 0%,#16233f 0%,#070d1c 70%)}
+#stage{box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);border-radius:14px}
+.slide{border-radius:14px;transform:scale(.985);transition:opacity .5s var(--ease),transform .8s var(--ease),visibility 0s .5s;
+  background:radial-gradient(900px 520px at 100% 0%,rgba(37,87,214,.06),transparent 60%),linear-gradient(180deg,#fff 0%,#fff 72%,#F6F8FB 100%)}
+.slide.current{transform:none;transition:opacity .5s var(--ease),transform .8s var(--ease)}
+.el[data-step]:not([data-step="0"]){filter:blur(6px)}
+.el.shown{filter:none!important;transition:opacity .55s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
+h1.text{letter-spacing:-.025em;font-weight:760!important;line-height:1.08}
+.slide:not(.dark) h1.r-title::before{content:"";position:absolute;left:-20px;top:22%;bottom:22%;width:5px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--gold))}
+.slide:not(.dark) h1.r-title{overflow:visible}
+.slide:not(.dark)>.r-decor[style*="top:0.0px"]{background:linear-gradient(90deg,var(--navy) 0%,var(--accent) 65%,var(--gold) 100%)!important}
+.r-client,.r-page,.r-footer{letter-spacing:.01em}
+.r-sticker{border-radius:999px;letter-spacing:.08em;background:var(--g1)}
+.tracker li{border-radius:999px;padding:2px 12px;transition:background .3s}
+.tracker li.on{background:#__ACCENT_SOFT__;color:var(--accent)}
+.tracker li.on::after{display:none}
+.bullets h2{letter-spacing:-.012em;font-weight:720}
+.bullets .rule{border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.tile{background:#fff;border:1px solid var(--g2);border-top:0;border-radius:12px;box-shadow:0 8px 24px rgba(11,22,48,.07);position:relative;padding:10px 14px}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--g3)}
+.tile.hot::before{background:linear-gradient(90deg,var(--accent),var(--gold))}
+.tile .v{letter-spacing:-.02em;font-weight:760}
+.table table{border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(11,22,48,.06);letter-spacing:-.012em}
+.table th,.table td{padding:1px 5px;line-height:1.08}
+.table thead th{background:linear-gradient(90deg,var(--navy),#13244A);letter-spacing:.01em}
+.r-takeaway-band{border-radius:10px;background:linear-gradient(90deg,var(--navy) 0%,#13244A 70%,#1A2F6B 100%)!important;box-shadow:0 10px 28px rgba(11,22,48,.18)}
+.r-takeaway-band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,var(--gold),var(--accent))}
+.r-panel{border-radius:12px}
+/* title slide: midnight with soft emerald and gold light */
+.slide.dark>.r-background{background:radial-gradient(900px 640px at 88% 8%,rgba(37,87,214,.42),transparent 62%),radial-gradient(760px 560px at 0% 100%,rgba(232,182,90,.16),transparent 60%),var(--navy)!important}
+.slide.dark>.r-background::after{content:"";position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(circle at 70% 30%,#000,transparent 70%);mask-image:radial-gradient(circle at 70% 30%,#000,transparent 70%)}
+.slide.dark>.r-decor{background:linear-gradient(90deg,var(--gold),rgba(232,182,90,0))!important;height:6px!important;border-radius:3px}
+.slide.dark h1.r-title{letter-spacing:-.03em}
+.slide.dark .r-panel{background:rgba(19,36,74,.72)!important;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.slide.dark .r-panel-title{letter-spacing:.02em}
+.slide.dark .kpi-list li{border-bottom:1px solid rgba(255,255,255,.08)}
+.slide.dark .r-takeaway{color:#fff}
 /* HUD */
 #hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:6px 14px;color:#c9d1de;font:13px system-ui,sans-serif;opacity:.0;transition:opacity .3s}
 body:hover #hud,#hud:focus-within{opacity:1}
-#hud button{background:#1e2e52;color:#fff;border:1px solid #3b4a6b;border-radius:4px;padding:4px 10px;font:inherit;cursor:pointer}
-#hud button:focus-visible{outline:2px solid #f0a070;outline-offset:2px}
-#progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);width:0;transition:width .4s var(--ease);z-index:3}
+#hud button{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;backdrop-filter:blur(6px);padding:4px 10px;font:inherit;cursor:pointer}
+#hud button:focus-visible{outline:2px solid #e8b65a;outline-offset:2px}
+#progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));width:0;transition:width .4s var(--ease);z-index:3}
 #notes-panel{position:fixed;right:0;top:0;bottom:0;width:30vw;background:#f6f7f9;color:#1f2937;padding:20px 22px;overflow:auto;font:16px/1.5 system-ui,sans-serif;box-shadow:-4px 0 16px rgba(0,0,0,.3);display:none}
 body.notes #notes-panel{display:block}
 body.notes #viewport{right:30vw}
@@ -655,6 +695,7 @@ body.help #help{display:block}
 /* reduced motion: content still builds step by step, but appears without movement */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+  .el{filter:none!important}.slide{transform:none!important}
   .flow .stock,.flow .waste{display:none}
 }
 /* reader mode for narrow screens: slides stacked, fully built */
@@ -662,7 +703,8 @@ body.reader{overflow:auto;height:auto}
 body.reader #viewport{position:static;display:block}
 body.reader #stage{transform-origin:0 0;margin:0 auto}
 body.reader .slide{position:relative;opacity:1;visibility:visible;margin-bottom:calc(16px / var(--scale))}
-body.reader .el{opacity:1!important;transform:none!important}
+body.reader .el{opacity:1!important;transform:none!important;filter:none!important}
+body.reader .slide{transform:none}
 body.reader #hud{display:none}
 /* print / PDF: one slide per page, every build visible, no motion */
 @page{size:__W__px __H__px;margin:0}
@@ -671,7 +713,8 @@ body.reader #hud{display:none}
   #viewport{position:static;display:block}
   #stage{transform:none!important;width:__W__px;height:auto}
   .slide{position:relative;opacity:1!important;visibility:visible!important;width:__W__px;height:__H__px;break-after:page;page-break-after:always}
-  .el,.el li,.el .tile,.el tbody tr,.el .stage,.el .pain,.el .val,.el .g-m,.el .conn{opacity:1!important;transform:none!important;transition:none!important}
+  .el,.el li,.el .tile,.el tbody tr,.el .stage,.el .pain,.el .val,.el .g-m,.el .conn{opacity:1!important;transform:none!important;transition:none!important;filter:none!important}
+  #stage{box-shadow:none;border-radius:0}.slide{border-radius:0;transform:none!important}
   .grow-x,.grow-y,.pop,.seg{transform:none!important}
   .flow .stock,.flow .waste{display:none}
   #hud,#progress,#notes-panel,#help{display:none!important}
@@ -686,11 +729,6 @@ JS = r"""
   var stage=document.getElementById('stage'), live=document.getElementById('live');
   var idx=0, step=0, gen=0;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Calibri is ~8% narrower than the usual fallbacks: shrink type slightly when it is missing so boxes fit.
-  (function(){var c=document.createElement('canvas').getContext('2d');var t='The quick brown fox 0123456789';
-    c.font='40px monospace';var m=c.measureText(t).width;c.font='40px Calibri, monospace';var k=c.measureText(t).width;
-    c.font='40px Carlito, monospace';var k2=c.measureText(t).width;
-    if(m===k&&m===k2){document.documentElement.style.setProperty('--fs','0.9');}})();
   function fit(){
     var nv=document.body.classList.contains('notes');
     if(window.innerWidth<640&&!nv){document.body.classList.add('reader');}
@@ -779,6 +817,20 @@ JS = r"""
 """
 
 
+FONT_FILE = Path(__file__).parent / "fonts" / "Geist-Variable.woff2"  # SIL Open Font License, see fonts/
+
+
+def _font_face() -> str:
+    """Embed Geist so the deck renders identically offline and on machines without Calibri."""
+    if not FONT_FILE.exists():
+        return ""
+    b64 = base64.b64encode(FONT_FILE.read_bytes()).decode("ascii")
+    return (
+        "@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:block;"
+        f"src:url(data:font/woff2;base64,{b64}) format('woff2')}}"
+    )
+
+
 def render_html(spec: DeckSpec, out: Path) -> Path:
     total = len(spec.slides)
     css = (
@@ -792,6 +844,9 @@ def render_html(spec: DeckSpec, out: Path) -> Path:
         .replace("__W__", str(STAGE_W))
         .replace("__H__", str(STAGE_H))
         .replace("__FONT__", T.HTML_FONT_STACK)
+        .replace("__GOLD__", T.TITLE_ACCENT)
+        .replace("__ACCENT_SOFT__", T.ACCENT_SOFT)
+        .replace("__FONTFACE__", _font_face())
     )
     js = JS.replace("__W__", str(STAGE_W)).replace("__H__", str(STAGE_H))
     body = "".join(render_slide(s, total) for s in spec.slides)

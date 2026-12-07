@@ -13,23 +13,24 @@ import math
 import re
 
 # ----------------------------------------------------------------------------- palette (hex, no '#')
-NAVY = "14213D"  # ink: titles, structure
-INK = "262B33"  # body text
-ACCENT = "B5462A"  # the one highlight colour
-ACCENT_SOFT = "FBEFEB"  # accent tint for hotspot backgrounds
-GREY_900 = "3A4150"
-GREY_700 = "5E6675"  # secondary data / captions (AA on white)
-GREY_500 = "8C94A3"  # neutral data
-GREY_300 = "C5CAD3"  # de-emphasised data, gaps
-GREY_200 = "DDE1E7"  # rules, gridlines
-GREY_100 = "F1F3F6"  # panels
+NAVY = "0B1630"  # ink: titles, structure (deep midnight)
+INK = "1E2433"  # body text
+ACCENT = "2557D6"  # the one highlight colour (royal blue, AA on white)
+ACCENT_SOFT = "EAF0FD"  # accent tint for hotspot backgrounds
+GREY_900 = "334155"
+GREY_700 = "5B6577"  # secondary data / captions (AA on white and on GREY_100)
+GREY_500 = "8A94A6"  # neutral data
+GREY_300 = "CBD2DC"  # de-emphasised data, gaps
+GREY_200 = "E2E7EE"  # rules, gridlines
+GREY_100 = "F4F6F9"  # panels
 WHITE = "FFFFFF"
-NAVY_SOFT = "1E2E52"  # title-slide panel
-TITLE_ACCENT = "F0A070"  # accent on navy (AA large text)
-MUTED_ON_NAVY = "B8C0CC"
+NAVY_SOFT = "13244A"  # title-slide panel
+TITLE_ACCENT = "E8B65A"  # gold on midnight (AA)
+MUTED_ON_NAVY = "A9B4C7"
 
-FONT = "Calibri"
-HTML_FONT_STACK = "Calibri, Carlito, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+FONT = "Calibri"  # PowerPoint: a font every Office install has
+# HTML: Geist (SIL OFL) is embedded in deck.html, so the deck looks the same on every machine.
+HTML_FONT_STACK = "Geist, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 # ----------------------------------------------------------------------------- geometry (inches)
 SLIDE_W, SLIDE_H = 13.333, 7.5
