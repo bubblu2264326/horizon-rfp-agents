@@ -27,7 +27,14 @@ ALLOWED_TOKENS = re.compile(
 DIGIT = re.compile(r"\d")
 NEGATION = re.compile(
     r"\b(no|not|nothing|none|neither|nor|without|never|avoid\w*|rather than|instead of|exclud\w*|keep\w*|retain\w*|"
-    r"preserv\w*|leav\w*|on top of|alongside|around|wrap\w*|integrat\w* with)\b",
+    r"preserv\w*|leav\w*|on top of|alongside|around|wrap\w*|integrat\w* with|reject\w*|declin\w*|rul\w* out|"
+    r"defer\w*|forgo\w*|refus\w*|out of scope)\b",
+    re.I,
+)
+# Negation that follows the phrase: "Replacing the ERP is out of scope", "ERP replacement is not needed".
+NEGATION_AFTER = re.compile(
+    r"^\W{0,3}\s*(\w+\s+){0,4}?(is|are|was|would be|stays?|remains?)\s+(not|never|out of scope|excluded|unnecessary|"
+    r"off the table|ruled out|rejected)\b|^\W{0,3}\s*(not needed|out of scope|excluded|ruled out|rejected)\b",
     re.I,
 )
 
@@ -137,7 +144,9 @@ def g5_scope(rfp: RFP, slides: list[Slide]) -> GateResult:
             for p in pats:
                 for m in p.finditer(t):
                     window = t[max(0, m.start() - 60) : m.start()]
-                    if not NEGATION.search(window) and not NEGATION.search(m.group(0)):
+                    after = t[m.end() : m.end() + 60]
+                    negated = NEGATION.search(window) or NEGATION.search(m.group(0)) or NEGATION_AFTER.search(after)
+                    if not negated:
                         issues.append(
                             {
                                 "slide_id": s.id,

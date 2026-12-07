@@ -40,7 +40,7 @@ ABSOLUTE = re.compile(
 HEDGE = re.compile(
     r"\b(could|may|might|up to|as much as|potential(?:ly)?|possible|possibly|hypothes\w+|if\b|aim(?:s|ing)? to|"
     r"to be (?:tested|validated|confirmed|proven)|subject to|pending|indicative|unverified|vendor[- ]reported|"
-    r"vendor claims?|claims?\b|self[- ]reported|we (?:believe|estimate)|in the pilot|range of|upside)\b",
+    r"vendor claims?|claims?\b|self[- ]reported|we (?:believe|estimate)|in the pilot|range of|upside|would|risks?)\b",
     re.I,
 )
 MODERATE = re.compile(
@@ -70,6 +70,33 @@ SHORTFALL = re.compile(
     re.I,
 )
 MODELLED_PREFIXES = ("bc.", "lv.", "br.")
+
+# Sentences that are not outcome promises, so wording strength does not apply (found on the first live GCC run):
+# 1. stating a computed realism verdict or a shortfall: "margin, accuracy and availability are out of reach" is
+#    the code's conclusion about the client's target, not a claim that we will move a KPI;
+VERDICT_STATEMENT = re.compile(
+    r"\b(not achievable|unachievable|unrealistic|out of reach|short of|falls? short|stretch(?:es)?|"
+    r"not (?:reach|hit|achiev|meet)\w*|do(?:es)? not (?:reach|hit|meet|achieve)|cannot|can't|won't|will not|"
+    r"miss(?:ed|es)?|not equally attainable|only .{0,40}\b(?:reaches|meets|hits)\b|bracket\w*)",
+    re.I,
+)
+# 2. the ask: how much the client funds and when tranches release is a decision, not a forecast.
+ASK = re.compile(
+    r"\b(we ask|our ask|the ask|we request|we propose|tranches?|stage[- ]gated|fund(?:ing|s)?\b|commit(?:s|ted)? "
+    r"\$|invest(?:ment)? of|further spend|balance of)",
+    re.I,
+)
+BENEFIT = re.compile(r"\b(profit|benefit|saving|cash release|ebitda|margin|npv|payback|pays back|return)\b", re.I)
+
+
+def exempt(text: str) -> str | None:
+    """Why a sentence is outside G13's scope (None if it is an outcome claim to be checked)."""
+    if VERDICT_STATEMENT.search(text or ""):
+        return "states a computed verdict or shortfall"
+    if ASK.search(text or "") and not BENEFIT.search(text or "") and not kpis_in(text):
+        return "states the funding ask"
+    return None
+
 
 KPI_ALIASES = {
     "K-REV": ["revenue"],
@@ -172,7 +199,7 @@ def check_slide(
     issues = []
     for where, raw in claim_texts(slide):
         text = rendered(raw, facts)
-        if not is_outcome(text):
+        if not is_outcome(text) or exempt(text):
             continue
         st = classify(raw)
         sid = f"{slide.id}.{where}"

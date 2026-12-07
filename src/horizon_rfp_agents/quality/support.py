@@ -73,10 +73,29 @@ def cited_claims(slides: list[Slide], facts: dict[str, Fact]) -> list[AtomicClai
             if not cited:
                 continue
             text = rendered(raw, facts)
+            # Numbers the code owns (the client's own figures, the business case, computed realism ranges) are
+            # proven by G6/G15 against the registry, not by an outside quote: a verifier would rightly find no
+            # quote saying "your availability is 88%" and the two-verifier rule would delete a true sentence.
+            owned = [
+                facts[k].display
+                for k in fact_keys(raw)
+                if k in facts and facts[k].provenance in CODE_OWNED and facts[k].display
+            ]
+            external = [
+                facts[k].display
+                for k in fact_keys(raw)
+                if k in facts and facts[k].provenance == "evidence" and facts[k].display
+            ]
             for j, atom in enumerate(atomic_claims(text)):
+                if any(d in atom for d in owned) and not any(d in atom for d in external):
+                    continue
                 if direct or real or FACTUAL.search(atom):
                     out.append(AtomicClaim(f"{s.id}.{where}.{chr(97 + j)}", s.id, where, atom, cited))
     return out
+
+
+# Fact provenances whose values are computed or client-given and checked against the registry by code.
+CODE_OWNED = frozenset({"rfp", "business_case", "realism", "assumption", "config"})
 
 
 def evidence_block(ev: EvidencePack, ids: list[str], claims: list[Claim]) -> tuple[str, list[str]]:

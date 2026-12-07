@@ -15,6 +15,7 @@ both-order pairwise comparison, and a bull/bear debate precedes the Partner's ap
 from __future__ import annotations
 
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
@@ -61,7 +62,7 @@ def deck_json(slides: list[Slide], facts: dict[str, Fact]) -> str:
                 "right": {"heading": r(c.right.heading), "bullets": [r(b) for b in c.right.bullets]},
                 "takeaway": r(c.takeaway),
                 "evidence_ids": c.evidence_ids,
-                "assumption_flags": c.assumption_flags,
+                "assumption_flags": [r(f) for f in c.assumption_flags],  # judges see what the reader sees
             }
         )
     return json.dumps(out, indent=1)
@@ -309,10 +310,15 @@ class QAAgent:
             "CLIENT CONSTRAINTS:\n"
             + "\n".join(f"- {c.text}" for c in rfp.constraints)
             + (f"\nREVISION: {rfp.revision_note}" if rfp.revision_note else "")
-            + f"\n\nDETERMINISTIC GATE RESULTS (trust them for arithmetic, citations, scope, numbers):\n{gsum}\n\n"
-            "Verdict PASS only if there are no blocker or major issues. List at most 8 issues, most important first."
+            + f"\n\nDETERMINISTIC GATE RESULTS (context only):\n{gsum}\n\n"
+            "Those code checks (arithmetic, citations, scope, numbers, claim wording, fact-check) are scored and fixed "
+            "separately. Do NOT fail a checklist item or raise an issue because a code check failed, and do not "
+            "repeat their findings: judge only what code cannot - the argument, the story, the client fit, whether "
+            "you would sign this. Verdict PASS only if there are no blocker or major issues of that kind. List at "
+            "most 8 issues, most important first."
         )
         agg, detail = self._panel_checklist(critic, ctx, f"critique:{persona}:r{round_}", extra, use_panel=True)
+        agg = drop_gate_echoes(agg)
         det = critics.run_deterministic(critic, ctx)
         if det:  # code-decided items override the panel
             items = {i.id: i for i in agg.items}
@@ -362,6 +368,32 @@ class QAAgent:
 
         with ThreadPoolExecutor(max_workers=max(1, SETTINGS.judge_parallel)) as ex:
             return list(ex.map(one, critics.METHOD_CRITICS))
+
+
+GATE_ECHO = re.compile(r"\b(G\d{1,2}[a-z]?(?:-\w+)?|gate|deterministic (?:check|gate)s?|lexicon check)\b", re.I)
+
+
+def drop_gate_echoes(cl: Checklist) -> Checklist:
+    """Remove sign-off findings that only repeat a code check's failure. Those failures are already routed by
+    the code gate itself; echoed by a judge they count twice and keep the sign-off from passing."""
+    kept = [i for i in cl.issues if not GATE_ECHO.search(f"{i.problem} {i.fix}")]
+    dropped = len(cl.issues) - len(kept)
+    if not dropped:
+        return cl
+    items = cl.items
+    echoed_items = {i.check for i in cl.issues if GATE_ECHO.search(f"{i.problem} {i.fix}")}
+    still_failing = {i.check for i in kept}
+    for it in items:
+        # an item failed only on the strength of echoed gate findings passes again
+        if not it.passed and it.id in echoed_items and it.id not in still_failing:
+            it.passed = True
+            it.note = f"{it.note} [failed only by repeating a code check; that check is scored on its own]".strip()
+            for c in cl.checks:
+                if str(c.get("check", "")).startswith(f"[{it.id}]"):
+                    c["passed"], c["note"] = True, it.note
+    blocking = [i for i in kept if i.severity in ("blocker", "major")]
+    verdict = cl.verdict if blocking or any(not it.passed for it in items) else "PASS"
+    return cl.model_copy(update={"issues": kept, "items": items, "verdict": verdict})
 
 
 def as_gate(cl: Checklist, round_: int) -> GateResult:
