@@ -278,7 +278,7 @@ services:
 
   redis:
     # Valkey: BSD-licensed, protocol-compatible Redis fork (Linux Foundation). REDIS_URL works as is.
-    image: valkey/valkey:8.1.12-alpine3.24
+    image: valkey/valkey:9.2.0-alpine3.24
     restart: unless-stopped
     read_only: true
     # The entrypoint chowns /data then drops to the valkey user, so keep the default capabilities.
