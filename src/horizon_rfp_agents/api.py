@@ -59,6 +59,7 @@ ARTEFACTS = {
     "deck.pdf": "application/pdf",
     "trace.html": "text/html",
     "deck.html": "text/html",
+    "story.html": "text/html",
     "deck_qa.json": "application/json",
     **{
         f"{n}.json": "application/json"

@@ -52,7 +52,11 @@ def load_run_spec(run_dir: Path) -> DeckSpec:
 
 
 def render_outputs(
-    spec: DeckSpec, out_dir: Path, builds: bool | None = None, screenshots: bool = False
+    spec: DeckSpec,
+    out_dir: Path,
+    builds: bool | None = None,
+    screenshots: bool = False,
+    run_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Write deck.pptx, deck.html and deck_qa.json (and optional PNGs) for a spec. Returns the QA report."""
     from .html_renderer import render_html
@@ -63,9 +67,20 @@ def render_outputs(
     out_dir.mkdir(parents=True, exist_ok=True)
     pptx = PptxRenderer(spec, builds).render(out_dir / "deck.pptx")
     html = render_html(spec, out_dir / "deck.html")
+    _story(spec, out_dir, Path(run_dir) if run_dir else out_dir)
     report = run_qa(spec, pptx, html, png_dir=(out_dir / "deck_png") if screenshots else None)
     (out_dir / "deck_qa.json").write_text(json.dumps(report, indent=1))
     return report
+
+
+def _story(spec: DeckSpec, out_dir: Path, run_dir: Path) -> None:
+    """The animated walkthrough (story.html) beside the deck. Best effort: a missing fact drops a scene, not the run."""
+    from .story import render_story
+
+    try:
+        render_story(spec, run_dir, out_dir / "story.html")
+    except Exception as e:  # the deck is the deliverable; the walkthrough is a companion
+        print(f"[story] skipped: {e}")
 
 
 def refresh_deck(run_dir: Path) -> bool:
@@ -85,4 +100,4 @@ def refresh_deck(run_dir: Path) -> bool:
 
 
 def render_run(run_dir: Path, out_dir: Path | None = None, builds: bool | None = None, screenshots: bool = False):
-    return render_outputs(load_run_spec(run_dir), out_dir or Path(run_dir), builds, screenshots)
+    return render_outputs(load_run_spec(run_dir), out_dir or Path(run_dir), builds, screenshots, run_dir=run_dir)

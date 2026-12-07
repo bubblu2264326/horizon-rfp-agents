@@ -23,7 +23,7 @@ from .audit import AuditLog, FileAuditStore
 
 APPROVAL_FILE = "approval.json"
 # artefacts withheld until approval: the client-facing deliverables
-GATED_ARTEFACTS = frozenset({"deck.pptx", "deck.pdf", "deck.html"})
+GATED_ARTEFACTS = frozenset({"deck.pptx", "deck.pdf", "deck.html", "story.html"})
 
 _lock = threading.Lock()
 

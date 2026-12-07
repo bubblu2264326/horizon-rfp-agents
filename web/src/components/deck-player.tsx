@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Expand, Lock, ShieldAlert, ShieldCheck, ShieldX } from "lucide-react";
+import { ArrowUpRight, Expand, Lock, Play, Presentation, ShieldAlert, ShieldCheck, ShieldX } from "lucide-react";
 import { api, type DeckQa } from "@/lib/api";
 import { cn } from "@/lib/ui";
 
@@ -10,13 +10,25 @@ const H = 900;
 
 /**
  * The animated HTML deck (deck.html), scaled to fit its column. Clicks, arrow keys and swipes go to the deck itself;
- * the full-screen button presents it edge to edge.
+ * the full-screen button presents it edge to edge. Runs that have one also offer the animated walkthrough
+ * (story.html): a short click-through film of the proposal, built from the same facts as the deck.
  */
 export function DeckPlayer({ id, withheld, rejected }: { id: string; withheld: boolean; rejected?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(0);
   const [full, setFull] = useState(false);
+  const [view, setView] = useState<"deck" | "story">("deck");
+  const [hasStory, setHasStory] = useState(false);
+
+  useEffect(() => {
+    if (withheld) return;
+    let live = true;
+    api.probe(id, "story.html").then((s) => live && setHasStory(s === 200));
+    return () => {
+      live = false;
+    };
+  }, [id, withheld]);
 
   useEffect(() => {
     const el = box.current;
@@ -55,7 +67,7 @@ export function DeckPlayer({ id, withheld, rejected }: { id: string; withheld: b
       </div>
     );
 
-  const url = api.fileUrl(id, "deck.html");
+  const url = api.fileUrl(id, view === "story" ? "story.html" : "deck.html");
   return (
     <div>
       <div
@@ -70,7 +82,8 @@ export function DeckPlayer({ id, withheld, rejected }: { id: string; withheld: b
             <iframe
               ref={frame}
               src={url}
-              title="Proposal deck"
+              key={view}
+              title={view === "story" ? "Proposal walkthrough" : "Proposal deck"}
               width={W}
               height={H}
               style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}
@@ -81,6 +94,29 @@ export function DeckPlayer({ id, withheld, rejected }: { id: string; withheld: b
         )}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px]">
+        {hasStory && (
+          <div className="inline-flex rounded-lg border border-line-strong p-0.5" role="tablist" aria-label="View">
+            {(
+              [
+                ["story", "Walkthrough", Play],
+                ["deck", "Full deck", Presentation],
+              ] as const
+            ).map(([v, label, Icon]) => (
+              <button
+                key={v}
+                role="tab"
+                aria-selected={view === v}
+                onClick={() => setView(v)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition",
+                  view === v ? "bg-white/10 text-fg" : "text-muted hover:text-fg",
+                )}
+              >
+                <Icon className="size-3.5" /> {label}
+              </button>
+            ))}
+          </div>
+        )}
         <button
           onClick={() => box.current?.requestFullscreen?.()}
           className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3 py-1.5 font-medium text-ink transition hover:bg-white"
@@ -95,7 +131,11 @@ export function DeckPlayer({ id, withheld, rejected }: { id: string; withheld: b
         >
           Open in new tab <ArrowUpRight className="size-3 text-faint" />
         </a>
-        <span className="text-faint">Click, or use the arrow keys, to step through the slides.</span>
+        <span className="text-faint">
+          {view === "story"
+            ? "A two-minute animated walkthrough. Click or press → to move on; P plays it by itself."
+            : "Click, or use the arrow keys, to step through the slides."}
+        </span>
       </div>
     </div>
   );

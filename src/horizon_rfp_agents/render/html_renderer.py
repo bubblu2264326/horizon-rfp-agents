@@ -681,6 +681,7 @@ h1.text{letter-spacing:-.025em;font-weight:760!important;line-height:1.08}
 #hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:6px 14px;color:#c9d1de;font:13px system-ui,sans-serif;opacity:.0;transition:opacity .3s}
 body:hover #hud,#hud:focus-within{opacity:1}
 #hud button{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;backdrop-filter:blur(6px);padding:4px 10px;font:inherit;cursor:pointer}
+#hud #b-story{margin-left:auto;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;background:rgba(232,182,90,.12)}
 #hud button:focus-visible{outline:2px solid #e8b65a;outline-offset:2px}
 #progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));width:0;transition:width .4s var(--ease);z-index:3}
 #notes-panel{position:fixed;right:0;top:0;bottom:0;width:30vw;background:#f6f7f9;color:#1f2937;padding:20px 22px;overflow:auto;font:16px/1.5 system-ui,sans-serif;box-shadow:-4px 0 16px rgba(0,0,0,.3);display:none}
@@ -862,7 +863,8 @@ def render_html(spec: DeckSpec, out: Path) -> Path:
 <main id="viewport" aria-label="Presentation"><div id="stage">{body}</div></main>
 <div id="hud" role="toolbar" aria-label="Deck controls"><button id="b-prev" aria-label="Previous">&#8592;</button>
 <button id="b-next" aria-label="Next">&#8594;</button><span id="count" aria-hidden="true"></span>
-<button id="b-notes" aria-label="Toggle speaker notes">Notes (N)</button><span>? for keys</span></div>
+<button id="b-notes" aria-label="Toggle speaker notes">Notes (N)</button><span>? for keys</span>
+<a id="b-story" href="story.html">&#9654; Walkthrough</a></div>
 <aside id="notes-panel" aria-label="Speaker notes"><h2>Speaker notes</h2><div class="nt"></div><div class="next"></div></aside>
 <div id="help" role="dialog" aria-label="Keyboard shortcuts"><b>Keys</b><br>&#8594; / Space / click: next build<br>
 &#8592; / Backspace: back<br>&#8593; &#8595;: previous / next slide<br>B: show all builds<br>N: speaker notes<br>F: full screen<br>

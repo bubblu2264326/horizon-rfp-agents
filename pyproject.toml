@@ -80,6 +80,8 @@ ignore = [
 "tests/*" = ["B011"]
 # Prompts and the trace template are prose; wrapping them mid-sentence would hurt readability.
 "src/horizon_rfp_agents/report.py" = ["E501"]
+# The walkthrough embeds its CSS and JS as one string; minified-style lines are intended there.
+"src/horizon_rfp_agents/render/story.py" = ["E501"]
 "src/horizon_rfp_agents/agents/*.py" = ["E501"]
 # Lexicons, regexes and checklist prompts in the quality layer read better unwrapped.
 "src/horizon_rfp_agents/quality/*.py" = ["E501"]
