@@ -62,7 +62,48 @@
 
 :root { color-scheme: dark; }
 
+/* Light theme. Tailwind v4 builds bg-white/5, bg-black/20 … from --color-white / --color-black, so swapping
+   those two flips every translucent overlay at once; literal white (slide canvases, text on brand buttons)
+   uses #fff and is not affected. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-white: #0b0f17;
+  --color-black: #ffffff;
+  --color-ink: #f5f6f8;
+  --color-panel: #ffffff;
+  --color-raised: #eef0f4;
+  --color-line: rgb(15 23 42 / 0.09);
+  --color-line-strong: rgb(15 23 42 / 0.17);
+  --color-fg: #10141b;
+  --color-muted: #545b68;
+  --color-faint: #848b98;
+  --color-research: #0284c7;
+  --color-strategy: #7c3aed;
+  --color-qa: #c26a06;
+  --color-system: #64748b;
+  --color-pass: #059669;
+  --color-fail: #dc2626;
+  --color-warn: #b45309;
+  --color-brand: #e0552a;
+}
+:root[data-theme="light"] * { scrollbar-color: rgb(15 23 42 / 0.18) transparent; }
+:root[data-theme="light"] .backdrop {
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, rgb(240 102 58 / 0.09), transparent 60%),
+    radial-gradient(40rem 20rem at 85% 10%, rgb(124 58 237 / 0.06), transparent 60%),
+    linear-gradient(rgb(15 23 42 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 23 42 / 0.035) 1px, transparent 1px);
+}
+:root[data-theme="light"] .card {
+  background: var(--color-panel);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -16px rgb(15 23 42 / 0.18);
+}
+:root[data-theme="light"] .react-flow__edge-path { stroke: rgb(15 23 42 / 0.2); }
+:root[data-theme="light"] .grain::after { opacity: 0.025; }
+:root[data-theme="light"] .spotlight { --spot: rgb(15 23 42 / 0.04); --spot-edge: rgb(224 85 42 / 0.35); }
+
 html, body { background: var(--color-ink); color: var(--color-fg); }
+html.theme-switching * { transition: background-color .25s, border-color .25s, color .25s !important; }
 body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
 
 ::selection { background: rgb(240 102 58 / 0.35); }

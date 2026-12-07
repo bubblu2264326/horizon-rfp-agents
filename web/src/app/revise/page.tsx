@@ -98,7 +98,7 @@ function Revise() {
                   base === r.id ? "border-brand bg-brand" : "border-line-strong",
                 )}
               >
-                {base === r.id && <Check className="size-2.5 text-white" />}
+                {base === r.id && <Check className="size-2.5 text-[#fff]" />}
               </span>
               <span className="min-w-0">
                 <span className="line-clamp-1 text-[13px]">{proposalTitle(r)}</span>
@@ -176,7 +176,7 @@ function Revise() {
                     <button
                       onClick={apply}
                       disabled={busy != null}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-[13px] font-medium text-white shadow-[0_0_30px_-8px_#f0663a] transition hover:brightness-110 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-[13px] font-medium text-[#fff] shadow-[0_0_30px_-8px_#f0663a] transition hover:brightness-110 disabled:opacity-50"
                     >
                       {busy === "live" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Play className="size-3.5 fill-current" />}
                       Yes, update the proposal <ArrowRight className="size-3.5" />

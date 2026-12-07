@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { api, type RfpDoc, type Run } from "@/lib/api";
 import { useConfig, useHealth } from "@/lib/use-api";
 import { ago, cn, residencyLabel, runLabel, STATUS } from "@/lib/ui";
+import { ThemeToggle } from "@/components/theme";
 
 export function useRuns() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -180,8 +181,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
   return (
     <>
-      <div className="px-4 pb-4 pt-4">
+      <div className="flex items-center justify-between gap-2 px-4 pb-4 pt-4">
         <Logo />
+        <ThemeToggle />
       </div>
       <div className="space-y-1 px-3 pb-4">
         <Link

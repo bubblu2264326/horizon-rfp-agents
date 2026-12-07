@@ -174,7 +174,7 @@ export function BuildProgress({ s, elapsed }: { s: StreamState; elapsed: number 
           <span className="flex items-center gap-2 text-[11px]">
             <span className={technical ? "text-brand" : "text-faint"}>{technical ? "On" : "Off"}</span>
             <span className={cn("relative h-5 w-9 rounded-full transition", technical ? "bg-brand" : "bg-white/10")}>
-              <span className={cn("absolute top-0.5 size-4 rounded-full bg-white transition-all", technical ? "left-[18px]" : "left-0.5")} />
+              <span className={cn("absolute top-0.5 size-4 rounded-full bg-[#fff] shadow transition-all", technical ? "left-[18px]" : "left-0.5")} />
             </span>
           </span>
         </button>

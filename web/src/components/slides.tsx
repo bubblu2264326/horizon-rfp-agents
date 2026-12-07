@@ -29,9 +29,9 @@ const CHART_NAME: Record<string, string> = {
 export function SlideCanvas({ slide, deck, index }: { slide: Slide; deck: DeckData; index: number }) {
   const isTitle = slide.layout === "title" || index === 0;
   return (
-    <div className="@container relative aspect-video w-full overflow-hidden rounded-[inherit] bg-white text-[#1b2333]">
+    <div className="@container relative aspect-video w-full overflow-hidden rounded-[inherit] bg-[#fff] text-[#1b2333]">
       <div className="flex h-[15%] items-center bg-[#14213D] px-[4%]">
-        <p className="line-clamp-2 text-[2.15cqw] font-semibold leading-tight text-white">{slide.title}</p>
+        <p className="line-clamp-2 text-[2.15cqw] font-semibold leading-tight text-[#fff]">{slide.title}</p>
       </div>
       {isTitle && !slide.left ? (
         <div className="flex h-[70%] flex-col justify-center px-[6%]">
@@ -187,7 +187,7 @@ function Table({ head, rows, verdictCol }: { head: string[]; rows: (string | und
   return (
     <table className="mt-[2.5%] w-full text-[1cqw]">
       <thead>
-        <tr className="bg-[#14213D] text-white">
+        <tr className="bg-[#14213D] text-[#fff]">
           {head.map((h) => (
             <th key={h} className="px-[1.2%] py-[0.5cqw] text-left font-medium">{h}</th>
           ))}

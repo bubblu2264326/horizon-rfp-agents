@@ -141,7 +141,7 @@ export function HeroOrbit({ gates: count = 14 }: { gates?: number }) {
           {[2, 1, 0].map((i) => (
             <motion.div
               key={i}
-              className="absolute inset-0 rounded-md border border-white/15 bg-[#14171c] shadow-xl"
+              className="absolute inset-0 rounded-md border border-white/15 bg-raised shadow-xl"
               style={{ zIndex: 3 - i }}
               animate={{ x: i * 7, y: -i * 7, opacity: 1 - i * 0.3 }}
               transition={{ duration: 0.8 }}
@@ -192,10 +192,10 @@ export function HeroOrbit({ gates: count = 14 }: { gates?: number }) {
               transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: "easeOut" }}
             />
             <div
-              className="relative grid size-[clamp(44px,10vw,60px)] place-items-center rounded-2xl border bg-[#0e1014]/90 backdrop-blur"
+              className="relative grid size-[clamp(44px,10vw,60px)] place-items-center rounded-2xl border bg-panel/90 backdrop-blur"
               style={{
                 borderColor: `${AGENT_COLOR[a.key]}66`,
-                boxShadow: `0 0 40px -8px ${AGENT_COLOR[a.key]}, inset 0 1px 0 rgb(255 255 255 / 0.08)`,
+                boxShadow: `0 0 40px -8px ${AGENT_COLOR[a.key]}, inset 0 1px 0 color-mix(in oklab, var(--color-white) 8%, transparent)`,
               }}
             >
               <a.icon className="size-[45%]" style={{ color: AGENT_COLOR[a.key] }} />

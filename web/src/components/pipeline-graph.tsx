@@ -204,8 +204,8 @@ export function PipelineGraph({
       const color = live
         ? "#f0663a"
         : travelled
-          ? "rgba(255,255,255,0.38)"
-          : "rgba(255,255,255,0.12)";
+          ? "color-mix(in oklab, var(--color-white) 38%, transparent)"
+          : "color-mix(in oklab, var(--color-white) 12%, transparent)";
       return {
         id: key,
         source: e.source,
@@ -225,8 +225,8 @@ export function PipelineGraph({
               ? "pass / cap"
               : undefined
             : undefined,
-        labelStyle: { fill: "#8b8f98", fontSize: 10 },
-        labelBgStyle: { fill: "#08090b" },
+        labelStyle: { fill: "var(--color-muted)", fontSize: 10 },
+        labelBgStyle: { fill: "var(--color-ink)" },
       };
     });
     return { nodes, edges };
@@ -266,7 +266,7 @@ export function PipelineGraph({
               variant={BackgroundVariant.Dots}
               gap={22}
               size={1}
-              color="rgba(255,255,255,0.06)"
+              color="color-mix(in oklab, var(--color-white) 6%, transparent)"
             />
           </ReactFlow>
         )}

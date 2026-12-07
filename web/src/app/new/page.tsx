@@ -84,7 +84,7 @@ export default function NewProposalPage() {
               <span
                 className={cn(
                   "grid size-5 shrink-0 place-items-center rounded-full font-mono text-[10.5px]",
-                  i < step ? "bg-pass/20 text-pass" : i === step ? "bg-brand text-white" : "bg-white/5",
+                  i < step ? "bg-pass/20 text-pass" : i === step ? "bg-brand text-[#fff]" : "bg-white/5",
                 )}
               >
                 {i < step ? <Check className="size-3" /> : i + 1}

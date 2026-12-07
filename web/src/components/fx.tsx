@@ -8,8 +8,8 @@ import { cn } from "@/lib/ui";
 export function SpotlightCard({
   children,
   className,
-  color = "rgb(255 255 255 / 0.07)",
-  edge = "rgb(255 255 255 / 0.35)",
+  color = "color-mix(in oklab, var(--color-white) 7%, transparent)",
+  edge = "color-mix(in oklab, var(--color-white) 35%, transparent)",
 }: {
   children: React.ReactNode;
   className?: string;
