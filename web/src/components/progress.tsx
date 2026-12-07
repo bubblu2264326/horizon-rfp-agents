@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, LoaderCircle, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, LoaderCircle, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { STEP_COPY, type StreamState } from "@/lib/run-stream";
 import { AGENT_COLOR, agentOf, cn, secs } from "@/lib/ui";
 import { PipelineGraph } from "./pipeline-graph";
@@ -12,7 +12,7 @@ const MAIN = ["intake", "research", "storyboard", "skeleton_review", "write_slid
 
 /** The view while a proposal is being built: where it is, what it is doing, and what it has produced so far. */
 export function BuildProgress({ s, elapsed }: { s: StreamState; elapsed: number }) {
-  const [technical, setTechnical] = useState(false);
+  const [technical, setTechnical] = useState(true); // the agent graph is the clearest view of the run: on by default
 
   // Fixing rounds only appear once the reviewers actually send work back.
   const steps = useMemo(() => {
@@ -157,11 +157,26 @@ export function BuildProgress({ s, elapsed }: { s: StreamState; elapsed: number 
         </section>
 
         <button
+          role="switch"
+          aria-checked={technical}
           onClick={() => setTechnical((t) => !t)}
-          className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-[12.5px] text-muted transition hover:bg-white/[0.03] hover:text-fg"
+          className={cn(
+            "flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[12.5px] transition",
+            technical ? "border-brand/40 bg-brand/[0.05] text-fg" : "border-line text-muted hover:bg-white/[0.03] hover:text-fg",
+          )}
         >
-          Technical view: agent graph and event log
-          <ChevronDown className={cn("size-4 transition", technical && "rotate-180")} />
+          <span>
+            <span className="font-medium">Agent graph and event log</span>
+            <span className="block text-[11.5px] text-faint">
+              {technical ? "Shown below: which agent is working and every step it logs" : "Hidden: turn on to watch the agents step by step"}
+            </span>
+          </span>
+          <span className="flex items-center gap-2 text-[11px]">
+            <span className={technical ? "text-brand" : "text-faint"}>{technical ? "On" : "Off"}</span>
+            <span className={cn("relative h-5 w-9 rounded-full transition", technical ? "bg-brand" : "bg-white/10")}>
+              <span className={cn("absolute top-0.5 size-4 rounded-full bg-white transition-all", technical ? "left-[18px]" : "left-0.5")} />
+            </span>
+          </span>
         </button>
       </div>
 
