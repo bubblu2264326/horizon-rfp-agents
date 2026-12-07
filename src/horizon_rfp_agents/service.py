@@ -77,6 +77,16 @@ def _headline(run_dir: Path) -> dict[str, Any]:
     return {"slides": len(slides), "headline": slides[0].get("title"), "ask": slides[0].get("takeaway")}
 
 
+def _client(run_dir: Path) -> dict[str, Any]:
+    """The client the proposal is for (from the run's own brief), so lists can tell proposals apart."""
+    f = run_dir / "rfp.json"
+    try:
+        name = json.loads(f.read_text()).get("client") if f.exists() else None
+    except (json.JSONDecodeError, OSError):
+        name = None
+    return {"client": name} if name else {}
+
+
 def summarize(manifest: dict[str, Any], run_dir: Path | None = None) -> dict[str, Any]:
     c = manifest.get("cost", {})
     gates = manifest.get("final_gates", {})
@@ -93,6 +103,7 @@ def summarize(manifest: dict[str, Any], run_dir: Path | None = None) -> dict[str
         "wall_clock_s": c.get("wall_clock_s"),
         "rfp_version": manifest.get("rfp_version"),
         **(_headline(run_dir) if run_dir else {}),
+        **(_client(run_dir) if run_dir else {}),
     }
 
 

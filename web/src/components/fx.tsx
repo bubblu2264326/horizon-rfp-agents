@@ -68,10 +68,10 @@ export function Aurora({ className }: { className?: string }) {
 export function SectionHead({ eyebrow, title, body }: { eyebrow: string; title: React.ReactNode; body?: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0.001, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-15% 0px" }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="max-w-2xl"
     >
       <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">{eyebrow}</p>

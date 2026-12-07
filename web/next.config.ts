@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_ORIGIN}/api/:path*` }];
   },
+  // The dev-mode Next.js badge sits bottom-right, clear of the sidebar footer.
+  devIndicators: { position: "bottom-right" },
   // Gzip buffers server-sent events; the run timeline must stream.
   compress: false,
   turbopack: {

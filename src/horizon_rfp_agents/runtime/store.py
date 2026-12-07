@@ -132,6 +132,16 @@ def _headline(run_dir: Path) -> dict[str, Any]:
     return {"slides": len(slides), "headline": slides[0].get("title"), "ask": slides[0].get("takeaway")}
 
 
+def _client(run_dir: Path) -> dict[str, Any]:
+    """The client the proposal is for (from the run's own brief), so lists can tell proposals apart."""
+    f = run_dir / "rfp.json"
+    try:
+        name = json.loads(f.read_text()).get("client") if f.exists() else None
+    except (json.JSONDecodeError, OSError):
+        name = None
+    return {"client": name} if name else {}
+
+
 def _atomic_write(path: Path, data: str) -> None:
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(data)
@@ -209,6 +219,8 @@ class FileRunStore:
                 man = d / "manifest.json"
                 if man.exists():
                     summary.setdefault("revision_note", json.loads(man.read_text()).get("revision_note"))
+            if not summary.get("client"):
+                summary.update(_client(d))
             status["summary"] = summary
             return status
         m = d / "manifest.json"

@@ -14,6 +14,8 @@ export type RunStatus =
 export type Residency = "global" | "gcc" | "gcc-sa" | (string & {});
 
 export interface RunSummary {
+  /** The client the proposal is for, from the run's own brief. */
+  client?: string;
   slides?: number;
   qa_rounds?: number;
   gates_passed?: number;

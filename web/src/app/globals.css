@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Collapsed sidebar, set on <html data-sidebar="collapsed"> before first paint. */
+@custom-variant sb-collapsed (:root[data-sidebar="collapsed"] &:not(.sb-drawer *));
+
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -12,6 +15,7 @@
   --color-fg: #e8e9ec;
   --color-muted: #8b8f98;
   --color-faint: #5b606a;
+  --color-sidebar: #0e1015;
 
   --color-research: #38bdf8;
   --color-strategy: #a78bfa;
@@ -77,6 +81,7 @@
   --color-fg: #10141b;
   --color-muted: #545b68;
   --color-faint: #848b98;
+  --color-sidebar: #eceef2;
   --color-research: #0284c7;
   --color-strategy: #7c3aed;
   --color-qa: #c26a06;
@@ -205,3 +210,9 @@ body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
   .motion-packet { display: none; }
 }
+
+/* Sidebar: width and labels animate with CSS, so a saved state applies before hydration with no flash. */
+.sidebar { transition: width 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
+.sb-fade { transition: opacity 0.18s ease 0.08s; }
+:root[data-sidebar="collapsed"] .sb-fade:not(.sb-drawer *) { opacity: 0; pointer-events: none; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .sidebar, .sb-fade { transition: none; } }
