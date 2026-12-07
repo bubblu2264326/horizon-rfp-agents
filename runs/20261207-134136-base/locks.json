@@ -1,0 +1,52 @@
+{
+ "levers": [
+  {
+   "id": "LV-WM-2",
+   "name": "Expiry-triggered markdown and date-code discipline",
+   "category": "waste",
+   "pillar": "Waste & margin: expiry, spoilage, overstock, shrinkage",
+   "time_to_value": "0-6 months"
+  },
+  {
+   "id": "LV-DAI-1",
+   "name": "Inventory-record integrity and targeted cycle counting",
+   "category": "lost_sales",
+   "pillar": "Data & AI: models, optimisation, integration, governance",
+   "time_to_value": "0-6 months"
+  },
+  {
+   "id": "LV-WM-3",
+   "name": "Inventory record accuracy and stock integrity",
+   "category": "inventory",
+   "pillar": "Waste & margin: expiry, spoilage, overstock, shrinkage",
+   "time_to_value": "0-6 months"
+  },
+  {
+   "id": "LV-DAI-5",
+   "name": "Integration and governance: one metric set, on-shelf availability measurement, one benefits ledger",
+   "category": "enabler",
+   "pillar": "Data & AI: models, optimisation, integration, governance",
+   "time_to_value": "0-6 months"
+  },
+  {
+   "id": "LV-WM-1",
+   "name": "Waste and shrink measurement spine",
+   "category": "enabler",
+   "pillar": "Waste & margin: expiry, spoilage, overstock, shrinkage",
+   "time_to_value": "0-6 months"
+  }
+ ],
+ "headline_template": "Fund a {{bc.g0_y1}} stage-gated pilot now: three of your eight targets (gross margin, forecast accuracy and on-shelf availability) are not achievable and four are stretches; the base case is modelled to pay back {{bc.payback_cash}} on cash.",
+ "governing_thought": "Fund a {{bc.g0_y1}} stage-gated pilot now: three of your eight targets (gross margin, forecast accuracy and on-shelf availability) are not achievable and four are stretches; the base case is modelled to pay back {{bc.payback_cash}} on cash.",
+ "verdicts": {
+  "K-REV": "Realistic",
+  "K-GM": "Unrealistic",
+  "K-WASTE": "Stretch",
+  "K-LOST": "Stretch",
+  "K-INV": "Stretch",
+  "K-FA": "Unrealistic",
+  "K-OSA": "Unrealistic",
+  "K-OTD": "Stretch"
+ },
+ "source": "this run"
+}

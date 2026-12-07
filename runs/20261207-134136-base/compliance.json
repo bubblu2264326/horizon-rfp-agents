@@ -1,0 +1,360 @@
+{
+ "schema": "horizon.compliance/v1",
+ "run_id": "20261207-134136-base",
+ "generated_utc": "2026-12-07T09:04:24+00:00",
+ "run_status": "succeeded",
+ "tenant": null,
+ "actor": "system",
+ "residency": {
+  "profile": "global",
+  "description": "Development and synthetic data. Any processing region. Training-on-data providers are tolerated up to `confidential` (and flagged in the compliance report); personal data is refused by every endpoint that is not cleared for it.",
+  "home_region": null,
+  "allowed_regions": [
+   "*"
+  ],
+  "personal_data_regions": [
+   "*"
+  ],
+  "training_providers_tolerated_up_to": "confidential",
+  "policy_file": "/home/saad/Documents/AI FDE/rfp-agent/src/horizon_rfp_agents/gateway/policy.yaml"
+ },
+ "data": {
+  "inputs": {
+   "rfp": "confidential",
+   "revision_request": "confidential",
+   "evidence_pack": "public",
+   "business_case_assumptions": "confidential",
+   "benchmarks": "public"
+  },
+  "classes_processed": {
+   "confidential": 235
+  },
+  "highest_class": "confidential",
+  "personal_data_sent_to_models": false
+ },
+ "models": [
+  {
+   "endpoint": "deepseek",
+   "operator": "DeepSeek API (Hangzhou DeepSeek AI)",
+   "provider": "deepseek",
+   "model": "deepseek-flash",
+   "region": "CN",
+   "in_gcc": false,
+   "cross_border": null,
+   "training_on_data": "unknown",
+   "roles": [
+    "research",
+    "strategy"
+   ],
+   "agents": [
+    "qa",
+    "research",
+    "strategy"
+   ],
+   "purposes": [
+    "address",
+    "assumption_review",
+    "critic:chart_craft",
+    "critic:pyramid",
+    "debate:bull:s1",
+    "debate:bull:s2",
+    "ghost_deck:lead-with-recommendation",
+    "ghost_deck:lead-with-value",
+    "ghost_deck:lead-with-verdict",
+    "ghost_deck_rev",
+    "headline_polish",
+    "issue_tree",
+    "kpi_rationales",
+    "slide:S01",
+    "slide:S01:rev1",
+    "slide:S01:rev2",
+    "slide:S02",
+    "slide:S02:rev2",
+    "slide:S03",
+    "slide:S03:rev2",
+    "slide:S03:rev4",
+    "slide:S04",
+    "slide:S04:rev1",
+    "slide:S04:rev2",
+    "slide:S05",
+    "slide:S06",
+    "slide:S06:rev1",
+    "slide:S07",
+    "slide:S07:rev1",
+    "slide:S07:rev4",
+    "slide:S08",
+    "slide:S08:rev1",
+    "slide:S09",
+    "slide:S09:rev1",
+    "slide:S10",
+    "slide:S10:rev1",
+    "slide:S11",
+    "slide:S11:rev1",
+    "slide:S12",
+    "slide:S12:rev1",
+    "slide:S12:rev2",
+    "slide:S13",
+    "slide:S13:rev2",
+    "slide:S13:rev3",
+    "slide:S14",
+    "slide:S14:rev3",
+    "slide:S14:rev7",
+    "slide:S15",
+    "slide:S15:rev1",
+    "workstream:Data & AI",
+    "workstream:Sales growth",
+    "workstream:Supply & demand",
+    "workstream:Waste & margin"
+   ],
+   "data_classes": [
+    "confidential"
+   ],
+   "calls": 96,
+   "live_calls": 67,
+   "cache_hits": 29,
+   "failed_calls": 0
+  },
+  {
+   "endpoint": "gemini",
+   "operator": "Google Gemini API (AI Studio, free tier)",
+   "provider": "gemini",
+   "model": "gemini-4-hydrogen",
+   "region": "GLOBAL",
+   "in_gcc": false,
+   "cross_border": null,
+   "training_on_data": "true",
+   "roles": [
+    "judge"
+   ],
+   "agents": [
+    "qa"
+   ],
+   "purposes": [
+    "critic:chart_craft",
+    "critic:domain",
+    "critic:procurement",
+    "critic:pyramid",
+    "critic:story",
+    "critic:storyboard",
+    "critic:strategy_kernel",
+    "critique:ceo",
+    "critique:partner",
+    "debate:bear:s1",
+    "debate:bear:s2",
+    "ghost_score:pyramid:lead-with-recommendation",
+    "ghost_score:pyramid:lead-with-value",
+    "ghost_score:pyramid:lead-with-verdict",
+    "ghost_score:storyboard:lead-with-recommendation",
+    "ghost_score:storyboard:lead-with-value",
+    "ghost_score:storyboard:lead-with-verdict",
+    "skeleton_review:s1",
+    "skeleton_review:s2",
+    "support_r1:v2",
+    "support_r2:v2",
+    "support_r3:v2",
+    "support_r4:v2",
+    "support_r5:v2"
+   ],
+   "data_classes": [
+    "confidential"
+   ],
+   "calls": 78,
+   "live_calls": 6,
+   "cache_hits": 10,
+   "failed_calls": 53
+  },
+  {
+   "endpoint": "gemini",
+   "operator": "Google Gemini API (AI Studio, free tier)",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "region": "GLOBAL",
+   "in_gcc": false,
+   "cross_border": null,
+   "training_on_data": "true",
+   "roles": [
+    "judge",
+    "verifier"
+   ],
+   "agents": [
+    "qa"
+   ],
+   "purposes": [
+    "critic:chart_craft",
+    "critic:domain",
+    "critic:procurement",
+    "critic:pyramid",
+    "critic:story",
+    "critic:storyboard",
+    "critic:strategy_kernel",
+    "critique:ceo",
+    "critique:ceo:r1:gemini:gemini-3.5-flash-lite",
+    "critique:ceo:r2:gemini:gemini-3.5-flash-lite",
+    "critique:ceo:r3:gemini:gemini-3.5-flash-lite",
+    "critique:ceo:r4:gemini:gemini-3.5-flash-lite",
+    "critique:ceo:r5:gemini:gemini-3.5-flash-lite",
+    "critique:partner",
+    "critique:partner:r1:gemini:gemini-3.5-flash-lite",
+    "critique:partner:r2:gemini:gemini-3.5-flash-lite",
+    "critique:partner:r3:gemini:gemini-3.5-flash-lite",
+    "critique:partner:r4:gemini:gemini-3.5-flash-lite",
+    "critique:partner:r5:gemini:gemini-3.5-flash-lite",
+    "skeleton_review:s1:gemini:gemini-3.5-flash-lite",
+    "skeleton_review:s2:gemini:gemini-3.5-flash-lite",
+    "support_r1:v1",
+    "support_r2:v1",
+    "support_r2:v2",
+    "support_r3:v1",
+    "support_r3:v2",
+    "support_r4:v1",
+    "support_r4:v2",
+    "support_r5:v1",
+    "support_r5:v2"
+   ],
+   "data_classes": [
+    "confidential"
+   ],
+   "calls": 70,
+   "live_calls": 56,
+   "cache_hits": 3,
+   "failed_calls": 11
+  }
+ ],
+ "redaction": {
+  "enabled": true,
+  "engine": "regex + checksum (Luhn, ISO 13616) v1; names by honorific/field/tenant list",
+  "totals": {},
+  "calls_with_redactions": 0,
+  "vault": "in-memory per call; never persisted",
+  "limitations": "Structured identifiers (email, GCC phone, Saudi ID/Iqama, Emirates ID, IBAN, card, secrets) are detected with checksums. Person names are caught only with an honorific, a labelled field or a tenant-supplied list; bare names in free text may pass through."
+ },
+ "policy": {
+  "decisions": {
+   "unavailable": 244,
+   "allowed": 486
+  },
+  "refusals": [],
+  "violations": 0
+ },
+ "human_review": {
+  "required": false,
+  "status": "not_required"
+ },
+ "audit": {
+  "file": "audit.jsonl",
+  "records": 246,
+  "head": "aeddc5f0e39aae6f3979175e516e85519414684b3f6e4eb1127d24390d2fa8ba",
+  "keyed": false,
+  "verify": "horizon audit verify 20261207-134136-base"
+ },
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "TRAINING_PROVIDER",
+   "message": "deepseek (DeepSeek API (Hangzhou DeepSeek AI)) may use prompts for training (training_on_data=unknown); acceptable for synthetic or public data only."
+  },
+  {
+   "severity": "warning",
+   "code": "TRAINING_PROVIDER",
+   "message": "gemini (Google Gemini API (AI Studio, free tier)) may use prompts for training (training_on_data=true); acceptable for synthetic or public data only."
+  },
+  {
+   "severity": "warning",
+   "code": "OUTSIDE_GCC",
+   "message": "deepseek processes in CN (outside the GCC). Not suitable for GCC client data without a transfer basis; use residency 'gcc'."
+  },
+  {
+   "severity": "warning",
+   "code": "OUTSIDE_GCC",
+   "message": "gemini processes in GLOBAL (outside the GCC). Not suitable for GCC client data without a transfer basis; use residency 'gcc'."
+  },
+  {
+   "severity": "info",
+   "code": "NO_HUMAN_GATE",
+   "message": "Release did not require human approval (set HORIZON_REQUIRE_APPROVAL=1 for client work)."
+  },
+  {
+   "severity": "info",
+   "code": "AUDIT_UNKEYED",
+   "message": "Audit chain uses plain SHA-256; set HORIZON_AUDIT_KEY for an HMAC-keyed chain."
+  }
+ ],
+ "frameworks": [
+  {
+   "framework": "DIFC DP Regulation 10",
+   "requirement": "Register of AI systems used, with purpose and processing location",
+   "status": "met",
+   "evidence": "compliance.json `models` + audit.jsonl"
+  },
+  {
+   "framework": "DIFC DP Regulation 10",
+   "requirement": "Notice and explainability to the recipient",
+   "status": "met",
+   "evidence": "compliance appendix slide (`slide`), trace.html evidence trail"
+  },
+  {
+   "framework": "DIFC DP Regulation 10",
+   "requirement": "Human oversight before outputs are relied on",
+   "status": "partial",
+   "evidence": "`human_review`"
+  },
+  {
+   "framework": "DIFC DP Regulation 10",
+   "requirement": "Autonomous Systems Officer for high-risk processing",
+   "status": "client",
+   "evidence": "deployer's organisational duty"
+  },
+  {
+   "framework": "SDAIA AI Ethics Principles",
+   "requirement": "Privacy & security: minimise personal data sent to models",
+   "status": "met",
+   "evidence": "`redaction`"
+  },
+  {
+   "framework": "SDAIA AI Ethics Principles",
+   "requirement": "Accountability & transparency: traceable decisions",
+   "status": "met",
+   "evidence": "hash-chained audit log, `policy.decisions`"
+  },
+  {
+   "framework": "KSA PDPL / UAE PDPL",
+   "requirement": "No cross-border transfer of personal data without a legal basis",
+   "status": "met",
+   "evidence": "personal data sent: no"
+  },
+  {
+   "framework": "KSA PDPL / UAE PDPL",
+   "requirement": "DPA, sub-processor list, SCCs, controller-register filing",
+   "status": "client",
+   "evidence": "contractual; see docs/compliance.md"
+  }
+ ],
+ "slide": {
+  "title": "How AI was used to prepare this proposal",
+  "residency": "global",
+  "processing_regions": [
+   "CN",
+   "GLOBAL"
+  ],
+  "all_processing_in_gcc": false,
+  "models": [
+   "deepseek-flash via DeepSeek API (Hangzhou DeepSeek AI) (CN)",
+   "gemini-4-hydrogen via Google Gemini API (AI Studio, free tier) (GLOBAL)",
+   "gemini-3.5-flash-lite via Google Gemini API (AI Studio, free tier) (GLOBAL)"
+  ],
+  "highest_data_class": "confidential",
+  "personal_data_sent_to_models": false,
+  "redactions_total": 0,
+  "policy_refusals": 0,
+  "human_review": "not_required",
+  "reviewer": null,
+  "audit_head": "aeddc5f0e39aae6f",
+  "bullets": [
+   "Models: deepseek-flash, gemini-3.5-flash-lite, gemini-4-hydrogen; processed in CN, GLOBAL.",
+   "Highest data class sent: confidential; personal data sent to models: no.",
+   "0 personal-data / secret item(s) masked before any model call.",
+   "Human review: not required.",
+   "Every model call is in a tamper-evident audit log (head aeddc5f0e39a…)."
+  ]
+ }
+}

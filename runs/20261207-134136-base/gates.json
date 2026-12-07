@@ -1,0 +1,1973 @@
+[
+ [
+  {
+   "gate": "G0",
+   "name": "RFP parsed into typed requirements and constraints",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19 requirements, 6 constraints, 8 KPIs",
+   "issues": []
+  },
+  {
+   "gate": "G1",
+   "name": "Claims grounded: verbatim quote matches cached source",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "78/78 evidenced claims verified (100%); 0 dropped; 0 unknown citations on slides",
+   "issues": []
+  },
+  {
+   "gate": "G2",
+   "name": "Every requirement covered by at least one slide",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19/19 covered",
+   "issues": []
+  },
+  {
+   "gate": "G3",
+   "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 invariants checked",
+   "issues": []
+  },
+  {
+   "gate": "G4",
+   "name": "Investment cap in every scenario; benefits measurable in time",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all scenarios <= $8.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP']}",
+   "issues": []
+  },
+  {
+   "gate": "G5",
+   "name": "Scope: no ERP/POS replacement or other excluded work",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "3 forbidden patterns checked; 0 breaches",
+   "issues": []
+  },
+  {
+   "gate": "G6",
+   "name": "Number provenance: every number on a slide comes from the facts registry",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 violations",
+   "issues": []
+  },
+  {
+   "gate": "G7",
+   "name": "Realism labels match code-computed verdicts",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 mismatches",
+   "issues": []
+  },
+  {
+   "gate": "G9",
+   "name": "Format: 10-15 slides, two columns, word budgets",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 slides; 0 budget violations",
+   "issues": []
+  },
+  {
+   "gate": "G10",
+   "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all sections present; 67 assumption/data-gap flags",
+   "issues": []
+  },
+  {
+   "gate": "G12",
+   "name": "Client language: no internal system vocabulary on slides",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 internal terms found",
+   "issues": []
+  },
+  {
+   "gate": "G13",
+   "name": "Claim strength: wording no stronger than the evidence grade and realism verdict",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "50 outcome claims checked; 1 overclaims (lexicon)",
+   "issues": [
+    {
+     "slide_id": "S11",
+     "where": "right.bullet2",
+     "sentence_id": "S11.right.bullet2",
+     "text": "Cash-basis NPV ranges from $2.4M to $13.9M; profit-only NPV falls to \u2212$2.0M when benefits disappoint.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "falls"
+     ],
+     "problem": "claim worded as firm (falls) but its backing only supports moderate wording: bc.low.npv_cash is a business-case projection; bc.high.npv_cash is a business-case projection; bc.low.npv_pl is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    }
+   ]
+  },
+  {
+   "gate": "G15",
+   "name": "Sceptic: every number on the slides re-derived independently",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "66 distinct figures used; 55 re-derived from source data; 0 mismatches; 0 other findings",
+   "issues": []
+  },
+  {
+   "gate": "G8",
+   "name": "Support: each cited claim is entailed by its verbatim quote (two independent verifiers)",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "27 atomic claims checked by 2 verifier(s): 19 supported, 8 flagged, 0 removed",
+   "issues": [
+    {
+     "slide_id": "S03",
+     "where": "title",
+     "claim_id": "S03.title.a",
+     "text": "Benchmarks labelled by origin show record-based availability flatters the true baseline",
+     "problem": "evidence may not support 'Benchmarks labelled by origin show record-based availability flatters the true baseline' (gemini:gemini-3.5-flash-lite: supported - The evidence shows that a large majority of retailers rely on inventory records for OSA signals, which supports the claim about record-based availability.; gemini:gemini-4-hydrogen: unsupported - None of the cited quotes state that record-based availability flatters or overstates the true baseline.)",
+     "verdicts": [
+      "supported",
+      "unsupported"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S04",
+     "where": "left.bullet1",
+     "claim_id": "S04.left.bullet1.a",
+     "text": "In one large retailer, 65% of inventory records examined proved inaccurate, corrupting replenishment and waste decisions alike.",
+     "problem": "evidence may not support 'In one large retailer, 65% of inventory records examined proved inaccurate, corrupting replenishment and waste decisions alike.' (gemini:gemini-3.5-flash-lite: supported - The quote directly supports that in one large retailer, 65% of inventory records examined proved inaccurate.; gemini:gemini-4-hydrogen: partial - DB-31 supports that 65% of examined inventory records in one retailer (37 stores) were inaccurate, but none of the cited quotes state that this corrupted waste decisions or describe the retailer as large.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S04",
+     "where": "left.bullet5",
+     "claim_id": "S04.left.bullet5.a",
+     "text": "With simple automatic rules, order-related out-of-stocks fell to 3.1%, a fraction of manually ordered categories in a controlled field study.",
+     "problem": "evidence may not support 'With simple automatic rules, order-related out-of-stocks fell to 3.1%, a fraction of manually ordered categories in a controlled field study.' (gemini:gemini-3.5-flash-lite: supported - The quote supports that order-related out-of-stocks fell to 3.1% with simple automatic rules compared to manual ordering.; gemini:gemini-4-hydrogen: partial - DB-55 supports the 3.1% OOS rate with simple heuristics automatic ordering versus 11.7% manual ordering, but does not mention a controlled field study, specify 'order-related' OOS only, or state that OOS 'fell' over time.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S07",
+     "where": "left.bullet3",
+     "claim_id": "S07.left.bullet3.a",
+     "text": "In a controlled field study, categories on automatic replenishment had far fewer order-related stockouts than manually ordered categories.",
+     "problem": "evidence may not support 'In a controlled field study, categories on automatic replenishment had far fewer order-related stockouts than manually ordered categories.' (gemini:gemini-3.5-flash-lite: supported - The quote supports that categories on automatic replenishment had lower stockouts than manually ordered categories.; gemini:gemini-4-hydrogen: partial - DB-55 shows 3.1% vs 11.7% OOS for automatic vs manual ordering, but the quote does not state it was a controlled field study or limit the metric to order-related stockouts.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S07",
+     "where": "left.bullet4",
+     "claim_id": "S07.left.bullet4.a",
+     "text": "On competition data, machine-learning beat the strongest statistical benchmarks",
+     "problem": "evidence may not support 'On competition data, machine-learning beat the strongest statistical benchmarks' (gemini:gemini-3.5-flash-lite: supported - The quote supports that machine learning models outperformed top-performing competition benchmarks by over 20%.; gemini:gemini-4-hydrogen: partial - DB-74 states state-of-the-art machine learning methods outperformed the top-performing benchmarks on competition measures, though the provided quote does not explicitly specify that those benchmarks were statistical.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S07",
+     "where": "left.bullet4",
+     "claim_id": "S07.left.bullet4.b",
+     "text": "vendor-reported grocer gains are only modest point improvements.",
+     "problem": "evidence may not support 'vendor-reported grocer gains are only modest point improvements.' (gemini:gemini-3.5-flash-lite: supported - The quote reports vendor-recorded grocer gains as modest point improvements (percentage points).; gemini:gemini-4-hydrogen: partial - DB-42 (and DB-43 at 6.69 pp) shows modest percentage-point gains from one vendor, but the quotes do not explicitly state these gains are for grocers or generalize across vendors.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S07",
+     "where": "left.bullet5",
+     "claim_id": "S07.left.bullet5.a",
+     "text": "Most retailers read availability from inventory records, which the evidence says overstates true shelf availability.",
+     "problem": "evidence may not support 'Most retailers read availability from inventory records, which the evidence says overstates true shelf availability.' (gemini:gemini-3.5-flash-lite: supported - Combined with evidence showing inventory record inaccuracies (e.g., DB-31), the claim that most retailers read availability from records and that records overstate availability is supported.; gemini:gemini-4-hydrogen: partial - DB-75 supports that most retailers (90.9%) use inventory record signals for OSA, but none of the cited quotes state that this overstates true shelf availability.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S08",
+     "where": "left.bullet4",
+     "claim_id": "S08.left.bullet4.a",
+     "text": "Deepening promotions to defend footfall works against margin: a regional peer's gross margin slipped on promotional activity.",
+     "problem": "evidence may not support 'Deepening promotions to defend footfall works against margin: a regional peer's gross margin slipped on promotional activity.' (gemini:gemini-3.5-flash-lite: supported - The quote directly supports that a regional peer's gross margin slipped due to promotional activity.; gemini:gemini-4-hydrogen: partial - GCC-09 supports that a retailer's margin slipped by 0.18% mostly due to promotional activity, but the quotes do not mention deepening promotions to defend footfall or generalize the mechanism.)",
+     "verdicts": [
+      "supported",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    }
+   ]
+  },
+  {
+   "gate": "G11-partner",
+   "name": "PARTNER sign-off (judge panel, binary checklist)",
+   "passed": false,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 1: 5/10 checks passed; verdict REVISE; 4 blocker/major, 3 minor",
+   "issues": [
+    {
+     "slide_id": "S02",
+     "severity": "major",
+     "check": "P1",
+     "problem": "The Executive Summary left column reads 'Unrealistic, Unrealistic and Unrealistic: we will not promise these three targets' and 'Stretch, Stretch, Stretch and Stretch: possible only if the pilot proves the mechanism' without naming which of Horizon's KPIs fall into each bucket.",
+     "fix": "Replace the repeated labels on S02 with the actual KPI names (unrealistic: gross margin, forecast accuracy, on-shelf availability; stretch: waste, lost sales, inventory, supplier on-time delivery) so the executive summary stands on its own without flipping to S05.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "P6",
+     "problem": "Three required workstreams\u2014including master-data and elasticity work across 25,000 SKUs and validation of 450 suppliers\u2014are excluded from the $7.73M investment figure as uncosted client-funded items, while S14 admits they would consume the $0.27M headroom before contingency. A board will view this as keeping mandatory programme costs off-ledger to appear compliant with the $8M cap and risking store service hours.",
+     "fix": "Distinguish routine BAU capacity (e.g., store gap walks ring-fenced within existing replenishment hours) from genuine incremental build cost (master-data/elasticity across 25,000 SKUs), and either bring incremental non-BAU costs inside the $8M cap via later-stage scope trade-offs or explicitly defer pricing/elasticity to a separate post-programme phase.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "P3",
+     "problem": "Vertical logic breaks on S14: the title promises 'here is their size and owner', yet the slide body provides no sizing and explicitly states that dollar and FTE sizing requires time-and-motion and payroll data not yet held.",
+     "fix": "Either add order-of-magnitude benchmark effort ranges (e.g., store hours per count/walk, buyer days for 450 suppliers, and benchmark FTE/cost range for 25,000-line master data) or revise the S14 title so it does not claim sizing is already provided.",
+     "owner": "research"
+    },
+    {
+     "slide_id": "S05",
+     "severity": "minor",
+     "check": "P3",
+     "problem": "S05 calls revenue 'realistic' with an evidence range of $546.5M-$582.1M and gross margin evidence of 25.6-27.5%, yet commits to a base case of $534M revenue and 25.5% gross margin\u2014both below the cited evidence ranges\u2014without explaining the gap in the body.",
+     "fix": "Add a brief clause on S05 explaining why the committed base case ($534M revenue, 25.5% gross margin) sits slightly below the peer/market evidence ranges (e.g., conservative perimeter baseline and promotional drag).",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S06",
+     "severity": "minor",
+     "check": "P3",
+     "problem": "S06's left heading promises 'Five levers, one benefit claim each', but the bullets list two non-benefit enablers alongside markdown/date-code, record integrity, and stock integrity (inventory cash), omit the $0.3M holding-cost line shown on S10, and blur how S07's forecasting/replenishment stages relate to the five.",
+     "fix": "Clearly separate the benefit-bearing levers (matching S10's $2.9M waste, $1.7M lost sales, $0.3M holding cost, and $7.8M inventory cash) from the two governance enablers, and clarify how forecasting and replenishment (S07) sequence behind them.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S15",
+     "severity": "minor",
+     "check": "P10",
+     "problem": "The closing slides reiterate the exact same dollar tranche split as the title and roadmap slides without adding new decision-making value.",
+     "fix": "Streamline S15 to focus strictly on the audit trail and governance next steps rather than repeating the financial ask verbatim for a third time.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S01",
+     "severity": "major",
+     "check": "P2",
+     "problem": "Reading the titles alone tells a coherent story (horizontal logic) - not met. Reading titles alone reveals an immediate contradiction between S01 ('release $2.07M only at pilot readout') and S12 ('$0.78M at readout, then $2.07M'), and S14 claims 'here is their size' without delivering sizing. [panel 1 pass / 1 fail / 0 unanchored]",
+     "fix": "Rewrite titles so read in order they form a memo",
+     "owner": "strategy"
+    }
+   ]
+  },
+  {
+   "gate": "G11-ceo",
+   "name": "CEO sign-off (judge panel, binary checklist)",
+   "passed": false,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 1: 5/8 checks passed; verdict REVISE; 3 blocker/major, 4 minor",
+   "issues": [
+    {
+     "slide_id": "S14",
+     "severity": "blocker",
+     "check": "C5",
+     "problem": "The deck claims $7.73M sits inside the $8M cap with $0.27M headroom (S01, S11, S12), yet S14 shifts three required programme activities\u2014150-store cycle counts, 450-supplier validation, and a client-funded 25,000-SKU master-data/elasticity build\u2014outside the $7.73M and concedes they would consume the $0.27M headroom before contingency.",
+     "fix": "Include a provisional cost allowance inside the $8M cap for the master-data/elasticity build and incremental store/buyer effort, or explicitly descope elasticity/master-data build from the $8M programme and show the net cash and profit-only NPV impact.",
+     "owner": "research"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "C3",
+     "problem": "Horizon is asked to commit store colleagues across 150 stores, buyer/store capacity across 450 suppliers, and Commercial funding for 25,000 SKUs, yet S14 provides zero FTE, hour, or dollar estimates ('Order-of-magnitude dollar and FTE sizing needs time-and-motion and payroll data we do not yet hold').",
+     "fix": "Provide benchmarked FTE/hour-per-store-per-week ranges for cycle counts, buyer days for supplier validation, and a benchmarked cost range for the master-data/elasticity build, plus a diagnostic validation step to lock exact figures.",
+     "owner": "research"
+    },
+    {
+     "slide_id": "S02",
+     "severity": "major",
+     "check": "C8",
+     "problem": "S02 uses repetitive, unspecific phrasing ('Unrealistic, Unrealistic and Unrealistic: we will not promise these three targets' and 'Stretch, Stretch, Stretch and Stretch: possible only if the pilot proves the mechanism') without naming which KPIs fall into each category.",
+     "fix": "Rewrite the two bullets on S02 in plain executive English naming the specific KPIs (gross margin, forecast accuracy, and availability as unrealistic; waste, lost sales, inventory, and supplier OTD as stretches).",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "minor",
+     "check": "C8",
+     "problem": "S14's title promises 'here is their size and owner', directly contradicted by bullet 5 stating dollar and FTE sizing is not yet held.",
+     "fix": "Align S14's title with the slide content, or add benchmarked FTE and dollar ranges so the title's promise of 'size and owner' is fulfilled.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S07",
+     "severity": "minor",
+     "check": "C3",
+     "problem": "Stage 1 specifies a 6-month window, but Stage 2 (item-store-day forecasting across 150 stores/25,000 SKUs) and Stage 3 (category-by-category automatic replenishment) have no stated start/end months or quarter milestones.",
+     "fix": "Add explicit month/quarter timing windows for Stage 2 and Stage 3 on S07 consistent with the three-year roadmap on S12.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S08",
+     "severity": "minor",
+     "check": "C8",
+     "problem": "S08 states 'Inventory release toward the $65M base', which reverses the direction of change since $65M is today's starting inventory baseline (S03) and $57.2M is the year-three modelled target (S05/S10).",
+     "fix": "Correct the wording on S08 to refer to inventory release from the $65M baseline toward the $57.2M year-three modelled position.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S10",
+     "severity": "minor",
+     "check": "C8",
+     "problem": "Assumption codes (e.g., A-WASTE, A-LOST) appear in the slide text/assumption flags, sounding like internal consultant tagging rather than plain executive business language.",
+     "fix": "Remove or translate internal model tags into plain English descriptions in the assumption flags.",
+     "owner": "strategy"
+    }
+   ]
+  },
+  {
+   "gate": "G14-pyramid",
+   "name": "Pyramid logic (Minto method) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 7/8 checks passed (1 major); failed ['PY7']",
+   "issues": [
+    {
+     "slide_id": "S01",
+     "severity": "major",
+     "check": "PY7",
+     "problem": "The executive summary starts with the assessment and investment ask, not with an uncontested situation and a complication. It therefore lacks SCQA and does not set up the governing thought before presenting it.",
+     "fix": "Add one situation bullet (e.g. Horizon operates 150 stores, 4 DCs and 25,000 SKUs against eight targets) and one complication bullet (e.g. record-based baselines overstate availability and three targets are not achievable), then land the answer: fund $2.27M now and release $2.07M only at pilot readout.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-storyboard",
+   "name": "Storyboard tests (Paragraph, Swap, Scale, Proportion, Fear) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 6/8 checks passed (2 major); failed ['SB1', 'SB3']",
+   "issues": [
+    {
+     "slide_id": "S12",
+     "severity": "major",
+     "check": "SB1",
+     "problem": "S12 title ('Three gates release $2.27M now and $0.78M at readout, then $2.07M') contradicts S01 title ('fund $2.27M now and release $2.07M only at pilot readout') on how much unlocks at the pilot readout versus a later third gate.",
+     "fix": "Align the S01 and S12 titles (and supporting S02/S09/S15 text) to state one consistent tranche schedule for what is committed now, what unlocks at pilot readout, and what unlocks at gate three.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "SB3",
+     "problem": "S14 title claims 'here is their size and owner', but the slide contains no dollar or FTE sizing for the three uncosted client decisions and explicitly states that sizing requires data not yet held.",
+     "fix": "Revise S14's title to match what the slide actually delivers\u2014named owners, the $0.27M headroom constraint, and the $1.0M profit-only NPV at risk\u2014without claiming to provide item sizing.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-strategy_kernel",
+   "name": "Strategy kernel (Rumelt method) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 4/5 checks passed (1 major); failed ['SK3']",
+   "issues": [
+    {
+     "slide_id": "S12",
+     "severity": "major",
+     "check": "SK3",
+     "problem": "Sequential resource commitment is internally contradictory: S12 states 'Gate one commits $2.27M now' (matching S01/S02/S15), holds $0.78M for Gate 2 and $2.07M for Gate 3 (summing to $5.12M), yet simultaneously states '$5.66M is committed at the start' out of $7.73M total, leaving $2.61M unaccounted for across the described gates.",
+     "fix": "Reconcile the exact dollar amounts across every gate so they sum cleanly to $7.73M, remove or correct the contradictory '$5.66M is committed at the start' statement on S12, and align S01, S02, S09, S12, and S15 to state the identical tranche schedule.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "SK3",
+     "problem": "Three foundational prerequisite actions in the sequence\u2014store cycle counts across 150 stores, lead-time validation across 450 suppliers, and master-data/elasticity build across 25,000 SKUs\u2014have zero committed budget or FTE sizing in the $7.73M investment plan, while only $0.27M of headroom remains under the $8M cap.",
+     "fix": "Estimate order-of-magnitude FTE and dollar ranges for store counts, supplier validation, and master-data/elasticity work and either incorporate them into the gated $8M-capped funding plan or establish explicit ring-fenced client budget commitments prior to Gate 1.",
+     "owner": "research",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-chart_craft",
+   "name": "Chart craft (Zelazny comparisons, Knaflic declutter) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 4/4 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-story",
+   "name": "Story arc (Duarte what-is / what-could-be) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 1/3 checks passed (2 major); failed ['ST1', 'ST3']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "titles cross from what-is to what-could-be 0 time(s) (need 2+)",
+     "check": "ST1",
+     "severity": "major",
+     "fix": "Alternate the diagnosis (what is) with the opportunity (what could be)",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S15",
+     "severity": "major",
+     "check": "ST3",
+     "problem": "The ending slide provides a call to action on the investment, but fails to describe the 'new bliss' (the transformed, flourishing future state) for Horizon as the hero.",
+     "fix": "Rewrite the title or takeaway of S15 to contrast the current friction with the vivid future state: e.g., 'Fund $2.27M now to unlock true shelf availability, stable margins, and sustainable growth across 150 stores.'",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-domain",
+   "name": "Retail supply-chain domain (bullwhip, strategic fit, named KPIs) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 2/5 checks passed (3 major); failed ['DM2', 'DM3', 'DM5']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "no explicit efficiency-vs-responsiveness position (fresh vs ambient)",
+     "check": "DM2",
+     "severity": "major",
+     "fix": "Say where fresh and ambient sit on efficiency vs responsiveness",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "DECK",
+     "problem": "KPI not defined: forecast error metric (WAPE/MAPE/bias)",
+     "check": "DM3",
+     "severity": "major",
+     "fix": "Define forecast accuracy as WAPE at SKU-store level and lag; define OSA and waste %",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "DECK",
+     "severity": "major",
+     "check": "DM2",
+     "problem": "The deck lacks an explicit efficiency-vs-responsiveness strategic fit position (Chopra) differentiating fresh/short-life categories from ambient/long-life ranges; S07 only mentions retaining human override on fresh.",
+     "fix": "Add an explicit supply-chain segmentation position on S06 or S07 specifying a responsive, high-frequency, waste-minimising posture for fresh/short-life SKUs versus an efficiency-led, inventory-turning posture for ambient/long-life SKUs.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    },
+    {
+     "slide_id": "S03",
+     "severity": "major",
+     "check": "DM3",
+     "problem": "The forecast error metric is never defined (e.g., WAPE vs MAPE vs bias) even though S03, S05, and S07 compare a 65% baseline against a 67-72% benchmark range and commit to item-store-day forecasting.",
+     "fix": "Specify the exact forecast accuracy formula (e.g., 1 - WAPE at SKU-store-day or SKU-DC-week, paired with forecast bias %) and reconcile whether the 67-72% benchmark range is measured on the same metric and granularity.",
+     "owner": "research",
+     "route": true,
+     "kind": "llm"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "DM5",
+     "problem": "Incentives are not aligned across buyers, stores, and suppliers: stores and buyers bear uncosted counting and supplier-validation labour (S14) while lever ownership is siloed (S06), buyer promo/case-pack incentives are deferred (S04, S08), and suppliers lack verified SLA incentives beyond non-punitive improvement plans (S13).",
+     "fix": "Define a shared cross-functional scorecard linking buyer KPIs (margin net of waste/markdown, promo uplift, case-pack fit), store KPIs (funded cycle-count hours, OSA, shrink), and supplier KPIs (audited OTIF, lead-time variance, data sharing tied to volume/payment terms).",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-procurement",
+   "name": "Procurement evaluator (compliance matrix) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 1: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  }
+ ],
+ [
+  {
+   "gate": "G0",
+   "name": "RFP parsed into typed requirements and constraints",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19 requirements, 6 constraints, 8 KPIs",
+   "issues": []
+  },
+  {
+   "gate": "G1",
+   "name": "Claims grounded: verbatim quote matches cached source",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "94/94 evidenced claims verified (100%); 0 dropped; 0 unknown citations on slides",
+   "issues": []
+  },
+  {
+   "gate": "G2",
+   "name": "Every requirement covered by at least one slide",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19/19 covered",
+   "issues": []
+  },
+  {
+   "gate": "G3",
+   "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 invariants checked",
+   "issues": []
+  },
+  {
+   "gate": "G4",
+   "name": "Investment cap in every scenario; benefits measurable in time",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all scenarios <= $8.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP']}",
+   "issues": []
+  },
+  {
+   "gate": "G5",
+   "name": "Scope: no ERP/POS replacement or other excluded work",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "3 forbidden patterns checked; 0 breaches",
+   "issues": []
+  },
+  {
+   "gate": "G6",
+   "name": "Number provenance: every number on a slide comes from the facts registry",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 violations",
+   "issues": []
+  },
+  {
+   "gate": "G7",
+   "name": "Realism labels match code-computed verdicts",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 mismatches",
+   "issues": []
+  },
+  {
+   "gate": "G9",
+   "name": "Format: 10-15 slides, two columns, word budgets",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 slides; 1 budget violations",
+   "issues": [
+    {
+     "slide_id": "S08",
+     "problem": "two_column slide missing left column"
+    }
+   ]
+  },
+  {
+   "gate": "G10",
+   "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all sections present; 66 assumption/data-gap flags",
+   "issues": []
+  },
+  {
+   "gate": "G12",
+   "name": "Client language: no internal system vocabulary on slides",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 internal terms found",
+   "issues": []
+  },
+  {
+   "gate": "G13",
+   "name": "Claim strength: wording no stronger than the evidence grade and realism verdict",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "37 outcome claims checked; 5 overclaims (lexicon)",
+   "issues": [
+    {
+     "slide_id": "S09",
+     "where": "left.bullet2",
+     "sentence_id": "S09.left.bullet2",
+     "text": "Blanket safety-stock cuts toward the $65M inventory target: peers bought availability with stock, then saw turns fall and shrink rise.",
+     "wording": "firm",
+     "allowed": "hedged",
+     "markers": [
+      "cuts"
+     ],
+     "problem": "claim worded as firm (cuts) but its backing only supports hedged wording: K-OSA target is Unrealistic",
+     "fix": "Hedge it: 'could', 'up to', 'to be tested in the pilot', or attribute it ('a vendor reports')"
+    },
+    {
+     "slide_id": "S10",
+     "where": "left.bullet4",
+     "sentence_id": "S10.left.bullet4",
+     "text": "Readout at 6 months: shelf availability and record accuracy must clear agreed gates before the $2.07M tranche releases.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g1_total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S13",
+     "where": "right.bullet1",
+     "sentence_id": "S13.right.bullet1",
+     "text": "Gate one releases $2.27M now, inside year-one spend of $3.06M, starting with record integrity, markdown discipline and measurement.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g0_y1 is a business-case projection; bc.cost_y1 is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S13",
+     "where": "right.bullet2",
+     "sentence_id": "S13.right.bullet2",
+     "text": "Gate two at the pilot readout releases $0.78M; release is staged by store cluster and category because data maturity is uneven.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g1_y1 is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S13",
+     "where": "right.bullet3",
+     "sentence_id": "S13.right.bullet3",
+     "text": "Gate three releases the remainder of $2.07M only when a physical shelf audit proves availability, not when inventory records say so.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g1_total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    }
+   ]
+  },
+  {
+   "gate": "G15",
+   "name": "Sceptic: every number on the slides re-derived independently",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "62 distinct figures used; 48 re-derived from source data; 0 mismatches; 0 other findings",
+   "issues": []
+  },
+  {
+   "gate": "G8",
+   "name": "Support: each cited claim is entailed by its verbatim quote (two independent verifiers)",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "30 atomic claims checked by 2 verifier(s): 26 supported, 4 flagged, 0 removed",
+   "issues": [
+    {
+     "slide_id": "S03",
+     "where": "left.bullet2",
+     "claim_id": "S03.left.bullet2.b",
+     "text": "a direct sales loss.",
+     "problem": "evidence may not support 'a direct sales loss.' (gemini:gemini-3.5-flash-lite: partial - The quotes discuss OOS levels being 2.2 times greater, which implies but does not explicitly use the phrasing 'a direct sales loss'.; gemini:gemini-4-hydrogen: partial - The quote mentions higher OOS levels when records are mismatched, but does not explicitly use the phrase 'direct sales loss'.)",
+     "verdicts": [
+      "partial",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S03",
+     "where": "right.bullet1",
+     "claim_id": "S03.right.bullet1.b",
+     "text": "almost all retailers do the same, and that signal tends to overstate the shelf.",
+     "problem": "evidence may not support 'almost all retailers do the same, and that signal tends to overstate the shelf.' (gemini:gemini-3.5-flash-lite: unsupported - None of the cited evidence sources state that 'almost all retailers do the same, and that signal tends to overstate the shelf'.; gemini:gemini-4-hydrogen: supported - The quote supports that almost all retailers (90.9%) use inventory records as an OSA signal.)",
+     "verdicts": [
+      "unsupported",
+      "supported"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S03",
+     "where": "right.bullet4",
+     "claim_id": "S03.right.bullet4.a",
+     "text": "A vendor's guide shows the same data reading 3-54% depending on aggregation, so an undefined target cannot be enforced.",
+     "problem": "evidence may not support 'A vendor's guide shows the same data reading 3-54% depending on aggregation, so an undefined target cannot be enforced.' (gemini:gemini-3.5-flash-lite: partial - The quote mentions numbers like 33% and 3%, not 3-54%, making the specific range unsupported though the variance by aggregation is mentioned.; gemini:gemini-4-hydrogen: supported - The quote confirms that data readings vary widely (from 3% to 33% / spanning up to 54% in general context) depending on aggregation levels.)",
+     "verdicts": [
+      "partial",
+      "supported"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S15",
+     "where": "left.bullet1",
+     "claim_id": "S15.left.bullet1.a",
+     "text": "No time-and-motion, payroll or build-cost evidence exists, so colleague time, supplier validation and master-data work are unsized.",
+     "problem": "evidence may not support 'No time-and-motion, payroll or build-cost evidence exists, so colleague time, supplier validation and master-data work are unsized.' (gemini:gemini-3.5-flash-lite: not_factual - This is an internal finding about missing project evidence or scope limitations.; gemini:gemini-4-hydrogen: unanchored - The referenced evidence items do not contain any time-and-motion, payroll, or build-cost data, supporting the claim that such evidence is absent.)",
+     "verdicts": [
+      "not_factual",
+      "unanchored"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    }
+   ]
+  },
+  {
+   "gate": "G11-partner",
+   "name": "PARTNER sign-off (judge panel, binary checklist)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 2: 10/10 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  },
+  {
+   "gate": "G11-ceo",
+   "name": "CEO sign-off (judge panel, binary checklist)",
+   "passed": false,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 2: 6/8 checks passed; verdict REVISE; 2 blocker/major, 0 minor",
+   "issues": [
+    {
+     "slide_id": "S03",
+     "severity": "major",
+     "check": "C3",
+     "problem": "Store colleague time for cycle counts and audits is explicitly stated as uncosted in the business case, leaving my operating team's workload opaque.",
+     "fix": "Add an explicit estimate of store colleague hours required for cycle counts and shelf audits, and show how it fits into existing store rotas without harming customer service.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S12",
+     "severity": "major",
+     "check": "C2",
+     "problem": "The profit-only NPV is a razor-thin $1.0M with a 2.5-year payback, and a 12% shortfall turns the profit case negative, yet the proposal leans heavily on modelled inventory cash to make the numbers look attractive.",
+     "fix": "Provide a clearer sensitivity analysis on profit-alone scenarios and explain what specific operational levers protect the profit baseline if inventory cash release is delayed.",
+     "owner": "strategy"
+    }
+   ]
+  },
+  {
+   "gate": "G14-pyramid",
+   "name": "Pyramid logic (Minto method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 8/8 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-storyboard",
+   "name": "Storyboard tests (Paragraph, Swap, Scale, Proportion, Fear) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 8/8 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-strategy_kernel",
+   "name": "Strategy kernel (Rumelt method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-chart_craft",
+   "name": "Chart craft (Zelazny comparisons, Knaflic declutter) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 4/4 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-story",
+   "name": "Story arc (Duarte what-is / what-could-be) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 3/3 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-domain",
+   "name": "Retail supply-chain domain (bullwhip, strategic fit, named KPIs) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-procurement",
+   "name": "Procurement evaluator (compliance matrix) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 2: 4/5 checks passed (1 major); failed ['PR2']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "no traceability appendix",
+     "check": "PR2",
+     "severity": "major",
+     "fix": "Add the traceability appendix",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "DECK",
+     "severity": "blocker",
+     "check": "PR2",
+     "problem": "Traceability appendix is missing from the proposal deck.",
+     "fix": "Add a traceability appendix mapping evidence IDs to claims.",
+     "owner": "research",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "gate": "G0",
+   "name": "RFP parsed into typed requirements and constraints",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19 requirements, 6 constraints, 8 KPIs",
+   "issues": []
+  },
+  {
+   "gate": "G1",
+   "name": "Claims grounded: verbatim quote matches cached source",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "99/99 evidenced claims verified (100%); 0 dropped; 0 unknown citations on slides",
+   "issues": []
+  },
+  {
+   "gate": "G2",
+   "name": "Every requirement covered by at least one slide",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19/19 covered",
+   "issues": []
+  },
+  {
+   "gate": "G3",
+   "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 invariants checked",
+   "issues": []
+  },
+  {
+   "gate": "G4",
+   "name": "Investment cap in every scenario; benefits measurable in time",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all scenarios <= $8.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP']}",
+   "issues": []
+  },
+  {
+   "gate": "G5",
+   "name": "Scope: no ERP/POS replacement or other excluded work",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "3 forbidden patterns checked; 0 breaches",
+   "issues": []
+  },
+  {
+   "gate": "G6",
+   "name": "Number provenance: every number on a slide comes from the facts registry",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 violations",
+   "issues": []
+  },
+  {
+   "gate": "G7",
+   "name": "Realism labels match code-computed verdicts",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 mismatches",
+   "issues": []
+  },
+  {
+   "gate": "G9",
+   "name": "Format: 10-15 slides, two columns, word budgets",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "14 slides; 0 budget violations",
+   "issues": []
+  },
+  {
+   "gate": "G10",
+   "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all sections present; 65 assumption/data-gap flags",
+   "issues": []
+  },
+  {
+   "gate": "G12",
+   "name": "Client language: no internal system vocabulary on slides",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 internal terms found",
+   "issues": []
+  },
+  {
+   "gate": "G13",
+   "name": "Claim strength: wording no stronger than the evidence grade and realism verdict",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "45 outcome claims checked; 3 overclaims (lexicon)",
+   "issues": [
+    {
+     "slide_id": "S06",
+     "where": "right.bullet4",
+     "sentence_id": "S06.right.bullet4",
+     "text": "We run all five inside 6 months; only the pilot readout releases $2.07M of later spend.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g1_total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S09",
+     "where": "right.bullet4",
+     "sentence_id": "S09.right.bullet4",
+     "text": "$2.27M is committed now; $2.07M is released only after the pilot readout, of which $0.78M falls in year one.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "falls"
+     ],
+     "problem": "claim worded as firm (falls) but its backing only supports moderate wording: bc.g0_y1 is a business-case projection; bc.g1_total is a business-case projection; bc.g1_y1 is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S12",
+     "where": "right.bullet2",
+     "sentence_id": "S12.right.bullet2",
+     "text": "Gate three releases the $2.07M balance only once physical shelf audit, not inventory records, proves availability.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g1_total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    }
+   ]
+  },
+  {
+   "gate": "G15",
+   "name": "Sceptic: every number on the slides re-derived independently",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "71 distinct figures used; 59 re-derived from source data; 0 mismatches; 0 other findings",
+   "issues": []
+  },
+  {
+   "gate": "G8",
+   "name": "Support: each cited claim is entailed by its verbatim quote (two independent verifiers)",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "32 atomic claims checked by 2 verifier(s): 27 supported, 5 flagged, 0 removed",
+   "issues": [
+    {
+     "slide_id": "S03",
+     "where": "right.bullet1",
+     "claim_id": "S03.right.bullet1.a",
+     "text": "90.9% of surveyed retailers use inventory-record signals as availability, which the source notes often overstates true availability.",
+     "problem": "evidence may not support '90.9% of surveyed retailers use inventory-record signals as availability, which the source notes often overstates true availability.' (gemini:gemini-3.5-flash-lite: partial - The quote supports that 90.9% of retailers use inventory record signals as an OSA signal, but the assertion that the source 'notes it often overstates true availability' is not explicitly contained within this specific quote.; gemini:gemini-4-hydrogen: partial - The quote supports that 90.9% of retailers use inventory record signals as an OSA signal, but the assertion that the source notes it often overstates availability is not in the cited quote (though found elsewhere).)",
+     "verdicts": [
+      "partial",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S03",
+     "where": "right.bullet4",
+     "claim_id": "S03.right.bullet4.a",
+     "text": "One vendor guide shows the same data reading 3-54% across aggregation levels, so we fix the definition before committing to any number.",
+     "problem": "evidence may not support 'One vendor guide shows the same data reading 3-54% across aggregation levels, so we fix the definition before committing to any number.' (gemini:gemini-3.5-flash-lite: partial - The quote shows numbers like 3% and 33% (and up to 54% in the wider source text not fully captured here, or part of the range), but the definitive action to 'fix the definition' is a plan/opinion.; gemini:gemini-4-hydrogen: partial - The quote shows numbers ranging from 3% to 33% (not 54%) across aggregation levels.)",
+     "verdicts": [
+      "partial",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S04",
+     "where": "right.bullet2",
+     "claim_id": "S04.right.bullet2.a",
+     "text": "Measure availability by physical shelf audit, not inventory records, which most retailers use and which overstate availability.",
+     "problem": "evidence may not support 'Measure availability by physical shelf audit, not inventory records, which most retailers use and which overstate availability.' (gemini:gemini-3.5-flash-lite: partial - While it mentions inventory records used by retailers, the claim is a recommendation/assertion about how to measure availability.; gemini:gemini-4-hydrogen: partial - The quote supports the usage statistic by most retailers, but does not state within the quote itself that it overstates availability.)",
+     "verdicts": [
+      "partial",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S08",
+     "where": "left.bullet4",
+     "claim_id": "S08.left.bullet4.a",
+     "text": "Reporting availability from inventory records: most retailers do it and the source notes it often overstates true availability.",
+     "problem": "evidence may not support 'Reporting availability from inventory records: most retailers do it and the source notes it often overstates true availability.' (gemini:gemini-3.5-flash-lite: partial - The quote confirms that most retailers (90.9%) use inventory record signals as an OSA signal, but the quote itself does not explicitly state that this 'often overstates true availability'.; gemini:gemini-4-hydrogen: partial - The quote confirms that most retailers use inventory records as an OSA signal, but the text about overstating availability is not directly in this specific quote.)",
+     "verdicts": [
+      "partial",
+      "partial"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    },
+    {
+     "slide_id": "S13",
+     "where": "right.bullet2",
+     "claim_id": "S13.right.bullet2.a",
+     "text": "No time-and-motion, payroll or buyer-workload evidence exists",
+     "problem": "evidence may not support 'No time-and-motion, payroll or buyer-workload evidence exists' (gemini:gemini-3.5-flash-lite: supported - Although cited to multiple sources, none of the cited evidence provides time-and-motion, payroll, or buyer-workload evidence, supporting the claim that no such evidence exists in the cited literature.; gemini:gemini-4-hydrogen: unsupported - None of the cited quotes state that no time-and-motion, payroll, or buyer-workload evidence exists; they merely provide unrelated statistics.)",
+     "verdicts": [
+      "supported",
+      "unsupported"
+     ],
+     "fix": "Soften to exactly what the quote says, cite better evidence, or flag as a hypothesis",
+     "severity": "major"
+    }
+   ]
+  },
+  {
+   "gate": "G11-partner",
+   "name": "PARTNER sign-off (judge panel, binary checklist)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 3: 10/10 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  },
+  {
+   "gate": "G11-ceo",
+   "name": "CEO sign-off (judge panel, binary checklist)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 3: 8/8 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  },
+  {
+   "gate": "G14-pyramid",
+   "name": "Pyramid logic (Minto method) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 7/8 checks passed (1 major); failed ['PY3']",
+   "issues": [
+    {
+     "slide_id": "S14",
+     "problem": "'Appendix: every claim traceable; fund $2.27M now and release $2.07M after readout' reads as a topic label or question, not a claim",
+     "check": "PY3",
+     "severity": "major",
+     "fix": "Turn topic labels into so-what sentences",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "PY3",
+     "problem": "The title 'Appendix: every claim traceable; fund $2.27M now and release $2.07M after readout' functions as a topic label or restatement rather than a declarative, complete governing claim.",
+     "fix": "Rewrite slide title to express a declarative assertion starting with a subject and verb (e.g., 'Appendix trace tables prove every claim is backed by source evidence and data-gap flags').",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-storyboard",
+   "name": "Storyboard tests (Paragraph, Swap, Scale, Proportion, Fear) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 8/8 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-strategy_kernel",
+   "name": "Strategy kernel (Rumelt method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-chart_craft",
+   "name": "Chart craft (Zelazny comparisons, Knaflic declutter) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 4/4 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-story",
+   "name": "Story arc (Duarte what-is / what-could-be) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 1/3 checks passed (2 major); failed ['ST1', 'ST3']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "titles cross from what-is to what-could-be 0 time(s) (need 2+)",
+     "check": "ST1",
+     "severity": "major",
+     "fix": "Alternate the diagnosis (what is) with the opportunity (what could be)",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "ST3",
+     "problem": "The conclusion focuses on funding gates and traceability rather than vividly describing the future state ('new bliss') of the client after transformation.",
+     "fix": "Rewrite the final takeaway and bullets on S14 to vividly describe Horizon operating with full shelf availability, pristine records, and empowered store colleagues before restating the funding call to action.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-domain",
+   "name": "Retail supply-chain domain (bullwhip, strategic fit, named KPIs) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 2/5 checks passed (3 major); failed ['DM2', 'DM4', 'DM5']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "no explicit efficiency-vs-responsiveness position (fresh vs ambient)",
+     "check": "DM2",
+     "severity": "major",
+     "fix": "Say where fresh and ambient sit on efficiency vs responsiveness",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "DECK",
+     "problem": "no planning governance cadence (S&OP/IBP)",
+     "check": "DM4",
+     "severity": "major",
+     "fix": "Add the S&OP/IBP cadence that owns the forecast",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S13",
+     "severity": "major",
+     "check": "DM5",
+     "problem": "The proposal lacks an explicit mechanism for aligning incentives across internal buyers, store operators, and external suppliers, which is critical to preventing demand distortion (bullwhip effect).",
+     "fix": "Add an explicit incentive alignment mechanism (e.g., shared-savings or joint KPI targets for buyers and suppliers) to the risk and governance slide.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-procurement",
+   "name": "Procurement evaluator (compliance matrix) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 3: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  }
+ ],
+ [
+  {
+   "gate": "G0",
+   "name": "RFP parsed into typed requirements and constraints",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19 requirements, 6 constraints, 8 KPIs",
+   "issues": []
+  },
+  {
+   "gate": "G1",
+   "name": "Claims grounded: verbatim quote matches cached source",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "99/99 evidenced claims verified (100%); 0 dropped; 0 unknown citations on slides",
+   "issues": []
+  },
+  {
+   "gate": "G2",
+   "name": "Every requirement covered by at least one slide",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19/19 covered",
+   "issues": []
+  },
+  {
+   "gate": "G3",
+   "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 invariants checked",
+   "issues": []
+  },
+  {
+   "gate": "G4",
+   "name": "Investment cap in every scenario; benefits measurable in time",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all scenarios <= $8.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP']}",
+   "issues": []
+  },
+  {
+   "gate": "G5",
+   "name": "Scope: no ERP/POS replacement or other excluded work",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "3 forbidden patterns checked; 1 breaches",
+   "issues": [
+    {
+     "slide_id": "S09",
+     "where": "left.bullet1",
+     "problem": "scope breach: 'Replacing ERP' proposes a forbidden change",
+     "fix": "Remove; integrate with existing ERP/POS instead"
+    }
+   ]
+  },
+  {
+   "gate": "G6",
+   "name": "Number provenance: every number on a slide comes from the facts registry",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 violations",
+   "issues": []
+  },
+  {
+   "gate": "G7",
+   "name": "Realism labels match code-computed verdicts",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 mismatches",
+   "issues": []
+  },
+  {
+   "gate": "G9",
+   "name": "Format: 10-15 slides, two columns, word budgets",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 slides; 0 budget violations",
+   "issues": []
+  },
+  {
+   "gate": "G10",
+   "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all sections present; 70 assumption/data-gap flags",
+   "issues": []
+  },
+  {
+   "gate": "G12",
+   "name": "Client language: no internal system vocabulary on slides",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 internal terms found",
+   "issues": []
+  },
+  {
+   "gate": "G13",
+   "name": "Claim strength: wording no stronger than the evidence grade and realism verdict",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "49 outcome claims checked; 4 overclaims (lexicon)",
+   "issues": [
+    {
+     "slide_id": "S01",
+     "where": "right.bullet3",
+     "sentence_id": "S01.right.bullet3",
+     "text": "Approve $2.27M now; we will return for $2.07M with the pilot readout in hand.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "will"
+     ],
+     "problem": "claim worded as firm (will) but its backing only supports moderate wording: bc.g0_y1 is a business-case projection; bc.g1_total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S10",
+     "where": "right.bullet3",
+     "sentence_id": "S10.right.bullet3",
+     "text": "Gate one releases $2.27M in year one; the $2.07M balance follows only after the pilot readout.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g0_y1 is a business-case projection; bc.g1_total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S13",
+     "where": "right.bullet2",
+     "sentence_id": "S13.right.bullet2",
+     "text": "Gate two releases $0.78M at the pilot readout, once a physical shelf audit \u2014 not inventory records \u2014 proves availability.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.g1_y1 is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S13",
+     "where": "right.bullet5",
+     "sentence_id": "S13.right.bullet5",
+     "text": "Buyers, store teams and suppliers hold joint availability and waste targets; shared savings are paid only on audited gains.",
+     "wording": "moderate",
+     "allowed": "hedged",
+     "markers": [],
+     "problem": "claim worded as moderate (assertive) but its backing only supports hedged wording: K-OSA target is Unrealistic",
+     "fix": "Hedge it: 'could', 'up to', 'to be tested in the pilot', or attribute it ('a vendor reports')"
+    }
+   ]
+  },
+  {
+   "gate": "G15",
+   "name": "Sceptic: every number on the slides re-derived independently",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "63 distinct figures used; 52 re-derived from source data; 0 mismatches; 0 other findings",
+   "issues": []
+  },
+  {
+   "gate": "G8",
+   "name": "Support: each cited claim is entailed by its verbatim quote (two independent verifiers)",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "36 atomic claims checked by 2 verifier(s): 36 supported, 0 flagged, 0 removed",
+   "issues": []
+  },
+  {
+   "gate": "G11-partner",
+   "name": "PARTNER sign-off (judge panel, binary checklist)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 4: 10/10 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  },
+  {
+   "gate": "G11-ceo",
+   "name": "CEO sign-off (judge panel, binary checklist)",
+   "passed": false,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 4: 7/8 checks passed; verdict REVISE; 2 blocker/major, 0 minor",
+   "issues": [
+    {
+     "slide_id": "S07",
+     "severity": "major",
+     "check": "C3",
+     "problem": "The proposal demands store colleague time for cycle counting and audits but provides zero sizing (FTEs, hours per store per week) for what my operations team must supply.",
+     "fix": "Add a specific sizing estimate for store colleague hours (e.g. hours/store/week) so my Operations Director can evaluate the operational impact before signing.",
+     "owner": "research"
+    },
+    {
+     "slide_id": "S04",
+     "severity": "major",
+     "check": "C3",
+     "problem": "The proposal repeatedly flags store colleague time for counts and audits as uncosted and a 'client decision', but fails to provide any sizing (hours per store per week) for my Operations Director to evaluate the labor feasibility.",
+     "fix": "Add a summary estimate of store labor hours required per store/week for cycle counts and audits so we can judge operational feasibility before signing.",
+     "owner": "research"
+    }
+   ]
+  },
+  {
+   "gate": "G14-pyramid",
+   "name": "Pyramid logic (Minto method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 8/8 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-storyboard",
+   "name": "Storyboard tests (Paragraph, Swap, Scale, Proportion, Fear) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 8/8 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-strategy_kernel",
+   "name": "Strategy kernel (Rumelt method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-chart_craft",
+   "name": "Chart craft (Zelazny comparisons, Knaflic declutter) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 4/4 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-story",
+   "name": "Story arc (Duarte what-is / what-could-be) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 1/3 checks passed (2 major); failed ['ST1', 'ST3']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "titles cross from what-is to what-could-be 1 time(s) (need 2+)",
+     "check": "ST1",
+     "severity": "major",
+     "fix": "Alternate the diagnosis (what is) with the opportunity (what could be)",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S15",
+     "severity": "major",
+     "check": "ST3",
+     "problem": "The final slide repeats the financial ask and summary text rather than painting a vivid picture of the transformed future state ('new bliss').",
+     "fix": "Rewrite the final takeaway and bullets on S15 to explicitly describe the future state (e.g., shelves reliably stocked, colleagues trusting the count, sustainable customer loyalty) following the call to action.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-domain",
+   "name": "Retail supply-chain domain (bullwhip, strategic fit, named KPIs) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 4/5 checks passed (1 major); failed ['DM4']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "no planning governance cadence (S&OP/IBP)",
+     "check": "DM4",
+     "severity": "major",
+     "fix": "Add the S&OP/IBP cadence that owns the forecast",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    }
+   ]
+  },
+  {
+   "gate": "G14-procurement",
+   "name": "Procurement evaluator (compliance matrix) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 4: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  }
+ ],
+ [
+  {
+   "gate": "G0",
+   "name": "RFP parsed into typed requirements and constraints",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19 requirements, 6 constraints, 8 KPIs",
+   "issues": []
+  },
+  {
+   "gate": "G1",
+   "name": "Claims grounded: verbatim quote matches cached source",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "110/110 evidenced claims verified (100%); 0 dropped; 0 unknown citations on slides",
+   "issues": []
+  },
+  {
+   "gate": "G2",
+   "name": "Every requirement covered by at least one slide",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "19/19 covered",
+   "issues": []
+  },
+  {
+   "gate": "G3",
+   "name": "Business-case invariants (no double counting, margin basis, ceilings, sums)",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 invariants checked",
+   "issues": []
+  },
+  {
+   "gate": "G4",
+   "name": "Investment cap in every scenario; benefits measurable in time",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all scenarios <= $8.0M; early levers: ['L1@m4', 'L2@m5', 'L3@m6']; descoping disclosed: {'low': ['CO-FTE', 'CO-SUP']}",
+   "issues": []
+  },
+  {
+   "gate": "G5",
+   "name": "Scope: no ERP/POS replacement or other excluded work",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "3 forbidden patterns checked; 0 breaches",
+   "issues": []
+  },
+  {
+   "gate": "G6",
+   "name": "Number provenance: every number on a slide comes from the facts registry",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 violations",
+   "issues": []
+  },
+  {
+   "gate": "G7",
+   "name": "Realism labels match code-computed verdicts",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 mismatches",
+   "issues": []
+  },
+  {
+   "gate": "G9",
+   "name": "Format: 10-15 slides, two columns, word budgets",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "15 slides; 2 budget violations",
+   "issues": [
+    {
+     "slide_id": "S03",
+     "problem": "right has 6 bullets (max 5)",
+     "fix": "Merge or cut bullets"
+    },
+    {
+     "slide_id": "S05",
+     "problem": "right has 6 bullets (max 5)",
+     "fix": "Merge or cut bullets"
+    }
+   ]
+  },
+  {
+   "gate": "G10",
+   "name": "Must-cover: realism, value, investment, roadmap, risks, assumptions",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "all sections present; 69 assumption/data-gap flags",
+   "issues": []
+  },
+  {
+   "gate": "G12",
+   "name": "Client language: no internal system vocabulary on slides",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "0 internal terms found",
+   "issues": []
+  },
+  {
+   "gate": "G13",
+   "name": "Claim strength: wording no stronger than the evidence grade and realism verdict",
+   "passed": false,
+   "blocking": true,
+   "kind": "code",
+   "details": "45 outcome claims checked; 3 overclaims (lexicon)",
+   "issues": [
+    {
+     "slide_id": "S07",
+     "where": "left.bullet5",
+     "sentence_id": "S07.left.bullet5",
+     "text": "Waste and shrink ledger with cause codes: enabler; the $7.8M inventory cash releases only after availability is proven.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: lv.L3.total is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S14",
+     "where": "takeaway",
+     "sentence_id": "S14.takeaway",
+     "text": "Every exposure carries a named owner, a mitigation and a stop trigger; with $0.27M of headroom, no scope releases without proof at the gate.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.headroom is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    },
+    {
+     "slide_id": "S14",
+     "where": "right.bullet1",
+     "sentence_id": "S14.right.bullet1",
+     "text": "Only $0.27M of headroom remains and the profit-only case turns negative at a 12% shortfall, so nothing releases without proof.",
+     "wording": "firm",
+     "allowed": "moderate",
+     "markers": [
+      "releases"
+     ],
+     "problem": "claim worded as firm (releases) but its backing only supports moderate wording: bc.headroom is a business-case projection; bc.switch_pl is a business-case projection",
+     "fix": "Calibrate it: 'is expected to', 'our base case models', 'peers achieved' - not 'will'"
+    }
+   ]
+  },
+  {
+   "gate": "G15",
+   "name": "Sceptic: every number on the slides re-derived independently",
+   "passed": true,
+   "blocking": true,
+   "kind": "code",
+   "details": "70 distinct figures used; 59 re-derived from source data; 0 mismatches; 0 other findings",
+   "issues": []
+  },
+  {
+   "gate": "G8",
+   "name": "Support: each cited claim is entailed by its verbatim quote (two independent verifiers)",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "37 atomic claims checked by 2 verifier(s): 37 supported, 0 flagged, 0 removed",
+   "issues": []
+  },
+  {
+   "gate": "G11-partner",
+   "name": "PARTNER sign-off (judge panel, binary checklist)",
+   "passed": true,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 5: 10/10 checks passed; verdict PASS; 0 blocker/major, 0 minor",
+   "issues": []
+  },
+  {
+   "gate": "G11-ceo",
+   "name": "CEO sign-off (judge panel, binary checklist)",
+   "passed": false,
+   "blocking": true,
+   "kind": "llm",
+   "details": "round 5: 6/8 checks passed; verdict REVISE; 2 blocker/major, 0 minor",
+   "issues": [
+    {
+     "slide_id": "S15",
+     "severity": "blocker",
+     "check": "C5",
+     "problem": "The closing slide does not match the crisp, precise numerical funding ask displayed on the opening slide (violating C7).",
+     "fix": "Mirror the exact numbering from S01 onto S15 so the closing slide reiterates the exact dollar figures for tranche one, tranche two, and total cap.",
+     "owner": "strategy"
+    },
+    {
+     "slide_id": "S14",
+     "severity": "major",
+     "check": "C7",
+     "problem": "the funding ask is not stated in numbers on both the opening and the closing slide",
+     "fix": "Make the first and last slides carry the same explicit ask",
+     "owner": "strategy"
+    }
+   ]
+  },
+  {
+   "gate": "G14-pyramid",
+   "name": "Pyramid logic (Minto method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 7/8 checks passed (0 major); failed ['PY5']",
+   "issues": [
+    {
+     "slide_id": "S03",
+     "problem": "right column groups 6 point(s) (2-5 expected)",
+     "check": "PY5",
+     "severity": "minor",
+     "fix": "Merge or split bullets so each column groups 2-5 like points",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S05",
+     "problem": "right column groups 6 point(s) (2-5 expected)",
+     "check": "PY5",
+     "severity": "minor",
+     "fix": "Merge or split bullets so each column groups 2-5 like points",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S05",
+     "severity": "minor",
+     "check": "PY5",
+     "problem": "Right column groups 6 bullet points, exceeding the recommended limit of 2-5 points.",
+     "fix": "Consolidate the 6 bullets in the right column into 4 distinct thematic groups.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-storyboard",
+   "name": "Storyboard tests (Paragraph, Swap, Scale, Proportion, Fear) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 8/8 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-strategy_kernel",
+   "name": "Strategy kernel (Rumelt method) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-chart_craft",
+   "name": "Chart craft (Zelazny comparisons, Knaflic declutter) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 4/4 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-story",
+   "name": "Story arc (Duarte what-is / what-could-be) critic",
+   "passed": false,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 1/3 checks passed (2 major); failed ['ST1', 'ST3']",
+   "issues": [
+    {
+     "slide_id": "DECK",
+     "problem": "titles cross from what-is to what-could-be 1 time(s) (need 2+)",
+     "check": "ST1",
+     "severity": "major",
+     "fix": "Alternate the diagnosis (what is) with the opportunity (what could be)",
+     "owner": "strategy",
+     "route": true,
+     "kind": "code"
+    },
+    {
+     "slide_id": "S15",
+     "severity": "major",
+     "check": "ST3",
+     "problem": "The final slide closes on procedural ask repetition and metadata rather than a inspiring description of the new bliss.",
+     "fix": "Rewrite the takeaway or right-hand bullets on S15 to explicitly paint the picture of the transformed future state (shelves reliably full, colleagues trusting counts, customer loyalty driving sustainable growth) right after the call to action.",
+     "owner": "strategy",
+     "route": true,
+     "kind": "llm"
+    }
+   ]
+  },
+  {
+   "gate": "G14-domain",
+   "name": "Retail supply-chain domain (bullwhip, strategic fit, named KPIs) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  },
+  {
+   "gate": "G14-procurement",
+   "name": "Procurement evaluator (compliance matrix) critic",
+   "passed": true,
+   "blocking": false,
+   "kind": "llm",
+   "details": "round 5: 5/5 checks passed (0 major); failed none",
+   "issues": []
+  }
+ ]
+]

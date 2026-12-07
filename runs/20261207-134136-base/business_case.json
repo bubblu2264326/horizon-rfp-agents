@@ -1,0 +1,904 @@
+{
+ "cap_usd_m": 8.0,
+ "time_to_value_months": 6,
+ "scenarios": {
+  "low": {
+   "scenario": "low",
+   "lever_flows": {
+    "L1": [
+     0.3825,
+     1.1475,
+     1.7212
+    ],
+    "L2": [
+     0.2588,
+     0.6728,
+     0.9833
+    ],
+    "L3": [
+     1.3,
+     2.34,
+     1.56
+    ],
+    "L3H": [
+     0.026,
+     0.0988,
+     0.1768
+    ],
+    "L4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E2": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E3": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "pl_benefit": [
+    0.6673,
+    1.919,
+    2.8813
+   ],
+   "wc_cash": [
+    1.3,
+    2.34,
+    1.56
+   ],
+   "cost": [
+    3.0554,
+    2.7104,
+    1.811
+   ],
+   "cost_lines": [
+    {
+     "id": "CO-SAAS",
+     "name": "SaaS forecasting + replenishment incl. fresh",
+     "category": "saas",
+     "gate": "G0",
+     "by_year": [
+      0.55,
+      0.99,
+      0.99
+     ],
+     "evidence_ids": [
+      "DB-67b"
+     ],
+     "note": "RFQ assumption; published range $0.6-1.2M/yr for 50-150-store regional grocers"
+    },
+    {
+     "id": "CO-SI",
+     "name": "Systems integration: ERP/POS interfaces (no replacement), testing",
+     "category": "si",
+     "gate": "G0",
+     "by_year": [
+      0.99,
+      0.44,
+      0.11
+     ],
+     "evidence_ids": [],
+     "note": "Assumption; vendor quotes needed"
+    },
+    {
+     "id": "CO-DATA",
+     "name": "Data platform and data quality",
+     "category": "data",
+     "gate": "G0",
+     "by_year": [
+      0.44,
+      0.275,
+      0.165
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-MD",
+     "name": "Markdown optimisation (fresh)",
+     "category": "app",
+     "gate": "G0",
+     "by_year": [
+      0.22,
+      0.165,
+      0.055
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-CHG",
+     "name": "Change management, training, field support, PMO",
+     "category": "change",
+     "gate": "G1",
+     "by_year": [
+      0.495,
+      0.495,
+      0.22
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-RUN",
+     "name": "Cloud / ML / LLM run costs",
+     "category": "cloud_llm",
+     "gate": "G0",
+     "by_year": [
+      0.033,
+      0.055,
+      0.077
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-CONT",
+     "name": "Contingency (12%)",
+     "category": "contingency",
+     "gate": "G0",
+     "by_year": [
+      0.3274,
+      0.2904,
+      0.194
+     ],
+     "evidence_ids": [],
+     "note": "Risk allowance on all lines"
+    }
+   ],
+   "cost_total": 7.5768,
+   "descoped": [
+    "CO-FTE",
+    "CO-SUP"
+   ],
+   "rollout_scope": 1.0,
+   "cap_breach": false,
+   "net_cash": [
+    -1.0881,
+    1.5486,
+    2.6303
+   ],
+   "net_pl": [
+    -2.3881,
+    -0.7914,
+    1.0703
+   ],
+   "npv_cash": 2.4082,
+   "npv_pl": -2.0401,
+   "irr_cash": 1.4215,
+   "irr_pl": -0.476,
+   "payback_cash_yrs": 1.7,
+   "payback_pl_yrs": null,
+   "roi_cash": {
+    "value": 0.4079,
+    "basis": "cash",
+    "horizon": "3y",
+    "includes_wc": true
+   },
+   "roi_pl": {
+    "value": -0.2784,
+    "basis": "pl",
+    "horizon": "3y",
+    "includes_wc": false
+   },
+   "runrate_y3": 2.8813,
+   "pl_total": 5.4676,
+   "wc_total": 5.2,
+   "discount_rate": 0.08
+  },
+  "base": {
+   "scenario": "base",
+   "lever_flows": {
+    "L1": [
+     0.6375,
+     1.9125,
+     2.8687
+    ],
+    "L2": [
+     0.4528,
+     1.1773,
+     1.7207
+    ],
+    "L3": [
+     1.95,
+     3.51,
+     2.34
+    ],
+    "L3H": [
+     0.039,
+     0.1482,
+     0.2652
+    ],
+    "L4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E2": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E3": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "pl_benefit": [
+    1.1293,
+    3.238,
+    4.8546
+   ],
+   "wc_cash": [
+    1.95,
+    3.51,
+    2.34
+   ],
+   "cost": [
+    3.0576,
+    2.8,
+    1.8704
+   ],
+   "cost_lines": [
+    {
+     "id": "CO-SAAS",
+     "name": "SaaS forecasting + replenishment incl. fresh",
+     "category": "saas",
+     "gate": "G0",
+     "by_year": [
+      0.5,
+      0.9,
+      0.9
+     ],
+     "evidence_ids": [
+      "DB-67b"
+     ],
+     "note": "RFQ assumption; published range $0.6-1.2M/yr for 50-150-store regional grocers"
+    },
+    {
+     "id": "CO-SI",
+     "name": "Systems integration: ERP/POS interfaces (no replacement), testing",
+     "category": "si",
+     "gate": "G0",
+     "by_year": [
+      0.9,
+      0.4,
+      0.1
+     ],
+     "evidence_ids": [],
+     "note": "Assumption; vendor quotes needed"
+    },
+    {
+     "id": "CO-DATA",
+     "name": "Data platform and data quality",
+     "category": "data",
+     "gate": "G0",
+     "by_year": [
+      0.4,
+      0.25,
+      0.15
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-MD",
+     "name": "Markdown optimisation (fresh)",
+     "category": "app",
+     "gate": "G0",
+     "by_year": [
+      0.2,
+      0.15,
+      0.05
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-SUP",
+     "name": "Supplier scorecards and portal",
+     "category": "app",
+     "gate": "G1",
+     "by_year": [
+      0.1,
+      0.1,
+      0.05
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-CHG",
+     "name": "Change management, training, field support, PMO",
+     "category": "change",
+     "gate": "G1",
+     "by_year": [
+      0.45,
+      0.45,
+      0.2
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-FTE",
+     "name": "Incremental internal FTEs (product owner, 2 analysts)",
+     "category": "internal_fte",
+     "gate": "G1",
+     "by_year": [
+      0.15,
+      0.2,
+      0.15
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-RUN",
+     "name": "Cloud / ML / LLM run costs",
+     "category": "cloud_llm",
+     "gate": "G0",
+     "by_year": [
+      0.03,
+      0.05,
+      0.07
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-CONT",
+     "name": "Contingency (12%)",
+     "category": "contingency",
+     "gate": "G0",
+     "by_year": [
+      0.3276,
+      0.3,
+      0.2004
+     ],
+     "evidence_ids": [],
+     "note": "Risk allowance on all lines"
+    }
+   ],
+   "cost_total": 7.728,
+   "descoped": [],
+   "rollout_scope": 1.0,
+   "cap_breach": false,
+   "net_cash": [
+    0.0217,
+    3.948,
+    5.3242
+   ],
+   "net_pl": [
+    -1.9283,
+    0.438,
+    2.9842
+   ],
+   "npv_cash": 7.6314,
+   "npv_pl": 0.9591,
+   "irr_cash": null,
+   "irr_pl": 0.3628,
+   "payback_cash_yrs": 0.0,
+   "payback_pl_yrs": 2.5,
+   "roi_cash": {
+    "value": 1.2026,
+    "basis": "cash",
+    "horizon": "3y",
+    "includes_wc": true
+   },
+   "roi_pl": {
+    "value": 0.1933,
+    "basis": "pl",
+    "horizon": "3y",
+    "includes_wc": false
+   },
+   "runrate_y3": 4.8546,
+   "pl_total": 9.222,
+   "wc_total": 7.8,
+   "discount_rate": 0.08
+  },
+  "high": {
+   "scenario": "high",
+   "lever_flows": {
+    "L1": [
+     0.8925,
+     2.6775,
+     4.0162
+    ],
+    "L2": [
+     0.5822,
+     1.5137,
+     2.2123
+    ],
+    "L3": [
+     2.86,
+     5.148,
+     3.432
+    ],
+    "L3H": [
+     0.0572,
+     0.2174,
+     0.389
+    ],
+    "L4": [
+     0.078,
+     0.234,
+     0.351
+    ],
+    "E1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E2": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "E3": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "pl_benefit": [
+    1.5319,
+    4.4085,
+    6.6175
+   ],
+   "wc_cash": [
+    2.86,
+    5.148,
+    3.432
+   ],
+   "cost": [
+    2.9047,
+    2.66,
+    1.7769
+   ],
+   "cost_lines": [
+    {
+     "id": "CO-SAAS",
+     "name": "SaaS forecasting + replenishment incl. fresh",
+     "category": "saas",
+     "gate": "G0",
+     "by_year": [
+      0.475,
+      0.855,
+      0.855
+     ],
+     "evidence_ids": [
+      "DB-67b"
+     ],
+     "note": "RFQ assumption; published range $0.6-1.2M/yr for 50-150-store regional grocers"
+    },
+    {
+     "id": "CO-SI",
+     "name": "Systems integration: ERP/POS interfaces (no replacement), testing",
+     "category": "si",
+     "gate": "G0",
+     "by_year": [
+      0.855,
+      0.38,
+      0.095
+     ],
+     "evidence_ids": [],
+     "note": "Assumption; vendor quotes needed"
+    },
+    {
+     "id": "CO-DATA",
+     "name": "Data platform and data quality",
+     "category": "data",
+     "gate": "G0",
+     "by_year": [
+      0.38,
+      0.2375,
+      0.1425
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-MD",
+     "name": "Markdown optimisation (fresh)",
+     "category": "app",
+     "gate": "G0",
+     "by_year": [
+      0.19,
+      0.1425,
+      0.0475
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-SUP",
+     "name": "Supplier scorecards and portal",
+     "category": "app",
+     "gate": "G1",
+     "by_year": [
+      0.095,
+      0.095,
+      0.0475
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-CHG",
+     "name": "Change management, training, field support, PMO",
+     "category": "change",
+     "gate": "G1",
+     "by_year": [
+      0.4275,
+      0.4275,
+      0.19
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-FTE",
+     "name": "Incremental internal FTEs (product owner, 2 analysts)",
+     "category": "internal_fte",
+     "gate": "G1",
+     "by_year": [
+      0.1425,
+      0.19,
+      0.1425
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-RUN",
+     "name": "Cloud / ML / LLM run costs",
+     "category": "cloud_llm",
+     "gate": "G0",
+     "by_year": [
+      0.0285,
+      0.0475,
+      0.0665
+     ],
+     "evidence_ids": [],
+     "note": "Assumption"
+    },
+    {
+     "id": "CO-CONT",
+     "name": "Contingency (12%)",
+     "category": "contingency",
+     "gate": "G0",
+     "by_year": [
+      0.3112,
+      0.285,
+      0.1904
+     ],
+     "evidence_ids": [],
+     "note": "Risk allowance on all lines"
+    }
+   ],
+   "cost_total": 7.3416,
+   "descoped": [],
+   "rollout_scope": 1.0,
+   "cap_breach": false,
+   "net_cash": [
+    1.4872,
+    6.8965,
+    8.2726
+   ],
+   "net_pl": [
+    -1.3728,
+    1.7485,
+    4.8406
+   ],
+   "npv_cash": 13.8568,
+   "npv_pl": 4.0706,
+   "irr_cash": null,
+   "irr_pl": 1.6197,
+   "payback_cash_yrs": 0.0,
+   "payback_pl_yrs": 1.79,
+   "roi_cash": {
+    "value": 2.2688,
+    "basis": "cash",
+    "horizon": "3y",
+    "includes_wc": true
+   },
+   "roi_pl": {
+    "value": 0.7105,
+    "basis": "pl",
+    "horizon": "3y",
+    "includes_wc": false
+   },
+   "runrate_y3": 6.6175,
+   "pl_total": 12.558,
+   "wc_total": 11.44,
+   "discount_rate": 0.08
+  }
+ },
+ "alt_discount_rates": {
+  "0.0724": {
+   "npv_cash": 7.7702,
+   "npv_pl": 1.0025
+  },
+  "0.12": {
+   "npv_cash": 6.9564,
+   "npv_pl": 0.7516
+  }
+ },
+ "tornado": [
+  {
+   "assumption": "A-INV",
+   "name": "Average inventory reduction (forecast-driven safety stock + excess clearance + order frequency)",
+   "low": 0.1,
+   "high": 0.22,
+   "npv_cash_low": -2.349,
+   "npv_cash_high": 3.288,
+   "npv_pl_low": -0.125,
+   "npv_pl_high": 0.174
+  },
+  {
+   "assumption": "A-WASTE",
+   "name": "Waste reduction achievable from AI fresh ordering + markdown (share of $ waste)",
+   "low": 0.15,
+   "high": 0.35,
+   "npv_cash_low": -1.803,
+   "npv_cash_high": 1.803,
+   "npv_pl_low": -1.803,
+   "npv_pl_high": 1.803
+  },
+  {
+   "assumption": "A-LOST",
+   "name": "Share of stockout lost sales recovered (store ordering + shelf replenishment + supplier)",
+   "low": 0.2,
+   "high": 0.45,
+   "npv_cash_low": -1.198,
+   "npv_cash_high": 0.798,
+   "npv_pl_low": -1.198,
+   "npv_pl_high": 0.798
+  },
+  {
+   "assumption": "A-LABOUR",
+   "name": "Store ordering labour saving that is genuinely bankable",
+   "low": 0.0,
+   "high": 0.39,
+   "npv_cash_low": 0.0,
+   "npv_cash_high": 0.0,
+   "npv_pl_low": 0.0,
+   "npv_pl_high": 0.0
+  }
+ ],
+ "switching_value_pl": 0.1249,
+ "switching_value_cash": 0.5319,
+ "bridges": {
+  "revenue": {
+   "start": 500.0,
+   "market_growth_deadweight": 26.712,
+   "lost_sales_recovered": 7.481,
+   "end": 534.193,
+   "target": 575.0,
+   "gap": 40.807
+  },
+  "gm_pct": {
+   "start": 25.0,
+   "waste_reduction_pts": 0.537,
+   "end": 25.537,
+   "target": 30.0,
+   "gap_pts": 4.463,
+   "margin_dollars_needed_at_target": 28.75
+  },
+  "waste": {
+   "start": 15.0,
+   "end": 12.131,
+   "target": 7.5,
+   "reduction_pct": 19.1
+  },
+  "lost_sales": {
+   "start": 30.0,
+   "end": 22.519,
+   "target": 12.0,
+   "reduction_pct": 24.9
+  },
+  "inventory": {
+   "start": 65.0,
+   "end": 57.2,
+   "target": 48.75,
+   "reduction_pct": 12.0,
+   "days_today": 63.3
+  }
+ },
+ "early_levers": [
+  {
+   "id": "L1",
+   "name": "Fresh waste reduction (AI ordering + markdown optimisation)",
+   "month": 4,
+   "measurement": "Pilot 15 treated vs 15 matched control stores, difference-in-differences, 12-week pre-period"
+  },
+  {
+   "id": "L2",
+   "name": "Lost-sales recovery valued at contribution margin (store ordering, shelf gaps, supplier)",
+   "month": 5,
+   "measurement": "Same pilot stores; POS-based gap detection on top 2,000 SKUs"
+  },
+  {
+   "id": "L3",
+   "name": "Inventory reduction - one-off cash release",
+   "month": 6,
+   "measurement": "Weekly stock-on-hand at cost, pilot vs control"
+  }
+ ],
+ "levers": [
+  {
+   "id": "L1",
+   "name": "Fresh waste reduction (AI ordering + markdown optimisation)",
+   "node": "cogs_fresh_loss",
+   "pnl_line": "cogs",
+   "recurring": true,
+   "valuation_basis": "cost",
+   "confidence_factor": 0.85,
+   "first_measurable_month": 4,
+   "cash_releasing": true
+  },
+  {
+   "id": "L2",
+   "name": "Lost-sales recovery valued at contribution margin (store ordering, shelf gaps, supplier)",
+   "node": "revenue",
+   "pnl_line": "revenue",
+   "recurring": true,
+   "valuation_basis": "contribution_margin",
+   "confidence_factor": 0.75,
+   "first_measurable_month": 5,
+   "cash_releasing": true
+  },
+  {
+   "id": "L3",
+   "name": "Inventory reduction - one-off cash release",
+   "node": "working_capital",
+   "pnl_line": "working_capital",
+   "recurring": false,
+   "valuation_basis": "cash",
+   "confidence_factor": 0.8,
+   "first_measurable_month": 6,
+   "cash_releasing": true
+  },
+  {
+   "id": "L3H",
+   "name": "Inventory holding cost saving (non-capital - storage, handling, insurance)",
+   "node": "opex_holding",
+   "pnl_line": "opex",
+   "recurring": true,
+   "valuation_basis": "cost",
+   "confidence_factor": 0.8,
+   "first_measurable_month": 9,
+   "cash_releasing": true
+  },
+  {
+   "id": "L4",
+   "name": "Store ordering labour time (only if redeployed hours are banked)",
+   "node": "opex_labour",
+   "pnl_line": "opex",
+   "recurring": true,
+   "valuation_basis": "cost",
+   "confidence_factor": 1.0,
+   "first_measurable_month": 9,
+   "cash_releasing": false
+  },
+  {
+   "id": "E1",
+   "name": "Forecast accuracy",
+   "node": "enabler",
+   "pnl_line": "none",
+   "recurring": true,
+   "valuation_basis": "none",
+   "confidence_factor": 1.0,
+   "first_measurable_month": 3,
+   "cash_releasing": false
+  },
+  {
+   "id": "E2",
+   "name": "On-shelf availability",
+   "node": "enabler",
+   "pnl_line": "none",
+   "recurring": true,
+   "valuation_basis": "none",
+   "confidence_factor": 1.0,
+   "first_measurable_month": 3,
+   "cash_releasing": false
+  },
+  {
+   "id": "E3",
+   "name": "Supplier on-time-in-full",
+   "node": "enabler",
+   "pnl_line": "none",
+   "recurring": true,
+   "valuation_basis": "none",
+   "confidence_factor": 1.0,
+   "first_measurable_month": 3,
+   "cash_releasing": false
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A-WASTE",
+   "name": "Waste reduction achievable from AI fresh ordering + markdown (share of $ waste)",
+   "unit": "share",
+   "low": 0.15,
+   "base": 0.25,
+   "high": 0.35,
+   "kind": "evidence",
+   "evidence_ids": [
+    "DB-45",
+    "DB-18",
+    "DB-14"
+   ],
+   "confidence": "med"
+  },
+  {
+   "id": "A-LOST",
+   "name": "Share of stockout lost sales recovered (store ordering + shelf replenishment + supplier)",
+   "unit": "share",
+   "low": 0.2,
+   "base": 0.35,
+   "high": 0.45,
+   "kind": "evidence",
+   "evidence_ids": [
+    "DB-20",
+    "DB-21",
+    "DB-52"
+   ],
+   "confidence": "med"
+  },
+  {
+   "id": "A-CM",
+   "name": "Contribution margin on recovered sales (gross margin less variable store/logistics cost)",
+   "unit": "share",
+   "low": 0.23,
+   "base": 0.23,
+   "high": 0.23,
+   "kind": "assumption",
+   "evidence_ids": [],
+   "confidence": "med"
+  },
+  {
+   "id": "A-INV",
+   "name": "Average inventory reduction (forecast-driven safety stock + excess clearance + order frequency)",
+   "unit": "share",
+   "low": 0.1,
+   "base": 0.15,
+   "high": 0.22,
+   "kind": "evidence",
+   "evidence_ids": [
+    "DB-08",
+    "DB-09",
+    "DB-52"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "A-LABOUR",
+   "name": "Store ordering labour saving that is genuinely bankable",
+   "unit": "$M/yr at full run-rate",
+   "low": 0.0,
+   "base": 0.0,
+   "high": 0.39,
+   "kind": "data_gap",
+   "evidence_ids": [],
+   "confidence": "low"
+  }
+ ]
+}

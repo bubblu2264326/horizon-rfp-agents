@@ -247,6 +247,17 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 
 ---
 
+## Entry 11 · First live runs on the Gulf brief (7 Dec 2026)
+- Decision (user): the Gulf (GCC) brief is the default, including the K-REV target moving from Stretch to Realistic.
+- Run 1 stopped: Gemini rate limits opened the circuit breaker, and the fallback was also Gemini. Fix: rate limits are waited out, not counted as failures; a spent daily quota is detected from Gemini's error body and skips that model for the day.
+- Decision (user): "if Gemini is down or gives an error, use DeepSeek as judge as well as fallback". The judge chain is now: requested judge → other cross-family judge → DeepSeek.
+- Run 3 finished at 18/23 checks. Five checks were misfiring (scope check missing negations like "defer" and "out of scope"; claim-strength flagging asks and verdicts; citation check scoring code-owned numbers; judges failing items because code checks failed). Calibrated all five.
+- Run 4 stopped when Gemini (503) and DeepSeek (connection errors) failed at the same moment. Fix: when every candidate is down, wait one cooldown and retry the whole chain, up to three times.
+- Run 5 (runs/20261207-134136-base) finished: rounds went 14 → 18 → 18 → 18 → 19 of 23; the round-3 deck was kept because round 5 had more blocking issues. Final 18/23, 15 issues disclosed, $0.77 paid, 235 calls (53 fell back to DeepSeek), 23 minutes. Claim strength (G13) and citation support (G8) still fail in most rounds.
+- User feedback on the deck: clean and professional but visually basic. Animation should explain the solution (problem → flow → outcome), not decorate existing slides. Next: research premium animated explainer decks.
+
+---
+
 ## Open threads
 - Turn the research into a ranked build list (before the deadline vs. roadmap).
 - GCC evidence pack and seasonality (Ramadan, Hijri calendar).

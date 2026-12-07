@@ -1,0 +1,153 @@
+{
+ "passed": true,
+ "errors": 0,
+ "warnings": 3,
+ "slides": [
+  {
+   "id": "S01",
+   "shapes": 25,
+   "charts": 0,
+   "words": 127,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S02",
+   "shapes": 37,
+   "charts": 0,
+   "words": 268,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S03",
+   "shapes": 37,
+   "charts": 0,
+   "words": 291,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S04",
+   "shapes": 20,
+   "charts": 0,
+   "words": 189,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S05",
+   "shapes": 20,
+   "charts": 1,
+   "words": 181,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S06",
+   "shapes": 37,
+   "charts": 0,
+   "words": 247,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S07",
+   "shapes": 37,
+   "charts": 0,
+   "words": 286,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S08",
+   "shapes": 37,
+   "charts": 0,
+   "words": 315,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S09",
+   "shapes": 37,
+   "charts": 0,
+   "words": 283,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S10",
+   "shapes": 21,
+   "charts": 1,
+   "words": 181,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S11",
+   "shapes": 22,
+   "charts": 1,
+   "words": 176,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S12",
+   "shapes": 65,
+   "charts": 0,
+   "words": 264,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S13",
+   "shapes": 37,
+   "charts": 0,
+   "words": 315,
+   "builds": 4,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S14",
+   "shapes": 19,
+   "charts": 0,
+   "words": 148,
+   "builds": 3,
+   "min_font_pt": 8.0
+  },
+  {
+   "id": "S15",
+   "shapes": 35,
+   "charts": 0,
+   "words": 117,
+   "builds": 3,
+   "min_font_pt": 8.0
+  }
+ ],
+ "issues": [
+  {
+   "slide": "DECK",
+   "severity": "warning",
+   "check": "spec",
+   "element": "",
+   "detail": "S16 (seasonality_timeline) not added: deck already at the 15-slide cap; its content is carried by other slides where possible"
+  },
+  {
+   "slide": "DECK",
+   "severity": "warning",
+   "check": "spec",
+   "element": "",
+   "detail": "S05: 2 assumption flags moved to speaker notes (footer full)"
+  },
+  {
+   "slide": "DECK",
+   "severity": "warning",
+   "check": "spec",
+   "element": "",
+   "detail": "S14: 1 assumption flags moved to speaker notes (footer full)"
+  }
+ ],
+ "browser_checks": false,
+ "screenshots": [],
+ "vision": []
+}

@@ -1,0 +1,31 @@
+{
+ "id": "20261207-134136-base",
+ "kind": "base",
+ "mode": "live",
+ "status": "succeeded",
+ "baseline": null,
+ "created": 1796632896.3258615,
+ "finished": 1796634266.3922062,
+ "error": null,
+ "summary": {
+  "revision_note": null,
+  "qa_rounds": 5,
+  "gates_passed": 18,
+  "gates_total": 23,
+  "open_issues": 15,
+  "usd_paid": 0.7688,
+  "usd_list_price": 1.5136,
+  "llm_calls": 235,
+  "cache_hits": 42,
+  "wall_clock_s": 1366.9,
+  "rfp_version": "v1",
+  "slides": 14,
+  "headline": "Fund $2.27M now and release $2.07M only after the pilot readout",
+  "ask": "Fund $2.27M now; we release $2.07M only when the pilot proves the benefit.",
+  "compliance": {
+   "residency": "global",
+   "human_review": "not_required",
+   "policy_refusals": 0
+  }
+ }
+}

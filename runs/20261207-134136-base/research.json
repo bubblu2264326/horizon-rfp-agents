@@ -1,0 +1,1685 @@
+{
+ "issue_tree": {
+  "governing_question": "Which combination of forecasting, replenishment, supplier-collaboration and waste interventions can realistically close Horizon's availability, forecast-accuracy, waste and margin gaps inside the stated investment cap and time-to-value window \u2014 and what is the honest, evidence-backed size of the prize?",
+  "branches": [
+   {
+    "id": "B-01",
+    "question": "Diagnostic: what is actually causing the forecast error, stockouts and waste at Horizon, and how does Horizon compare with verified benchmarks?",
+    "sub_questions": [
+     "Where in the value chain do stockouts originate: ordering and forecasting, in-store shelf execution, or upstream supply?",
+     "How accurate is Horizon's perpetual inventory versus physical stock, and how much shelf availability is lost to phantom or hidden stock?",
+     "What is Horizon's forecast error measured at item-store-week versus item-week and category-week, and how much of the reported accuracy is an artefact of aggregation?",
+     "Which KPIs does Horizon currently measure with definitions that overstate performance or cannot be traced to source data?",
+     "What published GCC, and where unavailable global, benchmark applies to each KPI, and how far is Horizon from it?"
+    ],
+    "requirement_ids": [
+     "R-01",
+     "R-02",
+     "R-09",
+     "R-10",
+     "R-11"
+    ],
+    "out_of_scope_flags": [
+     "No ERP or POS replacement: the diagnostic works on extracted data and existing system outputs",
+     "No assumption of clean master data: uneven data and supplier maturity is treated as a design constraint, not an excuse"
+    ]
+   },
+   {
+    "id": "B-02",
+    "question": "Growth: how much revenue and margin can availability, assortment, pricing and promotion levers realistically recover, and where is the risk of buying sales with margin?",
+    "sub_questions": [
+     "How much of lost sales is recoverable through availability rather than through price or promotion?",
+     "Which assortment and shelf-space decisions destroy availability and freshness simultaneously?",
+     "Can promotional depth and frequency be re-based without harming traffic, given peer evidence of margin dilution from promotions?",
+     "How much of the revenue target depends on market growth versus share gain, and is that split credible?",
+     "What is the risk that revenue growth is bought with gross-margin erosion, making the margin target internally inconsistent?"
+    ],
+    "requirement_ids": [
+     "R-03",
+     "R-12",
+     "R-13"
+    ],
+    "out_of_scope_flags": [
+     "No price-led volume chase that breaches the no-harm constraint on service or margin",
+     "No store-opening programme as the growth answer: outside the scope and cap of this engagement"
+    ]
+   },
+   {
+    "id": "B-03",
+    "question": "Supply and demand: which forecasting, replenishment and supplier changes move availability up and inventory down at the same time?",
+    "sub_questions": [
+     "What forecasting method and granularity is appropriate per category, and what accuracy gain is defensible from evidence rather than vendor claims?",
+     "Does automated replenishment with simple heuristics outperform current manual ordering in Horizon's categories?",
+     "Which share of on-shelf availability loss is a store-execution problem (stock in the backroom) rather than a supply problem?",
+     "What safety stock and days-of-supply policy is implied by supplier on-time performance and lead-time variability?",
+     "How should supplier performance be measured and governed when the industry has no standard on-time-in-full definition?"
+    ],
+    "requirement_ids": [
+     "R-04",
+     "R-15",
+     "R-16",
+     "R-17",
+     "R-18",
+     "R-19"
+    ],
+    "out_of_scope_flags": [
+     "No replacement of the ERP or POS backbone; optimisation sits on top of existing systems",
+     "No inventory reduction achieved by cutting service levels or availability, which would breach the no-harm constraint"
+    ]
+   },
+   {
+    "id": "B-04",
+    "question": "Waste and margin: where does waste actually arise, and which levers reduce it without harming food safety or availability?",
+    "sub_questions": [
+     "What is the split of waste between date-label expiry, spoilage and handling, and how much sits in fresh versus ambient?",
+     "How much waste is created by ordering and shelf-space rules rather than by genuine demand uncertainty?",
+     "Which markdown and expiry-management practices reduce waste without training customers to wait for discounts?",
+     "How does cold-chain and heat exposure in a hot, import-reliant region change the fresh waste mechanism?",
+     "What is an honest waste-reduction trajectory given that even best-in-class retailers have missed their own public targets?"
+    ],
+    "requirement_ids": [
+     "R-05",
+     "R-14",
+     "R-13",
+     "R-16"
+    ],
+    "out_of_scope_flags": [
+     "No reduction in food-safety standards, shelf-life rules or quality checks in pursuit of waste targets",
+     "No waste reduction by simply delisting fresh categories: that would trade waste for lost sales and basket erosion"
+    ]
+   },
+   {
+    "id": "B-05",
+    "question": "Data and AI: what data, models, integration and governance are required to make the above levers work and to keep them working?",
+    "sub_questions": [
+     "Which data foundations must be fixed first: item master, perpetual inventory accuracy, supplier lead times, waste cause codes, event calendars?",
+     "Which models are worth building versus buying, and what accuracy uplift is evidenced for machine-learning forecasting over statistical baselines?",
+     "How should availability be measured so that inventory-record signals do not overstate it?",
+     "What integration architecture is possible without touching ERP or POS, and what are the latency limits?",
+     "What governance, ownership and model-monitoring model keeps accuracy from decaying after go-live?"
+    ],
+    "requirement_ids": [
+     "R-06",
+     "R-17",
+     "R-09",
+     "R-10"
+    ],
+    "out_of_scope_flags": [
+     "No ERP or POS replacement or core-system re-platforming",
+     "No custom build where a validated package capability exists, given the investment cap"
+    ]
+   },
+   {
+    "id": "B-06",
+    "question": "Business case and roadmap: what is the sequenced plan, its cost, its benefits, its risks, and which targets are honest?",
+    "sub_questions": [
+     "What is the benefit pool by lever, and how do we prove no double-counting between lost sales, waste, inventory and margin?",
+     "What investment is required within the cap, and which components are software, data, process and people?",
+     "Which benefits land inside the time-to-value window and which are inherently later?",
+     "Which of the three-year targets are realistic, which are stretch, and what would have to be true?",
+     "What are the top risks, dependencies and kill criteria, and how is the programme governed?"
+    ],
+    "requirement_ids": [
+     "R-07",
+     "R-08",
+     "R-10",
+     "R-11"
+    ],
+    "out_of_scope_flags": [
+     "No spend above the stated investment cap, including any phased variant whose cumulative total exceeds it",
+     "No benefit claimed without a traceable source and a named owner in Horizon's finance hierarchy"
+    ]
+   }
+  ],
+  "root_causes": [
+   {
+    "id": "RC-01",
+    "kpi_ids": [
+     "K-OSA",
+     "K-LOST",
+     "K-INV",
+     "K-FA"
+    ],
+    "title": "Phantom and hidden inventory: records do not match what is on the shelf",
+    "mechanism": "Replenishment decisions are driven by perpetual-inventory records. Where those records overstate stock, the system suppresses orders and the shelf goes empty while stock physically exists elsewhere in the chain \u2014 so availability falls and inventory rises at the same time, and planners cannot see why.",
+    "support": [
+     {
+      "statement": "In a published study of one large retailer, most inventory records examined were inaccurate.",
+      "evidence_id": "DB-31",
+      "quote": "Examining nearly 370,000 inventory records from 37 stores of one retailer, we find 65% to be inaccurate.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Across several FMCG studies, exact-match perpetual-inventory accuracy was low, meaning the majority of records carried error.",
+      "evidence_id": "DB-32",
+      "quote": "PI accuracy (where the PI exactly matched the on-hands) ranged from 32 percent to 45 percent in the four studies we conducted or examined.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Out-of-stock levels were materially higher where the perpetual-inventory record did not match physical stock.",
+      "evidence_id": "DB-33",
+      "quote": "OOS levels were about 2.2 times greater when PI did not match the on-hand inventory.",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Extract Horizon's perpetual-inventory snapshot and run a stratified physical cycle-count audit across a sample of stores and high-velocity SKUs; compute exact-match and within-one-unit accuracy, then split observed on-shelf-availability failures into 'record said in stock / shelf empty' versus 'record said nil' to quantify the phantom-stock share of lost sales. Compare against the same audit repeated after a targeted counting intervention to test whether accuracy responds."
+   },
+   {
+    "id": "RC-02",
+    "kpi_ids": [
+     "K-FA",
+     "K-LOST",
+     "K-WASTE",
+     "K-OSA"
+    ],
+    "title": "Forecast method and granularity: manual ordering and aggregated accuracy hide item-level error",
+    "mechanism": "Reported forecast accuracy is measured at an aggregation level where error averages out, while ordering decisions are made at item-store-day level where error is largest. Manual, judgement-based ordering then converts that hidden error directly into both stockouts and overstock, and planners have no signal telling them where they are wrong.",
+    "support": [
+     {
+      "statement": "Forecast error measured at a more aggregated level looks dramatically better than the same model measured at item-week level, so the reported metric can flatter the planner.",
+      "evidence_id": "DB-36",
+      "quote": "This score is again quite different from the 33% we got when calculating MAPE based on week and product level data and the 3% we got when calculating it based on week and product-group level data.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "In a controlled field study, categories ordered manually had far higher order-related out-of-stocks than categories on automatic replenishment, even with simple heuristics.",
+      "evidence_id": "DB-55",
+      "quote": "for those categories where products were manually ordered the OOS was 11.7 percent. In contrast the OOS rate in the categories that used an automatic ordering and replenishment system with simple heuristics was only 3.1 percent",
+      "kind": "evidence"
+     },
+     {
+      "statement": "On real retailer data, machine-learning forecasting beat the top statistical benchmarks by a wide margin on the competition's own measures, which bounds the headroom over a statistical baseline.",
+      "evidence_id": "DB-74",
+      "quote": "were outperformed by state-of-the-art machine learning ones, with the improvements reported for the winning submissions over the top-performing benchmarks being higher than 20% according to the competition's evaluation measures.",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Recompute Horizon's historical forecast accuracy from raw sales and order data at several aggregation levels to expose the reporting artefact; backtest a statistical baseline, a machine-learning model and a simple causal/event model on the same history, per category, and compare against the current manual planner outcome on the same periods."
+   },
+   {
+    "id": "RC-03",
+    "kpi_ids": [
+     "K-OSA",
+     "K-LOST",
+     "K-INV"
+    ],
+    "title": "Replenishment and shelf execution: stock exists but cannot be bought",
+    "mechanism": "Space and reorder rules are set around case-pack size and days of supply rather than rate of sale, so stock sits in the backroom or in quantities too large to present on the shelf. Customers face a gap while the retailer carries the inventory \u2014 the direct link between poor availability and excess inventory.",
+    "support": [
+     {
+      "statement": "A measurable share of total inventory sits in the backroom and is invisible to the customer, described as deadweight loss.",
+      "evidence_id": "DB-25",
+      "quote": "Even more surprising, 6.5% of total inventory was in the backroom and not represented on the shop floor; they represent a deadweight loss because customers cannot buy inventory that is not visible or available on the shelf.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Shelf space is predominantly allocated by case-pack size rather than by rate of sale, and most shelf inventory represents well beyond a week of supply.",
+      "evidence_id": "DB-81",
+      "quote": "We found that 91 percent of the SKUs are allocated shelf space based on case pack size, and that 86 percent of the inventory on shelves is in excess of seven days supply.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "In a large multi-country study, a substantial share of out-of-stocks occurred because the product was in the store but not on the shelf.",
+      "evidence_id": "DB-20",
+      "quote": "OOS Causes: Worldwide Averages Total Upstream Causes 28% In the Store, Not on the Shelf 25% Store Ordering and Forecasting 47%",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Run a paired backroom-versus-shelf audit on a sample of stores and categories: measure backroom inventory as a share of total, days of supply on shelf versus rate of sale, and the proportion of identified gaps where stock was physically present in the store. Correlate shelf-gap incidence with case-pack-to-facings ratios to test the space-allocation mechanism."
+   },
+   {
+    "id": "RC-04",
+    "kpi_ids": [
+     "K-WASTE",
+     "K-GM",
+     "K-INV"
+    ],
+    "title": "Fresh and expiry waste: date-code, spoilage and heat exposure driven by over-ordering of short-shelf-life stock",
+    "mechanism": "Short-shelf-life items are ordered with the same logic as ambient stock, so residual life at receipt and days of supply on the shelf exceed what the sell-down window can absorb. Combined with date-label rules and heat exposure in an import-reliant, hot climate, the surplus converts to waste and markdown rather than to sales.",
+    "support": [
+     {
+      "statement": "Date-label concerns are the single largest identified cause of retail surplus food, ahead of spoilage and handling errors.",
+      "evidence_id": "DB-12",
+      "quote": "Causes Date Label Concerns - 1.82M Tons (45.8%) Spoiled - 744k Tons (18.7%) Handling Errors - 630k Tons (15.8%)",
+      "kind": "evidence"
+     },
+     {
+      "statement": "In pilots at large grocery chains, AI-assisted ordering reduced food waste per store on average.",
+      "evidence_id": "DB-45",
+      "quote": "Two large retailers used artificial intelligence (AI) solutions Shelf Engine and Afresh to improve their order accuracy, which led to a 14.8% average reduction in food waste per store.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Hotter countries appear to generate more food waste per capita, plausibly linked to fresh-heavy baskets and weaker cold chains \u2014 directly relevant to Horizon's climate.",
+      "evidence_id": "GCC-19",
+      "quote": "hotter countries appear to generate more food waste per capita in households, potentially due to higher consumption of fresh foods with substantial inedible parts and a lack of robust cold chains.",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Decompose Horizon's waste and shrink ledger by cause code (expiry, damage, spoilage, markdown), category and store, and join to goods-receipt data to compute residual shelf life at receipt and days of supply against the sell-down window. Test whether waste concentrates in SKUs with long inbound lead times and short life rather than in genuinely volatile demand."
+   },
+   {
+    "id": "RC-05",
+    "kpi_ids": [
+     "K-OTD",
+     "K-OSA",
+     "K-LOST",
+     "K-INV"
+    ],
+    "title": "Inbound reliability and lead-time variability in an import-reliant supply base",
+    "mechanism": "When supplier delivery is late and inconsistent, planners compensate with safety stock and buffer orders. That raises inventory and, because the buffer is imperfectly placed across a large store estate, it still fails to protect availability \u2014 while late and partial deliveries create both gaps and excess.",
+    "support": [
+     {
+      "statement": "Industry observation is that suppliers deliver on time to retailers only about three-quarters of the time.",
+      "evidence_id": "DB-60",
+      "quote": "On average, suppliers deliver goods on time to retailers 75% of the time, according to analysts interviewed by The Journal.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "There is no common industry definition of on-time-in-full, so supplier performance cannot be compared or contracted without Horizon defining it itself.",
+      "evidence_id": "DB-77",
+      "quote": "Likewise, 79 percent of respondents also prefer to define \u201cin-full\u201d at the \u201ccase\u201d rather the \u201corder\u201d or \u201cline\u201d level.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "The region's food supply depends heavily on imports, which lengthens and destabilises inbound lead times.",
+      "evidence_id": "GCC-03",
+      "quote": "In response to the region's heavy reliance on food imports-about 62% of the total consumption (29.2 million MT)-and challenges such as water scarcity, limited arable land, and climate extremes",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Build a supplier and lane scorecard from Horizon's goods-receipt and purchase-order data: on-time and in-full by supplier, lane and category, lead-time mean and variance, and the correlation between lead-time variance and safety stock carried. Test whether availability failures cluster in lanes with high lead-time variance."
+   },
+   {
+    "id": "RC-06",
+    "kpi_ids": [
+     "K-FA",
+     "K-WASTE",
+     "K-LOST",
+     "K-GM"
+    ],
+    "title": "Event and promotion volatility that the planning cycle does not model",
+    "mechanism": "Demand is not stationary: religious seasons and promotional activity create concentrated spikes and troughs, and the lunar calendar shifts them year on year. If the forecast treats these as noise or reuses last year's calendar, the result is simultaneous stockout on promoted lines and residual stock on de-promoted lines, with margin dilution from depth of discount.",
+    "support": [
+     {
+      "statement": "Ramadan creates a concentrated, largely predictable volume spike in specific SKUs, which is modellable rather than uncertain.",
+      "evidence_id": "GCC-20",
+      "quote": "Ramadan creates a predictable, concentrated demand spike for biscuits, confectionery, dates, beverages, and food staples across GCC and South Asian markets - typically 1.5-3x normal volumes for the top-selling SKUs in the 4-week Ramadan period.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "The Ramadan season drifts through the calendar year, so a simple year-on-year comparison mis-specifies the seasonal profile.",
+      "evidence_id": "GCC-22",
+      "quote": "Ramadan 2027 is expected to start around early February, which pushes the season deeper into the UAE's winter months.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Promotional activity is evidenced as a direct drag on gross margin at a GCC peer, showing that volume bought through promotion carries a margin cost.",
+      "evidence_id": "GCC-09",
+      "quote": "margin was 0.18% lower, mostly on account of promotional activity.",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Backtest forecast error with and without an explicit event and promotion calendar, using Horizon's own transaction history across several seasonal cycles, and measure the promotion-lift estimation error and post-promotion dip. Cross-check whether stockouts and residual stock concentrate in event and promoted SKUs."
+   },
+   {
+    "id": "RC-07",
+    "kpi_ids": [
+     "K-FA",
+     "K-OSA",
+     "K-OTD"
+    ],
+    "title": "Measurement and data foundation: the KPIs Horizon manages cannot see the problem",
+    "mechanism": "Key metrics are defined inconsistently or derived from system records rather than physical observation, so availability and service look better than they are. Performance feedback loops therefore do not trigger corrective action, and planning parameters stay wrong even when the underlying process is failing.",
+    "support": [
+     {
+      "statement": "Most retailers use inventory-record signals as their availability signal, which the source explicitly notes tends to overstate true availability.",
+      "evidence_id": "DB-75",
+      "quote": "Inventory record signals are used by 90.9% of retailers as an OSA signal.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Even self-reported availability separates a high-performing group from a low-performing group by a wide band, implying definition and measurement discipline matters as much as execution.",
+      "evidence_id": "DB-23b",
+      "quote": "Shelf Leaders, the higher-performing group based on reported OSA, average 97.3% availability compared with 86.2% among Shelf Learners, the lower-performing group.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Forecast accuracy is not a single number: the same performance produces very different scores depending on the aggregation and definition applied, so a target without a stated definition is unenforceable.",
+      "evidence_id": "DB-36",
+      "quote": "This score is again quite different from the 33% we got when calculating MAPE based on week and product level data and the 3% we got when calculating it based on week and product-group level data.",
+      "kind": "evidence"
+     }
+    ],
+    "diagnostic_test": "Run a metric-definition audit: rebuild every KPI from source transactions and physical observation, document the definition and aggregation used, and quantify the gap between the reported and the reconstructed figure. Include a physical on-shelf observation sample to establish the true availability baseline before any target is committed."
+   }
+  ]
+ },
+ "workstreams": [
+  {
+   "pillar": "Sales growth: availability, assortment, pricing, promotions",
+   "requirement_ids": [
+    "R-03",
+    "R-12",
+    "R-15",
+    "R-18"
+   ],
+   "summary": "Horizon's growth and lost-sales gap is mainly an availability and mix problem, not a demand problem: grocery out-of-stocks trace back predominantly to ordering and forecasting and to stock that sits in the backroom rather than on the shelf, while regional peers protect margin through fresh assortment, private label and pricing discipline. We propose levers that first recover lost sales at the shelf edge and in the ordering process, then lift the quality of growth through assortment, space, price and promotion decisions. Shelf-execution and inventory-record levers can show measurable benefit inside the six-month window; pricing and assortment levers depend on elasticity and master data Horizon does not yet have and should be staged behind the diagnostic.",
+   "levers": [
+    {
+     "id": "LV-SG-1",
+     "name": "Shelf-edge and backroom availability recovery",
+     "description": "A store-level operating routine that finds stock already owned but not on the shelf (backroom, cold room, unworked deliveries) and puts it in front of customers: daily gap walks on high-velocity lines, backroom clearance rules, planogram compliance and reallocation of existing store labour to replenishment windows. Deliberately low-tech so it lands before any modelling investment and does not disturb availability, service or food-safety routines while it is being introduced.",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST",
+      "K-REV"
+     ],
+     "business_case_lever": "lost_sales",
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "A material share of retail inventory sits in the backroom and never reaches the shop floor, so customers cannot buy stock the retailer has already paid to hold.",
+       "evidence_id": "DB-25",
+       "quote": "6.5% of total inventory was in the backroom and not represented on the shop floor",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A deliberate, sustained availability programme at one grocery retailer produced an incremental gain rather than a step change, which is the realistic shape of benefit from shelf execution alone.",
+       "evidence_id": "DB-24",
+       "quote": "One retailer we studied increased OSA from 93.2% to 94.7%.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Replenishment effort competes with existing store tasks; if hours are stripped from service or fresh handling to fund gap walks, service and food-safety standards will suffer (C-05).",
+      "Phase the availability benefit and agree partial-credit milestones, because published experience shows deliberate programmes deliver gains more slowly than a single-step target implies.",
+      "Over-filling shelves with short-dated stock improves the shelf metric but pushes spoilage and markdown cost into the waste line."
+     ]
+    },
+    {
+     "id": "LV-SG-2",
+     "name": "Inventory-record accuracy and true availability measurement",
+     "description": "Establish a trusted on-shelf availability measure (physical shelf audit on a rotating SKU sample) independent of system inventory, then run a targeted perpetual-inventory correction programme on the highest-velocity lines and the categories with the widest system-to-shelf gap. This converts availability from a reported figure into a managed one and provides the baseline against which every other lever is judged.",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST"
+     ],
+     "business_case_lever": "lost_sales",
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "Out-of-stocks are substantially more frequent where perpetual inventory does not match physical stock, so record accuracy is a direct driver of lost sales.",
+       "evidence_id": "DB-33",
+       "quote": "OOS levels were about 2.2 times greater when PI did not match the on-hand inventory",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Almost all surveyed retailers use inventory records as their availability signal, which means the accuracy of those records is the hinge on which any availability programme turns.",
+       "evidence_id": "DB-75",
+       "quote": "Inventory record signals are used by 90.9% of retailers as an OSA signal.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Correction sweeps consume store labour and, if executed badly, can freeze replenishment and create temporary gaps.",
+      "Data maturity is uneven across the estate (C-04): some stores may lack reliable perpetual-inventory feeds, so the programme must be cluster-phased rather than estate-wide on day one.",
+      "Audit sampling must cover fresh and short-shelf-life lines, otherwise the measure can flatter availability while hiding date-code risk."
+     ]
+    },
+    {
+     "id": "LV-SG-3",
+     "name": "Systematic replenishment for high-velocity and fresh categories",
+     "description": "Replace manual store ordering with simple, rule-based automatic replenishment on high-velocity lines and fresh categories, using validated lead times and order cycles, before layering any machine-learning forecasting on top. Ordered by category and by store cluster so that suppliers and stores with weaker data maturity are brought on later rather than forcing a single estate-wide standard.",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST",
+      "K-FA",
+      "K-INV"
+     ],
+     "business_case_lever": "lost_sales",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "high",
+     "support": [
+      {
+       "statement": "Categories moved from manual ordering to automatic replenishment with simple rules showed markedly lower out-of-stocks, indicating that ordering discipline rather than sophisticated modelling is the first source of value.",
+       "evidence_id": "DB-55",
+       "quote": "In contrast the OOS rate in the categories that used an automatic ordering and replenishment system with simple heuristics was only 3.1 percent",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Ordering and forecasting is the single largest root cause of out-of-stocks worldwide, which is precisely the process automation addresses.",
+       "evidence_id": "DB-20",
+       "quote": "Store Ordering and Forecasting 47%",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Automating ordering on poor master data or stale lead times amplifies errors and can reduce availability rather than improve it (C-05).",
+      "Supplier data maturity is uneven (C-04): lead-time, order-cycle and fill-rate feeds must be validated supplier by supplier before they drive automatic orders.",
+      "In fresh and short-shelf-life categories an ordering error becomes a food-safety and waste exposure, so manual override authority must be retained and governed."
+     ]
+    },
+    {
+     "id": "LV-SG-4",
+     "name": "Assortment and space productivity with fresh and private-label mix",
+     "description": "Reset range and shelf-space decisions around demand and profitability rather than case-pack mechanics: cluster stores by catchment and mission, trim tail SKUs whose shelf space exceeds their rate of sale, and reallocate the freed space to fresh and private-label lines that carry stronger margin and basket attachment. Value is shared between revenue growth, margin mix and waste reduction, so it is not separately valued here to avoid double counting.",
+     "kpi_ids": [
+      "K-REV",
+      "K-GM",
+      "K-OSA"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "Shelf space is commonly allocated by case-pack mechanics rather than by demand, leaving assortment and space decisions disconnected from what actually sells.",
+       "evidence_id": "DB-81",
+       "quote": "91 percent of the SKUs are allocated shelf space based on case pack size",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A regional grocery peer attributes a stable gross margin to supply-chain and sourcing efficiencies combined with the strength of its fresh assortment and private label, pointing to mix as both a growth and a margin lever.",
+       "evidence_id": "GCC-11",
+       "quote": "achieved through supply chain and sourcing efficiencies as well as the continued success of the fresh assortment and Spinneys private label ranges",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Delisting tail items frees space and improves availability of what remains but can cost basket spend; changes must be tested cluster by cluster before rollout.",
+      "Private-label expansion depends on supplier capacity, and uneven supplier maturity (C-04) may slow conversion and risk availability on the substituted lines.",
+      "Range and planogram changes must be sequenced with replenishment parameters, otherwise the reset itself creates new out-of-stocks and breaches the no-harm constraint (C-05)."
+     ]
+    },
+    {
+     "id": "LV-SG-5",
+     "name": "Promotion and price effectiveness discipline",
+     "description": "Introduce a promotion and price evaluation routine: measure uplift, cannibalisation, pantry loading and post-promotion dip by category and store cluster, retire promotions that buy volume at the expense of margin, and set price ladders from observed elasticity rather than competitive reaction. Enabler to the revenue and gross-margin targets; the financial benefit is claimed once, in the margin workstream, to respect the no-double-count constraint.",
+     "kpi_ids": [
+      "K-GM",
+      "K-REV"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "A regional peer grew gross profit while its gross margin slipped on promotional activity, showing that undifferentiated promotion buys sales at the expense of margin.",
+       "evidence_id": "GCC-09",
+       "quote": "margin was 0.18% lower, mostly on account of promotional activity",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A large Saudi grocer has already adopted a data-led, customer-focused pricing platform, so pricing discipline is becoming a competitive norm rather than a differentiator.",
+       "evidence_id": "GCC-06",
+       "quote": "implemented Revionics' AI-driven pricing platform to adopt a data-led, customer-focused pricing model",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Price and promotion changes are the fastest way to damage availability and service if demand uplift is under-forecast, so uplift assumptions must be stress-tested before go-live (C-05).",
+      "Elasticity estimates built on thin or non-comparable promotion history can produce wrong price ladders; stage as test-and-learn rather than a single reset.",
+      "Escalating promotional depth to defend traffic would deepen margin leakage and work against the gross-margin target."
+     ]
+    }
+   ],
+   "data_gaps": [
+    "A true, store-level and SKU-level on-shelf availability baseline measured by physical shelf audit, separate from system inventory records.",
+    "Perpetual-inventory accuracy rates by store, category and SKU, plus an assessment of master-data quality (item, location, pack, lead time).",
+    "Current out-of-stock event data including duration and repetition by SKU and store, and the method Horizon uses to estimate lost sales today.",
+    "Promotion history at depth and frequency: uplift, cannibalisation, post-promotion dip, funding arrangements and realised margin by category and store cluster.",
+    "Price elasticity evidence by store cluster and category, and the current price-positioning rules against local competition.",
+    "Shelf-space plans, planogram compliance rates and days-of-supply held on shelf by category, to test how much shelf inventory is structurally excessive.",
+    "Supplier-level lead times, order cycles, fill rates and data-sharing capability, to segment which suppliers can support automatic replenishment (C-04).",
+    "Fresh and short-shelf-life waste and date-code data by category, to size the food-safety and waste trade-off implicit in any availability push.",
+    "Store clustering and catchment data (format, mission, demographics) to support differentiated assortment and pricing rather than estate-wide rules.",
+    "Category-level revenue, gross margin and cost-to-serve baselines, so that growth and margin benefits can be attributed once and not double-counted (C-06)."
+   ],
+   "out_of_scope_flags": [
+    "ERP or POS replacement, or a new merchandising/pricing suite deployed as the primary route to better availability \u2014 excluded by C-03; levers are designed to work on top of Horizon's existing systems.",
+    "New-store rollout as the main route to the revenue target \u2014 capital-heavy, would consume or exceed the investment cap and cannot deliver measurable benefit inside the six-month window; the growth case is built on productivity of the existing estate instead.",
+    "Lifting availability by raising order quantities and in-store stock buffers \u2014 inflates inventory and spoilage, conflicts with the inventory and waste targets and risks double counting (C-06).",
+    "Wholesale delisting of slow movers to improve space productivity in one step \u2014 rejected as proposed because it can harm availability and basket spend (C-05); range changes are staged and tested by store cluster.",
+    "Deepening promotions to defend footfall \u2014 evidence from regional peers shows promotion-led margin erosion, which works directly against the gross-margin target.",
+    "Buying a full forecasting/optimisation platform before master data and supplier lead times are fixed \u2014 deployment cost and timeline would breach the investment cap and delay any measurable benefit beyond the six-month constraint."
+   ]
+  },
+  {
+   "pillar": "Supply & demand: forecasting, replenishment, suppliers",
+   "requirement_ids": [
+    "R-04",
+    "R-16",
+    "R-17",
+    "R-19"
+   ],
+   "summary": "Horizon's supply and demand problems are systemic: forecast accuracy, inventory record integrity, replenishment rules and supplier reliability reinforce one another, so point fixes will not sustain availability or inventory improvement. The workstream should start with controlled, low-maturity interventions in high-velocity categories, then scale AI-assisted forecasting and supplier collaboration only where data quality supports it. The KPI targets should be treated as stretch outcomes, because the evidence supports directional improvement rather than a guarantee of the full step-change.",
+   "levers": [
+    {
+     "id": "LV-SD-1",
+     "name": "Inventory accuracy and automatic replenishment pilot",
+     "description": "Fix inventory record accuracy in selected high-velocity stores and categories, then apply simple automatic replenishment rules where data quality is sufficient. This creates a fast, measurable availability and inventory foundation before broader forecasting transformation.",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST",
+      "K-INV"
+     ],
+     "business_case_lever": "lost_sales",
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "Inventory record inaccuracy is associated with materially higher out-of-stock levels, so improving record accuracy is a direct availability lever.",
+       "evidence_id": "DB-33",
+       "quote": "Thus OOS levels were about 2.2 times greater when PI did not match the on-hand inventory.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Simple automatic replenishment in suitable categories can sharply reduce order-related out-of-stocks versus manual ordering.",
+       "evidence_id": "DB-55",
+       "quote": "for those categories where products were manually ordered the OOS was 11.7 percent. In contrast the OOS rate in the categories that used an automatic ordering and replenishment system with simple heuristics was only 3.1 percent",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Store labour constraints may limit cycle-count frequency; sequence by category and use exception-based counting.",
+      "Bad replenishment parameters could create availability gaps; run in controlled categories before scaling.",
+      "Fresh and short-shelf-life items need food-safety guardrails so inventory accuracy work does not drive overstock or expiry risk.",
+      "Benefit attribution must be agreed with finance to avoid double-counting availability and lost-sales gains under C-06."
+     ]
+    },
+    {
+     "id": "LV-SD-2",
+     "name": "SKU/store forecasting and exception management",
+     "description": "Introduce demand forecasting at the granularity Horizon can actually execute, with reconciled hierarchy metrics, promotion and event signals, stockout-censored history, and planner exception workflows. Start where data is cleanest and scale as master data improves.",
+     "kpi_ids": [
+      "K-FA",
+      "K-LOST",
+      "K-OSA",
+      "K-WASTE"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "high",
+     "support": [
+      {
+       "statement": "Machine-learning forecasting can outperform top statistical benchmarks on retail unit-sales accuracy, supporting a targeted move beyond simple statistical forecasts.",
+       "evidence_id": "DB-74",
+       "quote": "were outperformed by state-of-the-art machine learning ones, with the improvements reported for the winning submissions over the top-performing benchmarks being higher than 20% according to the competition's evaluation measures.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "AI-driven forecasting is reported to reduce forecast error and lost sales, but the evidence is cross-industry and should be treated as directional rather than guaranteed.",
+       "evidence_id": "DB-40",
+       "quote": "Applying AI-driven forecasting to supply chain management, for example, can reduce errors by between 20 and 50 percent\u2014and translate into a reduction in lost sales and product unavailability of up to 65 percent.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Forecast accuracy can look acceptable at aggregate level while remaining poor at store/SKU level; use multiple granularity metrics.",
+      "Poor promotion, pricing and availability history will bias models; data remediation must precede scaling.",
+      "Vendor-reported accuracy gains are typically smaller than the KPI step-change, so the target remains a stretch outcome.",
+      "Planner adoption and exception overload can undermine benefits; design workflows around actionable exceptions, not dashboards alone."
+     ]
+    },
+    {
+     "id": "LV-SD-3",
+     "name": "Supplier OTIF measurement and collaboration",
+     "description": "Standardise supplier performance definitions, publish scorecards, and run joint improvement plans with critical suppliers on lead times, order cadence and delivery windows. Pair measurement with collaboration so supplier maturity gaps are closed rather than punished.",
+     "kpi_ids": [
+      "K-OTD",
+      "K-OSA",
+      "K-INV"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "Supplier scorecards and performance portals can improve on-time and in-full delivery and reduce late-ship violations, supporting availability and inventory reliability.",
+       "evidence_id": "DB-63",
+       "quote": "Increased on-time performance by 4-8%, depending on commodity Increased in-full by 2-6% Decreased late ship violations by 52%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Supplier OTIF definitions vary, so Horizon must standardise measurement at case level before scorecards can drive consistent behaviour.",
+       "evidence_id": "DB-77",
+       "quote": "Likewise, 79 percent of respondents also prefer to define \u201cin-full\u201d at the \u201ccase\u201d rather the \u201corder\u201d or \u201cline\u201d level.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Punitive supplier scorecards could reduce supply in the short term and harm availability; pilot with joint improvement plans.",
+      "Uneven supplier data maturity may make OTIF comparisons misleading; validate definitions and data sources first.",
+      "Late fresh deliveries create food-safety and waste escalation risk; include shelf-life-aware receiving rules.",
+      "Supplier collaboration benefits must not be double-counted with forecasting or replenishment benefits under C-06."
+     ]
+    },
+    {
+     "id": "LV-SD-4",
+     "name": "Fresh and expiry-aware replenishment",
+     "description": "Apply shelf-life-aware ordering, markdown and production rules in fresh and short-shelf-life categories, with food-safety constraints embedded. Use waste and availability outcomes to tune order quantities by store and day.",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-GM",
+      "K-OSA",
+      "K-INV"
+     ],
+     "business_case_lever": "waste",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "high",
+     "support": [
+      {
+       "statement": "AI-assisted ordering in fresh categories has been shown to reduce food waste per store, so expiry-aware replenishment is a credible waste lever.",
+       "evidence_id": "DB-45",
+       "quote": "Two large retailers used artificial intelligence (AI) solutions Shelf Engine and Afresh to improve their order accuracy, which led to a 14.8% average reduction in food waste per store.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Date-label concerns are the largest reported cause of retail surplus food, so shelf-life and markdown rules matter as much as ordering.",
+       "evidence_id": "DB-12",
+       "quote": "Causes Date Label Concerns - 1.82M Tons (45.8%) Spoiled - 744k Tons (18.7%) Handling Errors - 630k Tons (15.8%)",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Food-safety rules must gate all markdown and expiry decisions; never extend shelf life or relax handling to reduce waste.",
+      "Markdowns can erode gross margin if not bounded; set guardrails by category and elasticity.",
+      "Waste reduction cannot mean empty shelves; availability and service must remain protected under C-05.",
+      "Batch and expiry data quality may be insufficient; start where receiving and shelf-life capture are reliable."
+     ]
+    },
+    {
+     "id": "LV-SD-5",
+     "name": "Inventory and backroom visibility optimisation",
+     "description": "Rebalance safety stock, replenishment frequency and shelf availability using better visibility of backroom stock, shelf capacity and store-level demand. Tighten inventory only where service levels and food-safety constraints are protected.",
+     "kpi_ids": [
+      "K-INV",
+      "K-OSA",
+      "K-FA"
+     ],
+     "business_case_lever": "inventory",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "A material share of inventory can sit in the backroom but not on the shelf, creating deadweight loss and hidden availability risk, so inventory optimisation must include shelf and backroom visibility.",
+       "evidence_id": "DB-25",
+       "quote": "Even more surprising, 6.5% of total inventory was in the backroom and not represented on the shop floor; they represent a deadweight loss because customers cannot buy inventory that is not visible or available on the shelf.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Targeted cycle counting can improve inventory record accuracy, which supports tighter safety stock without sacrificing availability.",
+       "evidence_id": "DB-34",
+       "quote": "In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent, and cumulative accuracy within 1 item (where PI is accurate or +- 1) improved from 64 percent to 74 percent.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Across-the-board inventory cuts would harm availability and service, breaching C-05; differentiate by category and criticality.",
+      "DC-to-store replenishment constraints may shift inventory rather than reduce it; optimise the full chain, not store silos.",
+      "Backroom visibility requires operational discipline, not just analytics; store process compliance is critical.",
+      "Inventory and lost-sales benefits overlap; finance should approve attribution rules to avoid double-counting under C-06."
+     ]
+    }
+   ],
+   "data_gaps": [
+    "SKU-store-DC demand history with stockout censoring, promotion flags and event calendars; Horizon has not provided this.",
+    "Current inventory record accuracy by store/category and visibility of backroom versus shelf stock.",
+    "Supplier-level lead times, order minimums, delivery windows, OTIF definitions, fill rates and capacity constraints.",
+    "Shelf-life, batch/expiry, markdown and waste data by category, especially fresh and prepared foods.",
+    "Master data quality: item/location hierarchies, pack sizes, substitutions, case packs, cost and margin data.",
+    "Cost baseline and vendor pricing for forecasting and replenishment options, including implementation and integration effort, to fit the budget cap.",
+    "Store clustering, service-level targets and customer substitution behaviour by format and region.",
+    "Promotion calendar and causal factors such as price, display, weather and Ramadan that separate baseline demand from uplift."
+   ],
+   "out_of_scope_flags": [
+    "Replacing the ERP or POS to fix master data and inventory visibility \u2014 rejected because C-03 explicitly excludes ERP/POS replacement.",
+    "Cutting safety stock across the board to hit the inventory target \u2014 rejected because it risks availability and service, breaching C-05.",
+    "Reducing fresh assortment or service levels to cut waste \u2014 rejected because it harms availability and growth, breaching C-05.",
+    "Building a custom AI forecasting platform from scratch before proving value \u2014 rejected because it conflicts with the budget cap and six-month benefit constraint (C-01, C-02).",
+    "A big-bang full-suite rollout across all stores and DCs immediately \u2014 rejected because uneven data and supplier maturity (C-04) and the budget cap (C-01) make it imprudent.",
+    "Using supplier penalties as the primary OTIF lever \u2014 rejected because it can reduce supply and harm availability (C-05)."
+   ]
+  },
+  {
+   "pillar": "Waste & margin: expiry, spoilage, overstock, shrinkage",
+   "requirement_ids": [
+    "R-05",
+    "R-13",
+    "R-14"
+   ],
+   "summary": "Waste in grocery is rarely one failure: it is the compounding of late and blunt markdowns, date-label and handling decisions at store level, stock records too inaccurate to order against, and inbound freshness and cold-chain weaknesses upstream. The lever set therefore pairs fast, low-maturity operational disciplines (expiry-triggered markdown, stock integrity, a single waste and shrink ledger) with medium-maturity analytical and upstream fixes (AI-assisted fresh ordering, supplier quality gates), so benefit lands early while the structural margin improvement builds behind it. We treat this as an availability-safe and food-safety-safe margin programme, not a cost cut: no measure may buy a lower waste number with service or safety, and waste savings are claimed once, net of markdown and disposal cost.",
+   "levers": [
+    {
+     "id": "LV-WM-1",
+     "name": "Waste and shrink measurement spine",
+     "description": "Create a single item-and-store level waste and shrink ledger with cause codes (expiry, damage, handling, known versus unknown loss), reconciled to the financials, so that every downstream lever can be targeted, sized and audited without double counting.",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-GM"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "Peer grocers with mature measurement express residual food waste as a small share of food handled, which gives Horizon a like-for-like benchmark rather than an absolute tonnage target.",
+       "evidence_id": "DB-76",
+       "quote": "The residual food waste amounted to 73,390 tonnes, representing 0.5% of total food handled.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A leading grocer's multi-year programme fell short of its own waste-reduction ambition, which argues for committing to a measured step improvement first and re-basing ambition as the data improves.",
+       "evidence_id": "DB-18",
+       "quote": "recording a decrease of 24%.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Cause-code capture depends on store discipline; a reporting-only programme will be resented and will decay",
+      "Counting effort adds store labour and must be designed into existing routines, not bolted on",
+      "Savings must be reconciled to the P&L once, or the business case double counts against markdown and disposal lines"
+     ]
+    },
+    {
+     "id": "LV-WM-2",
+     "name": "Expiry-triggered markdown and date-code discipline",
+     "description": "Move from late, blanket clearance to a shelf-life-aware rotation and markdown ladder triggered by remaining life at item and store level, so perishables clear while demand still exists and disposal becomes the exception.",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-GM"
+     ],
+     "business_case_lever": "waste",
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "Date-label and handling decisions, rather than spoilage alone, account for most retail surplus food, which is precisely what a rotation and expiry-triggered markdown discipline addresses.",
+       "evidence_id": "DB-12",
+       "quote": "Causes Date Label Concerns - 1.82M Tons (45.8%) Spoiled - 744k Tons (18.7%) Handling Errors - 630k Tons (15.8%)",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Markdown and promotional depth is a documented margin drag, so discount ladders must be targeted and capped or the waste saving is handed straight back in gross margin.",
+       "evidence_id": "GCC-09",
+       "quote": "Although gross profit increased, margin was 0.18% lower, mostly on account of promotional activity.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Discount depth can give back more gross margin than the waste it avoids",
+      "Late-day gaps on shelf may be read as availability loss; must be sequenced with replenishment",
+      "Any date extension or re-labelling to clear stock is rejected outright on food-safety grounds",
+      "Customer quality perception of reduced-price fresh"
+     ]
+    },
+    {
+     "id": "LV-WM-3",
+     "name": "Inventory record accuracy and stock integrity",
+     "description": "Fix the accuracy of perpetual inventory across stores and DCs through exception-based cycle counting, disciplined receipt and markdown posting, and fast correction of record errors, so ordering and waste decisions rest on real rather than assumed stock.",
+     "kpi_ids": [
+      "K-INV",
+      "K-LOST",
+      "K-OSA",
+      "K-WASTE"
+     ],
+     "business_case_lever": "inventory",
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "Inventory records in grocery are commonly unreliable enough to corrupt both replenishment and waste decisions, making record accuracy a precondition rather than a refinement.",
+       "evidence_id": "DB-31",
+       "quote": "we find 65% to be inaccurate.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Peer operators bought out-of-stock improvement while inventory turns fell and shrink rose, the classic symptom of using extra stock as an availability cushion, a trade-off Horizon's stock integrity work must break rather than repeat.",
+       "evidence_id": "DB-78b",
+       "quote": "but total store inventory turns fell from 17.8 to 16.1 and shrink rose to 3.9 percent of sales",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Counting and correction labour cost and store disruption during trading hours",
+      "Over-tightening stock levels to reduce overstock can damage availability",
+      "Requires matching DC-side record discipline, not store effort alone"
+     ]
+    },
+    {
+     "id": "LV-WM-4",
+     "name": "AI-assisted fresh ordering and replenishment",
+     "description": "Deploy machine-learning order suggestions for fresh and short-life categories with store-level exception handling, seeded in the categories with the strongest item-level data and scaled only as data maturity improves.",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-FA",
+      "K-OSA",
+      "K-INV"
+     ],
+     "business_case_lever": "waste",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "Independent pilots at large grocery chains show AI-assisted ordering reducing food waste per store, which is the mechanism Horizon would replicate in its fresh categories.",
+       "evidence_id": "DB-45",
+       "quote": "which led to a 14.8% average reduction in food waste per store.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Vendor-reported pilot results point the same way and add faster inventory turns, but because the evidence is commercially reported it should be treated as directional until proven inside Horizon.",
+       "evidence_id": "DB-46",
+       "quote": "18% shrink reduction 6.7% faster inventory turns",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Part of the evidence base is vendor-reported and weak; benefit must be proven in a controlled pilot",
+      "Poor item and store data produces bad suggestions and store teams revert to manual overrides",
+      "Under-ordering to cut waste directly threatens on-shelf availability",
+      "Needs change management and planner capability, not only models"
+     ]
+    },
+    {
+     "id": "LV-WM-5",
+     "name": "Inbound freshness, cold chain and supplier quality gates",
+     "description": "Control what enters the estate: shelf-life-on-receipt standards, receiving rejection criteria, temperature and cold-chain monitoring from DC to store, and tiered quality gates matched to each supplier's actual maturity.",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-OTD",
+      "K-OSA",
+      "K-GM"
+     ],
+     "business_case_lever": "waste",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "In hot markets, waste intensity is associated with fresh-heavy diets and weak cold chains, making inbound and DC cold-chain control a structural waste lever rather than a store-level one.",
+       "evidence_id": "GCC-19",
+       "quote": "potentially due to higher consumption of fresh foods with substantial inedible parts and a lack of robust cold chains.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A regional peer attributes its stable-to-improving gross margin to supply-chain and sourcing efficiencies alongside fresh and own-brand mix, which is the margin mechanism supplier quality work feeds.",
+       "evidence_id": "GCC-11",
+       "quote": "achieved through supply chain and sourcing efficiencies as well as the continued success of the fresh assortment and Spinneys private label ranges.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Uneven supplier maturity: uniformly strict gates will cut fill rates and availability",
+      "Stricter rejection needs receiving resource, or stock sits and spoils while it is argued over",
+      "Cold-chain investment scoped as estate-wide refrigeration replacement would breach the investment cap",
+      "Food-safety controls must never be relaxed to protect supply"
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Waste capture method and granularity: weight, cost or units, by store, category and fresh versus ambient, and whether bakery, deli and produce are captured at all",
+    "Shrink cause-code taxonomy and completeness, including how much current loss is coded as unknown versus expiry, damage, handling or theft",
+    "Current markdown and red-flag policy, discount ladders and realised sell-through of marked-down stock",
+    "A measured inventory record accuracy baseline from a cycle-count sample across store tiers and DCs",
+    "Supplier-level inbound quality data: rejections, shelf-life on receipt, temperature excursions and their downstream link to store waste",
+    "Forecast accuracy definition and baseline by category (bias versus error, units versus value) so waste gains can be attributed to forecasting rather than markdown",
+    "Fresh versus ambient split of current wastage and the net cost of disposal and donation routes, so savings are stated net",
+    "Supplier maturity segmentation (ordering and ASN capability, lead-time variability) to design tiered quality gates",
+    "SKU-store on-shelf availability baseline, to demonstrate that waste reduction is not funded by availability"
+   ],
+   "out_of_scope_flags": [
+    "ERP, POS or core merchandising replacement to fix master data and item records \u2014 excluded by the no-ERP/POS-replacement constraint",
+    "Estate-wide refrigeration and cold-room capital replacement \u2014 would absorb the whole investment cap and deliver nothing measurable early",
+    "Cutting fresh assortment breadth or delisting short-life categories to lower waste \u2014 trades margin and availability for a waste number",
+    "Extending date codes or reformulating products to lengthen shelf life \u2014 rejected on food-safety grounds",
+    "Supplier financial penalties for short shelf life or late delivery as a first move \u2014 risks fill rate and availability before supplier maturity is fixed",
+    "Booking national food-loss and waste reduction figures as Horizon business-case benefit \u2014 rejected as unattributed and double counted",
+    "Removing the availability cushion in one step to release overstock \u2014 rejected as a direct availability risk"
+   ]
+  },
+  {
+   "pillar": "Data & AI: models, optimisation, integration, governance",
+   "requirement_ids": [
+    "R-06",
+    "R-17"
+   ],
+   "summary": "Horizon's data and AI agenda should be sequenced as fix-the-record, then forecast better, then automate, because the evidence indicates availability losses originate mainly in store ordering and inventory-record accuracy rather than in model sophistication. Forecast-accuracy targets must be defined at the granularity where replenishment decisions are actually taken, and the vendor-reported accuracy gains in the pack are far smaller than the step-change the client has set, so the target needs validating in the diagnostic rather than assumed. Governance - one metric set, availability measured on the shelf, and a single benefits ledger - is what keeps the value from being double-counted and keeps the programme inside its budget, timing and no-harm constraints.",
+   "levers": [
+    {
+     "id": "LV-DAI-1",
+     "name": "Inventory-record integrity and targeted cycle counting",
+     "description": "Establish a measured baseline of item-location record accuracy, then run risk-prioritised cycle counting and exception-driven record correction on high-velocity and high-margin SKUs. This is the cheapest and fastest data intervention available and it conditions every later forecasting or automation gain, because an order calculated on a wrong record cannot be right.",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST"
+     ],
+     "business_case_lever": "lost_sales",
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "Out-of-stock levels were materially higher on items whose perpetual inventory did not match physical on-hand stock, making record accuracy a direct availability lever rather than a hygiene item.",
+       "evidence_id": "DB-33",
+       "quote": "OOS levels were about 2.2 times greater when PI did not match the on-hand inventory.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Targeted cycle counting lifted perpetual-inventory accuracy within a single five-month store test, which is what makes this lever credible inside the client's early-benefit window.",
+       "evidence_id": "DB-34",
+       "quote": "In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent",
+       "kind": "evidence"
+      },
+      {
+       "statement": "External studies find perpetual-inventory exact-match accuracy far below what operators typically assume, but Horizon's own baseline is unmeasured, so the diagnostic must measure it before the lever is sized.",
+       "evidence_id": "DB-32",
+       "quote": "PI accuracy (where the PI exactly matched the on-hands) ranged from 32 percent to 45 percent in the four studies we conducted or examined.",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Counting activity competes with store labour and can disrupt service if scheduled in trading hours (C-05).",
+      "Accuracy gains decay without a permanent exception-handling routine embedded in store process.",
+      "Record corrections that write off stock will surface as shrink, and must be reconciled with the waste and margin workstream to avoid double counting (C-06)."
+     ]
+    },
+    {
+     "id": "LV-DAI-2",
+     "name": "Demand forecasting at the decision-relevant granularity",
+     "description": "Rebuild the demand signal around a SKU-store-day decision layer with explicit promotion, seasonality and event drivers, and a hierarchy that aggregates and reconciles cleanly. Machine-learning methods should be introduced where the data supports them, with statistical fallbacks on thin-history and slow-moving items, and accuracy reported at the level replenishment actually uses.",
+     "kpi_ids": [
+      "K-FA",
+      "K-OSA",
+      "K-WASTE"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "The same demand data set produces radically different error readings depending on the aggregation level, so an accuracy target quoted at category-week level can be met while store-level ordering stays wrong.",
+       "evidence_id": "DB-36",
+       "quote": "the 3% we got when calculating it based on week and product-group level data",
+       "kind": "evidence"
+      },
+      {
+       "statement": "On retail unit-sales data, machine-learning entrants beat the strongest statistical benchmarks by a clear margin, supporting a model upgrade - but the margin is measured on competition data, not on Horizon's estate.",
+       "evidence_id": "DB-74",
+       "quote": "with the improvements reported for the winning submissions over the top-performing benchmarks being higher than 20%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Published vendor-reported accuracy gains in comparable grocery deployments are far smaller than the step-change the RFP sets, so the accuracy target should be presented as a stretch case validated during the diagnostic, not as a delivery promise.",
+       "evidence_id": "DB-43",
+       "quote": "Increased forecast accuracy by 6.69pp through recent improvement initiatives, leading to improved sustainability through reduced waste",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Accuracy improvements that are not wired into order parameters and shelf-capacity rules do not convert into availability or waste benefit.",
+      "Promotion and Ramadan event history may be too thin or inconsistently captured at SKU-store level, degrading the model exactly when demand peaks.",
+      "Chasing accuracy on fast-movers can starve attention from slow-moving and short-shelf-life items, where waste and availability risk concentrate."
+     ]
+    },
+    {
+     "id": "LV-DAI-3",
+     "name": "Automated replenishment with explicit human-override governance",
+     "description": "Move high-velocity, stable-demand categories from manual store ordering to system-generated replenishment, keeping buyers and store managers in an exception-and-override role. Order proposals must be constrained by real shelf capacity and backroom visibility, and released progressively by category rather than as a single switch-over.",
+     "kpi_ids": [
+      "K-OSA",
+      "K-LOST",
+      "K-INV"
+     ],
+     "business_case_lever": "lost_sales",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "medium",
+     "support": [
+      {
+       "statement": "Automatic ordering with even simple heuristics produced far lower out-of-stock rates than manual ordering in a controlled field study, which is the core mechanism this lever relies on.",
+       "evidence_id": "DB-55",
+       "quote": "In contrast the OOS rate in the categories that used an automatic ordering and replenishment system with simple heuristics was only 3.1 percent",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A material share of inventory sits in the backroom and is invisible to shoppers, so replenishment logic must include shelf-capacity and shelf-replenishment rules, not only order quantities.",
+       "evidence_id": "DB-25",
+       "quote": "customers cannot buy inventory that is not visible or available on the shelf",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Auto-ordering short-shelf-life categories without expiry constraints will raise waste rather than reduce it (C-05, food safety).",
+      "Weak supplier on-time delivery means system proposals must carry supplier-reliability signals, or the system will plan against supply that does not arrive.",
+      "Override behaviour must be monitored: blanket manual overrides silently recreate the current problem.",
+      "Category-by-category cutover is essential; a single-event switch risks a wide availability failure during peak trading periods."
+     ]
+    },
+    {
+     "id": "LV-DAI-4",
+     "name": "Expiry-aware ordering and markdown support for fresh and short-shelf-life ranges",
+     "description": "Add batch and expiry visibility to the ordering decision so fresh order quantities are constrained by remaining code life, shelf life and forecast sell-through, and so markdown timing is triggered by remaining life rather than by manager judgement. This is where the two largest value pools - waste and availability - meet, and where data maturity requirements are highest.",
+     "kpi_ids": [
+      "K-WASTE",
+      "K-GM",
+      "K-OSA"
+     ],
+     "business_case_lever": "waste",
+     "time_to_value": "6-18 months",
+     "data_maturity_needed": "high",
+     "support": [
+      {
+       "statement": "AI-assisted ordering in grocery produced a double-digit average reduction in food waste per store, which is the closest published analogue to the waste mechanism this lever targets.",
+       "evidence_id": "DB-45",
+       "quote": "which led to a 14.8% average reduction in food waste per store",
+       "kind": "evidence"
+      },
+      {
+       "statement": "One vendor reports that faster fresh inventory turns coincided with a sales increase, indicating waste and availability can move together rather than trading off - though this is vendor-reported and single-site.",
+       "evidence_id": "DB-46",
+       "quote": "18% shrink reduction",
+       "kind": "evidence"
+      }
+     ],
+     "risks": [
+      "Under-ordering fresh reduces waste on paper while harming availability and service - both must be tracked jointly (C-05).",
+      "Food safety is non-negotiable: expiry logic must never extend code life or encourage sale of at-risk stock.",
+      "The evidence base is partly vendor-reported and single-site, so benefits must be proven in a controlled Horizon pilot before scale-up.",
+      "Requires batch/expiry capture at store and DC level, which Horizon may not currently hold - a dependency outside this lever's control."
+     ]
+    },
+    {
+     "id": "LV-DAI-5",
+     "name": "Integration and governance: one metric set, on-shelf availability measurement, one benefits ledger",
+     "description": "Stand up a thin integration layer over the retained ERP and POS rather than replacing them, agree single definitions for accuracy, availability, waste and supplier on-time delivery, and measure on-shelf availability physically rather than from inventory records. Run a single benefits ledger that attributes each financial gain to one lever only, and publish data quality and model performance as standing governance metrics.",
+     "kpi_ids": [
+      "K-FA",
+      "K-OSA",
+      "K-OTD"
+     ],
+     "business_case_lever": null,
+     "time_to_value": "0-6 months",
+     "data_maturity_needed": "low",
+     "support": [
+      {
+       "statement": "Almost all surveyed retailers use inventory-record signals to measure availability, and those signals are known to overstate it, so Horizon's reported on-shelf availability is likely flattering until it is measured on the shelf.",
+       "evidence_id": "DB-75",
+       "quote": "Inventory record signals are used by 90.9% of retailers as an OSA signal.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Supplier data maturity is uneven across Horizon's supplier base, so supplier on-time delivery measurement and collaborative forecasting must be tiered by each supplier's data-exchange capability - to be tested in the diagnostic.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "hypothesis"
+      },
+      {
+       "statement": "No GCC-specific benchmark for forecast accuracy or on-shelf availability exists in the evidence pack, so any benchmark presented must be labelled as a global or US/European proxy and treated as indicative.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "risks": [
+      "Governance is perceived as overhead and defunded first, which is exactly when benefit double-counting and metric drift reappear (C-06).",
+      "Integration work expands into an ERP or POS programme and breaches the exclusion and the budget cap (C-03, C-01).",
+      "Physical availability measurement adds store labour; sampling design must limit the burden on service."
+     ]
+    }
+   ],
+   "data_gaps": [
+    "Horizon's current forecast-accuracy definition and the granularity at which it is measured (category-week versus SKU-store-day) - required before the accuracy target can be baselined or judged realistic.",
+    "A measured sample of inventory-record accuracy by store and category; the pack's record-accuracy studies are US/European, not GCC.",
+    "Master data quality: item, location and supplier hierarchies, case-pack data and shelf-capacity data by store-SKU.",
+    "Batch and expiry capture at store and DC for fresh and short-shelf-life ranges - the precondition for expiry-aware ordering.",
+    "Supplier data-exchange capability by supplier (EDI, ASN, portal, none) to size supplier on-time-delivery measurement and collaborative forecasting.",
+    "Promotion, Ramadan and holiday history at SKU-store level, plus known forward event calendars for the demand model.",
+    "Current replenishment parameter ownership, manual-ordering share and override rates by category.",
+    "System landscape and integration feasibility with the retained ERP and POS: available extracts, latency and data ownership.",
+    "GCC-published benchmarks for forecast accuracy and on-shelf availability - absent from the pack, so labelled proxies are required for the benchmark requirement.",
+    "Baseline analytics and licence spend, to size investment inside the budget cap and avoid committing to full vendor suites prematurely."
+   ],
+   "out_of_scope_flags": [
+    "Replacing the ERP or POS to fix data quality - excluded by constraint C-03; we propose an integration layer and corrected processes over the existing estate.",
+    "Committing up front to a full fresh-food vendor suite at the mid-size grocer contract band - would risk breaching the investment cap under C-01; staged and piloted instead.",
+    "Autonomous ordering with no human override on fresh and short-shelf-life categories - rejected as a breach of the no-harm constraint on availability and food safety (C-05).",
+    "A multi-year platform and data-lake build sequenced before any benefit - rejected as a breach of the six-month measurable-benefit constraint (C-02).",
+    "Booking forecast-accuracy improvement as a separate financial benefit line on top of lost-sales and waste savings - rejected as double counting under C-06; accuracy is treated as an enabler only.",
+    "Cutting range, safety stock or fresh order cover to hit the inventory target - rejected as a breach of the no-harm constraint on availability and service (C-05).",
+    "Reporting on-shelf availability from inventory-record signals to demonstrate target achievement - rejected as a measurement-governance failure, not a constrained idea but a benefit-integrity one."
+   ]
+  }
+ ],
+ "kpi_rationales": {
+  "items": [
+   {
+    "kpi_id": "K-REV",
+    "rationale": "The computed verdict is realistic because regional market growth supplies most of the revenue uplift, while programme levers such as availability and assortment add only an incremental share. Listed GCC grocers show modest chain-level growth, so the top of the range should not be treated as programme credit. Support: GCC-01, GCC-12.",
+    "support": [
+     {
+      "statement": "Regional grocery demand is projected to keep expanding, providing a market tailwind for revenue rather than requiring all growth from programme intervention.",
+      "evidence_id": "GCC-01",
+      "quote": "The GCC food and grocery retail sector experienced significant growth, expanding from $110.7 billion in 2020 to $140.5 billion in 2024 and is expected to reach $170 billion by 2028.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Chain-level growth among listed GCC grocers has been modest, so the revenue verdict should not assume aggressive share gains.",
+      "evidence_id": "GCC-12",
+      "quote": "Panda's revenue rose 0.9% to SAR 5.9 billion in a highly competitive, value-focused Saudi grocery market, while EBITDA grew approximately 4.5% to SAR 524 million on a broadly stable 23.2% gross margin.",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define revenue as net sales at constant perimeter and currency, reported monthly, with like-for-like stores separated from new-store openings so market growth and programme effect are not conflated."
+   },
+   {
+    "kpi_id": "K-GM",
+    "rationale": "The computed verdict is unrealistic because the programme-attributable margin lever is waste and shrink reduction, which moves gross margin only modestly; the observed GCC spread reflects format and mix, while promotional pressure can offset gains. Reaching the target would require mix or pricing shifts not supported by the evidence. Support: DB-78, GCC-09.",
+    "support": [
+     {
+      "statement": "Peer evidence shows gross-margin improvement is incremental, not a step change of the scale targeted.",
+      "evidence_id": "DB-78",
+      "quote": "Total store gross margin rose to 27.9 percent from 27.4 percent year over year, and same-store sales grew 0.4 percent against intense competition for value-conscious consumers",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Promotional activity can reduce gross margin even when gross profit rises, which constrains programme-attributable margin expansion.",
+      "evidence_id": "GCC-09",
+      "quote": "Gross profit increased 3.3% in FY 2025 to $1,823 million. Although gross profit increased, margin was 0.18% lower, mostly on account of promotional activity.",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Measure gross margin after shrinkage and waste, before central costs, at constant perimeter; report promotional intensity alongside it so margin gains are not confused with mix or price effects."
+   },
+   {
+    "kpi_id": "K-WASTE",
+    "rationale": "The computed verdict is a stretch because independent pilots and a long-running grocer programme show waste reductions well short of the target, and the GCC fresh baseline raises both the opportunity and cold-chain execution risk. The target requires sustained category-level execution beyond observed benchmarks. Support: DB-45, DB-18.",
+    "support": [
+     {
+      "statement": "Independent AI-ordering pilots at large grocery chains reduced food waste per store, but by less than the target reduction.",
+      "evidence_id": "DB-45",
+      "quote": "Two large retailers used artificial intelligence (AI) solutions Shelf Engine and Afresh to improve their order accuracy, which led to a 14.8% average reduction in food waste per store.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Even a long-running grocer programme with a public waste target missed its goal and recorded a reduction below the client target.",
+      "evidence_id": "DB-18",
+      "quote": "we missed our Group-wide target to halve food waste across our own operations by December 2025, recording a decrease of 24%. This is an improvement from 14% in the previous full year.",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define wastage as food tonnage and cost written off at store and distribution centre, excluding shrink from theft and admin error, measured weekly by category and normalised for sales mix."
+   },
+   {
+    "kpi_id": "K-LOST",
+    "rationale": "The computed verdict is a stretch because only the store ordering and shelf-replenishment portions of out-of-stocks are quickly addressable, while upstream causes and shopper substitution cap recoverable lost sales. The target assumes a larger share of causes can be removed than the evidence supports. Support: DB-20, DB-21.",
+    "support": [
+     {
+      "statement": "Most out-of-stock causes sit in store ordering and forecasting or in-store shelf execution, but a material share remains upstream and slower to fix.",
+      "evidence_id": "DB-20",
+      "quote": "OOS Causes: Worldwide Averages Total Upstream Causes 28% In the Store, Not on the Shelf 25% Store Ordering and Forecasting 47%",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Shoppers often buy elsewhere or substitute when facing an out-of-stock, so not all missed sales are recoverable by the retailer.",
+      "evidence_id": "DB-21",
+      "quote": "Do not purchase item 9% Substitute different brand 26% But item at another store 31% Substitute same brand 19% Delay Purchase 15% Credit: Gruen, Corsten, and Bharadwaj 2002",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define lost sales as estimated missed units valued at shelf price, using out-of-stock audits and substitution assumptions, reported by store and category with a consistent availability definition."
+   },
+   {
+    "kpi_id": "K-INV",
+    "rationale": "The computed verdict is a stretch because forecast-error reduction alone frees only part of inventory; further release depends on order frequency, excess clearance and assortment choices. Long import lead times and pre-Ramadan stock build structurally raise cover. Support: DB-08, DB-09.",
+    "support": [
+     {
+      "statement": "Leading grocery benchmarks operate at inventory turns that imply different days of cover, showing that inventory release is shaped by operating model and not forecast accuracy alone.",
+      "evidence_id": "DB-08",
+      "quote": "Asset Turnover 2.96 2.88 2.85 3.00 3.00 2.82 Inventory Turnover 14.66 16.09 15.92 15.76 16.10 15.39",
+      "kind": "evidence"
+     },
+     {
+      "statement": "A peer grocer carries a different inventory profile, confirming that inventory reduction depends on replenishment and assortment choices beyond forecasting.",
+      "evidence_id": "DB-09",
+      "quote": "Asset Turnover 3.08 3.11 3.04 3.03 2.86 2.63 Inventory Turnover 11.61 11.92 11.70 11.76 12.06 11.53",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define average inventory as inventory at cost excluding assets held for sale, averaged over the period, and report days of cover by category so service-level trade-offs are visible."
+   },
+   {
+    "kpi_id": "K-FA",
+    "rationale": "The computed verdict is unrealistic because forecast accuracy is undefined in the RFP and moves sharply with aggregation level; named grocers report only modest point gains at fixed levels. Ramadan lunar drift adds event complexity that limits rapid improvement. Support: DB-36, DB-42.",
+    "support": [
+     {
+      "statement": "Forecast error varies dramatically by aggregation level, so the KPI is not meaningful without a fixed product-time definition.",
+      "evidence_id": "DB-36",
+      "quote": "This score is again quite different from the 33% we got when calculating MAPE based on week and product level data and the 3% we got when calculating it based on week and product-group level data.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Vendor-reported grocer gains from AI forecasting are modest point improvements at product-week and product-store-week levels, far below the targeted step change.",
+      "evidence_id": "DB-42",
+      "quote": "3.2 pp increase in forecast accuracy on product-week level 1.8 pp increase in forecast accuracy on product-store-week level 1.5 pp increase in availability across the assortment",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define forecast accuracy as one minus weighted absolute percentage error at a fixed product-store-week level, with a stated lag and exclusion rule for new items and promotions."
+   },
+   {
+    "kpi_id": "K-OSA",
+    "rationale": "The computed verdict is unrealistic because the target matches the self-reported average of the best-performing shelf leaders, while a deliberate chain programme achieved only a small point gain over a multi-year period. Inventory-record signals also tend to overstate availability. Support: DB-23b, DB-24.",
+    "support": [
+     {
+      "statement": "The target level corresponds to the self-reported average of the best-performing shelf-leader group, not a typical chain-wide improvement path.",
+      "evidence_id": "DB-23b",
+      "quote": "Shelf Leaders, the higher-performing group based on reported OSA, average 97.3% availability compared with 86.2% among Shelf Learners, the lower-performing group.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "A deliberate retailer programme raised on-shelf availability by only a small amount over a multi-year effort.",
+      "evidence_id": "DB-24",
+      "quote": "The potential prize is significant. One retailer we studied increased OSA from 93.2% to 94.7%.",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define on-shelf availability through physical shelf audits at store and category level, not inventory records, with a fixed audit cadence and out-of-stock definition."
+   },
+   {
+    "kpi_id": "K-OTD",
+    "rationale": "The computed verdict is a stretch because scorecards and portals lift top suppliers quickly but the long tail of suppliers lags, and on-time delivery is not the same as in-full delivery. Customs and port congestion before Ramadan make the critical weeks harder. Support: DB-60, DB-63.",
+    "support": [
+     {
+      "statement": "Baseline supplier on-time delivery is well below the target in observed retail markets, leaving a large gap to close across many suppliers.",
+      "evidence_id": "DB-60",
+      "quote": "On average, suppliers deliver goods on time to retailers 75% of the time, according to analysts interviewed by The Journal.",
+      "kind": "evidence"
+     },
+     {
+      "statement": "Vendor-reported supplier scorecards improve on-time and in-full performance by modest amounts within a year, supporting a stretch rather than an easy target.",
+      "evidence_id": "DB-63",
+      "quote": "Increased on-time performance by 4-8%, depending on commodity Increased in-full by 2-6% Decreased late ship violations by 52%",
+      "kind": "evidence"
+     }
+    ],
+    "measurement_note": "Define supplier on-time delivery at order line level against the agreed delivery window, separately from in-full, and report by supplier tier and category."
+   }
+  ]
+ },
+ "assumption_reviews": {
+  "reviews": [
+   {
+    "assumption_id": "A-WASTE",
+    "verdict": "challenge",
+    "comment": "Challenge: the base assumes AI fresh ordering plus markdown can deliver a waste reduction larger than the directly observed AI-ordering effect. DB-45 reports '14.8% average reduction in food waste per store' from AI ordering pilots; DB-18 shows a broad retailer 'recording a decrease of 24%' after a long programme that still missed its target; DB-14 is a national per-capita trend, not store-level initiative proof. Markdown contribution is not separately evidenced, so base/high should be treated as optimistic until a pilot isolates additive effects.",
+    "evidence_ids": [
+     "DB-45",
+     "DB-18",
+     "DB-14"
+    ]
+   },
+   {
+    "assumption_id": "A-LOST",
+    "verdict": "challenge",
+    "comment": "Challenge: the recovery share is not supported by the cited sources. DB-20 indicates most out-of-stocks trace to store ordering/forecasting and in-store shelf gaps, but DB-52 measures 'reduce shelf gaps by 30 per cent', not lost-sales recovery. DB-21 shows shoppers often choose 'item at another store' or substitute, so closing gaps recovers only part of lost demand. Base/high should be lowered or tested with store-level conversion data.",
+    "evidence_ids": [
+     "DB-20",
+     "DB-21",
+     "DB-52"
+    ]
+   },
+   {
+    "assumption_id": "A-CM",
+    "verdict": "challenge",
+    "comment": "Challenge: this is a fixed, unsupported margin rate with no evidence and no range. It is a material driver of the lost-sales benefit, and using gross margin less variable cost risks double counting if recovered sales also appear in the gross-margin KPI. It must be rebuilt from client finance actuals and reconciled to the benefit model before use.",
+    "evidence_ids": []
+   },
+   {
+    "assumption_id": "A-INV",
+    "verdict": "challenge",
+    "comment": "Challenge: the cited benchmarks show inventory-turnover levels at other grocers, not a proven reduction from the proposed interventions. DB-08 and DB-09 report turnover days, while DB-52 reports shelf-gap reduction, not inventory reduction. The assumed range also risks double counting with waste clearance and lost-sales recovery, since waste clearance and recovered sales can both change inventory. Treat as hypothesis until client baseline and pilot data validate it.",
+    "evidence_ids": [
+     "DB-08",
+     "DB-09",
+     "DB-52"
+    ]
+   },
+   {
+    "assumption_id": "A-LABOUR",
+    "verdict": "challenge",
+    "comment": "Challenge: the bankable labour saving is a data gap. No evidence supports a positive saving; the high end is unsupported and should not be included in the business case. Accept only the conservative no-saving case until time-and-motion and payroll data prove cash release.",
+    "evidence_ids": []
+   }
+  ]
+ },
+ "addenda": [
+  {
+   "items": [
+    {
+     "slide_id": "S14",
+     "issue": "Prerequisite actions lack committed budget and FTE, with little headroom under the stated cap.",
+     "response": "The addendum will stop presenting the funding plan as complete. It will add an initial-gate prerequisite-sizing workstream with ring-fenced client budget and FTE commitments for store cycle counts, supplier lead-time validation and the master-data/elasticity build, or explicitly descope the latter. Until benchmark effort data are collected, the slide will label sizing as pending diagnostic validation and will not claim the plan is fully funded inside the cap.",
+     "support": [
+      {
+       "statement": "Inventory-record inaccuracy is common enough that store cycle counts are a foundational diagnostic action.",
+       "evidence_id": "DB-31",
+       "quote": "Examining nearly 370,000 inventory records from 37 stores of one retailer, we find 65% to be inaccurate.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Targeted cycle counting has been shown to improve perpetual-inventory accuracy, supporting its inclusion as a prerequisite.",
+       "evidence_id": "DB-34",
+       "quote": "In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent, and cumulative accuracy within 1 item (where PI is accurate or +- 1) improved from 64 percent to 74 percent.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Supplier on-time and in-full performance lacks a standard definition, so supplier validation must precede scorecard commitments.",
+       "evidence_id": "DB-77",
+       "quote": "Likewise, 79 percent of respondents also prefer to define \u201cin-full\u201d at the \u201ccase\u201d rather the \u201corder\u201d or \u201cline\u201d level.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Shelf-space and assortment decisions are often driven by case-pack size and excess shelf inventory rather than demand, so master-data and elasticity work is foundational.",
+       "evidence_id": "DB-81",
+       "quote": "We found that 91 percent of the SKUs are allocated shelf space based on case pack size, and that 86 percent of the inventory on shelves is in excess of seven days supply.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "The pack contains no effort, payroll, buyer workload, or master-data build cost benchmarks to size these prerequisites.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "new_data_gap": "No time-and-motion, payroll, buyer workload, or master-data build cost evidence is available in the pack to derive order-of-magnitude FTE or dollar ranges."
+    },
+    {
+     "slide_id": "S03",
+     "issue": "Forecast accuracy metric undefined and benchmark comparability unresolved.",
+     "response": "The analysis will define forecast accuracy explicitly as the complement of WAPE at SKU-store-day, paired with a forecast-bias measure, and will require every benchmark to be re-stated on the same metric and granularity before comparison. The existing benchmark range will be labelled non-comparable until source definitions are verified, and the slide will show the reconciliation as a data gap rather than a like-for-like target.",
+     "support": [
+      {
+       "statement": "Forecast error scores change materially with aggregation level, so the metric and granularity must be fixed before target-setting.",
+       "evidence_id": "DB-36",
+       "quote": "This score is again quite different from the 33% we got when calculating MAPE based on week and product level data and the 3% we got when calculating it based on week and product-group level data.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Vendor-reported forecast-accuracy gains differ between product-week and product-store-week, reinforcing the need to match granularity.",
+       "evidence_id": "DB-42",
+       "quote": "3.2 pp increase in forecast accuracy on product-week level 1.8 pp increase in forecast accuracy on product-store-week level 1.5 pp increase in availability across the assortment",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A vendor testimonial reports forecast accuracy only for some products, so it cannot anchor a chain-wide target without metric reconciliation.",
+       "evidence_id": "DB-44",
+       "quote": "Blue Yonder's Demand Planning improved our accuracy from 65-70% to 90-95% for some products.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A vendor case reports a forecast-accuracy improvement without baseline or period, so it is unsuitable as a benchmark.",
+       "evidence_id": "DB-43",
+       "quote": "Increased forecast accuracy by 6.69pp through recent improvement initiatives, leading to improved sustainability through reduced waste",
+       "kind": "evidence"
+      },
+      {
+       "statement": "The pack does not contain the benchmark source definitions needed to confirm whether the reported range uses the same metric and granularity.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "new_data_gap": "Source definitions for the benchmark range, including WAPE versus MAPE, bias treatment, and SKU-store-day versus SKU-DC-week granularity, are not in the pack."
+    },
+    {
+     "slide_id": "S14",
+     "issue": "Title promises size and owner but body provides no sizing.",
+     "response": "Revise the title to 'Prerequisites, owners and validation plan' and add order-of-magnitude effort ranges only after a diagnostic time-and-motion sample. Until then, the slide will show named owners and a data-collection step, not implied sizing.",
+     "support": [
+      {
+       "statement": "Inventory-record inaccuracy is common enough that store cycle counts are a foundational diagnostic action.",
+       "evidence_id": "DB-31",
+       "quote": "Examining nearly 370,000 inventory records from 37 stores of one retailer, we find 65% to be inaccurate.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Supplier on-time and in-full performance lacks a standard definition, so supplier validation must precede scorecard commitments.",
+       "evidence_id": "DB-77",
+       "quote": "Likewise, 79 percent of respondents also prefer to define \u201cin-full\u201d at the \u201ccase\u201d rather the \u201corder\u201d or \u201cline\u201d level.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Shelf-space and assortment decisions are often driven by case-pack size and excess shelf inventory rather than demand, so master-data and elasticity work is foundational.",
+       "evidence_id": "DB-81",
+       "quote": "We found that 91 percent of the SKUs are allocated shelf space based on case pack size, and that 86 percent of the inventory on shelves is in excess of seven days supply.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "The pack does not provide store hours per count, buyer days per supplier cohort, or master-data line build effort.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "new_data_gap": "Benchmarked hours per store per cycle count, buyer days per supplier cohort, and master-data line build effort are absent from the pack."
+    },
+    {
+     "slide_id": "S14",
+     "issue": "Programme claims inside cap while prerequisite activities sit outside; headroom insufficient before contingency.",
+     "response": "The financial case will show separate envelopes for the capped programme and client-funded prerequisite work, with no double counting. If the master-data/elasticity build remains outside the programme, it will be explicitly descoped from programme NPV and a profit-only sensitivity will be shown. The deck will not claim the full plan is inside the cap until the prerequisite envelope is ring-fenced or the scope is removed.",
+     "support": [
+      {
+       "statement": "Cost evidence in the pack is limited to vendor licence pricing, which does not cover client effort or master-data build.",
+       "evidence_id": "DB-67b",
+       "quote": "Regional Grocery (50 to 150 stores) $600K to $1.2M Forecasting + Replenishment 16 to 24% Mid-Size Grocery (200 to 600 stores) $1.2M to $2.3M Full fresh-food suite + promotions 22 to 28%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Vendor pricing includes a fresh-food extension premium, but remains a licence benchmark rather than an implementation or FTE estimate.",
+       "evidence_id": "DB-67",
+       "quote": "The fresh-food replenishment extension, covering short-shelf-life items, multi-daily replenishment, and expiration date optimization, adds 25 to 35% on top of base pricing.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "No programme budget breakdown, contingency, or prerequisite cost evidence is available in the pack.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "new_data_gap": "No programme budget breakdown, contingency, or prerequisite cost evidence is available to reconcile the plan against the cap."
+    },
+    {
+     "slide_id": "S14",
+     "issue": "No FTE, hour or dollar estimates for store, buyer and commercial commitments.",
+     "response": "Add a benchmarked effort-estimation protocol: sample store cycle-count hours, buyer days per supplier cohort, and master-data line build effort during the diagnostic, then lock figures before the initial gate. The current slide will not assert sizing and will show the validation plan and data owners.",
+     "support": [
+      {
+       "statement": "Cycle-counting tests demonstrate accuracy uplift, but the pack does not translate this into store hours.",
+       "evidence_id": "DB-34",
+       "quote": "In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent, and cumulative accuracy within 1 item (where PI is accurate or +- 1) improved from 64 percent to 74 percent.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Supplier on-time and in-full performance lacks a standard definition, so supplier validation must precede scorecard commitments.",
+       "evidence_id": "DB-77",
+       "quote": "Likewise, 79 percent of respondents also prefer to define \u201cin-full\u201d at the \u201ccase\u201d rather the \u201corder\u201d or \u201cline\u201d level.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Shelf-space and assortment decisions are often driven by case-pack size and excess shelf inventory rather than demand, so master-data and elasticity work is foundational.",
+       "evidence_id": "DB-81",
+       "quote": "We found that 91 percent of the SKUs are allocated shelf space based on case pack size, and that 86 percent of the inventory on shelves is in excess of seven days supply.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Benchmarked hours per store per cycle count, buyer days per supplier cohort, and master-data line build cost are absent from the pack.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "new_data_gap": "Benchmarked hours per store per cycle count, buyer days per supplier cohort, and master-data line build cost are absent from the pack."
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "slide_id": "DECK",
+     "issue": "Traceability appendix is missing from the proposal deck.",
+     "response": "Add a dedicated traceability appendix slide that lists, for every deck claim: the claim as it appears, the supporting evidence ID, an exact quote fragment, the source reliability grade, and the claim type (evidence, hypothesis, or data gap). Organise the appendix by deck slide so reviewers can audit each claim. Where the pack has no source, the appendix will state the data gap rather than invent a source; no financial figures will be typed in the appendix beyond those already in the evidence quotes and code-computed facts.",
+     "support": [
+      {
+       "statement": "The pack contains operator-level gross-margin evidence that can be cited directly in the appendix, but the exact quote and source must travel with the claim.",
+       "evidence_id": "DB-78",
+       "quote": "Total store gross margin rose to 27.9 percent from 27.4 percent year over year",
+       "kind": "evidence"
+      },
+      {
+       "statement": "The pack contains root-cause evidence for out-of-stocks that can anchor diagnostic claims in the appendix.",
+       "evidence_id": "DB-20",
+       "quote": "Store Ordering and Forecasting 47%",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Forecast-accuracy evidence in the pack is sensitive to aggregation level, so the appendix must record the exact quote and context to avoid misleading comparisons.",
+       "evidence_id": "DB-36",
+       "quote": "This score is again quite different from the 33% we got when calculating MAPE based on week and product level data",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Inventory-record accuracy evidence is from a single retailer, so the appendix must show source context and reliability grade.",
+       "evidence_id": "DB-31",
+       "quote": "we find 65% to be inaccurate",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Vendor pricing evidence is low-reliability, so the appendix must label reliability to prevent overstatement.",
+       "evidence_id": "DB-67",
+       "quote": "adds 25 to 35% on top of base pricing",
+       "kind": "evidence"
+      },
+      {
+       "statement": "No evidence item in the pack prescribes a traceability-appendix format; the appendix design is a deliverable response, not an evidence-based factual claim.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      }
+     ],
+     "new_data_gap": "No evidence item prescribes a traceability-appendix format; this is a deliverable-design choice, not a factual claim."
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "slide_id": "S07",
+     "issue": "The proposal asks store colleagues to perform cycle counting and audits but gives Operations no sizing (FTEs, hours per store per week), so labour feasibility cannot be judged before signing.",
+     "response": "Concede the gap rather than paper over it. The evidence pack contains no time-and-motion study, labour standard or vendor benchmark for cycle counting, shelf auditing or planogram compliance, so any hours-per-store-per-week figure would be invented and is therefore withheld from the deck. The revised slide will instead: (1) log store labour explicitly as an unquantified client input in the assumptions and data-gap register required by the RFP; (2) scope counting as exception-driven and targeted at high-risk, high-velocity and known-inaccurate records rather than wall-to-wall counts, which is the design the evidence actually supports; (3) put a named sizing protocol in the diagnostic plan - observation and timing of the count and audit tasks in a representative sample of stores by format and volume band, converted into a driver-based hours model and signed off by the Operations Director - with that sign-off treated as a go/no-go gate before any rollout; (4) carry store labour as an explicit cost line inside the business case so benefits are shown net, consistent with the no-double-count constraint. The slide should display a 'labour sizing pending diagnostic' placeholder, not a number.",
+     "support": [
+      {
+       "statement": "No item in the evidence pack quantifies store colleague hours or FTE effort per store per week for cycle counting, shelf audits or planogram compliance, so the requested sizing cannot be evidenced today.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      },
+      {
+       "statement": "Inventory records at a studied retailer were inaccurate in the majority of cases, which is why some form of physical verification is required rather than optional.",
+       "evidence_id": "DB-31",
+       "quote": "Examining nearly 370,000 inventory records from 37 stores of one retailer, we find 65% to be inaccurate.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Perpetual-inventory exact-match accuracy was low across several studies, implying verification effort must be a routine operating routine rather than a one-off clean-up.",
+       "evidence_id": "DB-32",
+       "quote": "PI accuracy (where the PI exactly matched the on-hands) ranged from 32 percent to 45 percent in the four studies we conducted or examined.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "A targeted cycle-count test confined to a limited set of stores did raise perpetual-inventory accuracy, supporting an exception-based counting design over chain-wide full counts.",
+       "evidence_id": "DB-34",
+       "quote": "In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Out-of-stock levels are markedly higher where perpetual inventory does not match physical stock, which is the causal link between counting effort and the availability KPI the client is buying.",
+       "evidence_id": "DB-33",
+       "quote": "Thus OOS levels were about 2.2 times greater when PI did not match the on-hand inventory.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Inventory-record signals are already the dominant availability signal among surveyed retailers, so better reporting alone cannot be assumed to remove the need for physical verification.",
+       "evidence_id": "DB-75",
+       "quote": "Inventory record signals are used by 90.9% of retailers as an OSA signal.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "The audit scope is wider than the shop floor: a meaningful share of inventory sits in the backroom and is not represented on the shelf, so backroom checks must be included when the task is sized.",
+       "evidence_id": "DB-25",
+       "quote": "6.5% of total inventory was in the backroom and not represented on the shop floor",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Hours per store per week will scale with how many SKUs and stores enter the exception list and with the observed task time per count; this can only be bounded after the diagnostic measures task times by store format and volume band.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "hypothesis"
+      }
+     ],
+     "new_data_gap": "No labour standard, time-and-motion study or benchmark exists in the pack for cycle counting, shelf auditing or backroom checks; the diagnostic must measure observed minutes per count and audit task by store format and volume band, then convert to hours per store per week for Operations sign-off."
+    },
+    {
+     "slide_id": "S04",
+     "issue": "The proposal repeatedly flags store colleague time for counts and audits as uncosted and a 'client decision', but provides no sizing (hours per store per week) for the Operations Director to judge labour feasibility before signing.",
+     "response": "The 'client decision' framing is not acceptable on its own: an uncosted, unsized operational obligation is a contingent liability the client is being asked to sign. The honest position is that the pack cannot produce hours per store per week, because it holds no grocery labour standard or time study for counting, audit or planogram work. The revised slide will therefore state a sizing method rather than a number: a stratified day-in-the-life sample across store formats and volume bands, timing the count, audit and exception-correction tasks, a driver-based conversion using SKU-count and count-frequency assumptions made explicit, and an early read delivered inside the diagnostic so Operations can price the obligation before contract. Because measurable benefits are required within six months, the sizing must be front-loaded rather than deferred to rollout, and the resulting labour cost must sit inside the business case with benefits shown net of it. Any figure on this slide before the diagnostic runs is an assumption to be validated, not a finding.",
+     "support": [
+      {
+       "statement": "No evidence item in the pack gives store labour hours per store per week for counts or audits, so the summary estimate the Operations Director has asked for cannot be sourced.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "data_gap"
+      },
+      {
+       "statement": "The verification workload is real and persistent, because perpetual-inventory accuracy in the studies examined sat far below exact match even before store-level execution issues.",
+       "evidence_id": "DB-32",
+       "quote": "PI accuracy (where the PI exactly matched the on-hands) ranged from 32 percent to 45 percent in the four studies we conducted or examined.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Targeted counting in a limited store set did move accuracy, which is the basis for scoping colleague effort to an exception list rather than to every SKU in every store.",
+       "evidence_id": "DB-34",
+       "quote": "In a five-month test in 20 stores, overall PI accuracy increased from 45 percent to 53 percent",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Automatic replenishment sharply reduced order-related out-of-stocks relative to manual ordering in a field study, indicating colleague time is better redirected to exception handling than to manual ordering routines.",
+       "evidence_id": "DB-55",
+       "quote": "In contrast the OOS rate in the categories that used an automatic ordering and replenishment system with simple heuristics was only 3.1 percent",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Shelf work is largely driven by case-pack and planogram rules rather than by daily judgement, which means some of the counting task may be bundled into existing shelf routines instead of added as new labour.",
+       "evidence_id": "DB-81",
+       "quote": "We found that 91 percent of the SKUs are allocated shelf space based on case pack size, and that 86 percent of the inventory on shelves is in excess of seven days supply.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "Out-of-stocks cost a typical retailer a material share of sales, which is the value at stake that justifies accepting some store labour in exchange for availability gains.",
+       "evidence_id": "DB-22",
+       "quote": "Our findings show that a typical retailer loses about 4 percent of sales due to having items out-of-stock.",
+       "kind": "evidence"
+      },
+      {
+       "statement": "The size of the labour obligation depends on whether counts are bundled into existing shelf routines or added as new tasks, and on the exception-list width; both can only be settled by observation in the diagnostic stores.",
+       "evidence_id": null,
+       "quote": null,
+       "kind": "hypothesis"
+      }
+     ],
+     "new_data_gap": "Store labour hours per store per week for cycle counts, audits and exception correction remain unsized; a stratified time-and-motion sample by store format and volume band, plus an explicit count-frequency assumption, is needed before the Operations Director can approve feasibility or the business case can carry a labour cost line."
+    }
+   ]
+  }
+ ]
+}

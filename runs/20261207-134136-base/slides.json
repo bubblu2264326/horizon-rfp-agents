@@ -1,0 +1,1948 @@
+[
+ {
+  "id": "S01",
+  "title": "Fund $2.27M now and release $2.07M only after the pilot readout",
+  "layout": "title",
+  "chart": null,
+  "left": null,
+  "right": {
+   "heading": "Horizon | Board decision, 2026",
+   "bullets": [
+    "Our base case models total investment of $7.73M inside your $8M cap, leaving $0.27M headroom.",
+    "Payback is modelled within year one on cash, but 2.5 years on recurring profit alone.",
+    "We commit to what the evidence supports, not the headline targets: three are unrealistic and four are stretches."
+   ]
+  },
+  "takeaway": "Fund $2.27M now; we release $2.07M only when the pilot proves the benefit.",
+  "evidence_ids": [
+   "DB-34",
+   "DB-45",
+   "DB-55"
+  ],
+  "assumption_flags": [
+   "Cash payback depends on modelled inventory release, not a promised date",
+   "Profit-only case turns negative on a modest benefit shortfall",
+   "Availability and forecast baselines unmeasured until the diagnostic",
+   "Store colleague time for counts and audits is client-funded, outside the business case"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-08"
+  ],
+  "must_prove": "The decision is one ask in two tranches: $2.27M of committed year-one spend now, and $2.07M released only after the pilot readout, with total investment $7.73M inside the $8M cap and $0.27M of headroom. Our base case models payback within year one on cash but 2.5 years on recurring profit alone, so the cash case is the one that carries the decision, and the identical two-tranche ask closes the deck.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.cost_total",
+    "display": "$7.73M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-*"
+    ],
+    "description": "3-year investment, base case incl. contingency"
+   },
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.headroom",
+    "display": "$0.27M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Headroom under the investment cap (base)"
+   },
+   {
+    "key": "bc.payback_pl",
+    "display": "2.5 years",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback on recurring profit only (base)"
+   },
+   {
+    "key": "c.budget_cap",
+    "display": "$8M",
+    "provenance": "rfp",
+    "refs": [
+     "C-01"
+    ],
+    "description": "Investment cap over 3 years"
+   }
+  ],
+  "notes": "This is a single ask in two tranches: $2.27M of committed year-one spend today, and $2.07M released only after you have read the pilot results. The full programme is modelled at $7.73M, which sits inside your $8M cap with $0.27M of headroom. Be explicit that payback within year one depends on inventory cash release; on recurring profit alone our base case models 2.5 years, so the cash case carries the decision. Close by noting which targets the evidence will not support, so the board is not being asked to approve a number we would contradict later."
+ },
+ {
+  "id": "S02",
+  "title": "Only revenue is realistic; three targets miss and cash payback is modelled, not promised",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "Our assessment of all eight targets against the evidence",
+   "bullets": [
+    "One target is realistic, three are unrealistic and four are stretches on the evidence.",
+    "Revenue is Realistic, and the base case projects $534M against your $575M target.",
+    "Gross margin is Unrealistic, forecast accuracy Unrealistic and on-shelf availability Unrealistic; we promise none of them.",
+    "Waste and lost sales are Stretch and Stretch; inventory and on-time delivery Stretch and Stretch.",
+    "Cash payback is modelled at within year one, against 2.5 years on recurring profit alone."
+   ]
+  },
+  "right": {
+   "heading": "What we commit to, and the same ask as every other slide",
+   "bullets": [
+    "Our base case models $4.9M of year-three recurring profit plus $7.8M of inventory cash, counted once.",
+    "That is NPV of $7.6M including inventory cash, and $1.0M on recurring profit alone.",
+    "Market growth of $26.7M cannot be booked as programme credit, so the $41M gap stays open.",
+    "Inventory cash is modelled, not promised: release is gated behind availability proof from the pilot.",
+    "Ask now: $2.27M in year one, with $2.07M released only after the pilot readout."
+   ]
+  },
+  "takeaway": "Summed up on one page: revenue is the only realistic target, three miss, and the base case models within year one cash payback and $7.6M NPV with inventory cash counted once.",
+  "evidence_ids": [
+   "DB-34",
+   "DB-45",
+   "DB-20",
+   "DB-24",
+   "DB-36",
+   "DB-23b",
+   "GCC-01",
+   "GCC-12"
+  ],
+  "assumption_flags": [
+   "Cash payback depends on inventory release, which is gated behind pilot availability proof",
+   "Forecast-accuracy verdict is definition- and aggregation-sensitive; Horizon's baseline is unmeasured",
+   "Revenue verdict leans on market growth, not on programme-attributable share gains",
+   "Margin-rate expansion has no evidenced lever beyond waste and shrink reduction",
+   "Base-case benefits are projections, not commitments to the target levels"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-11",
+   "R-08",
+   "R-09",
+   "R-12"
+  ],
+  "must_prove": "The whole case on one page: $4.9M of year-three recurring profit plus $7.8M of inventory cash, each counted once, and our plain assessment of all eight targets against the evidence-backed range. Revenue is realistic but market-led: the base case projects $534M against your $575M target, and the $41M gap is larger than the $26.7M of market growth that cannot be banked as programme credit. Our base case models cash payback of within year one versus 2.5 years on recurring profit alone, with NPV of $7.6M including inventory cash and $1.0M on profit only, and closes on the same two-tranche ask as the opening and closing slides.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.base.npv_cash",
+    "display": "$7.6M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV incl. inventory cash, base case, 8%"
+   },
+   {
+    "key": "bc.base.npv_pl",
+    "display": "$1.0M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV on recurring profit only (excl. inventory cash), base case"
+   },
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.payback_cash",
+    "display": "within year one",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback including inventory cash release (base)"
+   },
+   {
+    "key": "bc.payback_pl",
+    "display": "2.5 years",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback on recurring profit only (base)"
+   },
+   {
+    "key": "bc.runrate_y3",
+    "display": "$4.9M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Recurring profit run-rate in year 3 (base)"
+   },
+   {
+    "key": "bc.wc_total",
+    "display": "$7.8M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "One-off cash released from inventory (base)"
+   },
+   {
+    "key": "br.market_growth",
+    "display": "$26.7M",
+    "provenance": "business_case",
+    "refs": [
+     "DB-66",
+     "DB-79"
+    ],
+    "description": "Revenue growth from the market alone (deadweight, no programme credit)"
+   },
+   {
+    "key": "br.rev_end",
+    "display": "$534M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected year-3 revenue (base)"
+   },
+   {
+    "key": "br.rev_gap",
+    "display": "$41M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Gap to the revenue target"
+   },
+   {
+    "key": "kpi.rev.target",
+    "display": "$575M",
+    "provenance": "rfp",
+    "refs": [
+     "K-REV"
+    ],
+    "description": "Annual revenue 3-year target"
+   },
+   {
+    "key": "real.fa.verdict",
+    "display": "Unrealistic",
+    "provenance": "realism",
+    "refs": [
+     "DB-42",
+     "DB-43",
+     "DB-36",
+     "GCC-05",
+     "GCC-20",
+     "GCC-22"
+    ],
+    "description": "Computed realism verdict for Forecast accuracy"
+   },
+   {
+    "key": "real.gm.verdict",
+    "display": "Unrealistic",
+    "provenance": "realism",
+    "refs": [
+     "DB-01",
+     "DB-02",
+     "DB-03",
+     "DB-78",
+     "GCC-07",
+     "GCC-09",
+     "GCC-11",
+     "GCC-12"
+    ],
+    "description": "Computed realism verdict for Gross margin"
+   },
+   {
+    "key": "real.inv.verdict",
+    "display": "Stretch",
+    "provenance": "realism",
+    "refs": [
+     "DB-08",
+     "DB-09",
+     "DB-52",
+     "GCC-03",
+     "GCC-23"
+    ],
+    "description": "Computed realism verdict for Average inventory"
+   },
+   {
+    "key": "real.lost.verdict",
+    "display": "Stretch",
+    "provenance": "realism",
+    "refs": [
+     "DB-20",
+     "DB-21",
+     "DB-52",
+     "GCC-03",
+     "GCC-15",
+     "GCC-20",
+     "GCC-23"
+    ],
+    "description": "Computed realism verdict for Lost sales (stockouts)"
+   },
+   {
+    "key": "real.osa.verdict",
+    "display": "Unrealistic",
+    "provenance": "realism",
+    "refs": [
+     "DB-23",
+     "DB-23b",
+     "DB-24",
+     "DB-75",
+     "GCC-20",
+     "GCC-25"
+    ],
+    "description": "Computed realism verdict for On-shelf availability"
+   },
+   {
+    "key": "real.otd.verdict",
+    "display": "Stretch",
+    "provenance": "realism",
+    "refs": [
+     "DB-60",
+     "DB-63",
+     "DB-77",
+     "GCC-03",
+     "GCC-23"
+    ],
+    "description": "Computed realism verdict for Supplier on-time delivery"
+   },
+   {
+    "key": "real.rev.verdict",
+    "display": "Realistic",
+    "provenance": "realism",
+    "refs": [
+     "GCC-01",
+     "GCC-02",
+     "GCC-14",
+     "GCC-09",
+     "GCC-12",
+     "GCC-13",
+     "DB-66",
+     "DB-79",
+     "DB-21"
+    ],
+    "description": "Computed realism verdict for Annual revenue"
+   },
+   {
+    "key": "real.waste.verdict",
+    "display": "Stretch",
+    "provenance": "realism",
+    "refs": [
+     "DB-45",
+     "DB-18",
+     "DB-14",
+     "GCC-16",
+     "GCC-17",
+     "GCC-19",
+     "GCC-24"
+    ],
+    "description": "Computed realism verdict for Product wastage"
+   }
+  ],
+  "notes": "This is the whole case on one page, and it is deliberately blunt: only revenue is realistic, and even that is mostly market-led. Gross margin, forecast accuracy and on-shelf availability are the three we will not promise; waste, lost sales, inventory and supplier on-time delivery are stretches that must be proven in the pilot. What we do commit to is the base case: recurring profit plus a one-off release of inventory cash, each counted once, with cash payback modelled inside year one and profit-only payback trailing at two and a half years. The ask is unchanged from the opening and closing slides: year-one funding now, the rest only after the pilot readout."
+ },
+ {
+  "id": "S03",
+  "title": "Records that overstate stock empty the shelf while inventory and waste rise",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "What the evidence shows about record accuracy and shelf gaps",
+   "bullets": [
+    "One published study found 65% of inventory records inaccurate; exact-match accuracy across other studies ran at 32-45%.",
+    "Out-of-stocks were about 2.2x higher where the perpetual record did not match physical stock than where it did.",
+    "6.5% of inventory sat in the backroom, not on the shelf; 91% of SKUs are spaced by case-pack, not rate of sale.",
+    "Availability reads 88% while inventory stands at $65M (63 days of cover): shelf gaps and excess coexist.",
+    "Ordering and forecasting cause 47% of out-of-stocks; date-label concerns cause 45.8% of retail surplus food."
+   ]
+  },
+  "right": {
+   "heading": "What we will measure first, and the client decision it needs",
+   "bullets": [
+    "90.9% of surveyed retailers use inventory-record signals as availability, which the source notes often overstates true availability.",
+    "We will measure availability by physical shelf audit and report forecast accuracy as one minus WAPE at item-store-day, with bias.",
+    "The 67-72% benchmark is not yet like-for-like against your 65%; definitions and granularity must be reconciled first.",
+    "One vendor guide shows the same data reading 3-54% across aggregation levels, so we fix the definition before committing to any number.",
+    "Cycle-count and audit hours are uncosted: the Store Operations Director owns rota fit, timed so service and fresh handling are untouched."
+   ]
+  },
+  "takeaway": "Record error and shelf mechanics, not demand, explain why availability falls while inventory rises; we measure both physically before quoting any Horizon baseline.",
+  "evidence_ids": [
+   "DB-31",
+   "DB-32",
+   "DB-33",
+   "DB-25",
+   "DB-81",
+   "DB-20",
+   "DB-12",
+   "DB-75",
+   "DB-36"
+  ],
+  "assumption_flags": [
+   "Horizon inventory-record accuracy baseline unmeasured; record-accuracy evidence is US/European and largely single-retailer",
+   "Physical on-shelf availability baseline pending diagnostic shelf audit",
+   "Forecast accuracy definition and granularity not stated in the RFP, so the benchmark range is not yet comparable",
+   "Vendor forecast-error illustration treated as directional, not as a Horizon benchmark",
+   "Store colleague hours per cycle count and shelf audit not in the evidence; time-and-motion sample at the first gate, rota signed off by Store Operations Director"
+  ],
+  "requirement_ids": [
+   "R-01",
+   "R-04",
+   "R-05"
+  ],
+  "must_prove": "The diagnosis of what is: records that overstate physical stock suppress replenishment, so orders are not raised, the shelf empties while paid-for stock sits unseen in the backroom, which explains why availability falls and average inventory of $65M rises at the same time. Ordering and forecast granularity, case-pack shelf rules, shelf life on receipt and inbound lead-time variance compound it. Across 150 stores, 4 distribution centres, 25,000 items and 450 suppliers this is systemic, not a point defect, and inventory cover today is 63 days.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "br.inv_days",
+    "display": "63 days",
+    "provenance": "business_case",
+    "refs": [
+     "DB-10"
+    ],
+    "description": "Horizon inventory cover at cost (derived from RFP)"
+   },
+   {
+    "key": "ev.DB-12",
+    "display": "45.8%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-12"
+    ],
+    "description": "Of 3.98M tons of US retail surplus food in 2024, date-label concerns caused 45.8%, spoilage 18.7% and handling errors 15.8% (ReFED). [ReFED (2024)]"
+   },
+   {
+    "key": "ev.DB-20",
+    "display": "47%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-20"
+    ],
+    "description": "Worldwide, 47% of out-of-stocks stem from store ordering and forecasting, 25% from product in the store but not on the shelf, and 28% from upstream causes (GMA 2002, 20 root-cause studies). [Grocery Manufacturers of America (GMA) (2002)]"
+   },
+   {
+    "key": "ev.DB-25",
+    "display": "6.5%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-25"
+    ],
+    "description": "Across five grocery retailers (3,000+ stores), 6.5% of total inventory sat in the backroom but not on the shop floor, equal to 36.9% of backroom stock (ECR 2026). [ECR Retail Loss (2026)]"
+   },
+   {
+    "key": "ev.DB-31",
+    "display": "65%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-31"
+    ],
+    "description": "65% of nearly 370,000 inventory records across 37 stores of one US retailer were inaccurate (DeHoratius & Raman, Management Science 2008). [Management Science (INFORMS), abstract via RePEc/IDEAS (2008)]"
+   },
+   {
+    "key": "ev.DB-32",
+    "display": "32-45%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-32"
+    ],
+    "description": "Perpetual-inventory exact-match accuracy ranged from 32% to 45% across four FMCG retail studies (Gruen & Corsten). [GMA / FMI / NACDS (Gruen & Corsten) (2008)]"
+   },
+   {
+    "key": "ev.DB-33",
+    "display": "2.2x",
+    "provenance": "evidence",
+    "refs": [
+     "DB-33"
+    ],
+    "description": "At one US retailer, OOS was 4.1% where perpetual inventory matched on-hand stock versus 8.9% where it did not, about 2.2 times higher. [GMA / FMI / NACDS (Gruen & Corsten) (2008)]"
+   },
+   {
+    "key": "ev.DB-36",
+    "display": "3-54%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-36"
+    ],
+    "description": "On the same illustrative data set, MAPE reads 3% at product-group-week level, 33% at product-week level and 54% at product-day level (RELEX guide, 2024). [RELEX Solutions (vendor) (2024)]"
+   },
+   {
+    "key": "ev.DB-75",
+    "display": "90.9%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-75"
+    ],
+    "description": "90.9% of surveyed retailers use inventory-record signals as an OSA signal, and ECR notes inventory-based signals often overstate availability (2026). [ECR Retail Loss (2026)]"
+   },
+   {
+    "key": "ev.DB-81",
+    "display": "91%",
+    "provenance": "evidence",
+    "refs": [
+     "DB-81"
+    ],
+    "description": "91% of SKUs were allocated shelf space based on case-pack size and 86% of shelf inventory exceeded seven days of supply (Gruen & Corsten). [GMA / FMI / NACDS (Gruen & Corsten) (2008)]"
+   },
+   {
+    "key": "kpi.fa.today",
+    "display": "65%",
+    "provenance": "rfp",
+    "refs": [
+     "K-FA"
+    ],
+    "description": "Forecast accuracy today"
+   },
+   {
+    "key": "kpi.inv.today",
+    "display": "$65M",
+    "provenance": "rfp",
+    "refs": [
+     "K-INV"
+    ],
+    "description": "Average inventory today"
+   },
+   {
+    "key": "kpi.osa.today",
+    "display": "88%",
+    "provenance": "rfp",
+    "refs": [
+     "K-OSA"
+    ],
+    "description": "On-shelf availability today"
+   },
+   {
+    "key": "real.fa.range",
+    "display": "67-72%",
+    "provenance": "realism",
+    "refs": [
+     "DB-42",
+     "DB-43",
+     "DB-36",
+     "GCC-05",
+     "GCC-20",
+     "GCC-22"
+    ],
+    "description": "Evidence-backed 3-year range for Forecast accuracy"
+   }
+  ],
+  "notes": "The mechanism is uncomfortable and simple: the system believes stock is there, so it does not order, the customer finds a gap, and stock we have already paid for sits in the backroom. Published studies link record mismatch to materially higher out-of-stock levels, which is why availability and inventory can move the wrong way at the same time. I am deliberately not quoting a Horizon baseline today: your availability figure comes from inventory records, and the source itself notes those signals often overstate what is physically on the shelf. The diagnostic will count shelves physically, fix the accuracy metric as one minus WAPE at item-store-day with a bias measure, and time the counting effort so it fits existing rotas without touching service or fresh handling."
+ },
+ {
+  "id": "S04",
+  "title": "Peer benchmarks bracket an honest band, but our own baseline is unmeasured",
+  "layout": "table_left",
+  "chart": "benchmark_table",
+  "left": null,
+  "right": {
+   "heading": "What we do before any comparison",
+   "bullets": [
+    "Fix one definition per measure: forecast accuracy is one minus weighted error at item-store-day, with stated lag and bias.",
+    "Measure availability by physical shelf audit, not inventory records, which most retailers use and which overstate availability.",
+    "Label every band by source, geography and date; all of it is external evidence, not a Horizon result.",
+    "Our record-accuracy, availability and waste baselines are unmeasured gaps; the diagnostic fixes them before targets are re-based.",
+    "At 63 days of cover Horizon carries more stock than reported peer benchmarks, so the cash case needs our own audit."
+   ]
+  },
+  "takeaway": "Read the bands as honest external evidence restated on one definition; Horizon's own baseline is a data gap the pilot closes before any target is re-based.",
+  "evidence_ids": [
+   "DB-23b",
+   "DB-24",
+   "DB-60",
+   "DB-63",
+   "DB-18",
+   "DB-08",
+   "DB-09",
+   "DB-75",
+   "DB-32",
+   "DB-36",
+   "DB-42",
+   "GCC-01",
+   "GCC-09",
+   "GCC-12"
+  ],
+  "assumption_flags": [
+   "Horizon record-accuracy baseline unmeasured",
+   "Horizon on-shelf availability baseline unmeasured (record-derived)",
+   "Horizon waste ledger granularity unverified",
+   "Benchmark source definitions and granularity not reconciled - bands non-comparable until verified",
+   "GCC-published benchmarks absent; labelled proxies used",
+   "Vendor-reported figures treated as directional"
+  ],
+  "requirement_ids": [
+   "R-02",
+   "R-09",
+   "R-14",
+   "R-17",
+   "R-18",
+   "R-19"
+  ],
+  "must_prove": "Each benchmark is labelled by source, geography and date: ECR Retail Loss self-reported survey, global; GMA with FMI and NACDS multi-country studies; Tesco plc, UK; Kroger and Albertsons filings, US; WWF-convened pilots, US; SPS Commerce, vendor-reported, US. Before any comparison we fix one definition per measure: forecast accuracy as one minus weighted absolute percentage error at item-store-day with a stated lag and a bias companion; on-shelf availability by physical shelf audit rather than inventory records; waste as tonnage and cost written off at store and distribution centre net of disposal and normalised for sales mix. Our own record-accuracy, availability and waste baselines are not yet measured and are flagged as data gaps, so every band shown is external evidence, not a Horizon result.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "br.inv_days",
+    "display": "63 days",
+    "provenance": "business_case",
+    "refs": [
+     "DB-10"
+    ],
+    "description": "Horizon inventory cover at cost (derived from RFP)"
+   }
+  ],
+  "notes": "Every number in the table is sourced and labelled by source, geography and date: an ECR self-reported survey, multi-country GMA/FMI/NACDS studies, Tesco plc, Kroger and Albertsons filings, WWF-convened pilots and one vendor-reported portal study. None of it is a Horizon result. We therefore fix one definition per measure before comparing anything - forecast accuracy as one minus weighted absolute percentage error at item-store-day with a bias companion, availability by physical shelf audit, waste as tonnage and cost written off net of disposal. Horizon's own record-accuracy, availability and waste baselines are unmeasured, so every band here is context for the pilot, not a commitment. The inventory-cover contrast is the one place where our own figure already sits far from the peer set, and even that rests on the RFP cost figure until the audit confirms it."
+ },
+ {
+  "id": "S05",
+  "title": "Your targets outrun the evidence; our base case commits only what peers have proved",
+  "layout": "table_left",
+  "chart": "kpi_realism_table",
+  "left": null,
+  "right": {
+   "heading": "What we commit to, target by target",
+   "bullets": [
+    "Revenue is realistic: market growth, not the programme, supplies most of the +9% to +16% uplift.",
+    "Gross margin, forecast accuracy and on-shelf availability are unrealistic; the evidence brackets 25.6-27.5%, 67-72% and 92-94%.",
+    "Waste, lost sales, inventory and supplier delivery are stretches the pilot must prove, not promises we make today.",
+    "Our base case sits at or below the low end: 19% waste, 25% lost sales, 12% inventory release.",
+    "Forecast accuracy is undefined at item-store-day today, so its target stays unenforceable until the pilot fixes the measure."
+   ]
+  },
+  "takeaway": "We would rather commit to a smaller number the evidence supports than a target it does not; upside is proven in the pilot, never assumed.",
+  "evidence_ids": [
+   "DB-78",
+   "DB-36",
+   "DB-23b",
+   "DB-24",
+   "DB-45",
+   "DB-18",
+   "DB-20",
+   "DB-21",
+   "DB-08",
+   "DB-09",
+   "DB-60",
+   "DB-63",
+   "GCC-01",
+   "GCC-12",
+   "GCC-09"
+  ],
+  "assumption_flags": [
+   "Evidence ranges restated from sources with differing definitions - not like-for-like until verified",
+   "Horizon forecast-accuracy definition and reporting granularity unmeasured",
+   "Horizon inventory-record accuracy and physical availability baselines unmeasured",
+   "Benchmarks are US/EU operators and GCC proxies, not Horizon's own estate",
+   "Supplier on-time and in-full definitions not yet standardised by Horizon"
+  ],
+  "requirement_ids": [
+   "R-11",
+   "R-09",
+   "R-12",
+   "R-13",
+   "R-14",
+   "R-15",
+   "R-16",
+   "R-17",
+   "R-18",
+   "R-19"
+  ],
+  "must_prove": "What could be: target by target we show today, your target, the evidence-backed range and our assessment. Revenue is realistic and largely market-led; gross margin, forecast accuracy and on-shelf availability are not achievable at the stated step; waste, lost sales, inventory and supplier on-time delivery are stretches that the pilot could prove. The base case we commit to is deliberately below the top of each range: 19% waste reduction, 25% lost-sales reduction and 12% inventory release, so upside is proven, not assumed.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "br.inventory_red_pct",
+    "display": "12%",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected 3-year inventory reduction, as a positive % (base)"
+   },
+   {
+    "key": "br.lost_sales_red_pct",
+    "display": "25%",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected 3-year lost sales reduction, as a positive % (base)"
+   },
+   {
+    "key": "br.waste_red_pct",
+    "display": "19%",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected 3-year waste reduction, as a positive % (base)"
+   },
+   {
+    "key": "real.fa.range",
+    "display": "67-72%",
+    "provenance": "realism",
+    "refs": [
+     "DB-42",
+     "DB-43",
+     "DB-36",
+     "GCC-05",
+     "GCC-20",
+     "GCC-22"
+    ],
+    "description": "Evidence-backed 3-year range for Forecast accuracy"
+   },
+   {
+    "key": "real.gm.range",
+    "display": "25.6-27.5%",
+    "provenance": "realism",
+    "refs": [
+     "DB-01",
+     "DB-02",
+     "DB-03",
+     "DB-78",
+     "GCC-07",
+     "GCC-09",
+     "GCC-11",
+     "GCC-12"
+    ],
+    "description": "Evidence-backed 3-year range for Gross margin"
+   },
+   {
+    "key": "real.osa.range",
+    "display": "92-94%",
+    "provenance": "realism",
+    "refs": [
+     "DB-23",
+     "DB-23b",
+     "DB-24",
+     "DB-75",
+     "GCC-20",
+     "GCC-25"
+    ],
+    "description": "Evidence-backed 3-year range for On-shelf availability"
+   },
+   {
+    "key": "real.rev.gain",
+    "display": "+9% to +16%",
+    "provenance": "realism",
+    "refs": [
+     "GCC-01",
+     "GCC-02",
+     "GCC-14",
+     "GCC-09",
+     "GCC-12",
+     "GCC-13",
+     "DB-66",
+     "DB-79",
+     "DB-21"
+    ],
+    "description": "Evidence-backed change for Annual revenue"
+   }
+  ],
+  "notes": "Read the table left to right: today, your target, what peers actually achieved, and our assessment. Revenue is the one target we call realistic, and even there regional market growth carries most of the uplift while listed GCC grocers have grown only modestly; the top of that range is not programme credit. Gross margin, forecast accuracy and on-shelf availability we do not believe at the stated step - the availability target equals the self-reported average of the best-performing shelf leaders, while a deliberate chain programme moved a fraction of that over several years. Our base case therefore models 19% waste reduction, 25% lost sales reduction and 12% inventory release, at or below the low end of the evidence, so the upside is something the pilot proves rather than something we promise today."
+ },
+ {
+  "id": "S06",
+  "title": "Five low-maturity levers, sequenced by data maturity, fit the time-to-value window",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "Five levers, one owner and one benefit claim each, inside 6 months",
+   "bullets": [
+    "Markdown and date-code discipline: our base case models $2.9M by year three; owner, Commercial Director.",
+    "Record integrity with targeted cycle counting: $1.7M of lost-sales recovery, owned by the Supply Chain Director.",
+    "Stock integrity: holding-cost benefit $0.3M; the $7.8M inventory cash is released only after availability is proven.",
+    "One metric set, one benefits ledger and a waste and shrink measurement spine across 150 stores and 4 distribution centres."
+   ]
+  },
+  "right": {
+   "heading": "We start where maturity is lowest and hold growth levers until the data exists",
+   "bullets": [
+    "Assortment and pricing stay behind the diagnostic: elasticity and master data do not yet exist across 25,000 SKUs.",
+    "Their benefit is claimed once, in the margin workstream, so no gain is counted twice.",
+    "Store time for counts and audits is a client decision, owned by the Operations Director, outside our costed case.",
+    "We run all five inside 6 months; only the pilot readout releases $2.07M of later spend."
+   ]
+  },
+  "takeaway": "Five low-maturity levers, each with a named owner and a single benefit claim, are modelled to show effect inside 6 months.",
+  "evidence_ids": [
+   "DB-12",
+   "DB-45",
+   "DB-34",
+   "DB-55",
+   "DB-25",
+   "DB-81",
+   "DB-33",
+   "GCC-09"
+  ],
+  "assumption_flags": [
+   "Inventory-record accuracy baseline not yet measured at Horizon",
+   "Store colleague time for counts and audits not costed in the business case",
+   "Markdown effect not yet separated from ordering effect in a controlled pilot",
+   "Master-data and elasticity build sits behind the diagnostic, not in this phase"
+  ],
+  "requirement_ids": [
+   "R-03",
+   "R-04",
+   "R-05",
+   "R-07",
+   "R-01"
+  ],
+  "must_prove": "What could be, mapped to your three workstreams: expiry-triggered markdown and date-code discipline, inventory-record integrity and targeted cycle counting, record accuracy and stock integrity, one metric set with one benefits ledger, and a waste and shrink measurement spine. Each carries a time band inside the 6 window, a data-maturity dependence, a named owner role and one place where its benefit is claimed: $2.9M from markdown and date-code discipline, $1.7M from lost-sales recovery and $0.3M from holding cost, with $7.8M of inventory cash released only after availability is proven. Growth levers in assortment and pricing sit behind the diagnostic because the elasticity and master data they need do not exist yet, and they are valued once, in the margin workstream, to avoid double counting.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "c.months",
+    "display": "6",
+    "provenance": "rfp",
+    "refs": [
+     "C-02"
+    ],
+    "description": "Months to measurable benefit"
+   },
+   {
+    "key": "lv.L1.y3",
+    "display": "$2.9M",
+    "provenance": "business_case",
+    "refs": [
+     "L1"
+    ],
+    "description": "Lever L1 year-3 annual benefit (base)"
+   },
+   {
+    "key": "lv.L2.y3",
+    "display": "$1.7M",
+    "provenance": "business_case",
+    "refs": [
+     "L2"
+    ],
+    "description": "Lever L2 year-3 annual benefit (base)"
+   },
+   {
+    "key": "lv.L3.total",
+    "display": "$7.8M",
+    "provenance": "business_case",
+    "refs": [
+     "L3"
+    ],
+    "description": "Inventory cash release over 3 years (base)"
+   },
+   {
+    "key": "lv.L3H.y3",
+    "display": "$0.3M",
+    "provenance": "business_case",
+    "refs": [
+     "L3H"
+    ],
+    "description": "Lever L3H year-3 annual benefit (base)"
+   },
+   {
+    "key": "rfp.dcs",
+    "display": "4",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "Distribution centres"
+   },
+   {
+    "key": "rfp.skus",
+    "display": "25,000",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "SKUs"
+   },
+   {
+    "key": "rfp.stores",
+    "display": "150",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "Number of stores"
+   }
+  ],
+  "notes": "This slide is the sequencing logic: we deliberately put the cheapest, lowest-maturity levers first because record accuracy and date-code discipline condition every later forecasting or automation gain. Note the discipline on value: each lever carries exactly one benefit claim, and the inventory cash is only described as released once availability is proven, not front-loaded. Growth levers in assortment and pricing are real but need elasticity and master data Horizon does not have today, so they wait for the diagnostic and are valued once, in margin. The one thing the business case does not cost is store colleague time for counts and audits, and that is a decision the Operations Director has to own explicitly."
+ },
+ {
+  "id": "S07",
+  "title": "We fix the record, then forecast at item-store-day, then automate with governed override",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "Evidence: the accuracy metric flatters us, and ordering discipline outperforms model sophistication",
+   "bullets": [
+    "Forecast error looks dramatically better at aggregated level than the same model at item-week, so the reported figure flatters the planner.",
+    "Accuracy today is 65% against a 85% target, but the evidence-backed band is only 67-72%.",
+    "A vendor reports small point gains at product-store-week level, far below the step change targeted.",
+    "In a controlled field study, simple automatic replenishment cut order-related out-of-stocks far below manual ordering.",
+    "Targeted cycle counting raised record accuracy within a single five-month store test, so the lever fits the early window."
+   ]
+  },
+  "right": {
+   "heading": "What we will do: three sequenced steps, thin integration, one benefits ledger",
+   "bullets": [
+    "Step one, in the first 6 months: measure record accuracy, then run targeted cycle counting on high-velocity lines in 150 stores.",
+    "Step two: rebuild forecasting at item-store-day with promotion and calendar drivers for 25,000 SKUs, reporting accuracy at that level.",
+    "Step three: automate replenishment category by category, retaining governed human override on fresh and short-life lines.",
+    "We deliver through a thin integration layer over the retained ERP and POS, with one metric set and one benefits ledger.",
+    "Client decision: store time for counts and audits is not costed inside the $8M cap; Chief Operating Officer to ring-fence it."
+   ]
+  },
+  "takeaway": "Ordering discipline comes before models: the evidence supports 67-72%, while 85% stays a stretch only the pilot can test.",
+  "evidence_ids": [
+   "DB-34",
+   "DB-36",
+   "DB-42",
+   "DB-43",
+   "DB-55",
+   "DB-74",
+   "DB-75"
+  ],
+  "assumption_flags": [
+   "Forecast accuracy definition and granularity not baselined (data gap)",
+   "Vendor-reported point gains treated as directional only",
+   "Store colleague time for counts and audits not costed in the business case",
+   "Item-store promotion and Ramadan history may be too thin to model"
+  ],
+  "requirement_ids": [
+   "R-06",
+   "R-04",
+   "R-17"
+  ],
+  "must_prove": "The data and AI sequence: record integrity first, forecasting rebuilt at item-store-day with promotion and calendar drivers second, automated replenishment with governed human override third, because ordering discipline rather than model sophistication is the first source of gain. Accuracy is reported at the level replenishment actually uses, since the same performance reads radically differently at category-week than at item-store-day, and published vendor gains are modest point improvements, so 67-72% is the band we consider provable and 65% to 85% remains a stretch. Delivery is through a thin integration layer over the retained ERP and POS, with one metric set and one benefits ledger; no ERP or POS replacement, and no platform build ahead of clean master data, given the $8M cap and 6 window.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "c.budget_cap",
+    "display": "$8M",
+    "provenance": "rfp",
+    "refs": [
+     "C-01"
+    ],
+    "description": "Investment cap over 3 years"
+   },
+   {
+    "key": "c.months",
+    "display": "6",
+    "provenance": "rfp",
+    "refs": [
+     "C-02"
+    ],
+    "description": "Months to measurable benefit"
+   },
+   {
+    "key": "kpi.fa.target",
+    "display": "85%",
+    "provenance": "rfp",
+    "refs": [
+     "K-FA"
+    ],
+    "description": "Forecast accuracy 3-year target"
+   },
+   {
+    "key": "kpi.fa.today",
+    "display": "65%",
+    "provenance": "rfp",
+    "refs": [
+     "K-FA"
+    ],
+    "description": "Forecast accuracy today"
+   },
+   {
+    "key": "real.fa.range",
+    "display": "67-72%",
+    "provenance": "realism",
+    "refs": [
+     "DB-42",
+     "DB-43",
+     "DB-36",
+     "GCC-05",
+     "GCC-20",
+     "GCC-22"
+    ],
+    "description": "Evidence-backed 3-year range for Forecast accuracy"
+   },
+   {
+    "key": "rfp.skus",
+    "display": "25,000",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "SKUs"
+   },
+   {
+    "key": "rfp.stores",
+    "display": "150",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "Number of stores"
+   }
+  ],
+  "notes": "The sequence matters more than the algorithm: an order calculated on a wrong record cannot be right, and the field evidence shows simple automatic ordering beating manual ordering before any machine learning is added. We deliberately report accuracy at item-store-day because the same performance scores very differently at category-week, which is how the current figure flatters us. The honesty point for the CEO is that the evidence-backed band is far below the stated target, so we commit to the band and let the pilot prove whether the stretch is reachable. Delivery rides on the existing ERP and POS through a thin integration layer, and the store labour for counts and audits is a client decision the CEO must fund or scope down."
+ },
+ {
+  "id": "S08",
+  "title": "We reject ERP replacement, blanket stock cuts and platform-first builds",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "Options tested and turned down, each against a named constraint",
+   "bullets": [
+    "ERP or POS replacement: excluded by the no-replacement constraint and the $8M cap; it also delays benefit past 6 months.",
+    "Blanket safety-stock cuts to reach the inventory target from $65M: rejected because they risk availability and service, breaching the no-harm constraint.",
+    "Raising order quantities, in-store buffers, promotion depth or wholesale delisting: each trades inventory, spoilage or basket spend for a headline number.",
+    "Reporting availability from inventory records: most retailers do it and the source notes it often overstates true availability.",
+    "A full forecasting suite before master data and lead times are fixed: licence cost strains the $8M cap and the 6-month window."
+   ]
+  },
+  "right": {
+   "heading": "What we will do instead: fix the record, keep the systems, gate the spend",
+   "bullets": [
+    "Fix inventory-record accuracy and replenishment on high-velocity lines first, at low data maturity, and prove it inside 6 months.",
+    "Keep the ERP and POS, add only a thin integration layer, and withhold any licence commitment until the pilot readout.",
+    "Commit $2.27M in year one now; release $2.07M only after the pilot proves record accuracy and shelf availability.",
+    "Inventory release stays gated behind that proof, and the associated cash is modelled, not promised.",
+    "Measure availability by physical shelf audit rather than the inventory record, so each benefit is evidenced once and counted once."
+   ]
+  },
+  "takeaway": "Every option we tested fails on a named constraint - cost, availability harm or benefit integrity - so we fix the record on the systems Horizon already owns.",
+  "evidence_ids": [
+   "DB-78b",
+   "GCC-09",
+   "DB-55",
+   "DB-81",
+   "DB-67b",
+   "DB-23b",
+   "DB-75"
+  ],
+  "assumption_flags": [
+   "Reported availability today is self-reported, not physically audited",
+   "Inventory-record accuracy baseline is unmeasured for Horizon",
+   "Licence pricing is a third-party estimate, not a quoted contract",
+   "Peer margin and out-of-stock evidence is chain-level, not Horizon-attributable",
+   "Master-data and supplier lead-time quality unverified before the pilot"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-06"
+  ],
+  "must_prove": "Options tested and turned down, each against a named constraint: replacing ERP or POS as the route to better availability; cutting safety stock across the board to reach the inventory target; lifting availability by raising order quantities and in-store buffers; wholesale delisting of slow movers; deepening promotions to defend footfall, which peer evidence shows buys volume at the expense of margin; buying a full forecasting suite before master data and supplier lead times are fixed; and reporting availability from inventory records, which tends to overstate it. Each is excluded on cost, on the no-harm constraint on availability and food safety, or on benefit integrity.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "c.budget_cap",
+    "display": "$8M",
+    "provenance": "rfp",
+    "refs": [
+     "C-01"
+    ],
+    "description": "Investment cap over 3 years"
+   },
+   {
+    "key": "c.months",
+    "display": "6",
+    "provenance": "rfp",
+    "refs": [
+     "C-02"
+    ],
+    "description": "Months to measurable benefit"
+   },
+   {
+    "key": "kpi.inv.today",
+    "display": "$65M",
+    "provenance": "rfp",
+    "refs": [
+     "K-INV"
+    ],
+    "description": "Average inventory today"
+   }
+  ],
+  "notes": "This slide is about what we deliberately did not choose, because a CEO needs to know the options were tested rather than skipped. ERP or POS replacement is ruled out by the constraint and would anyway push any measurable benefit past the window; blanket stock cuts and bigger buffers simply move the problem between availability, inventory and spoilage. The peer evidence also warns against promotion-led defence of footfall, where one regional operator grew gross profit while its margin slipped, and against measuring availability from records that most retailers use but that the source says often overstate it. What remains is a thin layer over the systems Horizon keeps, funded at $2.27M now with $2.07M released only after the pilot readout."
+ },
+ {
+  "id": "S09",
+  "title": "Shelf, record and markdown routines are modelled to show benefit inside the window",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "Three low-maturity routines, each measured against a physical baseline and modelled to land inside 6",
+   "bullets": [
+    "Daily gap walks and backroom clearance on high-velocity lines find stock already owned but not on the shelf within 6.",
+    "Exception-based cycle counting in a store and category sample, measured against physical audit; a controlled test reports accuracy gains.",
+    "Expiry-triggered markdown ladders measured against waste cost and realised margin; date codes are never extended to clear stock.",
+    "Scope is a sample of 150 stores and 4 distribution centres; simple automatic replenishment follows only once record accuracy is proven."
+   ]
+  },
+  "right": {
+   "heading": "What the readout releases, and what the base case does not yet promise",
+   "bullets": [
+    "Our base case models $1.1M of recurring profit in year one; the pilot readout must confirm that rate.",
+    "Cash payback including inventory cash is modelled inside year one; profit-only payback trails it and is modelled, not promised.",
+    "The $7.8M inventory release is modelled, not promised, and is gated behind physical audit proving availability on the shelf.",
+    "$2.27M is committed now; $2.07M is released only after the pilot readout, of which $0.78M falls in year one.",
+    "Store colleague time for counts and audits sits outside the business case; the Operations Director must approve those hours at the gate."
+   ]
+  },
+  "takeaway": "The pilot is deliberately low-tech: it proves record accuracy, shelf execution and markdown economics before any inventory cash is counted.",
+  "evidence_ids": [
+   "DB-34",
+   "DB-55",
+   "DB-24",
+   "DB-45",
+   "DB-18"
+  ],
+  "assumption_flags": [
+   "Markdown contribution to waste reduction is not separately evidenced; additivity with ordering gains is unproven",
+   "No measured physical shelf-availability or record-accuracy baseline at Horizon",
+   "Store colleague hours for counts, audits and gap walks are not costed in the business case",
+   "Inventory release of $7.8M is a hypothesis until audit proves availability"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-01",
+   "R-05"
+  ],
+  "must_prove": "The pilot design: which low-maturity interventions land inside the 6 window, namely daily gap walks and backroom clearance on high-velocity lines, exception-based cycle counting in a store and category sample, and expiry-triggered markdown ladders; what each is measured against; and the readout that releases the second tranche. The base case models $1.1M of recurring year-one benefit, payback is stated on cash and on profit separately, and inventory release of $7.8M is described as modelled, not promised, until availability is proven on the shelf by physical audit.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_y1",
+    "display": "$0.78M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "Year-1 spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.pl_y1",
+    "display": "$1.1M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Recurring P&L benefit year 1 (base)"
+   },
+   {
+    "key": "bc.wc_total",
+    "display": "$7.8M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "One-off cash released from inventory (base)"
+   },
+   {
+    "key": "c.months",
+    "display": "6",
+    "provenance": "rfp",
+    "refs": [
+     "C-02"
+    ],
+    "description": "Months to measurable benefit"
+   },
+   {
+    "key": "rfp.dcs",
+    "display": "4",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "Distribution centres"
+   },
+   {
+    "key": "rfp.stores",
+    "display": "150",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "Number of stores"
+   }
+  ],
+  "notes": "This is the pilot the first tranche pays for, deliberately chosen from the slowest-maturity levers so benefit lands early without touching the ERP or POS. Each routine has a stated comparator: the shelf audit for gap walks, physical audit for record accuracy, and waste cost versus realised margin for markdown. The second tranche is not released on a hunch; it is released when the readout shows the modelled profit rate and when physical audit confirms availability, which is also the condition for counting any inventory cash. Store colleague time is the one thing our business case does not cost, so we ask the Operations Director to own that decision at the gate."
+ },
+ {
+  "id": "S10",
+  "title": "The base case models $4.9M recurring profit plus $7.8M inventory cash, counted once",
+  "layout": "chart_left",
+  "chart": "benefit_waterfall",
+  "left": null,
+  "right": {
+   "heading": "Read the waterfall: three lever benefits, inventory cash kept outside profit",
+   "bullets": [
+    "Our base case models $2.9M from waste and $1.7M from lost-sales margin in year three, each counted once.",
+    "Holding cost contributes a further $0.3M; forecast accuracy enables all three levers but is never a benefit line.",
+    "Together these model a $4.9M year-three run-rate and $9.2M cumulative recurring profit over three years.",
+    "The $7.8M inventory cash is shown beside profit, not inside it, and is added to no lever benefit.",
+    "Modelled year three: waste $12.1M versus your $7.5M target, lost sales $22.5M versus $12M, inventory $57.2M versus $48.8M."
+   ]
+  },
+  "takeaway": "Three lever benefits model a $4.9M year-three run-rate; the $7.8M inventory cash sits outside profit and is counted once.",
+  "evidence_ids": [
+   "DB-45",
+   "DB-55",
+   "DB-34",
+   "DB-18",
+   "DB-08"
+  ],
+  "assumption_flags": [
+   "Markdown contribution to waste reduction not separately evidenced",
+   "Inventory release treated as hypothesis until availability is proven on the shelf",
+   "Margin rate applied to recovered sales unsupported pending client finance actuals",
+   "Year-three waste, lost-sales and inventory positions are projections, not commitments",
+   "Store colleague time for counts and audits not costed in the business case"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-05",
+   "R-14",
+   "R-15",
+   "R-16"
+  ],
+  "must_prove": "The benefit waterfall by lever: $2.9M from waste, $1.7M from lost-sales margin and $0.3M from holding cost, giving $9.2M cumulative recurring profit and a $4.9M year-three run-rate, with $7.8M of inventory cash shown separately and never inside profit. Each benefit is attributed to one lever only, accuracy is treated as an enabler rather than a benefit line, and the modelled year-three positions of $12.1M waste, $22.5M lost sales and $57.2M inventory are stated plainly against your $7.5M waste target, $12M lost-sales target and $48.8M inventory target so no figure is claimed twice.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.payback_pl",
+    "display": "2.5 years",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback on recurring profit only (base)"
+   },
+   {
+    "key": "bc.pl_total",
+    "display": "$9.2M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year cumulative recurring P&L benefit (base)"
+   },
+   {
+    "key": "bc.runrate_y3",
+    "display": "$4.9M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Recurring profit run-rate in year 3 (base)"
+   },
+   {
+    "key": "bc.wc_total",
+    "display": "$7.8M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "One-off cash released from inventory (base)"
+   },
+   {
+    "key": "br.inventory_end",
+    "display": "$57.2M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected year-3 inventory (base)"
+   },
+   {
+    "key": "br.lost_sales_end",
+    "display": "$22.5M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected year-3 lost sales (base)"
+   },
+   {
+    "key": "br.waste_end",
+    "display": "$12.1M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Projected year-3 waste (base)"
+   },
+   {
+    "key": "kpi.inv.target",
+    "display": "$48.8M",
+    "provenance": "rfp",
+    "refs": [
+     "K-INV"
+    ],
+    "description": "Average inventory 3-year target"
+   },
+   {
+    "key": "kpi.lost.target",
+    "display": "$12M",
+    "provenance": "rfp",
+    "refs": [
+     "K-LOST"
+    ],
+    "description": "Lost sales (stockouts) 3-year target"
+   },
+   {
+    "key": "kpi.waste.target",
+    "display": "$7.5M",
+    "provenance": "rfp",
+    "refs": [
+     "K-WASTE"
+    ],
+    "description": "Product wastage 3-year target"
+   },
+   {
+    "key": "lv.L1.y3",
+    "display": "$2.9M",
+    "provenance": "business_case",
+    "refs": [
+     "L1"
+    ],
+    "description": "Lever L1 year-3 annual benefit (base)"
+   },
+   {
+    "key": "lv.L2.y3",
+    "display": "$1.7M",
+    "provenance": "business_case",
+    "refs": [
+     "L2"
+    ],
+    "description": "Lever L2 year-3 annual benefit (base)"
+   },
+   {
+    "key": "lv.L3H.y3",
+    "display": "$0.3M",
+    "provenance": "business_case",
+    "refs": [
+     "L3H"
+    ],
+    "description": "Lever L3H year-3 annual benefit (base)"
+   }
+  ],
+  "notes": "The waterfall is deliberately simple: three lever benefits, each attributed once, with inventory cash kept outside profit because it is a one-off balance-sheet release rather than recurring earnings. Our base case models the three lever lines summing to the year-three run-rate and to cumulative recurring profit over the horizon, and the modelled year-three positions still fall short of your waste, lost-sales and inventory targets, which we state plainly rather than smooth over. Cash payback leans on the modelled inventory release; on recurring profit alone payback is around 2.5 years, so the profit case depends on years two and three. Store colleague time for counts and audits is not costed in the business case and needs an explicit client decision with a named owner before we start."
+ },
+ {
+  "id": "S11",
+  "title": "The base case fits the cap, but profit-only payback trails cash payback",
+  "layout": "chart_left",
+  "chart": "scenario_table",
+  "left": null,
+  "right": {
+   "heading": "Reading the scenarios: cash first, profit later",
+   "bullets": [
+    "Investment of $3.06M, $2.80M and $1.87M totals $7.73M, inside the $8M cap with $0.27M headroom.",
+    "Including inventory cash, our base case models NPV of $7.6M and a 120% (3-yr, cash basis) return, with payback within year one.",
+    "On recurring profit alone, the base case models $1.0M and 19% (3-yr, profit basis), so payback stretches to 2.5 years.",
+    "Profit-only value turns negative at a 12% benefit shortfall; the low case models \u2212$2.0M on that basis.",
+    "Store colleague time for counts and audits is not costed; the COO must approve ring-fenced hours before the first gate."
+   ]
+  },
+  "takeaway": "The case fits the cap at $7.6M including inventory cash, but only $1.0M on profit alone, so the pilot must prove the cash release before we count it.",
+  "evidence_ids": [
+   "DB-67b",
+   "DB-45",
+   "DB-34",
+   "DB-18"
+  ],
+  "assumption_flags": [
+   "A-INV: inventory release is a hypothesis until measured",
+   "A-LABOUR: no labour saving claimed, colleague hours uncosted",
+   "Discount rate 8% applied to both NPV bases",
+   "Low case stays under cap by descoping CO-FTE, CO-SUP",
+   "Prerequisite effort sizing pending diagnostic"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-09"
+  ],
+  "must_prove": "Investment by year of $3.06M, $2.80M and $1.87M totals $7.73M against the $8M cap with $0.27M headroom. Our base case models NPV of $7.6M including inventory cash and $1.0M on recurring profit alone, a cash-basis return of 120% (3-yr, cash basis) versus 19% (3-yr, profit basis) on profit, and payback of within year one on cash versus 2.5 years on profit, so a benefit shortfall of 12% is where the profit-only case turns negative. The low case, at \u2212$2.0M on profit, is shown so the downside is visible before you commit.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.base.npv_cash",
+    "display": "$7.6M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV incl. inventory cash, base case, 8%"
+   },
+   {
+    "key": "bc.base.npv_pl",
+    "display": "$1.0M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV on recurring profit only (excl. inventory cash), base case"
+   },
+   {
+    "key": "bc.cost_total",
+    "display": "$7.73M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-*"
+    ],
+    "description": "3-year investment, base case incl. contingency"
+   },
+   {
+    "key": "bc.cost_y1",
+    "display": "$3.06M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Investment in year 1 (base)"
+   },
+   {
+    "key": "bc.cost_y2",
+    "display": "$2.80M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Investment in year 2 (base)"
+   },
+   {
+    "key": "bc.cost_y3",
+    "display": "$1.87M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Investment in year 3 (base)"
+   },
+   {
+    "key": "bc.discount_rate",
+    "display": "8%",
+    "provenance": "assumption",
+    "refs": [
+     "A-config"
+    ],
+    "description": "Discount rate used"
+   },
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.headroom",
+    "display": "$0.27M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Headroom under the investment cap (base)"
+   },
+   {
+    "key": "bc.low.descoped",
+    "display": "CO-FTE, CO-SUP",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Cost lines descoped in the low case to stay under the cap"
+   },
+   {
+    "key": "bc.low.npv_pl",
+    "display": "\u2212$2.0M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV on recurring profit only (excl. inventory cash), low case"
+   },
+   {
+    "key": "bc.payback_cash",
+    "display": "within year one",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback including inventory cash release (base)"
+   },
+   {
+    "key": "bc.payback_pl",
+    "display": "2.5 years",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback on recurring profit only (base)"
+   },
+   {
+    "key": "bc.roi_cash",
+    "display": "120% (3-yr, cash basis)",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year ROI incl. inventory cash"
+   },
+   {
+    "key": "bc.roi_pl",
+    "display": "19% (3-yr, profit basis)",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year ROI on recurring profit only"
+   },
+   {
+    "key": "bc.switch_pl",
+    "display": "12%",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Benefit shortfall at which profit-only NPV turns negative"
+   },
+   {
+    "key": "c.budget_cap",
+    "display": "$8M",
+    "provenance": "rfp",
+    "refs": [
+     "C-01"
+    ],
+    "description": "Investment cap over 3 years"
+   }
+  ],
+  "notes": "The table sets low, base and high side by side so the downside is visible before any commitment. Read it in two ways: on cash including inventory release the base case is comfortable, but on recurring profit alone the base case is thin and the low case is negative. That gap is why we treat the inventory cash as modelled and gated behind availability proof, not as promised. The funding ask is unchanged: $2.27M now, with $2.07M released only after the pilot readout."
+ },
+ {
+  "id": "S12",
+  "title": "Three gates release $2.27M now, then $0.78M, then $2.07M",
+  "layout": "table_left",
+  "chart": "roadmap_table",
+  "left": null,
+  "right": {
+   "heading": "How the staged funding works, and what protects profit if inventory cash slips",
+   "bullets": [
+    "Gate one commits $2.27M now, inside year-one spend of $3.06M; gate two releases $0.78M at the pilot readout.",
+    "Gate three releases the $2.07M balance only once physical shelf audit, not inventory records, proves availability.",
+    "Release runs by store cluster and category because data maturity is uneven; full spend of $7.73M leaves $0.27M under the $8M cap.",
+    "Profit-only payback is 2.5 years; NPV is $1.0M at base, \u2212$2.0M at the $2.9M run-rate, negative beyond a 12% shortfall.",
+    "Date-code markdown at $2.9M and record integrity at $1.7M carry that profit case; inventory cash of $7.8M stays modelled, not promised."
+   ]
+  },
+  "takeaway": "Profit alone clears the bar at base but not at the low case: commit $2.27M now and release $2.07M only after the pilot readout.",
+  "evidence_ids": [
+   "DB-34",
+   "DB-45",
+   "DB-24",
+   "DB-63",
+   "DB-25"
+  ],
+  "assumption_flags": [
+   "Profit-only sensitivity uses our modelled base, low and high cases; client record-accuracy and true availability baselines are unmeasured",
+   "The 12% break-even assumes our modelled benefit ramp, not a measured one, so the pilot must confirm it",
+   "Inventory cash of $7.8M is modelled, not promised, and is released only after availability is proven by physical audit",
+   "Low case descopes CO-FTE, CO-SUP cost lines, so it is not a like-for-like scope comparison"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-16",
+   "R-18"
+  ],
+  "must_prove": "One number set for the whole deck: gate one releases $2.27M now inside year-one spend of $3.06M; gate two releases $0.78M at the pilot readout; gate three releases the balance of $2.07M only after on-shelf availability is proven by physical audit, not by inventory records. Release is staged by store cluster and category because data maturity is uneven across the estate; full release totals $7.73M against the $8M cap with $0.27M headroom; and inventory cash of $7.8M stays modelled rather than promised until that availability proof lands.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.base.npv_pl",
+    "display": "$1.0M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV on recurring profit only (excl. inventory cash), base case"
+   },
+   {
+    "key": "bc.cost_total",
+    "display": "$7.73M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-*"
+    ],
+    "description": "3-year investment, base case incl. contingency"
+   },
+   {
+    "key": "bc.cost_y1",
+    "display": "$3.06M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Investment in year 1 (base)"
+   },
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_y1",
+    "display": "$0.78M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "Year-1 spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.headroom",
+    "display": "$0.27M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Headroom under the investment cap (base)"
+   },
+   {
+    "key": "bc.low.descoped",
+    "display": "CO-FTE, CO-SUP",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Cost lines descoped in the low case to stay under the cap"
+   },
+   {
+    "key": "bc.low.npv_pl",
+    "display": "\u2212$2.0M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "3-year NPV on recurring profit only (excl. inventory cash), low case"
+   },
+   {
+    "key": "bc.low.runrate_y3",
+    "display": "$2.9M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Year-3 profit run-rate, low case"
+   },
+   {
+    "key": "bc.payback_pl",
+    "display": "2.5 years",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Payback on recurring profit only (base)"
+   },
+   {
+    "key": "bc.switch_pl",
+    "display": "12%",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Benefit shortfall at which profit-only NPV turns negative"
+   },
+   {
+    "key": "bc.wc_total",
+    "display": "$7.8M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "One-off cash released from inventory (base)"
+   },
+   {
+    "key": "c.budget_cap",
+    "display": "$8M",
+    "provenance": "rfp",
+    "refs": [
+     "C-01"
+    ],
+    "description": "Investment cap over 3 years"
+   },
+   {
+    "key": "lv.L1.y3",
+    "display": "$2.9M",
+    "provenance": "business_case",
+    "refs": [
+     "L1"
+    ],
+    "description": "Lever L1 year-3 annual benefit (base)"
+   },
+   {
+    "key": "lv.L2.y3",
+    "display": "$1.7M",
+    "provenance": "business_case",
+    "refs": [
+     "L2"
+    ],
+    "description": "Lever L2 year-3 annual benefit (base)"
+   }
+  ],
+  "notes": "Be direct that profit alone is the thin part of the case: our base case models $1.0M of profit-only NPV and 2.5 years of payback, and a 12% benefit shortfall, or the low run-rate of $2.9M, takes it negative. That profit does not depend on the $7.8M inventory release; that cash moves timing only, and the roadmap gates it behind physical audit proof rather than inventory records. The protection is operational: date-code markdown and record-integrity work both land inside the first window, inside gate one, and they are what we would defend first if the cash slips. The ask is unchanged: $2.27M committed now, $2.07M released only after the readout."
+ },
+ {
+  "id": "S13",
+  "title": "Each risk carries a named owner, a mitigation and a spend-stop trigger",
+  "layout": "two_column",
+  "chart": null,
+  "left": {
+   "heading": "The biggest risks: owner, mitigation and the trigger that stops spend",
+   "bullets": [
+    "Store labour: the Store Operations Director schedules gap walks and counts outside trading hours; spend stops if service standards slip.",
+    "Food safety: the Food Safety lead permits no date extension or re-labelling; any breach stops markdown scope immediately.",
+    "Record accuracy: the Supply Chain Director embeds a permanent exception routine; scale-up stops if accuracy falls below the measured baseline.",
+    "Supplier maturity: the Procurement Director uses joint improvement plans, supplier by supplier; that supplier's release stops if fill rates fall.",
+    "Availability: the Commercial Director differentiates stock by category; tightening stops if physical availability falls below the measured baseline."
+   ]
+  },
+  "right": {
+   "heading": "What the client must decide, and the assumptions we must close",
+   "bullets": [
+    "Colleague time for counts and audits is uncosted; the Store Operations Director must secure it as a client decision before gate one.",
+    "No time-and-motion, payroll or buyer-workload evidence exists; these must be measured in the diagnostic and locked before gate one.",
+    "Master-data and elasticity build cost is absent; the Finance Director must size it or we descope it before gate one.",
+    "Double counting: the Finance Director holds one benefits ledger; no benefit is booked while reconciliation fails.",
+    "Our base case models only $0.27M of headroom, and a 12% benefit shortfall turns profit-only NPV negative."
+   ]
+  },
+  "takeaway": "The biggest exposure is uncosted colleague time for counts and audits; our base case commits $2.27M now and a further $2.07M only after the pilot readout.",
+  "evidence_ids": [
+   "DB-25",
+   "DB-75",
+   "DB-31",
+   "DB-77",
+   "DB-81",
+   "DB-45",
+   "DB-78b",
+   "GCC-09"
+  ],
+  "assumption_flags": [
+   "No measured baseline for inventory-record accuracy at Horizon; peers' rates are external (data gap)",
+   "No time-and-motion, payroll, buyer-workload or master-data build-cost evidence in the pack (data gap)",
+   "Availability and record-accuracy proof assumed to rest on a physical shelf audit, phased by store cluster across 150 stores",
+   "$0.27M is thin contingency; any scope growth consumes it",
+   "Supplier release assumed to be staged supplier by supplier, consistent with uneven supplier maturity"
+  ],
+  "requirement_ids": [
+   "R-07",
+   "R-10"
+  ],
+  "must_prove": "The biggest risk is store labour for gap walks, cycle counts and physical audits, owned by the Store Operations Director: mitigation is scheduling outside trading hours and an explicit client decision on colleague hours, and spend stops if service or fresh-handling standards slip in the pilot readout. Date-code and food-safety integrity, owned by the Food Safety lead, admits no date extension or re-labelling and stops markdown scope immediately on any breach. Record-accuracy decay, owned by the Supply Chain Director, is contained by a permanent exception routine and stops scale-up if accuracy falls below the measured baseline at gate two. Supplier maturity in the long tail, owned by the Procurement Director, is addressed supplier by supplier with joint improvement plans rather than penalties, and supplier-specific release stops if fill rates fall. Availability harm from over-tightening stock, owned by the Commercial Director, is contained by category-by-category differentiation and stops if physical availability falls below baseline. Benefit double counting, owned by the Finance Director, is contained by one benefits ledger and stops booking on reconciliation failure. Assumptions and data gaps are explicit: no time-and-motion, payroll, buyer-workload or master-data build-cost evidence exists in the pack, so those client decisions are owned and must be measured in the diagnostic and locked before gate one, because only $0.27M of headroom remains and the profit-only case turns negative at a 12% shortfall.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.headroom",
+    "display": "$0.27M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Headroom under the investment cap (base)"
+   },
+   {
+    "key": "bc.switch_pl",
+    "display": "12%",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Benefit shortfall at which profit-only NPV turns negative"
+   },
+   {
+    "key": "rfp.stores",
+    "display": "150",
+    "provenance": "rfp",
+    "refs": [
+     "RFP"
+    ],
+    "description": "Number of stores"
+   }
+  ],
+  "notes": "Lead with the biggest exposure: colleague time for gap walks, cycle counts and physical audits, which our cost line does not carry and which the Store Operations Director must secure as an explicit client decision. Then walk the risk set quickly, showing that every risk has an owner, a mitigation and a trigger that stops spend rather than waiting for a review. Be honest that no measured record-accuracy baseline exists at Horizon and that peer rates are external, so the diagnostic fixes the baseline before any scale decision. Close on the same ask as the opening slide: approve $2.27M today, with the further $2.07M modelled for release only after the pilot readout."
+ },
+ {
+  "id": "S14",
+  "title": "Appendix: every claim traceable; fund $2.27M now and release $2.07M after readout",
+  "layout": "table_left",
+  "chart": "traceability_table",
+  "left": null,
+  "right": {
+   "heading": "The appendix is auditable; the ask does not change",
+   "bullets": [
+    "Each slide\u2019s claims carry an evidence identifier, an exact quote fragment, a source grade and a claim type.",
+    "Where the pack has no source, the appendix records a data gap rather than inventing a reference.",
+    "Commit $2.27M now and release $2.07M only after the pilot readout, within the $8M cap.",
+    "Base-case investment is $7.73M, leaving $0.27M headroom; the same ask opens and closes the deck.",
+    "Prerequisite effort\u2014counts, supplier validation, master data\u2014is a client decision owned by Operations and Finance; sizing awaits diagnostic time-and-motion evidence."
+   ]
+  },
+  "takeaway": "Every deck claim is traceable by slide; the ask is unchanged: $2.27M now, $2.07M after readout, $7.73M inside the $8M cap.",
+  "evidence_ids": [
+   "DB-31",
+   "DB-34",
+   "DB-36",
+   "DB-45",
+   "DB-18",
+   "DB-20",
+   "DB-24",
+   "DB-23b",
+   "DB-60",
+   "DB-63",
+   "DB-08",
+   "DB-09",
+   "DB-75",
+   "DB-81",
+   "GCC-01",
+   "GCC-09",
+   "GCC-12"
+  ],
+  "assumption_flags": [
+   "Prerequisite effort sizing pending diagnostic time-and-motion sample",
+   "Benchmark definitions non-comparable until source metric and granularity verified",
+   "No pack evidence for buyer workload or master-data build cost",
+   "Appendix format is a deliverable design choice, not a sourced fact"
+  ],
+  "requirement_ids": [
+   "R-09",
+   "R-10",
+   "R-07",
+   "R-08"
+  ],
+  "must_prove": "The traceability appendix is organised by deck slide and lists, for every deck claim, the claim as it appears, the supporting evidence identifier, an exact quote fragment, the source reliability grade and the claim type: evidence, hypothesis or data gap. Where the pack has no source, the appendix states the data gap rather than inventing a source, and no financial figures are typed beyond the evidence quotes and computed figures. The ask is unchanged from the opening slide: commit $2.27M now and release $2.07M only after the pilot readout, with total investment $7.73M inside the $8M cap and $0.27M of headroom.",
+  "revision": 2,
+  "facts": [
+   {
+    "key": "bc.cost_total",
+    "display": "$7.73M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-*"
+    ],
+    "description": "3-year investment, base case incl. contingency"
+   },
+   {
+    "key": "bc.g0_y1",
+    "display": "$2.27M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SAAS",
+     "CO-SI",
+     "CO-DATA",
+     "CO-MD",
+     "CO-RUN"
+    ],
+    "description": "Year-1 spend committed at the start (base, incl. contingency)"
+   },
+   {
+    "key": "bc.g1_total",
+    "display": "$2.07M",
+    "provenance": "business_case",
+    "refs": [
+     "CO-SUP",
+     "CO-CHG",
+     "CO-FTE"
+    ],
+    "description": "3-year spend released only after the pilot readout (base, incl. contingency)"
+   },
+   {
+    "key": "bc.headroom",
+    "display": "$0.27M",
+    "provenance": "business_case",
+    "refs": [],
+    "description": "Headroom under the investment cap (base)"
+   },
+   {
+    "key": "c.budget_cap",
+    "display": "$8M",
+    "provenance": "rfp",
+    "refs": [
+     "C-01"
+    ],
+    "description": "Investment cap over 3 years"
+   }
+  ],
+  "notes": "Use this appendix as the audit trail, not a second business case. Walk the CEO through a few rows: the quote, the source grade, and whether the claim is evidence, a hypothesis or a data gap. Then close on the same ask as slide one: commit $2.27M now, release $2.07M only after the pilot readout, with $7.73M inside the $8M cap. Be explicit that prerequisite effort sizing is still pending the diagnostic time-and-motion sample."
+ }
+]

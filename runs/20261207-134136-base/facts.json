@@ -1,0 +1,2067 @@
+{
+ "rfp.revenue": {
+  "key": "rfp.revenue",
+  "value": 500,
+  "display": "$500M",
+  "description": "Horizon annual revenue today",
+  "provenance": "rfp",
+  "refs": [
+   "RFP"
+  ]
+ },
+ "rfp.stores": {
+  "key": "rfp.stores",
+  "value": 150,
+  "display": "150",
+  "description": "Number of stores",
+  "provenance": "rfp",
+  "refs": [
+   "RFP"
+  ]
+ },
+ "rfp.dcs": {
+  "key": "rfp.dcs",
+  "value": 4,
+  "display": "4",
+  "description": "Distribution centres",
+  "provenance": "rfp",
+  "refs": [
+   "RFP"
+  ]
+ },
+ "rfp.skus": {
+  "key": "rfp.skus",
+  "value": 25000,
+  "display": "25,000",
+  "description": "SKUs",
+  "provenance": "rfp",
+  "refs": [
+   "RFP"
+  ]
+ },
+ "rfp.suppliers": {
+  "key": "rfp.suppliers",
+  "value": 450,
+  "display": "450",
+  "description": "Suppliers",
+  "provenance": "rfp",
+  "refs": [
+   "RFP"
+  ]
+ },
+ "c.budget_cap": {
+  "key": "c.budget_cap",
+  "value": 8.0,
+  "display": "$8M",
+  "description": "Investment cap over 3 years",
+  "provenance": "rfp",
+  "refs": [
+   "C-01"
+  ]
+ },
+ "c.horizon_years": {
+  "key": "c.horizon_years",
+  "value": 3,
+  "display": "3",
+  "description": "Programme horizon (years)",
+  "provenance": "rfp",
+  "refs": [
+   "C-01"
+  ]
+ },
+ "c.months": {
+  "key": "c.months",
+  "value": 6,
+  "display": "6",
+  "description": "Months to measurable benefit",
+  "provenance": "rfp",
+  "refs": [
+   "C-02"
+  ]
+ },
+ "kpi.rev.today": {
+  "key": "kpi.rev.today",
+  "value": 500.0,
+  "display": "$500M",
+  "description": "Annual revenue today",
+  "provenance": "rfp",
+  "refs": [
+   "K-REV"
+  ]
+ },
+ "kpi.rev.target": {
+  "key": "kpi.rev.target",
+  "value": 575.0,
+  "display": "$575M",
+  "description": "Annual revenue 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-REV"
+  ]
+ },
+ "kpi.rev.change": {
+  "key": "kpi.rev.change",
+  "value": 75.0,
+  "display": "+15%",
+  "description": "Annual revenue requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-REV"
+  ]
+ },
+ "real.rev.range": {
+  "key": "real.rev.range",
+  "value": [
+   546.5,
+   582.1
+  ],
+  "display": "$546.5M-$582.1M",
+  "description": "Evidence-backed 3-year range for Annual revenue",
+  "provenance": "realism",
+  "refs": [
+   "GCC-01",
+   "GCC-02",
+   "GCC-14",
+   "GCC-09",
+   "GCC-12",
+   "GCC-13",
+   "DB-66",
+   "DB-79",
+   "DB-21"
+  ]
+ },
+ "real.rev.verdict": {
+  "key": "real.rev.verdict",
+  "value": "Realistic",
+  "display": "Realistic",
+  "description": "Computed realism verdict for Annual revenue",
+  "provenance": "realism",
+  "refs": [
+   "GCC-01",
+   "GCC-02",
+   "GCC-14",
+   "GCC-09",
+   "GCC-12",
+   "GCC-13",
+   "DB-66",
+   "DB-79",
+   "DB-21"
+  ]
+ },
+ "real.rev.gain": {
+  "key": "real.rev.gain",
+  "value": 16.420000000000005,
+  "display": "+9% to +16%",
+  "description": "Evidence-backed change for Annual revenue",
+  "provenance": "realism",
+  "refs": [
+   "GCC-01",
+   "GCC-02",
+   "GCC-14",
+   "GCC-09",
+   "GCC-12",
+   "GCC-13",
+   "DB-66",
+   "DB-79",
+   "DB-21"
+  ]
+ },
+ "kpi.gm.today": {
+  "key": "kpi.gm.today",
+  "value": 25.0,
+  "display": "25%",
+  "description": "Gross margin today",
+  "provenance": "rfp",
+  "refs": [
+   "K-GM"
+  ]
+ },
+ "kpi.gm.target": {
+  "key": "kpi.gm.target",
+  "value": 30.0,
+  "display": "30%",
+  "description": "Gross margin 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-GM"
+  ]
+ },
+ "kpi.gm.change": {
+  "key": "kpi.gm.change",
+  "value": 5.0,
+  "display": "+5 pts",
+  "description": "Gross margin requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-GM"
+  ]
+ },
+ "real.gm.range": {
+  "key": "real.gm.range",
+  "value": [
+   25.6,
+   27.5
+  ],
+  "display": "25.6-27.5%",
+  "description": "Evidence-backed 3-year range for Gross margin",
+  "provenance": "realism",
+  "refs": [
+   "DB-01",
+   "DB-02",
+   "DB-03",
+   "DB-78",
+   "GCC-07",
+   "GCC-09",
+   "GCC-11",
+   "GCC-12"
+  ]
+ },
+ "real.gm.verdict": {
+  "key": "real.gm.verdict",
+  "value": "Unrealistic",
+  "display": "Unrealistic",
+  "description": "Computed realism verdict for Gross margin",
+  "provenance": "realism",
+  "refs": [
+   "DB-01",
+   "DB-02",
+   "DB-03",
+   "DB-78",
+   "GCC-07",
+   "GCC-09",
+   "GCC-11",
+   "GCC-12"
+  ]
+ },
+ "real.gm.gain": {
+  "key": "real.gm.gain",
+  "value": 2.5,
+  "display": "+0.6 to +2.5 pts",
+  "description": "Evidence-backed gain for Gross margin",
+  "provenance": "realism",
+  "refs": [
+   "DB-01",
+   "DB-02",
+   "DB-03",
+   "DB-78",
+   "GCC-07",
+   "GCC-09",
+   "GCC-11",
+   "GCC-12"
+  ]
+ },
+ "kpi.waste.today": {
+  "key": "kpi.waste.today",
+  "value": 15.0,
+  "display": "$15M",
+  "description": "Product wastage today",
+  "provenance": "rfp",
+  "refs": [
+   "K-WASTE"
+  ]
+ },
+ "kpi.waste.target": {
+  "key": "kpi.waste.target",
+  "value": 7.5,
+  "display": "$7.5M",
+  "description": "Product wastage 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-WASTE"
+  ]
+ },
+ "kpi.waste.change": {
+  "key": "kpi.waste.change",
+  "value": -7.5,
+  "display": "-50%",
+  "description": "Product wastage requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-WASTE"
+  ]
+ },
+ "real.waste.range": {
+  "key": "real.waste.range",
+  "value": [
+   12.0,
+   9.75
+  ],
+  "display": "$9.8M-$12.0M",
+  "description": "Evidence-backed 3-year range for Product wastage",
+  "provenance": "realism",
+  "refs": [
+   "DB-45",
+   "DB-18",
+   "DB-14",
+   "GCC-16",
+   "GCC-17",
+   "GCC-19",
+   "GCC-24"
+  ]
+ },
+ "real.waste.verdict": {
+  "key": "real.waste.verdict",
+  "value": "Stretch",
+  "display": "Stretch",
+  "description": "Computed realism verdict for Product wastage",
+  "provenance": "realism",
+  "refs": [
+   "DB-45",
+   "DB-18",
+   "DB-14",
+   "GCC-16",
+   "GCC-17",
+   "GCC-19",
+   "GCC-24"
+  ]
+ },
+ "real.waste.gain": {
+  "key": "real.waste.gain",
+  "value": -35.0,
+  "display": "-20% to -35%",
+  "description": "Evidence-backed change for Product wastage",
+  "provenance": "realism",
+  "refs": [
+   "DB-45",
+   "DB-18",
+   "DB-14",
+   "GCC-16",
+   "GCC-17",
+   "GCC-19",
+   "GCC-24"
+  ]
+ },
+ "kpi.lost.today": {
+  "key": "kpi.lost.today",
+  "value": 30.0,
+  "display": "$30M",
+  "description": "Lost sales (stockouts) today",
+  "provenance": "rfp",
+  "refs": [
+   "K-LOST"
+  ]
+ },
+ "kpi.lost.target": {
+  "key": "kpi.lost.target",
+  "value": 12.0,
+  "display": "$12M",
+  "description": "Lost sales (stockouts) 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-LOST"
+  ]
+ },
+ "kpi.lost.change": {
+  "key": "kpi.lost.change",
+  "value": -18.0,
+  "display": "-60%",
+  "description": "Lost sales (stockouts) requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-LOST"
+  ]
+ },
+ "real.lost.range": {
+  "key": "real.lost.range",
+  "value": [
+   21.0,
+   16.5
+  ],
+  "display": "$16.5M-$21.0M",
+  "description": "Evidence-backed 3-year range for Lost sales (stockouts)",
+  "provenance": "realism",
+  "refs": [
+   "DB-20",
+   "DB-21",
+   "DB-52",
+   "GCC-03",
+   "GCC-15",
+   "GCC-20",
+   "GCC-23"
+  ]
+ },
+ "real.lost.verdict": {
+  "key": "real.lost.verdict",
+  "value": "Stretch",
+  "display": "Stretch",
+  "description": "Computed realism verdict for Lost sales (stockouts)",
+  "provenance": "realism",
+  "refs": [
+   "DB-20",
+   "DB-21",
+   "DB-52",
+   "GCC-03",
+   "GCC-15",
+   "GCC-20",
+   "GCC-23"
+  ]
+ },
+ "real.lost.gain": {
+  "key": "real.lost.gain",
+  "value": -45.0,
+  "display": "-30% to -45%",
+  "description": "Evidence-backed change for Lost sales (stockouts)",
+  "provenance": "realism",
+  "refs": [
+   "DB-20",
+   "DB-21",
+   "DB-52",
+   "GCC-03",
+   "GCC-15",
+   "GCC-20",
+   "GCC-23"
+  ]
+ },
+ "kpi.inv.today": {
+  "key": "kpi.inv.today",
+  "value": 65.0,
+  "display": "$65M",
+  "description": "Average inventory today",
+  "provenance": "rfp",
+  "refs": [
+   "K-INV"
+  ]
+ },
+ "kpi.inv.target": {
+  "key": "kpi.inv.target",
+  "value": 48.75,
+  "display": "$48.8M",
+  "description": "Average inventory 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-INV"
+  ]
+ },
+ "kpi.inv.change": {
+  "key": "kpi.inv.change",
+  "value": -16.25,
+  "display": "-25%",
+  "description": "Average inventory requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-INV"
+  ]
+ },
+ "real.inv.range": {
+  "key": "real.inv.range",
+  "value": [
+   58.5,
+   50.7
+  ],
+  "display": "$50.7M-$58.5M",
+  "description": "Evidence-backed 3-year range for Average inventory",
+  "provenance": "realism",
+  "refs": [
+   "DB-08",
+   "DB-09",
+   "DB-52",
+   "GCC-03",
+   "GCC-23"
+  ]
+ },
+ "real.inv.verdict": {
+  "key": "real.inv.verdict",
+  "value": "Stretch",
+  "display": "Stretch",
+  "description": "Computed realism verdict for Average inventory",
+  "provenance": "realism",
+  "refs": [
+   "DB-08",
+   "DB-09",
+   "DB-52",
+   "GCC-03",
+   "GCC-23"
+  ]
+ },
+ "real.inv.gain": {
+  "key": "real.inv.gain",
+  "value": -21.999999999999993,
+  "display": "-10% to -22%",
+  "description": "Evidence-backed change for Average inventory",
+  "provenance": "realism",
+  "refs": [
+   "DB-08",
+   "DB-09",
+   "DB-52",
+   "GCC-03",
+   "GCC-23"
+  ]
+ },
+ "kpi.fa.today": {
+  "key": "kpi.fa.today",
+  "value": 65.0,
+  "display": "65%",
+  "description": "Forecast accuracy today",
+  "provenance": "rfp",
+  "refs": [
+   "K-FA"
+  ]
+ },
+ "kpi.fa.target": {
+  "key": "kpi.fa.target",
+  "value": 85.0,
+  "display": "85%",
+  "description": "Forecast accuracy 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-FA"
+  ]
+ },
+ "kpi.fa.change": {
+  "key": "kpi.fa.change",
+  "value": 20.0,
+  "display": "+20 pts",
+  "description": "Forecast accuracy requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-FA"
+  ]
+ },
+ "real.fa.range": {
+  "key": "real.fa.range",
+  "value": [
+   67.0,
+   72.0
+  ],
+  "display": "67-72%",
+  "description": "Evidence-backed 3-year range for Forecast accuracy",
+  "provenance": "realism",
+  "refs": [
+   "DB-42",
+   "DB-43",
+   "DB-36",
+   "GCC-05",
+   "GCC-20",
+   "GCC-22"
+  ]
+ },
+ "real.fa.verdict": {
+  "key": "real.fa.verdict",
+  "value": "Unrealistic",
+  "display": "Unrealistic",
+  "description": "Computed realism verdict for Forecast accuracy",
+  "provenance": "realism",
+  "refs": [
+   "DB-42",
+   "DB-43",
+   "DB-36",
+   "GCC-05",
+   "GCC-20",
+   "GCC-22"
+  ]
+ },
+ "real.fa.gain": {
+  "key": "real.fa.gain",
+  "value": 7.0,
+  "display": "+2 to +7 pts",
+  "description": "Evidence-backed gain for Forecast accuracy",
+  "provenance": "realism",
+  "refs": [
+   "DB-42",
+   "DB-43",
+   "DB-36",
+   "GCC-05",
+   "GCC-20",
+   "GCC-22"
+  ]
+ },
+ "kpi.osa.today": {
+  "key": "kpi.osa.today",
+  "value": 88.0,
+  "display": "88%",
+  "description": "On-shelf availability today",
+  "provenance": "rfp",
+  "refs": [
+   "K-OSA"
+  ]
+ },
+ "kpi.osa.target": {
+  "key": "kpi.osa.target",
+  "value": 97.0,
+  "display": "97%",
+  "description": "On-shelf availability 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-OSA"
+  ]
+ },
+ "kpi.osa.change": {
+  "key": "kpi.osa.change",
+  "value": 9.0,
+  "display": "+9 pts",
+  "description": "On-shelf availability requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-OSA"
+  ]
+ },
+ "real.osa.range": {
+  "key": "real.osa.range",
+  "value": [
+   92.0,
+   94.0
+  ],
+  "display": "92-94%",
+  "description": "Evidence-backed 3-year range for On-shelf availability",
+  "provenance": "realism",
+  "refs": [
+   "DB-23",
+   "DB-23b",
+   "DB-24",
+   "DB-75",
+   "GCC-20",
+   "GCC-25"
+  ]
+ },
+ "real.osa.verdict": {
+  "key": "real.osa.verdict",
+  "value": "Unrealistic",
+  "display": "Unrealistic",
+  "description": "Computed realism verdict for On-shelf availability",
+  "provenance": "realism",
+  "refs": [
+   "DB-23",
+   "DB-23b",
+   "DB-24",
+   "DB-75",
+   "GCC-20",
+   "GCC-25"
+  ]
+ },
+ "real.osa.gain": {
+  "key": "real.osa.gain",
+  "value": 6.0,
+  "display": "+4 to +6 pts",
+  "description": "Evidence-backed gain for On-shelf availability",
+  "provenance": "realism",
+  "refs": [
+   "DB-23",
+   "DB-23b",
+   "DB-24",
+   "DB-75",
+   "GCC-20",
+   "GCC-25"
+  ]
+ },
+ "kpi.otd.today": {
+  "key": "kpi.otd.today",
+  "value": 78.0,
+  "display": "78%",
+  "description": "Supplier on-time delivery today",
+  "provenance": "rfp",
+  "refs": [
+   "K-OTD"
+  ]
+ },
+ "kpi.otd.target": {
+  "key": "kpi.otd.target",
+  "value": 95.0,
+  "display": "95%",
+  "description": "Supplier on-time delivery 3-year target",
+  "provenance": "rfp",
+  "refs": [
+   "K-OTD"
+  ]
+ },
+ "kpi.otd.change": {
+  "key": "kpi.otd.change",
+  "value": 17.0,
+  "display": "+17 pts",
+  "description": "Supplier on-time delivery requested change",
+  "provenance": "rfp",
+  "refs": [
+   "K-OTD"
+  ]
+ },
+ "real.otd.range": {
+  "key": "real.otd.range",
+  "value": [
+   85.0,
+   90.0
+  ],
+  "display": "85-90%",
+  "description": "Evidence-backed 3-year range for Supplier on-time delivery",
+  "provenance": "realism",
+  "refs": [
+   "DB-60",
+   "DB-63",
+   "DB-77",
+   "GCC-03",
+   "GCC-23"
+  ]
+ },
+ "real.otd.verdict": {
+  "key": "real.otd.verdict",
+  "value": "Stretch",
+  "display": "Stretch",
+  "description": "Computed realism verdict for Supplier on-time delivery",
+  "provenance": "realism",
+  "refs": [
+   "DB-60",
+   "DB-63",
+   "DB-77",
+   "GCC-03",
+   "GCC-23"
+  ]
+ },
+ "real.otd.gain": {
+  "key": "real.otd.gain",
+  "value": 12.0,
+  "display": "+7 to +12 pts",
+  "description": "Evidence-backed gain for Supplier on-time delivery",
+  "provenance": "realism",
+  "refs": [
+   "DB-60",
+   "DB-63",
+   "DB-77",
+   "GCC-03",
+   "GCC-23"
+  ]
+ },
+ "bc.cost_total": {
+  "key": "bc.cost_total",
+  "value": 7.728,
+  "display": "$7.73M",
+  "description": "3-year investment, base case incl. contingency",
+  "provenance": "business_case",
+  "refs": [
+   "CO-*"
+  ]
+ },
+ "bc.headroom": {
+  "key": "bc.headroom",
+  "value": 0.27200000000000024,
+  "display": "$0.27M",
+  "description": "Headroom under the investment cap (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.g0_total": {
+  "key": "bc.g0_total",
+  "value": 5.655999999999999,
+  "display": "$5.66M",
+  "description": "3-year spend committed at the start (base, incl. contingency)",
+  "provenance": "business_case",
+  "refs": [
+   "CO-SAAS",
+   "CO-SI",
+   "CO-DATA",
+   "CO-MD",
+   "CO-RUN"
+  ]
+ },
+ "bc.g0_y1": {
+  "key": "bc.g0_y1",
+  "value": 2.2736,
+  "display": "$2.27M",
+  "description": "Year-1 spend committed at the start (base, incl. contingency)",
+  "provenance": "business_case",
+  "refs": [
+   "CO-SAAS",
+   "CO-SI",
+   "CO-DATA",
+   "CO-MD",
+   "CO-RUN"
+  ]
+ },
+ "bc.g1_total": {
+  "key": "bc.g1_total",
+  "value": 2.072,
+  "display": "$2.07M",
+  "description": "3-year spend released only after the pilot readout (base, incl. contingency)",
+  "provenance": "business_case",
+  "refs": [
+   "CO-SUP",
+   "CO-CHG",
+   "CO-FTE"
+  ]
+ },
+ "bc.g1_y1": {
+  "key": "bc.g1_y1",
+  "value": 0.7839999999999999,
+  "display": "$0.78M",
+  "description": "Year-1 spend released only after the pilot readout (base, incl. contingency)",
+  "provenance": "business_case",
+  "refs": [
+   "CO-SUP",
+   "CO-CHG",
+   "CO-FTE"
+  ]
+ },
+ "bc.cost_y1": {
+  "key": "bc.cost_y1",
+  "value": 3.0576,
+  "display": "$3.06M",
+  "description": "Investment in year 1 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.pl_y1": {
+  "key": "bc.pl_y1",
+  "value": 1.1293,
+  "display": "$1.1M",
+  "description": "Recurring P&L benefit year 1 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.cost_y2": {
+  "key": "bc.cost_y2",
+  "value": 2.8,
+  "display": "$2.80M",
+  "description": "Investment in year 2 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.pl_y2": {
+  "key": "bc.pl_y2",
+  "value": 3.238,
+  "display": "$3.2M",
+  "description": "Recurring P&L benefit year 2 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.cost_y3": {
+  "key": "bc.cost_y3",
+  "value": 1.8704,
+  "display": "$1.87M",
+  "description": "Investment in year 3 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.pl_y3": {
+  "key": "bc.pl_y3",
+  "value": 4.8546,
+  "display": "$4.9M",
+  "description": "Recurring P&L benefit year 3 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.runrate_y3": {
+  "key": "bc.runrate_y3",
+  "value": 4.8546,
+  "display": "$4.9M",
+  "description": "Recurring profit run-rate in year 3 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.pl_total": {
+  "key": "bc.pl_total",
+  "value": 9.222,
+  "display": "$9.2M",
+  "description": "3-year cumulative recurring P&L benefit (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.wc_total": {
+  "key": "bc.wc_total",
+  "value": 7.8,
+  "display": "$7.8M",
+  "description": "One-off cash released from inventory (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.base.npv_cash": {
+  "key": "bc.base.npv_cash",
+  "value": 7.6314,
+  "display": "$7.6M",
+  "description": "3-year NPV incl. inventory cash, base case, 8%",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.base.npv_pl": {
+  "key": "bc.base.npv_pl",
+  "value": 0.9591,
+  "display": "$1.0M",
+  "description": "3-year NPV on recurring profit only (excl. inventory cash), base case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.base.cost_total": {
+  "key": "bc.base.cost_total",
+  "value": 7.728,
+  "display": "$7.73M",
+  "description": "3-year investment, base case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.base.runrate_y3": {
+  "key": "bc.base.runrate_y3",
+  "value": 4.8546,
+  "display": "$4.9M",
+  "description": "Year-3 profit run-rate, base case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.low.npv_cash": {
+  "key": "bc.low.npv_cash",
+  "value": 2.4082,
+  "display": "$2.4M",
+  "description": "3-year NPV incl. inventory cash, low case, 8%",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.low.npv_pl": {
+  "key": "bc.low.npv_pl",
+  "value": -2.0401,
+  "display": "\u2212$2.0M",
+  "description": "3-year NPV on recurring profit only (excl. inventory cash), low case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.low.cost_total": {
+  "key": "bc.low.cost_total",
+  "value": 7.5768,
+  "display": "$7.58M",
+  "description": "3-year investment, low case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.low.runrate_y3": {
+  "key": "bc.low.runrate_y3",
+  "value": 2.8813,
+  "display": "$2.9M",
+  "description": "Year-3 profit run-rate, low case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.high.npv_cash": {
+  "key": "bc.high.npv_cash",
+  "value": 13.8568,
+  "display": "$13.9M",
+  "description": "3-year NPV incl. inventory cash, high case, 8%",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.high.npv_pl": {
+  "key": "bc.high.npv_pl",
+  "value": 4.0706,
+  "display": "$4.1M",
+  "description": "3-year NPV on recurring profit only (excl. inventory cash), high case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.high.cost_total": {
+  "key": "bc.high.cost_total",
+  "value": 7.3416,
+  "display": "$7.34M",
+  "description": "3-year investment, high case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.high.runrate_y3": {
+  "key": "bc.high.runrate_y3",
+  "value": 6.6175,
+  "display": "$6.6M",
+  "description": "Year-3 profit run-rate, high case",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.payback_pl": {
+  "key": "bc.payback_pl",
+  "value": 2.5,
+  "display": "2.5 years",
+  "description": "Payback on recurring profit only (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.payback_cash": {
+  "key": "bc.payback_cash",
+  "value": 0.0,
+  "display": "within year one",
+  "description": "Payback including inventory cash release (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.roi_cash": {
+  "key": "bc.roi_cash",
+  "value": 1.2026,
+  "display": "120% (3-yr, cash basis)",
+  "description": "3-year ROI incl. inventory cash",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.roi_pl": {
+  "key": "bc.roi_pl",
+  "value": 0.1933,
+  "display": "19% (3-yr, profit basis)",
+  "description": "3-year ROI on recurring profit only",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.switch_pl": {
+  "key": "bc.switch_pl",
+  "value": 0.1249,
+  "display": "12%",
+  "description": "Benefit shortfall at which profit-only NPV turns negative",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.discount_rate": {
+  "key": "bc.discount_rate",
+  "value": 0.08,
+  "display": "8%",
+  "description": "Discount rate used",
+  "provenance": "assumption",
+  "refs": [
+   "A-config"
+  ]
+ },
+ "bc.rollout_scope": {
+  "key": "bc.rollout_scope",
+  "value": 1.0,
+  "display": "100%",
+  "description": "Share of the planned year-2/3 rollout funded under the cap (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "bc.low.descoped": {
+  "key": "bc.low.descoped",
+  "value": "CO-FTE, CO-SUP",
+  "display": "CO-FTE, CO-SUP",
+  "description": "Cost lines descoped in the low case to stay under the cap",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "lv.L1.y3": {
+  "key": "lv.L1.y3",
+  "value": 2.8687,
+  "display": "$2.9M",
+  "description": "Lever L1 year-3 annual benefit (base)",
+  "provenance": "business_case",
+  "refs": [
+   "L1"
+  ]
+ },
+ "lv.L2.y3": {
+  "key": "lv.L2.y3",
+  "value": 1.7207,
+  "display": "$1.7M",
+  "description": "Lever L2 year-3 annual benefit (base)",
+  "provenance": "business_case",
+  "refs": [
+   "L2"
+  ]
+ },
+ "lv.L3H.y3": {
+  "key": "lv.L3H.y3",
+  "value": 0.2652,
+  "display": "$0.3M",
+  "description": "Lever L3H year-3 annual benefit (base)",
+  "provenance": "business_case",
+  "refs": [
+   "L3H"
+  ]
+ },
+ "lv.L3.total": {
+  "key": "lv.L3.total",
+  "value": 7.8,
+  "display": "$7.8M",
+  "description": "Inventory cash release over 3 years (base)",
+  "provenance": "business_case",
+  "refs": [
+   "L3"
+  ]
+ },
+ "br.market_growth": {
+  "key": "br.market_growth",
+  "value": 26.712,
+  "display": "$26.7M",
+  "description": "Revenue growth from the market alone (deadweight, no programme credit)",
+  "provenance": "business_case",
+  "refs": [
+   "DB-66",
+   "DB-79"
+  ]
+ },
+ "br.recovered_rev": {
+  "key": "br.recovered_rev",
+  "value": 7.481,
+  "display": "$7.5M",
+  "description": "Revenue recovered from fewer stockouts by year 3 (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.rev_end": {
+  "key": "br.rev_end",
+  "value": 534.193,
+  "display": "$534M",
+  "description": "Projected year-3 revenue (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.rev_gap": {
+  "key": "br.rev_gap",
+  "value": 40.807,
+  "display": "$41M",
+  "description": "Gap to the revenue target",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.gm_end": {
+  "key": "br.gm_end",
+  "value": 25.537,
+  "display": "25.5%",
+  "description": "Projected year-3 gross margin (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.gm_uplift": {
+  "key": "br.gm_uplift",
+  "value": 0.537,
+  "display": "+0.5 pts",
+  "description": "Gross-margin uplift from the programme (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.gm_gap": {
+  "key": "br.gm_gap",
+  "value": 4.463,
+  "display": "4.5 pts",
+  "description": "Gap to the gross-margin target",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.gm_dollars_needed": {
+  "key": "br.gm_dollars_needed",
+  "value": 28.75,
+  "display": "$28.75M",
+  "description": "Extra gross margin needed from margin RATE to hit 30% at the target revenue",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.waste_red_pct": {
+  "key": "br.waste_red_pct",
+  "value": 19.1,
+  "display": "19%",
+  "description": "Projected 3-year waste reduction, as a positive % (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.waste_end": {
+  "key": "br.waste_end",
+  "value": 12.131,
+  "display": "$12.1M",
+  "description": "Projected year-3 waste (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.lost_sales_red_pct": {
+  "key": "br.lost_sales_red_pct",
+  "value": 24.9,
+  "display": "25%",
+  "description": "Projected 3-year lost sales reduction, as a positive % (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.lost_sales_end": {
+  "key": "br.lost_sales_end",
+  "value": 22.519,
+  "display": "$22.5M",
+  "description": "Projected year-3 lost sales (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.inventory_red_pct": {
+  "key": "br.inventory_red_pct",
+  "value": 12.0,
+  "display": "12%",
+  "description": "Projected 3-year inventory reduction, as a positive % (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.inventory_end": {
+  "key": "br.inventory_end",
+  "value": 57.2,
+  "display": "$57.2M",
+  "description": "Projected year-3 inventory (base)",
+  "provenance": "business_case",
+  "refs": []
+ },
+ "br.inv_days": {
+  "key": "br.inv_days",
+  "value": 63.3,
+  "display": "63 days",
+  "description": "Horizon inventory cover at cost (derived from RFP)",
+  "provenance": "business_case",
+  "refs": [
+   "DB-10"
+  ]
+ },
+ "ev.DB-01": {
+  "key": "ev.DB-01",
+  "value": 1.6,
+  "display": "1.6%",
+  "description": "US grocery industry net profit margin was 1.6% in 2023, the lowest level since 1.0% in 2019 (FMI, The Food Retailing Industry Speaks 2024). [Grocery Dive (reporting FMI) (2023)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-01"
+  ]
+ },
+ "ev.DB-02": {
+  "key": "ev.DB-02",
+  "value": 1.9,
+  "display": "1.9%",
+  "description": "US independent grocers' overall net profit was 1.9% of sales in FY2024 (FMS Solutions/NGA US Independent Grocers Financial Study 2025). [The Shelby Report (reporting FMS Solutions / NGA) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-02"
+  ]
+ },
+ "ev.DB-78": {
+  "key": "ev.DB-78",
+  "value": 27.9,
+  "display": "27.9%",
+  "description": "US independent grocers' total store gross margin rose to 27.9% in FY2025 from 27.4% in FY2024 (FMS Solutions/NGA 2026 study). [The Shelby Report (reporting FMS Solutions / NGA) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-78"
+  ]
+ },
+ "ev.DB-78b": {
+  "key": "ev.DB-78b",
+  "value": 6.6,
+  "display": "6.6%",
+  "description": "US independent grocers reported out-of-stocks of 6.6%, shrink of 3.9% of sales and store inventory turns down from 17.8 to 16.1 in FY2025 (FMS Solutions/NGA 2026 study). [The Shelby Report (reporting FMS Solutions / NGA) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-78b"
+  ]
+ },
+ "ev.DB-03": {
+  "key": "ev.DB-03",
+  "value": 22.3,
+  "display": "22.3%",
+  "description": "Kroger's GAAP gross margin was 22.3% of sales in fiscal 2024, up from 21.8% the prior year (includes fuel and LIFO charge). [The Kroger Co. (SEC Form 8-K Ex-99.1) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-03"
+  ]
+ },
+ "ev.DB-08": {
+  "key": "ev.DB-08",
+  "value": 22.7,
+  "display": "22.7 days",
+  "description": "Kroger's inventory turnover was 16.09 in the fiscal year ending 31 Jan 2026 (15.92 in FY ending 1 Feb 2025), equivalent to about 22.7-22.9 days of inventory (365 / turnover). [Stock Analysis (stockanalysis.com, from company filings) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-08"
+  ]
+ },
+ "ev.DB-09": {
+  "key": "ev.DB-09",
+  "value": 30.6,
+  "display": "30.6 days",
+  "description": "Albertsons' inventory turnover was 11.92 in the fiscal year ending 28 Feb 2026 (11.70 in FY ending Feb 2025), equivalent to about 30.6-31.2 days of inventory (365 / turnover). [Stock Analysis (stockanalysis.com, from company filings) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-09"
+  ]
+ },
+ "ev.DB-11": {
+  "key": "ev.DB-11",
+  "value": 3.0,
+  "display": "3%",
+  "description": "US retail surplus food was valued at $30.3 billion in 2024, equivalent to 3% of food and beverage retail sales (ReFED, revised retail sheet). [ReFED (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-11"
+  ]
+ },
+ "ev.DB-12": {
+  "key": "ev.DB-12",
+  "value": 45.8,
+  "display": "45.8%",
+  "description": "Of 3.98M tons of US retail surplus food in 2024, date-label concerns caused 45.8%, spoilage 18.7% and handling errors 15.8% (ReFED). [ReFED (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-12"
+  ]
+ },
+ "ev.DB-14": {
+  "key": "ev.DB-14",
+  "value": -26.0,
+  "display": "-26%",
+  "description": "UK retail food waste was about 3.5 kg per capita in 2021, a 26% per-capita reduction versus 2007 (absolute tonnes fell 19.3%, from 290 kt to 234 kt). [WRAP (2021)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-14"
+  ]
+ },
+ "ev.DB-14b": {
+  "key": "ev.DB-14b",
+  "value": 0.44,
+  "display": "0.44%",
+  "description": "UK retail food waste was 0.44% of food handled in 2021 (about 234,000 tonnes, worth \u00a30.74bn) (WRAP). [WRAP (2021)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-14b"
+  ]
+ },
+ "ev.DB-15": {
+  "key": "ev.DB-15",
+  "value": -8.0,
+  "display": "-8%",
+  "description": "UK retailers with comparable data cut food waste by over 19,000 tonnes (8%) between 2018 and 2021, worth almost \u00a362 million (WRAP Roadmap Progress Report 2022). [WRAP (2021)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-15"
+  ]
+ },
+ "ev.DB-18": {
+  "key": "ev.DB-18",
+  "value": -24.0,
+  "display": "-24%",
+  "description": "Tesco cut Group food waste (tonnes wasted as a share of food handled) by 24% versus its 2016/17 baseline by December 2025, missing its target to halve it (14% in the previous year). [Tesco PLC (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-18"
+  ]
+ },
+ "ev.DB-76": {
+  "key": "ev.DB-76",
+  "value": 0.5,
+  "display": "0.5%",
+  "description": "Tesco's residual food waste was 73,390 tonnes, 0.5% of total food handled, in 2025/26. [Tesco PLC (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-76"
+  ]
+ },
+ "ev.DB-45": {
+  "key": "ev.DB-45",
+  "value": -14.8,
+  "display": "-14.8%",
+  "description": "In NGO-convened pilots at two large US grocery chains (>1,300 stores, produce plus deli at one, 2020-22), AI ordering (Shelf Engine, Afresh) cut food waste by 14.8% per store on average. [Pacific Coast Food Waste Commitment / WWF (2022)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-45"
+  ]
+ },
+ "ev.DB-46": {
+  "key": "ev.DB-46",
+  "value": -18.0,
+  "display": "-18%",
+  "description": "Afresh reports an 18% produce shrink reduction, 2.5% sales increase and 6.7% faster inventory turns at CUB (US Midwest) during a 3-month pilot (vendor-reported). [Afresh (vendor) (2022)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-46"
+  ]
+ },
+ "ev.DB-71": {
+  "key": "ev.DB-71",
+  "value": 12.0,
+  "display": "12%",
+  "description": "1.05 billion tonnes of food were wasted globally in 2022 (132 kg per capita); about 60% came from households, 28% from food service and 12% from retail (UNEP Food Waste Index 2024). [UNEP (2022)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-71"
+  ]
+ },
+ "ev.DB-19": {
+  "key": "ev.DB-19",
+  "value": 8.3,
+  "display": "8.3%",
+  "description": "The worldwide average retail out-of-stock rate in FMCG was 8.3% (Europe 8.6%, USA 7.9%), from 40 of 52 studies across 29 countries (GMA 2002). [Grocery Manufacturers of America (GMA) (2002)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-19"
+  ]
+ },
+ "ev.DB-20": {
+  "key": "ev.DB-20",
+  "value": 47.0,
+  "display": "47%",
+  "description": "Worldwide, 47% of out-of-stocks stem from store ordering and forecasting, 25% from product in the store but not on the shelf, and 28% from upstream causes (GMA 2002, 20 root-cause studies). [Grocery Manufacturers of America (GMA) (2002)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-20"
+  ]
+ },
+ "ev.DB-21": {
+  "key": "ev.DB-21",
+  "value": 31.0,
+  "display": "31%",
+  "description": "When facing an out-of-stock, shoppers buy the item at another store 31%, substitute a different brand 26%, substitute the same brand 19%, delay purchase 15% and do not purchase 9% (average across 8 categories, worldwide). [GMA / FMI / NACDS (Gruen & Corsten) (2002)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-21"
+  ]
+ },
+ "ev.DB-21b": {
+  "key": "ev.DB-21b",
+  "value": 40.0,
+  "display": "40%",
+  "description": "On average an out-of-stock costs retailers 40% of the intended sales and manufacturers 35% (Gruen & Corsten). [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-21b"
+  ]
+ },
+ "ev.DB-22": {
+  "key": "ev.DB-22",
+  "value": 4.0,
+  "display": "4%",
+  "description": "A typical retailer loses about 4% of sales due to out-of-stocks (GMA 2002). [Grocery Manufacturers of America (GMA) (2002)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-22"
+  ]
+ },
+ "ev.DB-23": {
+  "key": "ev.DB-23",
+  "value": 92.6,
+  "display": "92.6%",
+  "description": "Average self-reported on-shelf availability across a 2026 survey of 55 major retailers was 92.6% (standard deviation 5.1%) (ECR Retail Loss, Nov 2026). [ECR Retail Loss (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-23"
+  ]
+ },
+ "ev.DB-23b": {
+  "key": "ev.DB-23b",
+  "value": 97.3,
+  "display": "97.3%",
+  "description": "ECR's 'Shelf Leaders' (18 of 55 retailers) report average OSA of 97.3% versus 86.2% for 'Shelf Learners' (16 retailers); the remaining 21 are neutral (2026, self-reported). [ECR Retail Loss (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-23b"
+  ]
+ },
+ "ev.DB-24": {
+  "key": "ev.DB-24",
+  "value": 1.5,
+  "display": "1.5 pts",
+  "description": "One ECR OSA Working Group retailer raised on-shelf availability from 93.2% to 94.7% (+1.5 pp) over two years of a deliberate programme (2026). [ECR Retail Loss (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-24"
+  ]
+ },
+ "ev.DB-25": {
+  "key": "ev.DB-25",
+  "value": 6.5,
+  "display": "6.5%",
+  "description": "Across five grocery retailers (3,000+ stores), 6.5% of total inventory sat in the backroom but not on the shop floor, equal to 36.9% of backroom stock (ECR 2026). [ECR Retail Loss (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-25"
+  ]
+ },
+ "ev.DB-75": {
+  "key": "ev.DB-75",
+  "value": 90.9,
+  "display": "90.9%",
+  "description": "90.9% of surveyed retailers use inventory-record signals as an OSA signal, and ECR notes inventory-based signals often overstate availability (2026). [ECR Retail Loss (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-75"
+  ]
+ },
+ "ev.DB-27": {
+  "key": "ev.DB-27",
+  "value": 6.5,
+  "display": "6.5%",
+  "description": "US grocery retail out-of-stock rates fell from 10.7% in 2022 to 6.5% in 2023, below the typical historical rate of 8% (FMI, self-reported). [FMI - The Food Industry Association (2023)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-27"
+  ]
+ },
+ "ev.DB-30": {
+  "key": "ev.DB-30",
+  "value": 40.0,
+  "display": "40%",
+  "description": "Of 1,084 OOS events on the 200 fastest-moving items at one US retailer over 14 days, 40% lasted one day or less, a further 20% lasted two days and almost one-quarter lasted three days or more. [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-30"
+  ]
+ },
+ "ev.DB-31": {
+  "key": "ev.DB-31",
+  "value": 65.0,
+  "display": "65%",
+  "description": "65% of nearly 370,000 inventory records across 37 stores of one US retailer were inaccurate (DeHoratius & Raman, Management Science 2008). [Management Science (INFORMS), abstract via RePEc/IDEAS (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-31"
+  ]
+ },
+ "ev.DB-32": {
+  "key": "ev.DB-32",
+  "value": [
+   32.0,
+   45.0
+  ],
+  "display": "32-45%",
+  "description": "Perpetual-inventory exact-match accuracy ranged from 32% to 45% across four FMCG retail studies (Gruen & Corsten). [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-32"
+  ]
+ },
+ "ev.DB-33": {
+  "key": "ev.DB-33",
+  "value": 2.2,
+  "display": "2.2x",
+  "description": "At one US retailer, OOS was 4.1% where perpetual inventory matched on-hand stock versus 8.9% where it did not, about 2.2 times higher. [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-33"
+  ]
+ },
+ "ev.DB-34": {
+  "key": "ev.DB-34",
+  "value": 53.0,
+  "display": "53%",
+  "description": "In a five-month test in 20 stores, targeted cycle counting raised perpetual-inventory exact-match accuracy from 45% to 53% and within-one-unit accuracy from 64% to 74%. [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-34"
+  ]
+ },
+ "ev.DB-55": {
+  "key": "ev.DB-55",
+  "value": 3.1,
+  "display": "3.1%",
+  "description": "In a 10-store, 100-SKU, two-week field study, order-related OOS was 11.7% in manually ordered categories versus 3.1% with automatic replenishment, a reduction of more than 70%. [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-55"
+  ]
+ },
+ "ev.DB-81": {
+  "key": "ev.DB-81",
+  "value": 91.0,
+  "display": "91%",
+  "description": "91% of SKUs were allocated shelf space based on case-pack size and 86% of shelf inventory exceeded seven days of supply (Gruen & Corsten). [GMA / FMI / NACDS (Gruen & Corsten) (2008)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-81"
+  ]
+ },
+ "ev.DB-36": {
+  "key": "ev.DB-36",
+  "value": [
+   3.0,
+   54.0
+  ],
+  "display": "3-54%",
+  "description": "On the same illustrative data set, MAPE reads 3% at product-group-week level, 33% at product-week level and 54% at product-day level (RELEX guide, 2024). [RELEX Solutions (vendor) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-36"
+  ]
+ },
+ "ev.DB-74": {
+  "key": "ev.DB-74",
+  "value": 20.0,
+  "display": "20%",
+  "description": "In the M5 competition on Walmart unit-sales data, winning machine-learning submissions improved on the top-performing statistical benchmarks by more than 20% on the competition's accuracy measures. [International Journal of Forecasting (preprint on arXiv) (2022)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-74"
+  ]
+ },
+ "ev.DB-40": {
+  "key": "ev.DB-40",
+  "value": 65.0,
+  "display": "65%",
+  "description": "McKinsey states AI-driven forecasting in supply chains can reduce forecast errors by 20-50% and translate into up to a 65% reduction in lost sales and product unavailability (cross-industry, 'up to'). [McKinsey & Company (2022)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-40"
+  ]
+ },
+ "ev.DB-42": {
+  "key": "ev.DB-42",
+  "value": 3.2,
+  "display": "3.2 pts",
+  "description": "RELEX reports that One Stop (UK convenience, 900+ stores) gained 3.2 pp forecast accuracy at product-week level and 1.8 pp at product-store-week level within four months of AI forecasting (vendor-reported). [RELEX Solutions (vendor) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-42"
+  ]
+ },
+ "ev.DB-43": {
+  "key": "ev.DB-43",
+  "value": 6.69,
+  "display": "6.69 pts",
+  "description": "RELEX reports ICA Sverige (Sweden) increased forecast accuracy by 6.69 pp through recent improvement initiatives (vendor-reported; no baseline or period given). [RELEX Solutions (vendor) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-43"
+  ]
+ },
+ "ev.DB-44": {
+  "key": "ev.DB-44",
+  "value": [
+   90.0,
+   95.0
+  ],
+  "display": "90-95%",
+  "description": "Blue Yonder reports Supermercados Peruanos (Peru, ~600 stores) improved forecast accuracy from 65-70% to 90-95% 'for some products' (fresh/ultra-fresh; vendor testimonial). [Blue Yonder (vendor) (2023)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-44"
+  ]
+ },
+ "ev.DB-52": {
+  "key": "ev.DB-52",
+  "value": -30.0,
+  "display": "-30%",
+  "description": "Morrisons (UK, 491 stores) reported that Blue Yonder replenishment optimisation reduced shelf gaps by 30% (2017). [Retail Systems (2017)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-52"
+  ]
+ },
+ "ev.DB-60": {
+  "key": "ev.DB-60",
+  "value": 75.0,
+  "display": "75%",
+  "description": "Suppliers delivered on time to US retailers about 75% of the time on average, according to analysts interviewed by the Wall Street Journal (2017). [Grocery Dive (citing WSJ) (2017)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-60"
+  ]
+ },
+ "ev.DB-61": {
+  "key": "ev.DB-61",
+  "value": 90.0,
+  "display": "90%",
+  "description": "Walmart lowered its OTIF thresholds from 98% on-time and 98% in-full (set September 2020) to 90% on-time and 95% in-full (reported by SPS Commerce citing SupplyChainBrain and RetailWire). [SPS Commerce (vendor) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-61"
+  ]
+ },
+ "ev.DB-63": {
+  "key": "ev.DB-63",
+  "value": [
+   4.0,
+   8.0
+  ],
+  "display": "4-8%",
+  "description": "SPS Commerce reports a US grocer (~500 stores) using its supplier performance portal and scorecards increased on-time performance by 4-8% and in-full by 2-6% in a year, and cut late-ship violations 52% (vendor-reported). [SPS Commerce (vendor) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-63"
+  ]
+ },
+ "ev.DB-77": {
+  "key": "ev.DB-77",
+  "value": 79.0,
+  "display": "79%",
+  "description": "A TPA/McKinsey survey of 24 North American CPG retailers and manufacturers found no standard OTIF definition; 79% prefer to define 'in-full' at case level. [McKinsey & Company / Trading Partner Alliance (2019)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-77"
+  ]
+ },
+ "ev.DB-67": {
+  "key": "ev.DB-67",
+  "value": [
+   0.7,
+   1.1
+  ],
+  "display": "$0.7-$1.1M",
+  "description": "VendorBenchmark estimates a 300-store regional grocer pays $0.7-1.1M a year for RELEX forecasting plus replenishment, with the fresh extension adding 25-35% (no disclosed method). [VendorBenchmark (third party) (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-67"
+  ]
+ },
+ "ev.DB-67b": {
+  "key": "ev.DB-67b",
+  "value": [
+   0.6,
+   1.2
+  ],
+  "display": "$0.6-$1.2M",
+  "description": "VendorBenchmark lists RELEX annual contract value of $0.6-1.2M for regional grocers with 50-150 stores (forecasting + replenishment, 16-24% achieved discount) and $1.2-2.3M for 200-600-store grocers (full fresh suite + promotions). [VendorBenchmark (third party) (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-67b"
+  ]
+ },
+ "ev.DB-66": {
+  "key": "ev.DB-66",
+  "value": 2.7,
+  "display": "2.7%",
+  "description": "US food & beverage store sales (NAICS 445) grew 2.4% and grocery store sales (NAICS 4451) 2.7% in full-year 2025 versus 2024, nominal (US Census Bureau advance estimates). [US Census Bureau (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-66"
+  ]
+ },
+ "ev.DB-79": {
+  "key": "ev.DB-79",
+  "value": 1.0,
+  "display": "1%",
+  "description": "US grocery store sales (NAICS 4451) grew only 1.0% and food & beverage stores 0.9% in Jan-Oct 2026 versus Jan-Oct 2025, nominal (US Census Bureau advance estimates, released Nov 2026). [US Census Bureau (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "DB-79"
+  ]
+ },
+ "ev.GCC-01": {
+  "key": "ev.GCC-01",
+  "value": 140.5,
+  "display": "$140.5B",
+  "description": "GCC food and grocery retail sales grew from $110.7bn (2020) to $140.5bn (2024) and are projected at $170bn by 2028 (Ardent Advisory, Nov 2025). [Ardent Advisory (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-01"
+  ]
+ },
+ "ev.GCC-02": {
+  "key": "ev.GCC-02",
+  "value": 46.1,
+  "display": "46.1%",
+  "description": "Saudi Arabia is the largest GCC food and grocery retail market: 46.1% of 2024 sales, $64.7bn, 4.3% CAGR 2020-2028 (Ardent Advisory). [Ardent Advisory (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-02"
+  ]
+ },
+ "ev.GCC-03": {
+  "key": "ev.GCC-03",
+  "value": 62.0,
+  "display": "62%",
+  "description": "About 62% of GCC food consumption is imported (29.2 million tonnes), because of water scarcity, limited arable land and climate extremes (Ardent Advisory). [Ardent Advisory (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-03"
+  ]
+ },
+ "ev.GCC-04": {
+  "key": "ev.GCC-04",
+  "value": 250.0,
+  "display": "250 stores",
+  "description": "Lulu, the largest full-line retailer in the GCC (250+ stores, 600,000+ daily shoppers), announced a partnership with RELEX for AI-driven forecasting and replenishment across stores and distribution (22 Apr 2025). [RELEX Solutions (press release) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-04"
+  ]
+ },
+ "ev.GCC-05": {
+  "key": "ev.GCC-05",
+  "value": 250.0,
+  "display": "250 stores",
+  "description": "Lulu partnered with RELEX in April 2025 for AI forecasting and replenishment across 250+ stores and 10 distribution centres (Ardent Advisory). [Ardent Advisory (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-05"
+  ]
+ },
+ "ev.GCC-06": {
+  "key": "ev.GCC-06",
+  "value": 200.0,
+  "display": "200 stores",
+  "description": "Panda Retail implemented Revionics AI-driven pricing across 200 hypermarkets and supermarkets in January 2024 (Ardent Advisory). [Ardent Advisory (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-06"
+  ]
+ },
+ "ev.GCC-07": {
+  "key": "ev.GCC-07",
+  "value": 34.1,
+  "display": "34.1%",
+  "description": "BinDawood Holding FY2025 revenue was SAR 6,347,958,607 and gross profit SAR 2,165,748,298 (about 34.1% gross margin, computed); FY2024: SAR 5,677,685,762 and SAR 1,893,784,751. [BinDawood Holding (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-07"
+  ]
+ },
+ "ev.GCC-08": {
+  "key": "ev.GCC-08",
+  "value": 4.3,
+  "display": "4.3%",
+  "description": "BinDawood Holding net profit attributable to shareholders was SAR 269.93m in FY2025, down 0.82% from SAR 272.15m, on revenue above SAR 6.3bn (net margin about 4.3%, computed). [Decypha / Mubasher (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-08"
+  ]
+ },
+ "ev.GCC-09": {
+  "key": "ev.GCC-09",
+  "value": 23.0,
+  "display": "23%",
+  "description": "Lulu FY2025 gross profit rose 3.3% to $1,823m while gross margin fell 0.18 pts, mostly from promotional activity (about 23% of $7.9bn revenue, computed). [Lulu Retail Holdings (ADX results announcement) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-09"
+  ]
+ },
+ "ev.GCC-10": {
+  "key": "ev.GCC-10",
+  "value": 782.0,
+  "display": "$782M",
+  "description": "Lulu FY2025: EBITDA $782m, net profit $205m; profitability was hit by higher rent and staff costs from new stores and by aggregator commissions. [Lulu Retail Holdings (ADX results announcement) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-10"
+  ]
+ },
+ "ev.GCC-11": {
+  "key": "ev.GCC-11",
+  "value": 42.0,
+  "display": "42%",
+  "description": "Spinneys FY2025 gross margin was 42.0% (41.4% in 2024) with Fresh at 64.2% and private label at 45.4% of sales; revenue AED 3.6bn (+13.1%), 13 new stores in UAE and KSA. [Spinneys 1961 Holding (Q4/FY2025 press release via Zawya) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-11"
+  ]
+ },
+ "ev.GCC-12": {
+  "key": "ev.GCC-12",
+  "value": 23.2,
+  "display": "23.2%",
+  "description": "Panda (Saudi Arabia's largest grocer) H1 2026 revenue rose 0.9% to SAR 5.9bn on a broadly stable 23.2% gross margin; EBITDA SAR 524m; segment net profit SAR 33m. [Savola Group (H1 2026 results press release via Zawya) (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-12"
+  ]
+ },
+ "ev.GCC-13": {
+  "key": "ev.GCC-13",
+  "value": 22.0,
+  "display": "22%",
+  "description": "Al Othaim (Saudi, 400+ stores) reports 22% Kingdom-wide market share; new branches take three to five years to break even; 9M-2025 profit fell to SAR 135m from SAR 225.5m. [Argaam (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-13"
+  ]
+ },
+ "ev.GCC-14": {
+  "key": "ev.GCC-14",
+  "value": 57.0,
+  "display": "$57B",
+  "description": "USDA FAS: Saudi food retail was about $57bn in 2025 (+~14%), and the top six chains hold more than 80% of retail revenue; hypermarkets and supermarkets are gaining share from traditional outlets. [USDA Foreign Agricultural Service (GAIN SA2026-0013) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-14"
+  ]
+ },
+ "ev.GCC-15": {
+  "key": "ev.GCC-15",
+  "value": 80.0,
+  "display": "80%",
+  "description": "USDA FAS: Saudi Arabia depends on imports to meet 80 percent of its food demand, and 2025 consumer-oriented agricultural imports were about $17.4bn (+6%). [USDA Foreign Agricultural Service (GAIN SA2026-0013) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-15"
+  ]
+ },
+ "ev.GCC-16": {
+  "key": "ev.GCC-16",
+  "value": 33.1,
+  "display": "33.1%",
+  "description": "Saudi national baseline (2019 data): food loss and waste 33.1% of food, of which loss 14.2% and waste 18.9% (Alshabanat et al., Sustainability 2021). [Sustainability (MDPI), Alshabanat et al. (2019)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-16"
+  ]
+ },
+ "ev.GCC-17": {
+  "key": "ev.GCC-17",
+  "value": 27.9,
+  "display": "27.9%",
+  "description": "Saudi GFSA second measurement: national food loss and waste index fell from 33.1% to 27.9% in 2025 (loss 12.1%, waste 15.8%). [Argaam (reporting GFSA / Saudi Press Agency) (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-17"
+  ]
+ },
+ "ev.GCC-18": {
+  "key": "ev.GCC-18",
+  "value": 6.0,
+  "display": "AED 6B",
+  "description": "UAE: nearly 40% of food is wasted at a cost of AED 6bn a year; ne'ma's mission is to halve food waste by 2030. [ne'ma (UAE national food loss and waste initiative) (2024)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-18"
+  ]
+ },
+ "ev.GCC-20": {
+  "key": "ev.GCC-20",
+  "value": [
+   1.5,
+   3.0
+  ],
+  "display": "1.5-3x",
+  "description": "Ramadan lifts top-selling SKUs (dates, beverages, confectionery, staples) to typically 1.5-3x normal volumes over the four weeks; planning starts about 8 weeks ahead. [HublerX (vendor workflow page) (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-20"
+  ]
+ },
+ "ev.GCC-21": {
+  "key": "ev.GCC-21",
+  "value": 20.0,
+  "display": "20%",
+  "description": "UAE grocery and beauty spending climbs by more than 20% during Ramadan (Redseer-based figures as reported by Khaleej Times, Mar 2026). [Khaleej Times (2025)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-21"
+  ]
+ },
+ "ev.GCC-23": {
+  "key": "ev.GCC-23",
+  "value": [
+   8.0,
+   12.0
+  ],
+  "display": "8-12 weeks",
+  "description": "UAE F&B distributors begin peak-season (Ramadan) preparation 8-12 weeks ahead, forecasting from origin lead times, port congestion and customs timelines; retailers stock up weeks in advance. [Clarion Shipping (logistics vendor blog) (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-23"
+  ]
+ },
+ "ev.GCC-24": {
+  "key": "ev.GCC-24",
+  "value": [
+   30.0,
+   50.0
+  ],
+  "display": "30-50%",
+  "description": "A Sultan Qaboos University study reports estimates that 30-50% of fresh produce in the GCC is lost between harvest and consumption, in a hot, humid, import-reliant region. [Oman Observer (reporting Sultan Qaboos University study) (2026)]",
+  "provenance": "evidence",
+  "refs": [
+   "GCC-24"
+  ]
+ },
+ "season.ramadan_2027.start": {
+  "key": "season.ramadan_2027.start",
+  "value": "2027-02-08",
+  "display": "8 Feb 2027",
+  "description": "Ramadan 2027 (1448 AH) is expected to start about 8 Feb 2027 and end 8 Mar 2027 (29 days). Dates follow the Umm al-Qura calendar; the actual start is fixed by moon sighting and may be one day later or differ between GCC states.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2027.prep_start": {
+  "key": "season.ramadan_2027.prep_start",
+  "value": "2026-12-14",
+  "display": "14 Dec 2026",
+  "description": "Plan Ramadan 2027 stock from about 14 Dec 2026 (8 weeks before); customer stock-up starts about 18 Jan 2027 (3 weeks before).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_fitr_2027": {
+  "key": "season.eid_fitr_2027",
+  "value": "2027-03-09",
+  "display": "9 Mar 2027 to 11 Mar 2027",
+  "description": "Eid al-Fitr 2027 is expected 9 Mar 2027 to 11 Mar 2027.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_adha_2027": {
+  "key": "season.eid_adha_2027",
+  "value": "2027-05-16",
+  "display": "16 May 2027 to 19 May 2027",
+  "description": "Eid al-Adha is expected 16 May 2027 to 19 May 2027 (Hajj season).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2028.start": {
+  "key": "season.ramadan_2028.start",
+  "value": "2028-01-28",
+  "display": "28 Jan 2028",
+  "description": "Ramadan 2028 (1449 AH) is expected to start about 28 Jan 2028 and end 25 Feb 2028 (29 days). Dates follow the Umm al-Qura calendar; the actual start is fixed by moon sighting and may be one day later or differ between GCC states.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2028.prep_start": {
+  "key": "season.ramadan_2028.prep_start",
+  "value": "2027-12-03",
+  "display": "3 Dec 2027",
+  "description": "Plan Ramadan 2028 stock from about 3 Dec 2027 (8 weeks before); customer stock-up starts about 7 Jan 2028 (3 weeks before).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_fitr_2028": {
+  "key": "season.eid_fitr_2028",
+  "value": "2028-02-26",
+  "display": "26 Feb 2028 to 28 Feb 2028",
+  "description": "Eid al-Fitr 2028 is expected 26 Feb 2028 to 28 Feb 2028.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_adha_2028": {
+  "key": "season.eid_adha_2028",
+  "value": "2028-05-05",
+  "display": "5 May 2028 to 8 May 2028",
+  "description": "Eid al-Adha is expected 5 May 2028 to 8 May 2028 (Hajj season).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2029.start": {
+  "key": "season.ramadan_2029.start",
+  "value": "2029-01-16",
+  "display": "16 Jan 2029",
+  "description": "Ramadan 2029 (1450 AH) is expected to start about 16 Jan 2029 and end 13 Feb 2029 (29 days). Dates follow the Umm al-Qura calendar; the actual start is fixed by moon sighting and may be one day later or differ between GCC states.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_2029.prep_start": {
+  "key": "season.ramadan_2029.prep_start",
+  "value": "2028-11-21",
+  "display": "21 Nov 2028",
+  "description": "Plan Ramadan 2029 stock from about 21 Nov 2028 (8 weeks before); customer stock-up starts about 26 Dec 2028 (3 weeks before).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_fitr_2029": {
+  "key": "season.eid_fitr_2029",
+  "value": "2029-02-14",
+  "display": "14 Feb 2029 to 16 Feb 2029",
+  "description": "Eid al-Fitr 2029 is expected 14 Feb 2029 to 16 Feb 2029.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.eid_adha_2029": {
+  "key": "season.eid_adha_2029",
+  "value": "2029-04-24",
+  "display": "24 Apr 2029 to 27 Apr 2029",
+  "description": "Eid al-Adha is expected 24 Apr 2029 to 27 Apr 2029 (Hajj season).",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ },
+ "season.ramadan_drift_days": {
+  "key": "season.ramadan_drift_days",
+  "value": 11,
+  "display": "about 11 days",
+  "description": "Ramadan falls about 11 days earlier on the Gregorian calendar each year (354/355-day Hijri year vs 365/366), so year-over-year Gregorian seasonal models misplace it.",
+  "provenance": "config",
+  "refs": [
+   "seasonality.py"
+  ]
+ }
+}

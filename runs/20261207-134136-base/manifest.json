@@ -1,0 +1,151 @@
+{
+ "run_id": "20261207-134136-base",
+ "created_utc": "2026-12-07T09:04:24+00:00",
+ "rfp_version": "v1",
+ "revision_note": null,
+ "profile": "budget",
+ "models": {
+  "research": "deepseek-flash",
+  "strategy": "deepseek-flash",
+  "judge": "gemini-4-hydrogen",
+  "verifier": "gemini-3.5-flash-lite",
+  "fallback": "gemini-3.5-flash-lite"
+ },
+ "llm_mode": "live",
+ "python": "3.12.16",
+ "input_hashes": {
+  "evidence.yaml": "85a7476f02fa",
+  "business_case.yaml": "58f6be971911",
+  "kpi_ranges.yaml": "1a3d7c75ba08"
+ },
+ "qa_rounds": 5,
+ "unresolved_issues": 15,
+ "final_gates": {
+  "G0": true,
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "G7": true,
+  "G9": true,
+  "G10": true,
+  "G12": true,
+  "G13": false,
+  "G15": true,
+  "G8": false,
+  "G11-partner": true,
+  "G11-ceo": true,
+  "G14-pyramid": false,
+  "G14-storyboard": true,
+  "G14-strategy_kernel": true,
+  "G14-chart_craft": true,
+  "G14-story": false,
+  "G14-domain": false,
+  "G14-procurement": true
+ },
+ "kept_round": 3,
+ "quality": {
+  "stop_reason": "cap",
+  "score_history": [
+   [
+    3,
+    28,
+    9,
+    35
+   ],
+   [
+    3,
+    14,
+    5,
+    14
+   ],
+   [
+    1,
+    15,
+    5,
+    15
+   ],
+   [
+    3,
+    10,
+    5,
+    10
+   ],
+   [
+    3,
+    9,
+    4,
+    9
+   ]
+  ],
+  "judge_panel": [
+   "gemini-4-hydrogen",
+   "gemini-3.5-flash-lite"
+  ],
+  "support_verifiers": [
+   "gemini-3.5-flash-lite",
+   "gemini-4-hydrogen"
+  ],
+  "settings": {
+   "max_critique_rounds": 5,
+   "plateau_patience": 2,
+   "ghost_candidates": 3,
+   "debate_rounds": 1,
+   "pairwise_tiebreak": true,
+   "method_critics_llm": true,
+   "claim_strength_llm": false,
+   "headline_polish": true
+  },
+  "headline": {
+   "template": "Fund a {{bc.g0_y1}} stage-gated pilot now: three of your eight targets (gross margin, forecast accuracy and on-shelf availability) are not achievable and four are stretches; the base case is modelled to pay back {{bc.payback_cash}} on cash.",
+   "text": "Fund a {{bc.g0_y1}} stage-gated pilot now: three of your eight targets (gross margin, forecast accuracy and on-shelf availability) are not achievable and four are stretches; the base case is modelled to pay back {{bc.payback_cash}} on cash.",
+   "polished": true,
+   "reason": "polish kept every key fact"
+  }
+ },
+ "cost": {
+  "calls": 235,
+  "live_calls": 193,
+  "cache_hits": 42,
+  "repairs": 3,
+  "fallbacks": 53,
+  "failures": 64,
+  "usd_paid": 0.7688,
+  "usd_saved_by_cache": 0.3457,
+  "usd_list_price": 1.5136,
+  "input_tokens": 2189857,
+  "output_tokens": 398398,
+  "by_agent": {
+   "research": {
+    "calls": 10,
+    "cache_hits": 7,
+    "usd": 0.0237,
+    "list_usd": 0.0237,
+    "input_tokens": 32402,
+    "output_tokens": 19231,
+    "latency_s": 161.4807
+   },
+   "strategy": {
+    "calls": 82,
+    "cache_hits": 20,
+    "usd": 0.7334,
+    "list_usd": 0.7334,
+    "input_tokens": 1554367,
+    "output_tokens": 272717,
+    "latency_s": 1665.6193
+   },
+   "qa": {
+    "calls": 143,
+    "cache_hits": 15,
+    "usd": 0.0117,
+    "list_usd": 0.7565,
+    "input_tokens": 603088,
+    "output_tokens": 106450,
+    "latency_s": 1097.8392
+   }
+  },
+  "wall_clock_s": 1366.9
+ }
+}
