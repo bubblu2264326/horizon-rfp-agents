@@ -47,7 +47,9 @@ export default function Home() {
   return (
     <AppShell>
       <div className="mx-auto max-w-6xl px-6 pb-24 md:px-10">
-        {/* 1. What do you want to do? */}
+        {/* 1. What do you want to do? The agent animation sits top right on wide screens. */}
+        <div className="grid items-center gap-x-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="min-w-0">
         <motion.header initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="pt-10">
           <h1 className="text-[28px] font-semibold tracking-tight md:text-[32px]">What are we pitching next?</h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
@@ -57,6 +59,16 @@ export default function Home() {
         </motion.header>
 
         <StartCard />
+          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.15, duration: 0.8, ease: EASE }}
+            className="hidden pt-10 lg:block"
+          >
+            <HeroOrbit gates={gates?.length} />
+          </motion.div>
+        </div>
 
         {/* 2. Anything waiting on you */}
         {attention.length > 0 && <Attention runs={attention} />}
@@ -327,11 +339,11 @@ function HowItWorks({ gates }: { gates?: { kind: string }[] }) {
           </li>
         ))}
       </motion.ol>
-      <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="grid gap-3">
+      <div className="mt-8">
+        <div className="grid gap-3 md:grid-cols-3">
           {AGENTS.map((a, i) => (
-            <motion.div key={a.key} {...reveal(i * 0.07)}>
-              <SpotlightCard className="flex gap-4 p-5" color={`${AGENT_COLOR[a.key]}14`} edge={`${AGENT_COLOR[a.key]}aa`}>
+            <motion.div key={a.key} {...reveal(i * 0.07)} className="h-full">
+              <SpotlightCard className="flex h-full flex-col gap-4 p-5" color={`${AGENT_COLOR[a.key]}14`} edge={`${AGENT_COLOR[a.key]}aa`}>
                 <span
                   className="grid size-10 shrink-0 place-items-center rounded-xl border"
                   style={{ borderColor: `${AGENT_COLOR[a.key]}40`, background: `${AGENT_COLOR[a.key]}12` }}
@@ -352,9 +364,6 @@ function HowItWorks({ gates }: { gates?: { kind: string }[] }) {
             </motion.div>
           ))}
         </div>
-        <motion.div {...reveal(0.1)} className="mx-auto w-full max-w-md">
-          <HeroOrbit gates={gates?.length} />
-        </motion.div>
       </div>
       <div className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {GUARDS.map((g, i) => (
