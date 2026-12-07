@@ -1,4 +1,4 @@
-"""Horizon Proposal Studio as an MCP server, with interactive views inside the chat (MCP Apps).
+"""Mandate (the proposal studio) as an MCP server, with interactive views inside the chat (MCP Apps).
 
 Connect it to Claude, ChatGPT or any MCP client and the proposal team works from the conversation: read a
 client's brief, start a proposal, watch the agents work, explore the result and release it. Hosts that support
@@ -15,6 +15,7 @@ model key itself.
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -28,14 +29,15 @@ from mcp.server.apps import Apps, ResourceCsp
 from mcp.server.mcpserver import MCPServer
 from mcp_types import CallToolResult, TextContent, ToolAnnotations
 
-VIEW_URI = "ui://horizon/studio.html"
+VIEW_URI = "ui://mandate/studio.html"
 VIEW_FILE = Path(__file__).with_name("view.html")
+ICON = "data:image/svg+xml;base64," + base64.b64encode(Path(__file__).with_name("icon.svg").read_bytes()).decode()
 
-INSTRUCTIONS = """Horizon Proposal Studio turns a client's RFP or brief into a CEO-ready consulting proposal.
+INSTRUCTIONS = """Mandate is a proposal studio: it turns a client's RFP or brief into a CEO-ready consulting proposal.
 Three agents (Research, Strategy, QA) research the brief, build a business case in code, write a 10-15 slide deck
 and review it against ~23 quality checks; a named reviewer releases it.
 
-Typical flow: horizon_studio (what this is + recent proposals) -> read_client_brief (paste the brief; shows what
+Typical flow: mandate_studio (what this is + recent proposals) -> read_client_brief (paste the brief; shows what
 was understood and what is missing) -> generate_proposal (ALWAYS confirm with the user before mode="live": it
 spends model credit, about $0.50-$1, and takes ~20 minutes; mode="demo" replays the sample brief for free) ->
 show_proposal (decision, targets, money, quality) -> review_proposal (approve/reject; only when the user says so).
@@ -363,15 +365,15 @@ def build_server(h: Horizon | None = None) -> MCPServer:
 
     @apps.tool(
         resource_uri=VIEW_URI,
-        title="Horizon Proposal Studio",
-        description="What Horizon Proposal Studio is, how it works, and the most recent proposals with their status, "
+        title="Mandate studio",
+        description="What Mandate (the proposal studio) is, how it works, and the latest proposals with their status, "
         "quality score and cost. Start here.",
         annotations=ro,
     )
-    def horizon_studio() -> CallToolResult:
+    def mandate_studio() -> CallToolResult:
         p = home_payload(h)
         lines = [
-            "Horizon Proposal Studio: paste a client's RFP or brief; three agents (Research, Strategy, QA) research "
+            "Mandate: paste a client's RFP or brief; three agents (Research, Strategy, QA) research "
             "it, model the business case in code, write a CEO-ready deck and check it; a named reviewer releases it.",
             f"Sample brief available: {p['sample']['client']} ({p['sample']['region']}).",
             "Recent proposals:",
@@ -488,17 +490,17 @@ def build_server(h: Horizon | None = None) -> MCPServer:
     @apps.tool(resource_uri=VIEW_URI, visibility=["app"], description="Home view data.", annotations=ro)
     def studio_data() -> CallToolResult:
         p = home_payload(h)
-        return _result("Horizon Proposal Studio", p)
+        return _result("Mandate studio", p)
 
     apps.add_html_resource(
         VIEW_URI,
         VIEW_FILE.read_text(encoding="utf-8"),
-        name="Horizon Proposal Studio",
+        name="Mandate",
         description="Interactive proposal views: studio home, brief check, live progress and the proposal dashboard.",
         csp=ResourceCsp(),  # self-contained: no network, no CDN
         prefers_border=False,
     )
-    return MCPServer("horizon-proposal-studio", title="Horizon Proposal Studio", instructions=INSTRUCTIONS,
+    return MCPServer("horizon-proposal-studio", title="Mandate studio", instructions=INSTRUCTIONS,
                      version="1.0.0", extensions=[apps])  # fmt: skip
 
 
@@ -512,7 +514,7 @@ def _latest(h: Horizon) -> str:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    ap = argparse.ArgumentParser(prog="horizon mcp", description="Horizon Proposal Studio MCP server")
+    ap = argparse.ArgumentParser(prog="horizon mcp", description="Mandate MCP server")
     ap.add_argument("--http", action="store_true", help="serve Streamable HTTP instead of stdio")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)

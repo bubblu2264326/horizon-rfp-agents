@@ -106,7 +106,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="Horizon RFP agents", version="1.1.0", lifespan=lifespan)
+app = FastAPI(title="Mandate API (Horizon RFP agents)", version="1.1.0", lifespan=lifespan)
 API_KEYS = parse_keys(RuntimeSettings.from_env().api_keys)  # {sha256: tenant}; empty = auth off
 app.add_middleware(ApiKeyMiddleware, keys=lambda: API_KEYS)
 app.add_middleware(

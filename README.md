@@ -1,4 +1,9 @@
-# Horizon RFP: a three-agent proposal system
+<img src="docs/img/mandate-mark.svg" width="56" align="left" alt="">
+
+# Mandate: a three-agent proposal system
+
+*From client brief to signed mandate.* Mandate is the product; the Python package and CLI keep their original
+name (`horizon_rfp_agents`, `horizon`). Horizon Retail Group is the test client from the brief.
 
 Three AI agents work together and challenge each other to turn a client RFP into an evidence-backed
 executive deck that a CEO could sign off. In this repo the input is the **Horizon Retail Group** grocery

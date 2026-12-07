@@ -1,4 +1,4 @@
-"""MCP server (with MCP Apps views) for Horizon Proposal Studio. See server.py."""
+"""MCP server (with MCP Apps views) for Mandate. See server.py."""
 
 from .server import build_server, main
 

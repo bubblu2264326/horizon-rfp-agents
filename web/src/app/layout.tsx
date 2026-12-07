@@ -5,8 +5,9 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Horizon · Proposal Studio",
-  description: "Three AI agents turn a client RFP into a reviewed, evidence-backed proposal deck.",
+  title: "Mandate · Proposal studio",
+  description: "Mandate: three AI agents turn a client's brief into a reviewed, evidence-backed proposal a CEO can sign.",
+  applicationName: "Mandate",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

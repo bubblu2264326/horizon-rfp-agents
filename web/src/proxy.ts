@@ -59,7 +59,7 @@ export function proxy(request: NextRequest) {
   }
   return new NextResponse("Authentication required", {
     status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Horizon Agent Studio", charset="UTF-8"' },
+    headers: { "WWW-Authenticate": 'Basic realm="Mandate", charset="UTF-8"' },
   });
 }
 

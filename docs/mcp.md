@@ -1,6 +1,6 @@
-# Horizon in Claude and ChatGPT: the MCP server
+# Mandate in Claude and ChatGPT: the MCP server
 
-`horizon mcp` exposes Proposal Studio as an [MCP](https://modelcontextprotocol.io) server. A proposal team can then
+`horizon mcp` exposes Mandate, the proposal studio, as an [MCP](https://modelcontextprotocol.io) server. A proposal team can then
 work from a chat: read a client's brief, start a proposal, watch the agents, explore the result and release it.
 
 Hosts that support **MCP Apps** (the `io.modelcontextprotocol/ui` extension: Claude, ChatGPT, VS Code, Goose and
@@ -11,7 +11,7 @@ answer, so text-only clients still work.
 
 | Tool (model-visible) | What it does | View in the chat |
 |---|---|---|
-| `horizon_studio` | What the studio is, how it works, recent proposals | Home: 3-step explainer, proposal cards, "start from a brief", free demo |
+| `mandate_studio` | What the studio is, how it works, recent proposals | Home: 3-step explainer, proposal cards, "start from a brief", free demo |
 | `read_client_brief` | Reads a pasted RFP into KPIs, scope, budget and rules; lists gaps, never guesses | Brief check: what was understood, what is missing, evidence coverage, a confirm-before-spend Generate button |
 | `generate_proposal` | Starts the agents (`demo` = free replay of the sample brief; `live` = about $0.50-$1, about 20 min) | Live progress: animated pipeline, review rounds, live log, elapsed time |
 | `show_proposal` | Opens a finished proposal | Dashboard: decision and funding path, targets against evidence, the money, every quality check |
@@ -30,7 +30,7 @@ network access and no CDN; all data arrives through the host.
 
 - **A thin client of the HTTP API.** The server calls `HORIZON_API_URL` with an optional `HORIZON_API_KEY`, so it
   inherits tenancy, the approval gate, residency policy and the audit log. It holds no model keys.
-- **One `ui://horizon/studio.html` resource** serves four screens, chosen by `structuredContent.view`. Hosts can
+- **One `ui://mandate/studio.html` resource** serves four screens, chosen by `structuredContent.view`. Hosts can
   prefetch and review it once.
 - **Numbers come from the run's fact registry** (`facts.json`): the same figures as the deck and walkthrough.
 - **Cost guard.** The tool description and the view both ask for confirmation before a live run. A client's own

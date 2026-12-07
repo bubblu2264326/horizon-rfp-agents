@@ -81,7 +81,7 @@ def test_tools_carry_mcp_apps_metadata(server):
 
     tools, resources, view = run(go)
     by = {t.name: t for t in tools}
-    model = {"horizon_studio", "show_proposal", "read_client_brief", "generate_proposal", "review_proposal"}
+    model = {"mandate_studio", "show_proposal", "read_client_brief", "generate_proposal", "review_proposal"}
     assert model <= set(by)
     for n in model:
         assert by[n].meta["ui"]["resourceUri"] == VIEW_URI

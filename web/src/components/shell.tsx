@@ -33,12 +33,24 @@ export function useRuns() {
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5">
-      <span className="relative grid size-7 place-items-center rounded-lg bg-gradient-to-br from-brand to-[#B5462A] shadow-[0_0_24px_-4px_#f0663a]">
-        <span className="absolute inset-[5px] rounded-[4px] border border-white/60" />
-        <span className="size-1.5 rounded-full bg-white" />
-      </span>
+      <svg viewBox="0 0 64 64" className="size-7 drop-shadow-[0_0_18px_rgba(240,102,58,0.35)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="mk-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#1B2B5C" />
+            <stop offset="1" stopColor="#0A1330" />
+          </linearGradient>
+          <linearGradient id="mk-ink" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#F0663A" />
+            <stop offset=".55" stopColor="#F59B4C" />
+            <stop offset="1" stopColor="#F3C969" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill="url(#mk-bg)" />
+        <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" strokeOpacity=".14" strokeWidth="1.5" />
+        <path d="M15 46 V19 L28.5 40 L49 17 V46" fill="none" stroke="url(#mk-ink)" strokeWidth="6.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
       <span className="text-[14px] font-semibold tracking-tight">
-        Horizon <span className="font-normal text-muted">Proposal Studio</span>
+        Mandate <span className="font-normal text-muted">Proposal studio</span>
       </span>
     </Link>
   );
