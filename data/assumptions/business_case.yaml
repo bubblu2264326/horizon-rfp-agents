@@ -8,6 +8,7 @@ config:
   alt_rates: [0.0724, 0.12]
   contingency_pct: 0.12
   descope_headroom_pct: 0.03   # when descoping to fit a cap, land 3% below it, not on it
+  cost_reference: {stores: 150, revenue_usd_m: 500}  # the client size the cost lines below are priced for
   holding_cost_noncapital: 0.04  # storage, handling, insurance ONLY - capital cost is already in NPV discounting
   market_growth_low: 0.01      # US grocery 2026 YTD ~+1%; 2025 +2.7%
   market_growth_high: 0.025

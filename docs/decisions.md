@@ -157,3 +157,13 @@ gate, residency and the audit log in one place.
 **Cost.** The HTTP transport has no sign-in yet (it must sit behind an authenticating proxy, or OAuth must be
 added). The view cannot embed the deck itself (frame and network access stay closed), so it links out to it.
 
+## 23. Cost lines scale with the client's size
+**Decision.** Cost lines are priced for a reference client (150 stores, $500M). Other clients get the same line
+items, scaled by size: volume-driven lines linearly, platform and integration lines by the square root. The factor
+is clamped to 0.35-2.0 and disclosed on each line.
+**Why.** Fixed Horizon-sized costs made every smaller client breach its cap (Northwind: $7.58M against $5M),
+regardless of the brief. Scaling is exactly 1.0 for the reference client, so the shipped brief and its replays are
+unchanged.
+**Cost.** It is a rule of thumb, not a quote. The note on each line says the figure needs vendor pricing in the
+diagnostic.
+

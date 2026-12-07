@@ -90,6 +90,38 @@ class BusinessCase:
         self.cap = float(cap.params.get("cap_usd_m", 8.0)) if cap else float("inf")
         ttv = next((c for c in rfp.constraints if c.kind == "time_to_value"), None)
         self.ttv_months = int(ttv.params.get("months", 6)) if ttv else 99
+        self.cost_scale = self._cost_scale()
+
+    def _cost_scale(self) -> float:
+        """How big the client is against the client the cost lines were sized for (config.cost_reference).
+
+        Cost lines are priced for a 150-store, $500M grocer. A smaller or larger client gets the same line items,
+        scaled by the mean of its store and revenue ratios (clamped to 0.35-2.0). Exactly 1.0 for the reference
+        client, so the shipped brief's business case, and every prompt built from it, is unchanged."""
+        ref = self.inp.cfg.get("cost_reference") or {}
+        ratios = []
+        stores = (self.rfp.profile or {}).get("stores")
+        if ref.get("stores") and stores:
+            ratios.append(float(stores) / float(ref["stores"]))
+        if ref.get("revenue_usd_m") and self.baseline.get("revenue"):
+            ratios.append(float(self.baseline["revenue"]) / float(ref["revenue_usd_m"]))
+        if not ratios:
+            return 1.0
+        f = sum(ratios) / len(ratios)
+        return 1.0 if abs(f - 1.0) < 1e-9 else min(2.0, max(0.35, f))
+
+    # volume-driven lines scale with size; platform and integration lines are partly fixed (square-root scaling)
+    SIZE_LINEAR = ("saas", "app", "change", "cloud_llm")
+    SIZE_SQRT = ("data", "si", "internal_fte")
+
+    def _size(self, category: str) -> float:
+        if self.cost_scale == 1.0:
+            return 1.0
+        if category in self.SIZE_LINEAR:
+            return self.cost_scale
+        if category in self.SIZE_SQRT:
+            return math.sqrt(self.cost_scale)
+        return 1.0
 
     # ----- benefits
     def _val(self, aid: str, pick: str, overrides: dict[str, float]) -> float:
@@ -135,11 +167,15 @@ class BusinessCase:
         for c in self.inp.costs:
             if c["id"] in drop:
                 continue
+            size = self._size(c["category"])
             by = [
-                v * mult * (scope if (i > 0 and c["category"] in self.SCALABLE) else 1.0)
+                v * mult * (scope if (i > 0 and c["category"] in self.SCALABLE) else 1.0) * size
                 for i, v in enumerate(c["by_year"])
             ]
-            lines.append({**c, "by_year_scn": by})
+            line = {**c, "by_year_scn": by}
+            if size != 1.0:
+                line["note"] = f"{c['note']}; scaled x{size:.2f} to the client's size (stores and revenue vs reference)"
+            lines.append(line)
         sub = [sum(line["by_year_scn"][i] for line in lines) for i in range(YEARS)]
         cont = [s * self.inp.cfg["contingency_pct"] for s in sub]
         lines.append(
@@ -376,7 +412,9 @@ class BusinessCase:
             for lv in self.inp.levers
             if lv["node"] != "enabler" and lv["cash_releasing"] and lv["first_measurable_month"] <= self.ttv_months
         ]
+        out_scale = {"cost_scale": round(self.cost_scale, 4)} if self.cost_scale != 1.0 else {}
         return {
+            **out_scale,
             "cap_usd_m": self.cap,
             "time_to_value_months": self.ttv_months,
             "scenarios": scen,

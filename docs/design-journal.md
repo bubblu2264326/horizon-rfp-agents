@@ -304,6 +304,28 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 
 ---
 
+## Entry 13 · A client's own brief, end to end (7 Dec 2026)
+- **First live run on a custom brief:** Northwind Grocers (80 stores, $320M revenue, $5M cap), via the new intake
+  flow. The deck was about Northwind throughout. It passed 16 of 23 checks, took 27 minutes and cost $0.54.
+- **The real limit it exposed:** cost lines were fixed amounts priced for Horizon's $8M budget. The cautious case
+  came to $7.58M, breaking Northwind's $5M cap (G3 and G4 failed) even after optional lines were dropped.
+- **Fix:**
+  - Cost lines are now priced against a reference client (`cost_reference`: 150 stores, $500M) and scaled by the
+    mean of the store and revenue ratios, clamped to 0.35-2.0.
+  - Volume-driven lines (SaaS, apps, change, cloud) scale linearly. Platform and integration lines (data, systems
+    integration, internal FTEs) scale by the square root, because part of their cost is fixed.
+  - Every scaled line says so in its note.
+  - For the reference client the factor is exactly 1.0, and the output is byte-identical, so recorded replays
+    still work.
+- **Result:** Northwind's low/base/high cases come to $4.85M / $4.65M / $4.82M, all under the $5M cap; the base
+  case keeps its full rollout.
+- **Still open from that run:** one model-typed figure (G6), missing assumptions/benchmarks sections (G10), and
+  the Partner and CEO judges asking for revisions.
+- **Walkthrough:** scene titles now name each run's client.
+- **Product renamed:** now **Mandate** ("Horizon" was the client's name), with a new logo.
+
+---
+
 ## Open threads
 - Turn the research into a ranked build list (before the deadline vs. roadmap).
 - GCC evidence pack and seasonality (Ramadan, Hijri calendar).

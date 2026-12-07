@@ -97,3 +97,37 @@ def test_descoped_cost_never_exceeds_cap_in_any_scenario(cap):
     out = BusinessCase(rfp).run()
     for name, s in out["scenarios"].items():
         assert s["cost_total"] <= cap + 1e-9, name
+
+
+def _resized(stores: int, revenue: float, cap: float):
+    rfp = load_rfp().model_copy(deep=True)
+    rfp.profile["stores"] = stores
+    next(k for k in rfp.kpis if k.id == "K-REV").today = revenue
+    next(c for c in rfp.constraints if c.kind == "budget_cap").params["cap_usd_m"] = cap
+    return rfp
+
+
+def test_reference_client_costs_are_unscaled():
+    bc = BusinessCase(load_rfp())
+    assert bc.cost_scale == 1.0
+    out = bc.run()
+    assert "cost_scale" not in out  # the shipped brief's business case (and every prompt built on it) is unchanged
+    assert all("scaled" not in ln["note"] for ln in out["scenarios"]["base"]["cost_lines"])
+
+
+def test_smaller_client_gets_smaller_costs_and_fits_its_cap():
+    # an 80-store, $320M grocer with a $5M cap (the Northwind brief): fixed Horizon-sized costs broke the cap
+    bc = BusinessCase(_resized(80, 320.0, 5.0))
+    out = bc.run()
+    assert out["cost_scale"] == pytest.approx((80 / 150 + 320 / 500) / 2, abs=1e-4)
+    for name, sc in out["scenarios"].items():
+        assert not sc["cap_breach"], name
+        assert sc["cost_total"] <= 5.0 + 1e-9, name
+    lines = {ln["id"]: ln for ln in out["scenarios"]["base"]["cost_lines"]}
+    assert "scaled x0.59" in lines["CO-SAAS"]["note"] and "scaled x0.77" in lines["CO-SI"]["note"]  # disclosed
+    assert check_invariants(bc, out) == []  # G3 business-case invariants hold for the resized client
+
+
+def test_cost_scale_is_clamped():
+    assert BusinessCase(_resized(10, 20.0, 8.0)).cost_scale == 0.35
+    assert BusinessCase(_resized(900, 4000.0, 30.0)).cost_scale == 2.0
