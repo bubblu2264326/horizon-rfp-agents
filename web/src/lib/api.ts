@@ -401,6 +401,55 @@ export interface RfpDoc {
   constraints?: { id: string; text: string; kind: string }[];
 }
 
+/** intake.BriefDraft: what a client's brief states; null where it is silent. */
+export interface DraftKpi {
+  canonical: "K-REV" | "K-GM" | "K-WASTE" | "K-LOST" | "K-INV" | "K-FA" | "K-OSA" | "K-OTD" | "other";
+  name: string;
+  unit: string;
+  today: number | null;
+  target: number | null;
+  better: "higher" | "lower" | null;
+}
+
+export interface BriefDraft {
+  client: string | null;
+  sector: string | null;
+  region: string | null;
+  markets: string[];
+  currency: string | null;
+  revenue_usd_m: number | null;
+  stores: number | null;
+  distribution_centres: number | null;
+  skus: number | null;
+  suppliers: number | null;
+  context: string;
+  kpis: DraftKpi[];
+  scope: string[];
+  outputs: string[];
+  budget_cap_usd_m: number | null;
+  horizon_years: number | null;
+  time_to_value_months: number | null;
+  exclusions: string[];
+  other_constraints: string[];
+  min_slides: number | null;
+  max_slides: number | null;
+  missing: string[];
+}
+
+export interface IntakeCheck {
+  ready: boolean;
+  blocking: string[];
+  warnings: string[];
+  missing: string[];
+  coverage: { level: "strong" | "partial" | "weak"; note: string };
+}
+
+export interface IntakeResult {
+  draft: BriefDraft;
+  rfp: RfpDoc | null;
+  check: IntakeCheck;
+}
+
 export interface Checklist {
   verdict: "PASS" | "REVISE";
   reasoning?: string;
@@ -517,8 +566,18 @@ export const api = {
   runs: () => j<Run[]>("/api/runs"),
   run: (id: string) => j<Run>(`/api/runs/${id}`),
   /** `requireApproval` null leaves the server default (HORIZON_REQUIRE_APPROVAL). */
-  start: (mode: StartMode, requireApproval: boolean | null = null) =>
-    j<Run>("/api/runs", { method: "POST", body: JSON.stringify({ mode, require_approval: requireApproval }) }),
+  /** `rfp` from /api/intake runs a client's own brief; omitted, the shipped sample brief is used. */
+  start: (mode: StartMode, requireApproval: boolean | null = null, rfp: RfpDoc | null = null) =>
+    j<Run>("/api/runs", {
+      method: "POST",
+      body: JSON.stringify(rfp ? { mode, require_approval: requireApproval, rfp } : { mode, require_approval: requireApproval }),
+    }),
+  /** Read a pasted or uploaded brief into a draft (one model call). Gaps come back in `check`, never filled in. */
+  intake: (body: { text?: string; file_name?: string; file_b64?: string }) =>
+    j<IntakeResult>("/api/intake", { method: "POST", body: JSON.stringify(body) }),
+  /** Re-check an edited draft (no model call): the RFP once nothing blocking remains. */
+  intakeCheck: (draft: BriefDraft) =>
+    j<Omit<IntakeResult, "draft">>("/api/intake/check", { method: "POST", body: JSON.stringify({ draft }) }),
   cancel: (id: string) => j<Run>(`/api/runs/${id}/cancel`, { method: "POST" }),
   approve: (id: string, reviewer: string, note = "") =>
     j<{ run: Run; approval: Approval }>(`/api/runs/${id}/approve`, { method: "POST", body: JSON.stringify({ reviewer, note }) }),

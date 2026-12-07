@@ -4,8 +4,10 @@
     GET  /api/config                    models, profile, budget, gate catalogue
     GET  /api/graph                     orchestration graph (nodes + edges) for the UI
     GET  /api/rfp                       the shipped RFP
+    POST /api/intake                    client brief (text or .txt/.md/.pdf/.docx) -> {draft, rfp|null, check}
+    POST /api/intake/check              edited draft -> {rfp|null, check} (deterministic, no model call)
     GET  /api/runs                      run history (newest first)
-    POST /api/runs                      start a base run                      -> 202 {run}
+    POST /api/runs                      start a base run (shipped RFP, or `rfp` from intake) -> 202 {run}
     POST /api/revisions/preview         client wording -> proposed RequirementDiff (nothing applied)
     POST /api/revisions                 apply a confirmed diff and start a revised run -> 202 {run}
     GET  /api/runs/{id}                 status + summary
@@ -29,6 +31,8 @@ Run with:  uv run horizon api   (or: horizon serve, uvicorn horizon_rfp_agents.a
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import contextlib
 import json
 import tempfile
@@ -46,13 +50,15 @@ from .compliance.approval import GATED_ARTEFACTS, ApprovalError, decide, is_rele
 from .compliance.audit import verify_run
 from .config import RUNS, SETTINGS  # noqa: F401  (RUNS kept for callers/tests that patch it)
 from .gates import GATE_CATALOGUE
+from .intake import BriefDraft, build_rfp, extract_text, intake
 from .knowledge.api import router as kb_router
+from .llm import LLMError
 from .rfp import load_rfp
 from .runtime import DEFAULT_TENANT, RuntimeSettings
 from .runtime.auth import ApiKeyMiddleware, parse_keys
 from .runtime.store import LimitExceeded
 from .service import RunService
-from .state import RequirementDiff
+from .state import RFP, RequirementDiff
 
 ARTEFACTS = {
     "deck.pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -121,6 +127,17 @@ class StartRun(BaseModel):
     mode: Literal["live", "replay", "refresh"] = "live"
     tenant: str | None = None  # residency / audit context; see docs/compliance.md
     require_approval: bool | None = None  # None: HORIZON_REQUIRE_APPROVAL
+    rfp: RFP | None = None  # a client brief from /api/intake; None = the shipped RFP (unchanged default path)
+
+
+class IntakeRequest(BaseModel):
+    text: str | None = None
+    file_name: str | None = None
+    file_b64: str | None = None  # the uploaded file's bytes, base64 (keeps the API JSON-only)
+
+
+class IntakeCheckRequest(BaseModel):
+    draft: BriefDraft
 
 
 class ReviewDecision(BaseModel):
@@ -266,6 +283,40 @@ def rfp() -> dict[str, Any]:
     return load_rfp().model_dump()
 
 
+MAX_UPLOAD = 10 * 1024 * 1024
+
+
+@app.post("/api/intake")
+def intake_brief(body: IntakeRequest) -> dict[str, Any]:
+    """Read a client brief into a draft RFP. Gaps are listed in `check`, never filled in."""
+    text = body.text or ""
+    if body.file_b64:
+        try:
+            data = base64.b64decode(body.file_b64, validate=True)
+        except (binascii.Error, ValueError) as e:
+            raise HTTPException(400, "file_b64 is not valid base64") from e
+        if len(data) > MAX_UPLOAD:
+            raise HTTPException(413, "file larger than 10 MB")
+        try:
+            text = (text + "\n\n" + extract_text(body.file_name or "", data)).strip()
+        except ValueError as e:
+            raise HTTPException(415, str(e)) from e
+        except Exception as e:  # a corrupt PDF / DOCX
+            raise HTTPException(422, f"could not read {body.file_name}: {type(e).__name__}") from e
+    if not text.strip():
+        raise HTTPException(400, "paste the brief or upload a file")
+    try:
+        return intake(text)
+    except LLMError as e:
+        raise HTTPException(502, f"the model could not read the brief: {e}") from e
+
+
+@app.post("/api/intake/check")
+def intake_check(body: IntakeCheckRequest) -> dict[str, Any]:
+    rfp_, check = build_rfp(body.draft)
+    return {"rfp": rfp_.model_dump() if rfp_ else None, "check": check.model_dump()}
+
+
 # ---------------------------------------------------------------------- runs
 @app.get("/api/runs")
 def list_runs(request: Request) -> list[dict[str, Any]]:
@@ -277,7 +328,14 @@ def start_run(body: StartRun, request: Request) -> dict[str, Any]:
     tid = tenant(request)
     if not API_KEYS and body.tenant:  # without API keys the caller may name its tenant; with keys, the key decides
         tid = body.tenant
-    return _admit(service.submit, load_rfp(), "base", body.mode, tenant_id=tid, require_approval=body.require_approval)
+    if body.rfp is None:  # the shipped brief: exactly the path recorded replays were made on
+        return _admit(
+            service.submit, load_rfp(), "base", body.mode, tenant_id=tid, require_approval=body.require_approval
+        )
+    files = {"rfp.json": body.rfp.model_dump_json(indent=1).encode()}  # the run's brief, readable before it ends
+    return _admit(
+        service.submit, body.rfp, "base", body.mode, tenant_id=tid, files=files, require_approval=body.require_approval
+    )
 
 
 @app.get("/api/runs/{rid}")

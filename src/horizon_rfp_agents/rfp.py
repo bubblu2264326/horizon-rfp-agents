@@ -23,6 +23,12 @@ def default_rfp_path() -> Path:
     return DATA / "rfp" / f"{ref.removesuffix('.yaml')}.yaml"
 
 
+def client_short(rfp: RFP) -> str:
+    """How prompts and slides name the client: its first word ("Horizon" for the shipped brief, so the shipped
+    brief's prompts, and with them the recorded cache keys, are byte-identical)."""
+    return (rfp.client or "the client").split()[0]
+
+
 def load_rfp(path: Path | None = None) -> RFP:
     return RFP.model_validate(yaml.safe_load((path or default_rfp_path()).read_text()))
 

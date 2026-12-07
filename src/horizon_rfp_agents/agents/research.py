@@ -17,6 +17,7 @@ from ..config import SETTINGS
 from ..evidence import EvidencePack
 from ..knowledge.research_context import evidence_block
 from ..llm import LLM, spotlight
+from ..rfp import client_short
 from ..state import (
     RFP,
     AssumptionReviews,
@@ -122,7 +123,7 @@ class ResearchAgent:
             "and KPI requirement must appear in at least one branch.\n"
             "- root_causes: 5-7 root causes behind weak forecasts, stockouts and waste (RC-01...). Each links "
             "kpi_ids, explains the mechanism, cites 1-3 support points with exact quotes, and names the "
-            "diagnostic test on Horizon's own data that would confirm it."
+            f"diagnostic test on {client_short(rfp)}'s own data that would confirm it."
         )
         return self._call("issue_tree", user, IssueTree)
 
@@ -135,10 +136,10 @@ class ResearchAgent:
             "- summary: 2-3 sentences, no numbers.\n"
             "- levers: 3-5 concrete levers. For each: kpi_ids, business_case_lever (waste | lost_sales | "
             "inventory | labour, or null for enablers like forecast accuracy, OSA, supplier OTIF), "
-            "time_to_value, data_maturity_needed (Horizon has UNEVEN data and supplier maturity), 1-2 "
+            f"time_to_value, data_maturity_needed ({client_short(rfp)} has UNEVEN data and supplier maturity), 1-2 "
             "evidenced support points, risks (incl. food safety / availability where relevant).\n"
             "- At least one lever must be measurable within the time-to-value constraint.\n"
-            "- data_gaps: what Horizon must provide to size this properly.\n"
+            f"- data_gaps: what {client_short(rfp)} must provide to size this properly.\n"
             "- out_of_scope_flags: tempting ideas you rejected because they breach a hard constraint."
         )
         ws = self._call(f"workstream:{pillar.split(':')[0]}", user, Workstream)

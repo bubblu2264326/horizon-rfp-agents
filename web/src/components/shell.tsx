@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BookOpenText, CircleAlert, FilePlus2, GitBranch, Globe2, LoaderCircle, Menu, Play, Server, Sparkles, X, Zap } from "lucide-react";
+import { BookOpenText, CircleAlert, FilePlus2, GitBranch, Globe2, House, Menu, Server, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
-import { api, type Run } from "@/lib/api";
+import { api, type RfpDoc, type Run } from "@/lib/api";
 import { useConfig, useHealth } from "@/lib/use-api";
 import { ago, cn, residencyLabel, runLabel, STATUS } from "@/lib/ui";
 
@@ -46,16 +46,21 @@ export function Logo() {
 
 /* ------------------------------------------------------------------ starting a proposal */
 
-/** Starts a proposal and opens it. "demo" replays the recorded run: instant and free. */
+/** Starts a proposal and opens it. "replay" replays the recorded sample run: instant and free. `rfp` runs a client's own brief. */
 export function useStartProposal() {
   const router = useRouter();
   const [busy, setBusy] = useState<"live" | "replay" | "refresh" | null>(null);
-  const start = async (mode: "live" | "replay" | "refresh", requireApproval: boolean | null = null) => {
+  const start = async (mode: "live" | "replay" | "refresh", requireApproval: boolean | null = null, rfp: RfpDoc | null = null) => {
     setBusy(mode);
     try {
-      const run = await api.start(mode, requireApproval);
+      const run = await api.start(mode, requireApproval, rfp);
       toast.success(mode === "replay" ? "Demo started" : "Proposal started", {
-        description: mode === "replay" ? "Replaying a recorded run. Ready in a few seconds." : mode === "refresh" ? "Every step is redone. Usually 2 to 5 minutes." : "Seconds if the brief is unchanged, otherwise 2 to 5 minutes.",
+        description:
+          mode === "replay"
+            ? "Replaying a recorded run. Ready in a few seconds."
+            : mode === "refresh" || rfp
+              ? "Every step runs on this brief. Usually 2 to 5 minutes."
+              : "Seconds if the brief is unchanged, otherwise 2 to 5 minutes.",
       });
       router.push(`/runs/${run.id}`);
     } catch (e) {
@@ -66,90 +71,20 @@ export function useStartProposal() {
   return { start, busy };
 }
 
-/** Primary action with a confirmation step, because a real run spends AI credit. */
-export function GenerateButton({ size = "lg", className }: { size?: "sm" | "lg"; className?: string }) {
-  const [open, setOpen] = useState(false);
-  const [fresh, setFresh] = useState(false);
-  const [review, setReview] = useState(false);
-  const { start, busy } = useStartProposal();
-  // Unticked leaves the server's default (HORIZON_REQUIRE_APPROVAL), so a deployment can make review mandatory.
-  const approval = review ? true : null;
+/** Primary action: opens the new-proposal steps (choose the brief, check it, generate). */
+export function GenerateButton({ size = "lg", className, label = "New proposal" }: { size?: "sm" | "lg"; className?: string; label?: string }) {
   return (
-    <>
-      <button
-        onClick={() => setOpen(true)}
-        className={cn(
-          "glow-border group inline-flex items-center justify-center gap-2 rounded-xl font-medium text-fg transition hover:shadow-[0_0_40px_-10px_#f0663a]",
-          size === "lg" ? "px-5 py-3 text-[14px]" : "px-3 py-2 text-[12px]",
-          className,
-        )}
-      >
-        <Sparkles className="size-4 text-brand transition group-hover:rotate-12" />
-        Generate proposal
-      </button>
-      <Dialog open={open} onClose={() => setOpen(false)}>
-        <p className="text-[17px] font-semibold">Generate a new proposal?</p>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted">
-          The three agents research the brief, write the deck and review it. You can watch every step as it happens.
-        </p>
-        <dl className="mt-5 grid grid-cols-2 gap-3 text-[13px]">
-          <div className="rounded-lg border border-line bg-white/[0.02] p-3">
-            <dt className="text-[11px] text-faint">Usually takes</dt>
-            <dd className="mt-0.5 font-medium">2 to 5 minutes</dd>
-          </div>
-          <div className="rounded-lg border border-line bg-white/[0.02] p-3">
-            <dt className="text-[11px] text-faint">AI cost</dt>
-            <dd className="mt-0.5 font-medium">about $0.15 to $0.40</dd>
-          </div>
-        </dl>
-        <p className="mt-3 text-[12px] leading-relaxed text-faint">
-          If the brief hasn&apos;t changed since the last proposal, answers already worked out are reused: it&apos;s ready in
-          seconds and costs nothing.
-        </p>
-        <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-lg border border-line p-3 text-[12.5px] transition hover:bg-white/[0.03]">
-          <input
-            type="checkbox"
-            checked={fresh}
-            onChange={(e) => setFresh(e.target.checked)}
-            className="mt-0.5 size-3.5 accent-[#f0663a]"
-          />
-          <span>
-            <span className="font-medium">Redo every step from scratch</span>
-            <span className="block text-faint">For a second take on the same brief. Always takes the full time and cost.</span>
-          </span>
-        </label>
-        <label className="mt-2 flex cursor-pointer items-start gap-2.5 rounded-lg border border-line p-3 text-[12.5px] transition hover:bg-white/[0.03]">
-          <input
-            type="checkbox"
-            checked={review}
-            onChange={(e) => setReview(e.target.checked)}
-            className="mt-0.5 size-3.5 accent-[#f0663a]"
-          />
-          <span>
-            <span className="font-medium">Require a named reviewer before the deck is released</span>
-            <span className="block text-faint">The deck can&apos;t be downloaded until someone approves it here. Use it for client work.</span>
-          </span>
-        </label>
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            onClick={() => start("replay", approval)}
-            disabled={busy != null}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong px-4 py-2 text-[13px] text-muted transition hover:bg-white/[0.05] hover:text-fg disabled:opacity-50"
-          >
-            {busy === "replay" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Zap className="size-3.5" />}
-            Instant demo (free)
-          </button>
-          <button
-            onClick={() => start(fresh ? "refresh" : "live", approval)}
-            disabled={busy != null}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fg px-4 py-2 text-[13px] font-medium text-ink transition hover:bg-white disabled:opacity-50"
-          >
-            {busy === "live" || busy === "refresh" ? <LoaderCircle className="size-3.5 animate-spin" /> : <Play className="size-3.5 fill-current" />}
-            Generate
-          </button>
-        </div>
-      </Dialog>
-    </>
+    <Link
+      href="/new"
+      className={cn(
+        "glow-border group inline-flex items-center justify-center gap-2 rounded-xl font-medium text-fg transition hover:shadow-[0_0_40px_-10px_#f0663a]",
+        size === "lg" ? "px-5 py-3 text-[14px]" : "px-3 py-2 text-[12px]",
+        className,
+      )}
+    >
+      <Sparkles className="size-4 text-brand transition group-hover:rotate-12" />
+      {label}
+    </Link>
   );
 }
 
@@ -243,6 +178,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           className={cn(
             "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition",
             path === "/" ? "bg-white/[0.06] text-fg" : "text-muted hover:bg-white/[0.03] hover:text-fg",
+          )}
+        >
+          <House className="size-4" /> Home
+        </Link>
+        <Link
+          onClick={onNavigate}
+          href="/new"
+          className={cn(
+            "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] transition",
+            path === "/new" ? "bg-white/[0.06] text-fg" : "text-muted hover:bg-white/[0.03] hover:text-fg",
           )}
         >
           <FilePlus2 className="size-4" /> New proposal

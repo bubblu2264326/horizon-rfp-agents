@@ -8,6 +8,9 @@ import {
   ArrowUpRight,
   BookOpenCheck,
   Building2,
+  ClipboardPaste,
+  Info,
+  UserCheck,
   Globe2,
   CheckCircle2,
   FileText,
@@ -78,11 +81,11 @@ export default function Home() {
               From client RFP to a <span className="text-gradient">board-ready proposal</span> in minutes.
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-              The agents research the problem, write the deck and challenge each other before you see it. Every fact links to
-              its source, every number to its calculation, and every target gets an honest verdict.
+              Paste a client&apos;s RFP or brief. Three agents research it, build the business case and write a CEO-ready
+              deck, checking every number. You review it and decide when it&apos;s released.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <GenerateButton />
+              <GenerateButton label="Start a new proposal" />
               {latest && (
                 <Link
                   href={`/runs/${latest.id}`}
@@ -121,12 +124,14 @@ export default function Home() {
       </section>
 
       <div className="mx-auto max-w-6xl px-6 pb-24 md:px-10">
-        {/* The brief */}
-        <section id="brief" className="pt-16">
+        <WhatThisIs />
+
+        {/* The sample brief */}
+        <section id="brief" className="pt-20">
           <SectionHead
-            eyebrow="Step 1 · The brief"
-            title="The client's request"
-            body="This is what the proposal answers. The agents read it, then check every target against evidence from real retailers."
+            eyebrow="The sample brief"
+            title="Try it on Horizon Retail Group"
+            body="The case this system was built and tested on: a GCC grocer with weak forecasts, stockouts and waste. Run it, or start a new proposal from your own client's brief."
           />
           <ClientBrief rfp={rfp} />
         </section>
@@ -134,7 +139,7 @@ export default function Home() {
         {/* Proposals */}
         <section className="pt-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHead eyebrow="Step 2 · Proposals" title="Your proposals" body="Open one to read the recommendation, the slides and the review." />
+            <SectionHead eyebrow="Proposals" title="Your proposals" body="Open one to read the recommendation, the slides and the review." />
           </div>
           <ProposalList runs={runs} />
         </section>
@@ -142,7 +147,7 @@ export default function Home() {
         {/* How it works */}
         <section className="pt-20">
           <SectionHead
-            eyebrow="How it works"
+            eyebrow="Under the hood"
             title="A consulting team of three agents"
             body="They hand work to each other in a fixed order, and the reviewer can send work back. Nothing reaches you without passing the checks."
           />
@@ -198,6 +203,63 @@ export default function Home() {
         </section>
       </div>
     </AppShell>
+  );
+}
+
+const HOW = [
+  {
+    icon: ClipboardPaste,
+    title: "Give it the brief",
+    body: "Paste or upload the client's RFP, or use the sample. Check what it understood (targets, budget, constraints) and fill any gaps.",
+  },
+  {
+    icon: Microscope,
+    title: "Agents build the proposal",
+    body: "Research finds root causes and sourced evidence, Strategy builds the business case and the deck, QA checks every claim and number.",
+  },
+  {
+    icon: UserCheck,
+    title: "You review and release",
+    body: "Read the deck with every source one click away. Ask for changes in plain words, then approve it before it goes to the client.",
+  },
+];
+
+/** The first thing a new visitor reads: what the product is for, and how to use it. */
+function WhatThisIs() {
+  return (
+    <section className="pt-14">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brand">What this is</p>
+          <h2 className="mt-2 text-[24px] font-semibold leading-tight tracking-tight">A proposal team for consulting pitches</h2>
+          <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
+            For consultants answering a client RFP. You bring the brief; three AI agents act as researcher, strategist and
+            engagement lead, and hand you a CEO-ready deck where every fact has a source and every number a calculation.
+          </p>
+          <p className="mt-3 flex gap-2 text-[12px] leading-relaxed text-faint">
+            <Info className="mt-0.5 size-3.5 shrink-0" />
+            The evidence base is strongest for retail and grocery supply chains. Briefs from other industries run with a
+            lower-confidence flag.
+          </p>
+          <div className="mt-5">
+            <GenerateButton size="sm" label="Start a new proposal" />
+          </div>
+        </div>
+        <ol className="grid gap-3 sm:grid-cols-3">
+          {HOW.map((h, i) => (
+            <li key={h.title} className="card relative p-5">
+              <span className="font-mono text-[11px] text-faint">{String(i + 1).padStart(2, "0")}</span>
+              <h.icon className="mt-3 size-5 text-brand" />
+              <p className="mt-3 text-[14px] font-medium">{h.title}</p>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{h.body}</p>
+              {i < HOW.length - 1 && (
+                <ArrowRight className="absolute -right-2.5 top-1/2 hidden size-4 -translate-y-1/2 text-faint sm:block" />
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 
@@ -277,7 +339,7 @@ function ClientBrief({ rfp }: { rfp: RfpDoc | null }) {
             ))}
           </ul>
           <div className="mt-auto flex flex-wrap gap-2 pt-6">
-            <GenerateButton size="sm" />
+            <GenerateButton size="sm" label="Use this brief" />
             <button
               onClick={() => start("replay")}
               disabled={busy != null}

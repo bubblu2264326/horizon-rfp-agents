@@ -11,6 +11,7 @@ import re
 from typing import Any
 
 from .evidence import EvidencePack
+from .rfp import client_short
 from .state import RFP, Fact, KPIAssessment
 
 PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_.\-]+)\s*\}\}")
@@ -70,7 +71,8 @@ def build_facts(rfp: RFP, ev: EvidencePack, bc: dict[str, Any], kpis: list[KPIAs
         F[key] = Fact(key=key, value=value, display=display, description=desc, provenance=prov, refs=list(refs))
 
     p = rfp.profile
-    add("rfp.revenue", p["revenue_usd_m"], money(p["revenue_usd_m"], 0), "Horizon annual revenue today", "rfp", ["RFP"])
+    who = client_short(rfp)
+    add("rfp.revenue", p["revenue_usd_m"], money(p["revenue_usd_m"], 0), f"{who} annual revenue today", "rfp", ["RFP"])
     add("rfp.stores", p["stores"], f"{p['stores']:,}", "Number of stores", "rfp", ["RFP"])
     add("rfp.dcs", p["distribution_centres"], str(p["distribution_centres"]), "Distribution centres", "rfp", ["RFP"])
     add("rfp.skus", p["skus"], f"{p['skus']:,}", "SKUs", "rfp", ["RFP"])
@@ -406,7 +408,7 @@ def build_facts(rfp: RFP, ev: EvidencePack, bc: dict[str, Any], kpis: list[KPIAs
         "br.inv_days",
         br["inventory"]["days_today"],
         f"{br['inventory']['days_today']:.0f} days",
-        "Horizon inventory cover at cost (derived from RFP)",
+        f"{client_short(rfp)} inventory cover at cost (derived from RFP)",
         "business_case",
         ["DB-10"],
     )

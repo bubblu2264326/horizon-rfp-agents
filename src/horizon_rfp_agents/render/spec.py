@@ -18,6 +18,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 from ..facts import money, render_text
+from ..rfp import client_short
 from ..state import RFP, Fact, KPIAssessment, Slide
 from . import theme as T
 from .extras import DeckExtras
@@ -753,7 +754,7 @@ class SpecBuilder:
             stages=stages,
             pains=pains,
             stage_w=round(sw, 3),
-            caption="Stock flows left to right; figures are Horizon today (RFP).",
+            caption=f"Stock flows left to right; figures are {client_short(self.rfp)} today (RFP).",
         )
 
     def _v_kpi_realism_table(self, box, step, add, sd=None):
@@ -840,7 +841,7 @@ class SpecBuilder:
     def _v_benchmark_table(self, box, step, add, sd=None):
         from ..facts import ev_display
 
-        rows = [["Metric", "Horizon", "Benchmark", "Source"]]
+        rows = [["Metric", client_short(self.rfp), "Benchmark", "Source"]]
         hot = []
         blob = ((sd or {}).get("title", "") + " " + (sd or {}).get("takeaway", "")).lower()
         for label, hv, ids in self.BENCHMARKS:

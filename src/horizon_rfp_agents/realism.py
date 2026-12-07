@@ -67,11 +67,39 @@ def verdict(today: float, target: float, realistic_high: float) -> tuple[str, fl
     return "Unrealistic", ratio
 
 
+# The ranges above are absolute year-3 values worked out for the reference client's baseline (data/rfp/horizon.yaml;
+# the GCC brief has the same baseline). The evidence behind them is relative ("waste -20% to -35%", "+4 to +6 pts").
+REFERENCE_RFP = DATA / "rfp" / "horizon.yaml"
+
+
+def _reference_today() -> dict[str, float]:
+    return {k["id"]: float(k["today"]) for k in yaml.safe_load(REFERENCE_RFP.read_text())["kpis"]}
+
+
+def rebase(row: dict, unit: str, today: float, ref_today: float | None) -> dict:
+    """Carry an evidence range onto another client's baseline: money scales with it, rates shift by points.
+    The reference baseline itself is returned unchanged (no float drift on the shipped brief)."""
+    if ref_today is None or today == ref_today:
+        return row
+    if unit == "$M" and ref_today:
+        f = today / ref_today
+        lo, hi = row["low"] * f, row["high"] * f
+    else:
+        d = today - ref_today
+        lo, hi = row["low"] + d, row["high"] + d
+        if unit == "%":
+            lo, hi = min(max(lo, 0.0), 100.0), min(max(hi, 0.0), 100.0)
+    note = "[Range carried over from the evidence to this client's baseline"
+    note += f" (scaled x{today / ref_today:.2f})]" if unit == "$M" and ref_today else f" ({today - ref_today:+g} pts)]"
+    return {**row, "low": round(lo, 2), "high": round(hi, 2), "basis": f"{row['basis']} {note}"}
+
+
 def assess(rfp: RFP, ranges: dict | None = None) -> list[KPIAssessment]:
     ranges = ranges or load_ranges(region=rfp.region)
+    ref = _reference_today()
     out = []
     for k in rfp.kpis:
-        r = ranges[k.id]
+        r = rebase(ranges[k.id], k.unit, k.today, ref.get(k.id))
         v, _ = verdict(k.today, k.target, r["high"])
         out.append(
             KPIAssessment(

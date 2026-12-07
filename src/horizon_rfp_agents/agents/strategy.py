@@ -16,6 +16,7 @@ from typing import Any
 from ..config import SETTINGS
 from ..facts import facts_table
 from ..llm import LLM, spotlight
+from ..rfp import client_short
 from ..state import (
     RFP,
     Claim,
@@ -168,13 +169,14 @@ class StrategyAgent:
         governing_thought: str | None = None,
     ) -> GhostDeck:
         reqs = "\n".join(f"- {r.id} [{r.category}] {r.text}" for r in rfp.requirements)
-        charts = "\n".join(f"- {k}: {v}" for k, v in CHARTS.items())
+        who = client_short(rfp)  # "Horizon" for the shipped brief: these strings are then unchanged
+        charts = "\n".join(f"- {k}: {v}" for k, v in CHARTS.items()).replace("Horizon", who)
         user = (
             f"REQUIREMENTS (every one must be covered by >=1 slide):\n{spotlight('RFP', reqs)}\n\n"
             f"Deck size: {rfp.deck.get('min_slides', 10)}-{rfp.deck.get('max_slides', 15)} slides.\n"
             f"{('REVISION: ' + rfp.revision_note) if rfp.revision_note else ''}\n\n"
             f"RESEARCH DIGEST:\n{spotlight('RESEARCH', digest)}\n\nFACTS (keys you may reference):\n"
-            f"{facts_table(facts)}\n\nCHART CATALOGUE (for chart_left / table_left layouts):\n{charts}\n\n{SKELETON}\n\n"
+            f"{facts_table(facts)}\n\nCHART CATALOGUE (for chart_left / table_left layouts):\n{charts}\n\n{SKELETON.replace('Horizon', who)}\n\n"
             "Task: produce the ghost deck. Layouts: 'title' only for S01; 'two_column' for text-text; "
             "'chart_left'/'table_left' with a chart id from the catalogue. Titles: action titles, no digits "
             "(use {{fact_key}} if a number is essential). fact_keys: the facts each slide will quote."
@@ -218,7 +220,7 @@ class StrategyAgent:
         storyline = "\n".join(f"{s.id}: {s.title}" for s in deck.slides)
         chart_note = (
             (
-                f"The LEFT column is the code-rendered chart/table '{plan.chart}' ({CHARTS.get(plan.chart, '')}); "
+                f"The LEFT column is the code-rendered chart/table '{plan.chart}' ({CHARTS.get(plan.chart, '').replace('Horizon', client_short(rfp))}); "
                 "set left to null and make the right column interpret it."
             )
             if plan.layout in ("chart_left", "table_left")

@@ -258,6 +258,21 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 
 ---
 
+## Entry 12 · Any client brief in, and a console that says what it is (7 Dec 2026)
+- Problem (user): the console didn't say what the product is for, and there was nowhere to type a brief. "Generate" always ran the shipped Horizon brief.
+- **Home page.** It now opens with "What this is": a consulting team pastes a client's RFP, three agents research it, build the business case and write a CEO-ready deck, and you review and release it. Below that is a three-step strip (give the brief → agents build → you review and release) and one primary action, "Start a new proposal". The Horizon brief is now labelled as the sample.
+- **New proposal, in three steps (`/new`).** (1) Choose the sample brief, or paste/upload the client's brief (.txt, .md, .pdf, .docx). (2) Check what we understood: client, profile, the eight KPIs (today → target), scope, budget, horizon, time to value, exclusions. Every field can be edited, gaps are marked "required", and an evidence-fit banner is shown. (3) Options (fresh run, named reviewer), cost and time, then Generate. The old one-click dialog is gone.
+- **Intake (`intake.py`, `POST /api/intake`, `/api/intake/check`).** One DeepSeek call through the existing `LLM` gateway (cached, brief spotlighted as untrusted) transcribes the brief into a flat `BriefDraft`. A separate deterministic step builds the `RFP`. The model is told to leave unstated items null and list them. Code never fills a gap: a draft is `ready` only when the engine's inputs are present.
+- Finding: the engine is not brief-agnostic yet. The business case reads fixed KPI ids (K-REV, K-GM, K-WASTE, K-LOST, K-INV), the renderer indexes KPIs by position, facts need five profile figures, and gate G0 needs a budget cap. Decision: map every brief onto the eight canonical measures in canonical order, and block until each one plus the profile and budget is filled in. KPIs outside the eight are carried as requirements, unrated (they have no evidence range).
+- Finding: the realism ranges in `kpi_ranges*.yaml` are absolute year-3 values for Horizon's baseline, so another client would have been scored against Horizon's numbers. Fix: `realism.rebase` carries each range to the client's baseline. Money ranges scale with it, and rate ranges shift by points, matching how the evidence is stated ("-20% to -35%", "+4 to +6 pts"). The shipped baseline returns the range untouched.
+- Prompts and slides said "Horizon" literally. They now use the client's first word (`rfp.client_short`). For "Horizon Retail Group" that is "Horizon", so the shipped brief's prompts are byte-identical. Verified: the GCC recorded run still replays with every call a cache hit. One leftover: a schema field description in `state.py` still says "Horizon data" (changing it would change every cached key).
+- `StartRun` takes an optional `rfp`. With none, it follows exactly the old path. With one, it validates the RFP, stores it as the run's inputs and as `rfp.json`, and the executor runs it. Custom briefs are offered live runs only, because a replay has no recording for them.
+- Honesty about fit: a sector check marks a brief **strong** (grocery/food retail), **partial** (other retail, distribution, CPG) or **weak** (anything else, shown as lower confidence). A warning appears when store count is far from the 50–150-store size that the cost lines assume.
+- Tests (`tests/test_intake.py`, fake LLM): extraction, RFP build, gap listing, sector coverage, uploads, API intake and check, StartRun with a custom RFP, the default path unchanged, rebased ranges, and the whole graph plus deck rendering offline on a custom brief.
+- Pre-existing, not from this change: `test_recorded_run_replays_fully_through_the_compliance_layer` replays the original brief (the test conftest sets `HORIZON_RFP=horizon`), but the shipped cache now holds the GCC run. It passes with `HORIZON_RFP=horizon_gcc`.
+
+---
+
 ## Open threads
 - Turn the research into a ranked build list (before the deadline vs. roadmap).
 - GCC evidence pack and seasonality (Ramadan, Hijri calendar).
