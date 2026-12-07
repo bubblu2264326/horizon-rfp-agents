@@ -202,7 +202,7 @@ services:
     # LiteLLM proxy. Pinned to the LTS release *by digest*: floating LiteLLM tags were hijacked in
     # the Oct 2026 supply-chain incident (https://docs.litellm.ai/blog/security-incident-oct-21-2026).
     # Verify before bumping: cosign verify (see docs/runbook.md).
-    image: ghcr.io/berriai/litellm-non_root:v1.108.26@sha256:dd3b826da7684db474ea9f4f3369e09c0e4a6ae61119835f2092ff5f5e9a50cb
+    image: ghcr.io/berriai/litellm-non_root:1.110.4@sha256:c626bac46847bc539118c252a63c430728088e1cd0707ca39ff4ed5f7868057a
     command: ["--config", "/etc/litellm/${GATEWAY_CONFIG:-config.global.yaml}", "--port", "4000", "--num_workers", "2"]
     restart: unless-stopped
     security_opt:
