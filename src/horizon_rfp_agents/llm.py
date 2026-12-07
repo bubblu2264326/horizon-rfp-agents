@@ -206,6 +206,21 @@ def _merge_counts(*counts: dict[str, int]) -> dict[str, int]:
     return out
 
 
+def _all_down(err: Exception | None) -> bool:
+    """True when the last failure is a provider being unavailable (open circuit, transient error), not a bad
+    request or a quota that will not clear soon."""
+    from .gateway.resilience import CircuitOpen, QuotaExhausted, is_transient
+
+    if err is None or isinstance(err, QuotaExhausted):
+        return False
+    return isinstance(err, CircuitOpen) or is_transient(err)
+
+
+def _reopen_in(err: Exception | None) -> float:
+    m = re.search(r"for another (\d+)s", str(err or ""))
+    return float(m.group(1)) + 1.0 if m else 30.0
+
+
 class LLM:
     def __init__(
         self,
@@ -458,53 +473,94 @@ class LLM:
             "role": role,
             "data_class": cls_.label,
         }
+        # Every candidate down at once (provider congestion, a network blip) usually clears within a breaker
+        # cooldown: wait it out and try the whole chain again rather than fail a run that is minutes in.
         last_err: Exception | None = None
-        for cand in plan.candidates:
-            convo = list(messages)
-            tot = {"input": 0, "output": 0, "cached": 0}
-            t0 = time.time()
-            repairs = 0
-            retries: list[str] = []
-            for _attempt in range(max_repairs + 1):
-                try:
-                    comp = self.router.call(
-                        cand,
-                        sys_sent,
-                        convo,
-                        temperature=self.s.temperature,
-                        meta=meta,
-                        on_retry=lambda i, e, d, log=retries: log.append(
-                            f"retry {i + 1} after {d:.1f}s: {str(e)[:160]}"
-                        ),
+        for wave in range(self.s.outage_waves + 1):
+            for cand in plan.candidates:
+                convo = list(messages)
+                tot = {"input": 0, "output": 0, "cached": 0}
+                t0 = time.time()
+                repairs = 0
+                retries: list[str] = []
+                for _attempt in range(max_repairs + 1):
+                    try:
+                        comp = self.router.call(
+                            cand,
+                            sys_sent,
+                            convo,
+                            temperature=self.s.temperature,
+                            meta=meta,
+                            on_retry=lambda i, e, d, log=retries: log.append(
+                                f"retry {i + 1} after {d:.1f}s: {str(e)[:160]}"
+                            ),
+                        )
+                    except PolicyViolation:
+                        raise
+                    except Exception as e:  # provider/network failure (after retries) or open circuit -> next model
+                        last_err = e
+                        break
+                    text, usage = comp.text, comp.usage
+                    for k in tot:
+                        tot[k] += usage[k]
+                    payload = _strip_to_json(text)
+                    try:
+                        if not payload:
+                            raise ValueError("empty or non-JSON response")
+                        obj = schema.model_validate_json(vault.restore(payload, json_safe=True))
+                    except (ValidationError, ValueError) as e:
+                        last_err = e
+                        repairs += 1
+                        err_txt, _ = sess.redactor.redact(str(e)[:2500], vault)  # never echo restored PII back
+                        convo = [
+                            *convo,
+                            {"role": "assistant", "content": text[:6000] or "(empty)"},
+                            {
+                                "role": "user",
+                                "content": "Your reply failed validation:\n"
+                                + err_txt
+                                + "\nReturn the corrected JSON object only.",
+                            },
+                        ]
+                        continue
+                    paid, list_usd = self._price(cand.spec, tot)
+                    self.ledger.add(
+                        rec(
+                            cand,
+                            pos=(
+                                tot["input"],
+                                tot["output"],
+                                tot["cached"],
+                                paid,
+                                list_usd,
+                                time.time() - t0,
+                                False,
+                                repairs,
+                                cand.is_fallback,
+                                True,
+                                key,
+                            ),
+                        )
                     )
-                except PolicyViolation:
-                    raise
-                except Exception as e:  # provider/network failure (after retries) or open circuit -> next model
-                    last_err = e
-                    break
-                text, usage = comp.text, comp.usage
-                for k in tot:
-                    tot[k] += usage[k]
-                payload = _strip_to_json(text)
-                try:
-                    if not payload:
-                        raise ValueError("empty or non-JSON response")
-                    obj = schema.model_validate_json(vault.restore(payload, json_safe=True))
-                except (ValidationError, ValueError) as e:
-                    last_err = e
-                    repairs += 1
-                    err_txt, _ = sess.redactor.redact(str(e)[:2500], vault)  # never echo restored PII back
-                    convo = [
-                        *convo,
-                        {"role": "assistant", "content": text[:6000] or "(empty)"},
-                        {
-                            "role": "user",
-                            "content": "Your reply failed validation:\n"
-                            + err_txt
-                            + "\nReturn the corrected JSON object only.",
-                        },
-                    ]
-                    continue
+                    self._audit(
+                        cand=cand,
+                        decision="sent",
+                        plan_decisions=plan.decisions,
+                        sent=True,
+                        response_sha256=sha256_text(payload),
+                        cache_key=key,
+                        usd=round(paid, 6),
+                        input_tokens=tot["input"],
+                        output_tokens=tot["output"],
+                        repairs=repairs,
+                        fallback=cand.is_fallback,
+                        retries=retries,
+                        served_model=comp.served_model,
+                        **audit,
+                    )
+                    # cache under the PRIMARY key so replay reproduces exactly what the run used
+                    self.cache.put(key, cand.spec.model, payload, tot)
+                    return obj
                 paid, list_usd = self._price(cand.spec, tot)
                 self.ledger.add(
                     rec(
@@ -519,61 +575,37 @@ class LLM:
                             False,
                             repairs,
                             cand.is_fallback,
-                            True,
+                            False,
                             key,
                         ),
+                        error=f"{type(last_err).__name__}: {last_err}"[:500],
                     )
                 )
                 self._audit(
                     cand=cand,
-                    decision="sent",
+                    decision="failed",
                     plan_decisions=plan.decisions,
-                    sent=True,
-                    response_sha256=sha256_text(payload),
+                    sent=tot["input"] > 0,
                     cache_key=key,
                     usd=round(paid, 6),
-                    input_tokens=tot["input"],
-                    output_tokens=tot["output"],
                     repairs=repairs,
                     fallback=cand.is_fallback,
                     retries=retries,
-                    served_model=comp.served_model,
+                    error=f"{type(last_err).__name__}: {last_err}"[:500],
                     **audit,
                 )
-                # cache under the PRIMARY key so replay reproduces exactly what the run used
-                self.cache.put(key, cand.spec.model, payload, tot)
-                return obj
-            paid, list_usd = self._price(cand.spec, tot)
-            self.ledger.add(
-                rec(
-                    cand,
-                    pos=(
-                        tot["input"],
-                        tot["output"],
-                        tot["cached"],
-                        paid,
-                        list_usd,
-                        time.time() - t0,
-                        False,
-                        repairs,
-                        cand.is_fallback,
-                        False,
-                        key,
-                    ),
-                    error=f"{type(last_err).__name__}: {last_err}"[:500],
-                )
-            )
+            if wave == self.s.outage_waves or not _all_down(last_err):
+                break
+            wait = min(60.0, max(5.0, _reopen_in(last_err)))
             self._audit(
-                cand=cand,
-                decision="failed",
+                cand=plan.primary,
+                decision="waiting",
                 plan_decisions=plan.decisions,
-                sent=tot["input"] > 0,
+                sent=False,
                 cache_key=key,
-                usd=round(paid, 6),
-                repairs=repairs,
-                fallback=cand.is_fallback,
-                retries=retries,
-                error=f"{type(last_err).__name__}: {last_err}"[:500],
+                usd=0.0,
+                error=f"all candidates unavailable, waiting {wait:.0f}s (wave {wave + 1}): {last_err}"[:500],
                 **audit,
             )
+            time.sleep(wait)
         raise LLMError(f"{agent}/{purpose} failed after repairs and fallback: {last_err}")

@@ -117,3 +117,50 @@ def test_gemini_per_minute_quota_is_waited_out():
     quota, delay = _gemini_quota_info(body)
     err = ProviderError(f"gemini 429 [{quota}]", status=429, retry_after=delay)
     assert not is_daily_quota(err, 60.0) and delay == 12.0
+
+
+def test_a_run_waits_out_a_brief_outage_of_every_provider(tmp_path, monkeypatch):
+    """Both providers down at once (seen live: Gemini 503 + DeepSeek connection errors): wait a cooldown and
+    try the chain again instead of failing a run that is minutes in."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).parent))
+    from pydantic import BaseModel
+
+    from gateway_fakes import FakeProvider, make_llm, transient
+    from horizon_rfp_agents import llm as llm_mod
+    from horizon_rfp_agents.config import DEEPSEEK_FLASH, GEMINI_FLASH_LITE
+
+    class Answer(BaseModel):
+        answer: str
+
+    waits: list[float] = []
+    monkeypatch.setattr(llm_mod.time, "sleep", waits.append)
+    # first wave: primary and fallback fail 3x each (breaker opens); second wave: answers
+    prov = FakeProvider(errors=[transient() for _ in range(6)])
+    llm, _, _ = make_llm(tmp_path, prov)
+    breakers = llm.router.breakers
+    monkeypatch.setattr(breakers, "cooldown_s", 0.0)
+    for b in list(breakers._b.values()):
+        b.cooldown_s = 0.0
+    out = llm.structured(
+        agent="research",
+        purpose="t",
+        spec=DEEPSEEK_FLASH,
+        system="s",
+        user="u",
+        schema=Answer,
+        fallback=GEMINI_FLASH_LITE,
+    )
+    assert out.answer == "ok"
+    assert len(waits) >= 1
+
+
+def test_quota_exhaustion_does_not_trigger_waiting():
+    from horizon_rfp_agents.gateway.resilience import QuotaExhausted
+    from horizon_rfp_agents.llm import _all_down
+
+    assert not _all_down(QuotaExhausted("gemini:x", 0.0))
+    assert _all_down(ProviderError("deepseek connection error", transient=True))
+    assert not _all_down(ProviderError("bad request", status=400))

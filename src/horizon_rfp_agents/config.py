@@ -140,6 +140,8 @@ class Settings:
     timeout_s: float = 120.0
     # Hard stop per run (paid spend). Raised from $1.50: best-of-N, debate and up to 5 QA rounds add writer calls.
     run_budget_usd: float = field(default_factory=lambda: float(os.getenv("HORIZON_RUN_BUDGET_USD", "5.0")))
+    # how many times to wait out an outage of every candidate model before failing a call (llm.structured)
+    outage_waves: int = field(default_factory=lambda: int(os.getenv("HORIZON_OUTAGE_WAVES", "3")))
     judge_parallel: int = 3  # concurrent judge/critic calls (free-tier judge APIs rate-limit bursts)
     temperature: float = 0.2
 
