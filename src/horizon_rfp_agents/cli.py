@@ -276,6 +276,12 @@ def cmd_apikey(a):
     print(f"HORIZON_API_KEYS entry (comma-separate several): {entry}")
 
 
+def cmd_mcp(a):
+    from .mcp_app.server import main as mcp_main
+
+    mcp_main([*(["--http"] if a.http else []), "--host", a.host, "--port", str(a.port)])
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="horizon", description="Multi-agent RFP response system")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -336,6 +342,11 @@ def main(argv=None):
     ak = sub.add_parser("apikey", help="mint an API key")
     ak.add_argument("--tenant", default="default")
     ak.set_defaults(fn=cmd_apikey)
+    mc = sub.add_parser("mcp", help="MCP server with in-chat views (Claude, ChatGPT, any MCP client)")
+    mc.add_argument("--http", action="store_true", help="Streamable HTTP at /mcp instead of stdio")
+    mc.add_argument("--host", default="127.0.0.1")
+    mc.add_argument("--port", type=int, default=8765)
+    mc.set_defaults(fn=cmd_mcp)
     a = p.parse_args(argv)
     a.fn(a)
 

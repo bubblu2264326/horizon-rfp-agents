@@ -145,3 +145,15 @@ agent uses retrieval only with `HORIZON_RETRIEVAL=on`.
 cheap retrieval recipe; our graph questions (coverage, support, impact of a change) are over entities we
 already hold in typed form. Off by default keeps prompts byte-identical, so replay caches stay valid.
 **Cost.** First index takes minutes on CPU; no GraphRAG-style global summaries. See docs/knowledge.md.
+
+## 22. An MCP server with in-chat views, as a thin client of the API
+**Decision.** `horizon mcp` exposes five model-visible tools (studio, read brief, generate, show, review) and
+three app-only tools. They are bound to one `ui://horizon/studio.html` MCP Apps view through the Python SDK's
+`Apps` extension. Every tool returns text plus `structuredContent`. The server calls the HTTP API and holds no
+model keys.
+**Why.** The proposal team already works in Claude or ChatGPT. MCP Apps is the shared standard in both, so one
+view serves every host, while text keeps other clients working. Going through the API keeps tenancy, the release
+gate, residency and the audit log in one place.
+**Cost.** The HTTP transport has no sign-in yet (it must sit behind an authenticating proxy, or OAuth must be
+added). The view cannot embed the deck itself (frame and network access stay closed), so it links out to it.
+

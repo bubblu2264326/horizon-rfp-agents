@@ -8,7 +8,7 @@ runs/*/
 !runs/20261206-172114-base/
 !runs/20261206-172117-revised/
 !runs/20261207-134136-base/
-runs/.checkpoints.sqlite
+runs/.checkpoints.sqlite*
 runs/LATEST
 # Recorded model responses: lets anyone `horizon replay` the submission for $0
 .cache/*

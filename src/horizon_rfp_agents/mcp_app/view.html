@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizon Proposal Studio</title>
+<style>
+/* Host theme variables (MCP Apps) with Horizon fallbacks: midnight, royal blue, gold. */
+:root{
+  --bg:var(--color-background-primary,#0B1630);--bg2:var(--color-background-secondary,#101E3D);--bg3:var(--color-background-tertiary,#16264A);
+  --fg:var(--color-text-primary,#EEF2F9);--fg2:var(--color-text-secondary,#A9B4C7);--fg3:var(--color-text-tertiary,#7C88A0);
+  --line:var(--color-border-primary,rgba(255,255,255,.10));--line2:var(--color-border-secondary,rgba(255,255,255,.06));
+  --accent:#3E6EEA;--accent2:#7FA4FF;--gold:#E8B65A;--ok:#30A46C;--warn:#E8B65A;--bad:#E5484D;
+  --font:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif);
+  --mono:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);
+  --r:14px;--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)
+}
+:root.light{--bg:var(--color-background-primary,#FFFFFF);--bg2:var(--color-background-secondary,#F4F6FA);--bg3:var(--color-background-tertiary,#EAEFF7);
+  --fg:var(--color-text-primary,#0B1630);--fg2:var(--color-text-secondary,#4A5568);--fg3:var(--color-text-tertiary,#718096);
+  --line:var(--color-border-primary,rgba(11,22,48,.12));--line2:var(--color-border-secondary,rgba(11,22,48,.06));--accent:#2557D6;--accent2:#2557D6;--gold:#B7832A}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#app{padding:4px;max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+.shell{position:relative;border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.shell::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 300px at 100% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+             radial-gradient(500px 260px at -10% 110%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%)}
+.pad{position:relative;padding:22px 24px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--accent),var(--gold),var(--accent));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 20px -6px var(--accent)}
+.brand{font-weight:700;letter-spacing:-.01em}.brand small{display:block;font-weight:500;color:var(--fg3);font-size:11.5px;letter-spacing:.02em}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 13px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 4%,transparent);color:var(--fg);transition:transform .2s var(--ease),background .2s,border-color .2s;font-size:13px;font-weight:550}
+.btn:hover{background:color-mix(in srgb,var(--fg) 9%,transparent);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,#2557D6,#3E6EEA);border-color:transparent;color:#fff;box-shadow:0 8px 24px -10px #2557D6}
+.btn.gold{background:linear-gradient(135deg,#C9932F,#E8B65A);border-color:transparent;color:#1a1305}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.icon{width:15px;height:15px;flex:none}
+h1{font-size:25px;line-height:1.15;letter-spacing:-.025em;margin:0;font-weight:760}
+h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;font-weight:680}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.muted{color:var(--fg2)}.faint{color:var(--fg3)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:720px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
+.card{position:relative;background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;backdrop-filter:blur(8px)}
+.card.click{cursor:pointer;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.card.click:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:0 14px 40px -18px var(--accent)}
+.stat .v{font-size:24px;font-weight:780;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{font-size:12px;color:var(--fg2);margin-top:3px}
+.stat.blue .v{color:var(--accent2)}.stat.gold .v{color:var(--gold)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.chip.Realistic,.chip.ok,.chip.succeeded{background:color-mix(in srgb,var(--ok) 18%,transparent);color:color-mix(in srgb,var(--ok) 80%,var(--fg))}
+.chip.Stretch,.chip.warn,.chip.awaiting_approval,.chip.running,.chip.queued{background:color-mix(in srgb,var(--gold) 20%,transparent);color:color-mix(in srgb,var(--gold) 85%,var(--fg))}
+.chip.Unrealistic,.chip.bad,.chip.failed,.chip.rejected,.chip.cancelled{background:color-mix(in srgb,var(--bad) 18%,transparent);color:color-mix(in srgb,var(--bad) 80%,var(--fg))}
+.chip.neutral{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg2)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.running .dot,.chip.queued .dot{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--fg) 5%,transparent);border:1px solid var(--line2);margin:18px 0 14px;overflow-x:auto}
+.tab{flex:1;border:0;background:transparent;color:var(--fg2);padding:8px 10px;border-radius:9px;font-weight:600;font-size:13px;white-space:nowrap;transition:all .25s var(--ease)}
+.tab.on{background:var(--bg);color:var(--fg);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.in{animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.stag>*{animation:rise .6s var(--ease) both}
+.stag>*:nth-child(2){animation-delay:.05s}.stag>*:nth-child(3){animation-delay:.1s}.stag>*:nth-child(4){animation-delay:.15s}
+.stag>*:nth-child(5){animation-delay:.2s}.stag>*:nth-child(6){animation-delay:.25s}.stag>*:nth-child(7){animation-delay:.3s}.stag>*:nth-child(n+8){animation-delay:.35s}
+svg{display:block;overflow:visible}
+svg text{font-family:var(--font);fill:var(--fg2)}
+.grow{transform-box:fill-box;transform-origin:0 50%;animation:growx .9s var(--ease) both}
+.growy{transform-box:fill-box;transform-origin:50% 100%;animation:growy .9s var(--ease) both}
+@keyframes growx{from{transform:scaleX(0)}}@keyframes growy{from{transform:scaleY(0)}}
+.fadein{animation:fade .6s ease both}@keyframes fade{from{opacity:0}}
+.hero{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.hero .ask{margin-top:8px;font-size:14px;color:var(--fg2)}
+.ring{flex:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.step{padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.step b{display:block;font-size:13px;margin-bottom:2px}.step span{font-size:12px;color:var(--fg2)}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent2);font-size:11px;font-weight:800;margin-bottom:6px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px}
+.kpi{display:grid;grid-template-columns:170px 1fr 92px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line2)}
+@media (max-width:640px){.kpi{grid-template-columns:110px 1fr 80px}}
+.kpi .n{font-weight:600;font-size:13px}.kpi .s{font-size:11.5px;color:var(--fg3)}
+.gate{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border-radius:10px;border:1px solid var(--line2);background:color-mix(in srgb,var(--fg) 2.5%,transparent);cursor:pointer;transition:border-color .2s}
+.gate:hover{border-color:var(--line)}
+.gate .ic{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.gate.p .ic{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}.gate.f .ic{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gate .t{font-size:12.5px;font-weight:600}.gate .d{font-size:11.5px;color:var(--fg3);margin-top:2px}
+.gate .iss{display:none;margin-top:6px;font-size:11.5px;color:var(--fg2)}.gate.open .iss{display:block}
+.feed{max-height:240px;overflow:auto;font-size:12px;font-family:var(--mono);background:color-mix(in srgb,#000 22%,transparent);border-radius:10px;padding:10px 12px;border:1px solid var(--line2)}
+.feed div{padding:2px 0;color:var(--fg2);animation:rise .4s var(--ease) both}.feed b{color:var(--accent2);font-weight:600}
+.pipe{display:flex;align-items:center;gap:0;margin:6px 0 16px;overflow-x:auto;padding:6px 2px}
+.node{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:92px}
+.node .c{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 4%,transparent);transition:all .4s var(--ease)}
+.node.on .c{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 14%,transparent),0 10px 30px -8px var(--accent);animation:breathe 1.6s ease-in-out infinite}
+.node.done .c{border-color:color-mix(in srgb,var(--ok) 60%,transparent);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.node span{font-size:11.5px;color:var(--fg2);font-weight:600}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.link{flex:1;min-width:20px;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden;margin-bottom:22px}
+.link.lit::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--accent2),transparent);animation:flow 1.2s linear infinite}
+.link.done{background:color-mix(in srgb,var(--ok) 60%,transparent)}
+@keyframes flow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--line2),var(--line),var(--line2));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--line);color:var(--fg);padding:8px 14px;border-radius:10px;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:rise .4s var(--ease)}
+.tip{position:fixed;pointer-events:none;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9;display:none;max-width:260px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.warnbox{border-radius:12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent);font-size:12.5px}
+.warnbox.amber{border-color:color-mix(in srgb,var(--gold) 35%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.warnbox ul{margin:6px 0 0;padding-left:18px}
+.confirm{margin-top:12px;border-radius:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="shell"><div class="pad" id="root">
+  <div class="top"><div class="logo">H</div><div class="brand">Horizon Proposal Studio<small>Research · Strategy · QA agents</small></div></div>
+  <div class="list"><div class="skel" style="width:60%"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:40%"></div></div>
+</div></div></div>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+'use strict';
+/* ============================================================ MCP Apps bridge (JSON-RPC 2.0 over postMessage) */
+var nextId=1, pending={}, host={ctx:{},caps:{}}, state={data:null,tab:'decision',poll:null,confirm:false};
+var OA=window.openai; // ChatGPT Apps SDK compatibility
+function post(m){window.parent.postMessage(m,'*');}
+function rpc(method,params){var id=nextId++;post({jsonrpc:'2.0',id:id,method:method,params:params||{}});
+  return new Promise(function(res,rej){pending[id]={res:res,rej:rej};setTimeout(function(){if(pending[id]){delete pending[id];rej(new Error(method+' timed out'));}},120000);});}
+function notify(method,params){post({jsonrpc:'2.0',method:method,params:params||{}});}
+window.addEventListener('message',function(e){var m=e.data;if(!m||m.jsonrpc!=='2.0')return;
+  if(m.id!=null&&pending[m.id]&&(m.result!==undefined||m.error)){var p=pending[m.id];delete pending[m.id];m.error?p.rej(new Error(m.error.message||'error')):p.res(m.result);return;}
+  switch(m.method){
+    case 'ui/notifications/tool-input':loading(m.params&&m.params.arguments);break;
+    case 'ui/notifications/tool-result':onResult(m.params);break;
+    case 'ui/notifications/tool-cancelled':toast('Cancelled: '+((m.params&&m.params.reason)||''));break;
+    case 'ui/notifications/host-context-changed':applyCtx(m.params||{});break;
+    case 'ui/resource-teardown':stopPoll();post({jsonrpc:'2.0',id:m.id,result:{}});break;
+    case 'ping':post({jsonrpc:'2.0',id:m.id,result:{}});break;
+  }});
+function applyCtx(c){for(var k in c)host.ctx[k]=c[k];
+  if(c.theme)document.documentElement.classList.toggle('light',c.theme==='light');
+  var v=c.styles&&c.styles.variables;if(v)for(var n in v)if(v[n])document.documentElement.style.setProperty(n,v[n]);
+  if(c.styles&&c.styles.css&&c.styles.css.fonts){var s=document.createElement('style');s.textContent=c.styles.css.fonts;document.head.appendChild(s);}}
+function callTool(name,args){
+  if(OA&&OA.callTool)return OA.callTool(name,args||{}).then(function(r){return r&&(r.structuredContent||r);});
+  return rpc('tools/call',{name:name,arguments:args||{}}).then(function(r){if(r&&r.isError)throw new Error(txt(r)||'tool error');return r.structuredContent;});}
+function txt(r){return ((r&&r.content)||[]).map(function(c){return c.text||'';}).join(' ');}
+function openLink(url){if(OA&&OA.openExternal)return OA.openExternal({href:url});rpc('ui/open-link',{url:url}).catch(function(){window.open(url,'_blank');});}
+function say(text){if(OA&&OA.sendFollowUpMessage)return OA.sendFollowUpMessage({prompt:text});
+  rpc('ui/message',{role:'user',content:[{type:'text',text:text}]}).catch(function(){return rpc('ui/message',{role:'user',content:{type:'text',text:text}});}).then(function(){toast('Sent to the chat');},function(){toast('The host did not accept the message');});}
+function setContext(text,data){rpc('ui/update-model-context',{content:[{type:'text',text:text}],structuredContent:data}).catch(function(){});}
+function fullscreen(){var modes=host.ctx.availableDisplayModes||[];var want=host.ctx.displayMode==='fullscreen'?'inline':'fullscreen';
+  if(OA&&OA.requestDisplayMode)return OA.requestDisplayMode({mode:want});
+  if(modes.length&&modes.indexOf(want)<0){toast('Full screen is not available here');return;}
+  rpc('ui/request-display-mode',{mode:want}).then(function(r){host.ctx.displayMode=r&&r.mode;}).catch(function(){});}
+var lastH=0;new ResizeObserver(function(){var h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>2){lastH=h;notify('ui/notifications/size-changed',{width:Math.ceil(document.documentElement.scrollWidth),height:h});}}).observe(document.body);
+
+function init(){
+  if(OA){applyCtx({theme:OA.theme});if(OA.toolOutput)render(OA.toolOutput);
+    window.addEventListener('openai:set_globals',function(){if(OA.toolOutput)render(OA.toolOutput);});return;}
+  rpc('ui/initialize',{appInfo:{name:'horizon-proposal-studio',version:'1.0.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']},protocolVersion:'2026-01-26'})
+    .then(function(r){host.caps=(r&&r.hostCapabilities)||{};applyCtx((r&&r.hostContext)||{});notify('ui/notifications/initialized',{});})
+    .catch(function(){/* standalone preview */});
+}
+function onResult(r){if(!r)return;if(r.structuredContent)render(r.structuredContent);else if(r.isError)error(txt(r));}
+
+/* ============================================================ helpers */
+var root=document.getElementById('root'), tip=document.getElementById('tip');
+function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+var I={ /* tiny inline icons */
+  deck:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  play:'<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  chat:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  full:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+  back:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>',
+  spark:'<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>',
+  ext:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>'};
+function top(back){return '<div class="top">'+(back?'<button class="btn ghost" data-act="home" title="All proposals">'+I.back+'</button>':'')+
+  '<div class="logo">H</div><div class="brand">Horizon Proposal Studio<small>Research · Strategy · QA agents</small></div><div class="sp"></div>'+
+  '<button class="btn ghost" data-act="full" title="Full screen">'+I.full+'</button></div>';}
+function ring(p,t,size){size=size||86;var r=size/2-7,c=2*Math.PI*r,f=t?p/t:0,col=f>=.9?'var(--ok)':f>=.7?'var(--gold)':'var(--bad)';
+  return '<svg class="ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="7"/>'+
+  '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+c+'" transform="rotate(-90 '+size/2+' '+size/2+')"><animate attributeName="stroke-dashoffset" from="'+c+'" to="'+(c*(1-f))+'" dur="1.2s" fill="freeze" calcMode="spline" keySplines=".16 1 .3 1"/></circle>'+
+  '<text x="50%" y="48%" text-anchor="middle" style="font-size:'+(size*.24)+'px;font-weight:780;fill:var(--fg)">'+p+'</text><text x="50%" y="66%" text-anchor="middle" style="font-size:'+(size*.12)+'px">of '+t+' checks</text></svg>';}
+function countUp(){root.querySelectorAll('[data-count]').forEach(function(el){var s=el.getAttribute('data-count'),m=s.match(/-?[\d,.]+/);if(!m)return;
+  var target=parseFloat(m[0].replace(/,/g,'')),dec=(m[0].split('.')[1]||'').length,t0=performance.now(),pre=s.slice(0,m.index),post=s.slice(m.index+m[0].length);
+  (function step(t){var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=pre+(target*e).toFixed(dec)+post;if(k<1)requestAnimationFrame(step);else el.textContent=s;})(t0);});}
+function tipOn(e){var t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return;}tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';
+  tip.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px';}
+document.addEventListener('mousemove',tipOn);
+function loading(args){root.innerHTML=top(false)+'<div class="list in"><div class="kick">Working</div><div class="skel" style="width:55%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:35%"></div></div>';}
+function error(msg){root.innerHTML=top(true)+'<div class="warnbox in"><b>Something went wrong</b><div style="margin-top:4px">'+h(msg)+'</div></div>';}
+
+/* ============================================================ router */
+function render(d){if(!d||!d.view)return;state.data=d;stopPoll();
+  ({home:vHome,proposal:vProposal,brief:vBrief,progress:vProgress}[d.view]||function(){})(d);
+  countUp();}
+root.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;var act=a.getAttribute('data-act'),arg=a.getAttribute('data-arg');
+  ({home:function(){loading();callTool('studio_data').then(render,function(x){error(x.message);});},
+    full:fullscreen,
+    open:function(){loading();callTool('proposal_data',{run_id:arg}).then(render,function(x){error(x.message);});},
+    watch:function(){loading();callTool('proposal_progress',{run_id:arg}).then(render,function(x){error(x.message);});},
+    tab:function(){state.tab=arg;vProposal(state.data);countUp();},
+    link:function(){openLink(arg);},
+    say:function(){say(arg);},
+    demo:function(){a.disabled=true;callTool('generate_proposal',{mode:'demo'}).then(render,function(x){toast(x.message);a.disabled=false;});},
+    confirm:function(){state.confirm=true;vBrief(state.data);},
+    cancelc:function(){state.confirm=false;vBrief(state.data);},
+    live:function(){a.disabled=true;callTool('generate_proposal',{mode:'live',brief_id:arg}).then(render,function(x){toast(x.message);a.disabled=false;});},
+    gate:function(){a.classList.toggle('open');}
+  }[act]||function(){})();});
+
+/* ============================================================ view: home */
+function vHome(d){var runs=d.runs||[];
+  root.innerHTML=top(false)+
+  '<div class="in"><div class="kick">From client brief to CEO-ready proposal</div><h1>Paste a client\'s brief. Get a proposal a CEO can sign.</h1>'+
+  '<p class="muted" style="max-width:720px;margin:8px 0 0">Three agents research the brief, model the business case in code, write a 10-15 slide deck and check every number against its source. A named reviewer releases it.</p></div>'+
+  '<div class="steps stag"><div class="step"><i>1</i><b>Read the brief</b><span>KPIs, scope, budget and hard rules, with gaps flagged, never guessed.</span></div>'+
+  '<div class="step"><i>2</i><b>Agents build it</b><span>Research, Strategy and QA work in rounds until the checks pass.</span></div>'+
+  '<div class="step"><i>3</i><b>Review and release</b><span>Deck, animated walkthrough and an audit trail, released by a person.</span></div></div>'+
+  '<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:18px"><button class="btn pri" data-act="say" data-arg="I want to create a proposal from my client\'s brief. Here it is:">'+I.spark+' Start from a client brief</button>'+
+  '<button class="btn" data-act="demo">'+I.play+' Free demo on the sample brief'+(d.sample?' ('+h(d.sample.client)+')':'')+'</button>'+
+  '<button class="btn ghost" data-act="link" data-arg="'+h(d.console)+'">'+I.ext+' Open the console</button></div>'+
+  '<h2>Recent proposals</h2><div class="grid g2 stag">'+(runs.length?runs.map(function(r){var done=r.gates_total;
+    return '<div class="card click" data-act="'+(r.status==='running'||r.status==='queued'?'watch':'open')+'" data-arg="'+h(r.id)+'"><div class="row"><span class="chip '+h(r.status)+'"><span class="dot"></span>'+h(r.status.replace('_',' '))+'</span>'+
+      '<span class="faint" style="font-size:11.5px">'+h(r.kind)+' · '+h(r.mode)+'</span><div class="sp"></div>'+(done?'<b style="font-size:13px">'+r.gates_passed+'/'+r.gates_total+'</b><span class="faint" style="font-size:11.5px"> checks</span>':'')+'</div>'+
+      '<div style="margin-top:8px;font-weight:620;font-size:13.5px;line-height:1.35">'+h(r.headline||'Proposal '+r.id)+'</div>'+
+      '<div class="faint" style="font-size:11.5px;margin-top:6px">'+h(r.id)+(r.usd!=null?' · $'+r.usd+' model cost':'')+(r.rounds?' · '+r.rounds+' review rounds':'')+'</div></div>';}).join(''):'<div class="faint">No proposals yet.</div>')+'</div>';
+  setContext('The user is looking at Horizon Proposal Studio home: '+runs.length+' recent proposals.',{view:'home'});}
+
+/* ============================================================ view: proposal dashboard */
+function vProposal(d){var s=d.summary||{},m=d.money||{},f=d.funding||{};
+  var head='<div class="hero in"><div style="flex:1;min-width:260px"><div class="kick">'+h(d.client||'')+(d.region?' · '+h(d.region):'')+' · '+h(d.run.id)+'</div>'+
+    '<h1>'+h(d.headline||'Proposal')+'</h1><div class="ask">'+h(d.ask||'')+'</div>'+
+    '<div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="chip '+h(d.run.status)+'"><span class="dot"></span>'+h(String(d.run.status).replace('_',' '))+'</span>'+
+    (d.released?'<span class="chip ok">deck released</span>':'<span class="chip warn">deck withheld until review</span>')+
+    (d.compliance&&d.compliance.residency?'<span class="chip neutral">residency: '+h(d.compliance.residency)+'</span>':'')+'</div></div>'+ring(s.gates_passed||0,s.gates_total||0,96)+'</div>'+
+    '<div class="grid g4 stag" style="margin-top:16px">'+
+      stat(m.runrate,'recurring profit a year by year 3','blue')+stat(m.cash,'one-off cash from stock','gold')+
+      stat(m.cost,'investment vs '+(m.cap||'')+' cap','')+stat(m.payback_cash,'payback incl. stock cash','')+'</div>';
+  var tabs=[['decision','The decision'],['targets','Targets vs evidence'],['money','The money'],['quality','Quality checks']];
+  var bar='<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" class="tab'+(state.tab===t[0]?' on':'')+'" data-act="tab" data-arg="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>';
+  var body={decision:tDecision,targets:tTargets,money:tMoney,quality:tQuality}[state.tab](d);
+  var foot='<div class="foot">'+(d.released?'<button class="btn pri" data-act="link" data-arg="'+h(d.links.story)+'">'+I.play+' Play the walkthrough</button><button class="btn" data-act="link" data-arg="'+h(d.links.deck)+'">'+I.deck+' Open the deck</button>':'')+
+    '<button class="btn" data-act="link" data-arg="'+h(d.links.console)+'">'+I.ext+' Console</button><div class="sp"></div>'+
+    '<button class="btn ghost" data-act="say" data-arg="Walk me through the biggest risks in proposal '+h(d.run.id)+' and what would change the recommendation.">'+I.chat+' Ask about the risks</button></div>';
+  root.innerHTML=top(true)+head+bar+'<div class="in" id="tabbody">'+body+'</div>'+foot;
+  setContext('The user is viewing proposal '+d.run.id+' ('+d.headline+'), tab "'+state.tab+'". '+(s.gates_passed||0)+'/'+(s.gates_total||0)+' checks passed.',{view:'proposal',run_id:d.run.id,tab:state.tab});}
+function stat(v,l,tone){return '<div class="card stat '+(tone||'')+'"><div class="v" data-count="'+h(v||'–')+'">'+h(v||'–')+'</div><div class="l">'+h(l)+'</div></div>';}
+
+function tDecision(d){var f=d.funding||{},m=d.money||{};
+  var W=760,svg='<svg viewBox="0 0 '+W+' 170" width="100%" height="170">'+
+   '<defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#2557D6"/><stop offset="1" stop-color="#E8B65A"/></linearGradient></defs>'+
+   '<line x1="40" y1="86" x2="'+(W-40)+'" y2="86" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>'+
+   '<line x1="40" y1="86" x2="'+(W/2)+'" y2="86" stroke="url(#gp)" stroke-width="6" stroke-linecap="round" class="grow"/>'+
+   node(40,'Approve now',f.now,'fixes the stock record and pilots the engine','var(--accent2)',0)+
+   node(W/2,'Pilot readout',f.months?'inside '+f.months+(/^\d+$/.test(f.months)?' months':''):'','measured against control stores','var(--fg)',1)+
+   node(W-40,'Released only if proven',f.after,'the rest of the programme','var(--gold)',2)+
+   '<g class="fadein" style="animation-delay:1.1s"><text x="'+(W/2+40)+'" y="80" style="font-size:22px">🔒</text></g></svg>';
+  function node(x,t,v,sub,col,i){var a=i===0?'start':i===2?'end':'middle';return '<g class="fadein" style="animation-delay:'+(i*.35)+'s"><circle cx="'+x+'" cy="86" r="11" fill="var(--bg)" stroke="'+col+'" stroke-width="4"/>'+
+    '<text x="'+x+'" y="40" text-anchor="'+a+'" style="font-size:22px;font-weight:780;fill:'+col+'">'+h(v||'')+'</text>'+
+    '<text x="'+x+'" y="122" text-anchor="'+a+'" style="font-size:13px;font-weight:650;fill:var(--fg)">'+h(t)+'</text>'+
+    '<text x="'+x+'" y="140" text-anchor="'+a+'" style="font-size:11.5px">'+h(sub)+'</text></g>';}
+  var sc=(m.scenarios||{}),rows=['low','base','high'].map(function(k){var v=sc[k]||{};return '<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line2)"><span style="text-transform:capitalize;font-weight:600">'+k+' case</span><span>'+h(v.cash_d||'–')+' <span class="faint">incl. cash</span></span><span>'+h(v.pl_d||'–')+' <span class="faint">profit only</span></span></div>';}).join('');
+  return '<div class="card"><h2>How the money is released</h2>'+svg+(f.ramadan?'<div class="faint" style="font-size:12px">Go-lives are planned around Ramadan (from '+h(f.ramadan)+'), not through it.</div>':'')+'</div>'+
+    '<div class="grid g2" style="margin-top:12px"><div class="card"><h2>3-year value (NPV, 8%)</h2>'+rows+'</div>'+
+    '<div class="card"><h2>Payback</h2><div class="stat blue"><div class="v">'+h(m.payback_cash||'–')+'</div><div class="l">including the one-off cash released from stock</div></div>'+
+    '<div class="stat" style="margin-top:10px"><div class="v" style="font-size:20px">'+h(m.payback_pl||'–')+'</div><div class="l">on recurring profit alone</div></div></div></div>';}
+
+function tTargets(d){var ks=d.kpis||[];var counts={};ks.forEach(function(k){counts[k.verdict]=(counts[k.verdict]||0)+1;});
+  var rows=ks.map(function(k,i){
+    var vals=[k.today,k.target,k.lo,k.hi].filter(function(x){return typeof x==='number';});if(!vals.length)return '';
+    var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn)*.12||1;mn-=pad;mx+=pad;var X=function(v){return 4+(v-mn)/(mx-mn)*292;};
+    var band=(typeof k.lo==='number')?'<rect x="'+X(Math.min(k.lo,k.hi))+'" y="7" width="'+Math.max(4,Math.abs(X(k.hi)-X(k.lo)))+'" height="14" rx="7" fill="color-mix(in srgb,var(--accent) 45%,transparent)" class="grow" style="animation-delay:'+(i*.07)+'s" data-tip="Evidence-backed range by year 3: <b>'+h(k.range_d)+'</b>"/>':'';
+    return '<div class="kpi"><div><div class="n">'+h(k.name)+'</div><div class="s">'+h(k.today_d)+' → '+h(k.target_d)+' asked</div></div>'+
+      '<svg viewBox="0 0 300 28" width="100%" height="28"><line x1="4" y1="14" x2="296" y2="14" stroke="var(--line)" stroke-width="2"/>'+band+
+      '<line x1="'+X(k.today)+'" y1="14" x2="'+X(k.target)+'" y2="14" stroke="var(--fg3)" stroke-width="1.5" stroke-dasharray="3 3"/>'+
+      '<circle cx="'+X(k.today)+'" cy="14" r="5" fill="var(--fg2)" data-tip="Today: <b>'+h(k.today_d)+'</b>"/>'+
+      '<g data-tip="Client target: <b>'+h(k.target_d)+'</b>"><circle cx="'+X(k.target)+'" cy="14" r="7" fill="none" stroke="var(--gold)" stroke-width="2.5"/><circle cx="'+X(k.target)+'" cy="14" r="2.5" fill="var(--gold)"/></g></svg>'+
+      '<span class="chip '+h(k.verdict)+'">'+h(k.verdict||'–')+'</span></div>';}).join('');
+  var parts=['Realistic','Stretch','Unrealistic'].filter(function(v){return counts[v];}).map(function(v){return '<span class="chip '+v+'">'+counts[v]+' '+v.toLowerCase()+'</span>';}).join(' ');
+  return '<div class="card"><div class="row" style="flex-wrap:wrap"><h2 style="margin:0">The client\'s targets against what peers achieved</h2><div class="sp"></div>'+parts+'</div>'+
+    '<div class="faint" style="font-size:12px;margin:6px 0 8px">● today &nbsp; ◎ client target &nbsp; <span style="color:var(--accent2)">▬</span> evidence-backed range by year 3. Hover for values.</div>'+rows+'</div>';}
+
+function tMoney(d){var m=d.money||{},lv=m.levers||[],tot=lv.reduce(function(a,l){return a+(l.n||0);},0)||1;
+  var cols=['#2557D6','#3E6EEA','#6F92F0','#9DB5F5'];
+  var lsvg='<h2>Recurring profit by year 3, by lever</h2><div style="display:flex;gap:4px;height:46px">'+lv.map(function(l,i){var w=Math.max(4,100*(l.n||0)/tot);
+    return '<div class="grow" style="flex:0 0 calc('+w+'% - 4px);border-radius:9px;background:'+cols[i%4]+';display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:700;font-size:13px;overflow:hidden;animation-delay:'+(i*.15)+'s" data-tip="<b>'+h(l.v)+'</b> a year · '+h(l.name)+'">'+(w>14?h(l.v):'')+'</div>';}).join('')+'</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px">'+lv.map(function(l,i){return '<span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:'+cols[i%4]+'"></span>'+h(l.name)+' <b>'+h(l.v)+'</b></span>';}).join('')+'</div>';
+  var cap=m.cap_n||0,cost=m.cost_n||0,pct=cap?Math.min(100,cost/cap*100):0;
+  var capbar='<div style="position:relative;height:34px;border-radius:10px;background:color-mix(in srgb,var(--fg) 6%,transparent);margin:10px 0 6px;overflow:visible">'+
+    '<div class="grow" style="height:100%;width:'+pct+'%;border-radius:10px;background:linear-gradient(90deg,#2557D6,#E8B65A)"></div>'+
+    '<div style="position:absolute;right:0;top:-6px;bottom:-6px;border-right:3px solid var(--fg)"></div></div>'+
+    '<div class="row"><b>'+h(m.cost||'–')+'</b><span class="faint">invested over 3 years</span><div class="sp"></div><span class="faint">cap '+h(m.cap||'')+' · headroom '+h(m.headroom||'')+'</span></div>';
+  var yrs=m.years||[],mxy=Math.max.apply(null,yrs.map(function(y){return Math.max(y.cost||0,y.pl||0);}).concat([1]));
+  var ysvg='<svg viewBox="0 0 330 150" width="100%" height="150">'+yrs.map(function(y,i){var bx=30+i*100,hc=(y.cost||0)/mxy*100,hp=(y.pl||0)/mxy*100;
+    return '<rect x="'+bx+'" y="'+(120-hc)+'" width="30" height="'+hc+'" rx="5" fill="var(--fg3)" class="growy" data-tip="Year '+y.y+' investment: <b>$'+(y.cost||0).toFixed(2)+'M</b>"/>'+
+      '<rect x="'+(bx+34)+'" y="'+(120-hp)+'" width="30" height="'+hp+'" rx="5" fill="var(--accent)" class="growy" style="animation-delay:.15s" data-tip="Year '+y.y+' recurring profit: <b>$'+(y.pl||0).toFixed(1)+'M</b>"/>'+
+      '<text x="'+(bx+32)+'" y="140" text-anchor="middle" style="font-size:12px">Year '+y.y+'</text>';}).join('')+'</svg>';
+  return '<div class="card">'+lsvg+'</div><div class="grid g2" style="margin-top:12px"><div class="card"><h2>Investment against the cap</h2>'+capbar+
+    '<div class="faint" style="font-size:12px;margin-top:10px">Plus <b style="color:var(--gold)">'+h(m.cash||'')+'</b> of one-off cash freed from excess stock. 3-year ROI '+h(m.roi_cash||'')+'.</div></div>'+
+    '<div class="card"><h2>Investment vs profit, year by year</h2>'+ysvg+'<div class="faint" style="font-size:11.5px"><span style="color:var(--fg3)">■</span> investment &nbsp; <span style="color:var(--accent)">■</span> recurring profit</div></div></div>';}
+
+function tQuality(d){var g=d.gates||[],s=d.summary||{},c=d.calls||{};
+  return '<div class="grid g4 stag">'+stat(String(s.qa_rounds||'–'),'review rounds','')+stat(String(s.open_issues==null?'–':s.open_issues),'issues disclosed openly','gold')+
+    stat(s.usd_paid!=null?'$'+s.usd_paid:'–','model cost','blue')+stat(String(s.llm_calls||'–'),'model calls'+(c.fallbacks?' ('+c.fallbacks+' fallbacks)':''),'')+'</div>'+
+    '<div class="card" style="margin-top:12px"><h2>Every check, as the QA agent ran it</h2><div class="faint" style="font-size:12px;margin-bottom:10px">Code checks recompute numbers and rules; model checks are judge panels. Click a failed check to see why.</div>'+
+    '<div class="grid g2 stag">'+g.map(function(x){return '<div class="gate '+(x.passed?'p':'f')+'" data-act="gate"><div class="ic">'+(x.passed?'✓':'!')+'</div><div style="min-width:0"><div class="t">'+h(x.id)+' · '+h(x.name)+'</div>'+
+      '<div class="d">'+h(x.details)+' · '+(x.kind==='llm'?'judge panel':'code')+(x.blocking?'':' · advisory')+'</div>'+
+      (x.issues&&x.issues.length?'<div class="iss">'+x.issues.map(function(i){return '<div style="margin-top:4px"><b>'+h(i.slide||'')+'</b> '+h(i.problem)+'</div>';}).join('')+'</div>':'')+'</div></div>';}).join('')+'</div></div>';}
+
+/* ============================================================ view: brief check */
+function vBrief(d){var dr=d.draft||{},c=d.check||{},ks=dr.kpis||[],cov=c.coverage||{};
+  var facts=[['Sector',dr.sector],['Region',[dr.region].concat(dr.markets||[]).filter(Boolean).join(' · ')],['Revenue',dr.revenue_usd_m!=null?'$'+dr.revenue_usd_m+'M':null],
+    ['Budget cap',dr.budget_cap_usd_m!=null?'$'+dr.budget_cap_usd_m+'M':null],['Horizon',dr.horizon_years?dr.horizon_years+' years':null],['Value by',dr.time_to_value_months?'month '+dr.time_to_value_months:null]];
+  root.innerHTML=top(true)+'<div class="in"><div class="kick">What we understood from the brief</div><h1>'+h(dr.client||'Unnamed client')+'</h1>'+
+    '<p class="muted" style="margin:6px 0 0;max-width:760px">'+h(dr.context||'')+'</p></div>'+
+    '<div class="grid g3 stag" style="margin-top:14px">'+facts.map(function(f){return '<div class="card stat"><div class="v" style="font-size:17px">'+(f[1]?h(f[1]):'<span class="faint">not stated</span>')+'</div><div class="l">'+f[0]+'</div></div>';}).join('')+'</div>'+
+    '<div class="grid g2" style="margin-top:12px"><div class="card"><h2>Targets ('+ks.length+')</h2>'+(ks.length?ks.map(function(k){return '<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line2)"><span>'+h(k.name)+'</span><span><span class="faint">'+fmt(k.today,k.unit)+'</span> → <b>'+fmt(k.target,k.unit)+'</b></span></div>';}).join(''):'<div class="faint">No measurable targets found.</div>')+'</div>'+
+    '<div class="card"><h2>Scope and rules</h2><div style="font-size:12.5px">'+(dr.scope||[]).slice(0,8).map(function(s){return '<div>• '+h(s)+'</div>';}).join('')+
+      ((dr.exclusions||[]).length?'<div style="margin-top:8px" class="faint">Ruled out: '+h(dr.exclusions.join('; '))+'</div>':'')+'</div></div></div>'+
+    ((c.blocking||[]).length?'<div class="warnbox" style="margin-top:12px"><b>Needed before we can generate</b><ul>'+c.blocking.map(function(x){return '<li>'+h(x)+'</li>';}).join('')+'</ul></div>':'')+
+    ((c.warnings||[]).length?'<div class="warnbox amber" style="margin-top:10px"><b>The proposal will be weaker without</b><ul>'+c.warnings.map(function(x){return '<li>'+h(x)+'</li>';}).join('')+'</ul></div>':'')+
+    (cov.level?'<div class="row" style="margin-top:10px;gap:8px"><span class="chip '+(cov.level==='strong'?'ok':cov.level==='partial'?'warn':'bad')+'">evidence base: '+h(cov.level)+'</span><span class="faint" style="font-size:12px">'+h(cov.note||'')+'</span></div>':'')+
+    (state.confirm&&d.brief_id?'<div class="confirm in"><b>Start a live proposal?</b> The agents call the models: about $0.50 to $1 and roughly 20 minutes. You can watch every step here.'+
+      '<div class="row" style="margin-top:10px;gap:8px"><button class="btn gold" data-act="live" data-arg="'+h(d.brief_id)+'">'+I.spark+' Yes, generate it</button><button class="btn ghost" data-act="cancelc">Not now</button></div></div>':
+     '<div class="foot">'+(d.brief_id?'<button class="btn pri" data-act="confirm">'+I.spark+' Generate the proposal</button>':'')+
+      '<button class="btn" data-act="say" data-arg="'+h('Here are the missing details for the brief: ')+'">'+I.chat+' Add missing details in chat</button></div>');
+  setContext('The user is checking the parsed brief for '+(dr.client||'a client')+'. Ready: '+(!!d.brief_id)+'. Blocking gaps: '+((c.blocking||[]).join('; ')||'none')+'.',{view:'brief',brief_id:d.brief_id});}
+function fmt(v,u){if(v==null)return '?';return u==='$M'?'$'+v+'M':u==='%'?v+'%':v+(u?' '+u:'');}
+
+/* ============================================================ view: live progress */
+var NODES=[['intake','📥','Intake'],['research','🔎','Research'],['storyboard','🧭','Storyline'],['strategy','✍️','Strategy'],['qa','🛡️','QA review'],['finalize','📦','Deck']];
+function vProgress(d){var run=d.run||{},evs=d.events||[],rounds=d.rounds||[];
+  state.feed=(state.feed&&state.feedRun===run.id?state.feed:[]).concat(evs).slice(-80);state.feedRun=run.id;
+  state.rounds=(state.roundsRun===run.id?(state.rounds||[]):[]).concat(rounds);state.roundsRun=run.id;
+  var seen={},cur=null;state.feed.forEach(function(e){if(e.node){seen[e.node]=1;if(e.type==='node_start')cur=e.node;}});
+  if(d.done)cur=null;
+  var ALIAS={skeleton_review:'storyboard',research_address:'research',revise:'strategy',write_slides:'strategy',compliance:'finalize'};
+  var curN=ALIAS[cur]||cur,curIdx=NODES.findIndex(function(n){return n[0]===curN;});
+  var pipe='<div class="pipe">'+NODES.map(function(n,i){var on=i===curIdx,done=d.done?run.status!=='failed':(curIdx>i||(seen[n[0]]&&!on&&curIdx>=0&&i<curIdx));
+    return (i?'<div class="link'+(done?' done':on?' lit':'')+'"></div>':'')+'<div class="node'+(on?' on':done?' done':'')+'"><div class="c">'+n[1]+'</div><span>'+n[2]+'</span></div>';}).join('')+'</div>';
+  var rs=state.rounds.slice(-5),spark=rs.length?'<svg viewBox="0 0 220 60" width="220" height="60">'+rs.map(function(r,i){var hh=r.total?r.passed/r.total*48:0;
+    return '<rect x="'+(i*44+4)+'" y="'+(52-hh)+'" width="30" height="'+hh+'" rx="5" fill="var(--accent)" class="growy" data-tip="Round '+r.round+': <b>'+r.passed+'/'+r.total+'</b> checks"/><text x="'+(i*44+19)+'" y="'+(48-hh)+'" text-anchor="middle" style="font-size:11px;fill:var(--fg)">'+r.passed+'</text>';}).join('')+'</svg>':'<span class="faint" style="font-size:12px">The first review round reports here.</span>';
+  var started=run.started||run.created,t0=typeof started==='number'?started:(started?Date.parse(started)/1000:0),el=t0?Math.max(0,Math.round(Date.now()/1000-t0)):0;
+  var sum=d.summary||{};
+  root.innerHTML=top(true)+'<div class="in"><div class="row" style="flex-wrap:wrap;gap:8px"><div class="kick" style="margin:0">'+(d.done?'Finished':'Agents at work')+' · '+h(run.id)+'</div><div class="sp"></div><span class="chip '+h(run.status)+'"><span class="dot"></span>'+h(String(run.status).replace('_',' '))+'</span></div>'+
+    '<h1 style="margin-top:6px">'+(d.done?h(sum.headline||'The proposal is ready'):'Building the proposal…')+'</h1></div>'+pipe+
+    '<div class="grid g3 stag">'+stat(d.done&&sum.gates_total?sum.gates_passed+'/'+sum.gates_total:'…','checks passed',d.done?'blue':'')+
+      stat(String(state.rounds.length||sum.qa_rounds||0),'review rounds so far','')+stat(d.done&&sum.usd_paid!=null?'$'+sum.usd_paid:(Math.floor(el/60)+'m '+(el%60)+'s'),d.done?'model cost':'elapsed','gold')+'</div>'+
+    '<div class="grid g2" style="margin-top:12px"><div class="card"><h2>Live log</h2><div class="feed" id="feed">'+state.feed.slice(-40).map(function(e){return '<div><b>['+h(e.node||e.type)+']</b> '+h(e.msg||e.type.replace('_',' '))+'</div>';}).join('')+'</div></div>'+
+    '<div class="card"><h2>Checks passed per review round</h2>'+spark+'<div class="faint" style="font-size:12px;margin-top:8px">QA reviews the deck each round, routes issues back to Research or Strategy, and stops when the checks plateau.</div></div></div>'+
+    '<div class="foot">'+(d.done&&run.status!=='failed'?'<button class="btn pri" data-act="open" data-arg="'+h(run.id)+'">'+I.deck+' Open the proposal</button>':'')+
+    (run.error?'<div class="warnbox">'+h(run.error)+'</div>':'')+'<button class="btn" data-act="link" data-arg="'+h(d.links.console)+'">'+I.ext+' Watch in the console</button></div>';
+  var fd=document.getElementById('feed');if(fd)fd.scrollTop=fd.scrollHeight;
+  if(!d.done){state.poll=setTimeout(function(){callTool('proposal_progress',{run_id:run.id,after:d.after}).then(function(n){if(state.data&&state.data.view==='progress')render(n);},function(){state.poll=setTimeout(function(){vProgress(d);},4000);});},2500);}
+  else setContext('Proposal '+run.id+' finished: '+(sum.headline||run.status)+'. '+(sum.gates_passed||0)+'/'+(sum.gates_total||0)+' checks.',{view:'progress',run_id:run.id,done:true});}
+function stopPoll(){if(state.poll){clearTimeout(state.poll);state.poll=null;}}
+
+window.__horizon={render:render}; // for local previews and tests
+init();
+})();
+</script>
+</body>
+</html>

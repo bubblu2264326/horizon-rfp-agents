@@ -122,6 +122,11 @@ Every model call goes through a residency-aware router and a compliance layer
 - **Human release gate:** `HORIZON_REQUIRE_APPROVAL=1` ends runs in `awaiting_approval`; the deck is withheld
   until `POST /api/runs/{id}/approve` (or `horizon approve <run> --reviewer NAME`).
 
+**In Claude or ChatGPT (MCP).** `uv run horizon mcp` (stdio) or `uv run horizon mcp --http` serves the studio as
+an MCP server with **MCP Apps** views. Hosts that support them render interactive screens inside the chat: the
+brief check, live agent progress, and a proposal dashboard (funding path, targets against evidence, money, every
+quality check). Text-only clients get plain answers. See [docs/mcp.md](docs/mcp.md).
+
 ---
 
 ## 2. How the problem is broken down

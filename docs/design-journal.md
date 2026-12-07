@@ -273,6 +273,37 @@ Full report: `../reports/AI consulting proposal systems GCC.md`.
 
 ---
 
+## Entry 12 · The studio inside Claude and ChatGPT (7 Dec 2026)
+- **User feedback:** the console didn't explain what the platform is for, and "Generate proposal" never asked for
+  a brief. A parallel session added a home-page explainer and a brief-intake flow: paste or upload, check what
+  was understood, then generate.
+- **Decks:** the restyle (midnight, royal blue and gold, embedded Geist) and an animated walkthrough
+  (`story.html`) built from the run's facts. In the walkthrough, motion explains the problem and the fix; the
+  detailed deck stays the decision document.
+- **User request:** "make an MCP for the app to connect it with Claude or ChatGPT… very advanced in terms of
+  visuals as well as functionality".
+- **Research:**
+  - MCP Apps (SEP-1865, stable 2026-01-26) is the shared standard for interactive UI in Claude, ChatGPT, VS
+    Code and Goose. A tool links a `ui://` resource through `_meta.ui.resourceUri`; the view talks JSON-RPC over
+    `postMessage` (`ui/initialize`, `ui/notifications/tool-result`, `tools/call`, `ui/message`,
+    `ui/open-link`, `ui/update-model-context`, `ui/request-display-mode`).
+  - Tools with `visibility: ["app"]` are hidden from the model.
+  - The Python SDK 2.x ships an `Apps` extension, so we used it rather than hand-rolling the protocol.
+- **Design:**
+  - The server is a thin, stateless client of our HTTP API, so tenancy, the release gate and the audit log apply
+    unchanged.
+  - One view, four screens (home, brief check, live progress, dashboard). Data only arrives through the host:
+    no network, no CDN, host theme variables honoured. The view keeps the model informed of what the user is
+    looking at.
+  - Live runs need an explicit confirmation step in the view, and the tool refuses to "demo" a custom brief.
+- **Checked:**
+  - 5 server tests against a fake API.
+  - All screens rendered through a stand-in host in dark, light and 420 px.
+  - A Streamable HTTP probe shows the server advertising `io.modelcontextprotocol/ui`.
+- **Not yet checked:** inside the real Claude and ChatGPT apps. That needs the server connected as a connector.
+
+---
+
 ## Open threads
 - Turn the research into a ranked build list (before the deadline vs. roadmap).
 - GCC evidence pack and seasonality (Ramadan, Hijri calendar).
