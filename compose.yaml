@@ -367,7 +367,7 @@ services:
 
   grafana:
     profiles: [observability]
-    image: grafana/grafana:13.0.14
+    image: grafana/grafana:13.4.0
     <<: *hardening
     environment:
       GF_SECURITY_ADMIN_USER: admin
